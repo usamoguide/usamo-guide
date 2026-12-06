@@ -39,8 +39,11 @@ const SignInGate = ({
       <main className={mainClassName}>
         <div className={cardClassName}>
           <h1 className="text-2xl font-semibold">{title}</h1>
-          <p className="mt-2 text-sm ui-text-secondary">{message}</p>
-          <button className="ui-button ui-button-primary mt-5" onClick={() => signIn()}>
+          <p className="ui-text-secondary mt-2 text-sm">{message}</p>
+          <button
+            className="ui-button ui-button-primary mt-5"
+            onClick={() => signIn()}
+          >
             Sign in
           </button>
         </div>

@@ -4,6 +4,7 @@ import * as React from 'react';
 import { createContext, ReactNode, useMemo, useRef, useState } from 'react';
 import toast from 'react-hot-toast';
 import { supabase } from '../../lib/supabaseClient';
+import { EMPTY_GOALS, Goals } from './properties/goalTypes';
 import { ModuleProgress } from '../../models/module';
 import { ProblemProgress } from '../../models/problem';
 import { ResourceProgress } from '../../models/resource';
@@ -99,6 +100,8 @@ export type UserData = {
     problemsRated: number;
     ratedProblemIds: string[];
   };
+  /** what the student is training for, set in onboarding (properties/goals.ts) */
+  goals: Goals;
 };
 
 // What's exposed in the context
@@ -150,6 +153,7 @@ export const assignDefaultsToUserData = (data: object): UserData => {
       problemsRated: 0,
       ratedProblemIds: [],
     },
+    goals: EMPTY_GOALS,
     ...rest,
   };
 };

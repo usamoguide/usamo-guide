@@ -1,114 +1,127 @@
 @layer base {
   /*
-    Palette anchors (from your image):
-    - #201C36  Midnight Violet (dark base)
-    - #3D3564  Twilight Indigo (surface)
-    - #F0C2FF  Mauve (accent)
-    - #E085FF  Bright accent (accent strong)
-    - #F4EDEA  Parchment / cream (light surface/text; NO pure white)
-    - #D2D4C8  Dust grey (muted/borders)
-
-
-    Added "pinkish" tones (people generally like these with purple):
-    - #FFB3D9  soft pink
-    - #FF7CC8  bright pink
+    Palette: near-monochrome ink + cream, with one accent.
+    - #01000C  Ink (dark page)
+    - #F4EDEA  Cream (text on dark, NO pure white)
+    - #FF3764  Signal red (the only accent: brand mark, primary actions, focus)
+    The site is dark-only (DarkModeProvider forces it; gatsby-ssr renders the class).
+    The light tokens are kept on the same palette in case light mode returns.
   */
 
   :root {
-    font-size: 120%;
+    font-size: 106.25%;
 
-    /* Single source of truth for the app-wide font family */
-    --font-family: 'Phantom Sans', system-ui, sans-serif;
-    --font-phantom: var(--font-family);
+    /* Type roles: one family. Inter (OFL) for display, body and UI, tuned per
+       role through weight, size and tracking; it sits naturally beside KaTeX.
+       JetBrains Mono (OFL) for code and tabular data only. */
+    --font-family:
+      'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-display: var(--font-family);
+    --font-code:
+      'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    /* Legacy alias, used by philosophy.tsx */
+    --font-phantom: var(--font-display);
+
+    /* Brand + button system (shared by every page) */
+    --brand-red: #ff3764;
+    --brand-red-hover: #ff5f84;
+    --brand-ink: #0b0a10;
+    --brand-cream: #f4edea;
+    --btn-primary-bg: var(--brand-red);
+    --btn-primary-text: var(--brand-ink);
+    --btn-secondary-bg: #16141b;
+    --btn-secondary-text: var(--brand-cream);
+    --btn-hover-bg: var(--brand-red-hover);
+    --btn-hover-text: var(--brand-ink);
 
     /* LIGHT MODE (cream-based, not white) */
     --bg-page: #f4edea;
     --bg-surface: #f4edea;
     --bg-surface-alt: #eee7e4;
-    --bg-muted: #d2d4c8;
+    --bg-muted: #e4dcd8;
 
-    --text-primary: #201c36;
-    --text-secondary: #3d3564;
-    --text-muted: rgba(32, 28, 54, 0.62);
+    --text-primary: #16141b;
+    --text-secondary: #3a363f;
+    --text-muted: rgba(22, 20, 27, 0.64);
     --text-inverse: #f4edea; /* cream, not white */
 
-    --border: rgba(61, 53, 100, 0.18);
-    --border-strong: rgba(61, 53, 100, 0.28);
+    --border: rgba(22, 20, 27, 0.14);
+    --border-strong: rgba(22, 20, 27, 0.26);
 
     /* accent system */
-    --focus: #e085ff;
-    --accent: #3d3564; /* readable on cream */
-    --accent-strong: #1c1e36;
-    --accent-glow: rgba(170, 133, 255, 0.42);
+    --focus: #d81b4f;
+    --accent: #c2123f; /* red, darkened to pass 4.5:1 on cream */
+    --accent-strong: #16141b;
+    --accent-glow: rgba(255, 55, 100, 0.25);
 
     /* pinkish accent helpers */
-    --pink: #ff7cc8;
-    --pink-soft: rgba(255, 124, 200, 0.18);
-    --pink-glow: rgba(255, 124, 200, 0.3);
+    --pink: #ff3764;
+    --pink-soft: rgba(255, 55, 100, 0.12);
+    --pink-glow: rgba(255, 55, 100, 0.2);
 
-    --accent-soft: rgba(240, 194, 255, 0.22);
-    --accent-soft-strong: rgba(240, 194, 255, 0.34);
+    --accent-soft: rgba(255, 55, 100, 0.1);
+    --accent-soft-strong: rgba(255, 55, 100, 0.18);
 
-    --accent-fill: #363564;
+    --accent-fill: #ff3764;
     --hero-glow: none;
 
     --banner-bg: var(--bg-surface-alt);
-    --banner-glow-from: #f0c2ff;
-    --banner-glow-to: #f0c2ff;
+    --banner-glow-from: transparent;
+    --banner-glow-to: transparent;
 
-    --sidebar-active-bg: rgba(61, 53, 100, 0.08);
-    --sidebar-hover-bg: rgba(61, 53, 100, 0.06);
+    --sidebar-active-bg: rgba(22, 20, 27, 0.07);
+    --sidebar-hover-bg: rgba(22, 20, 27, 0.05);
 
     /* code */
-    --code-block-bg-light: rgba(61, 53, 100, 0.06);
-    --code-block-bg-dark: #201c36;
+    --code-block-bg-light: rgba(22, 20, 27, 0.05);
+    --code-block-bg-dark: #16151c;
     --code-fade-light: none;
     --code-fade-dark: none;
-    --code-expand-icon-light: #201c36;
+    --code-expand-icon-light: #16141b;
     --code-expand-icon-dark: #f4edea;
 
-    --code-snip-icon-light: rgba(61, 53, 100, 0.4);
-    --code-snip-icon-light-hover: rgba(61, 53, 100, 0.65);
-    --code-snip-icon-dark: rgba(240, 194, 255, 0.4);
-    --code-snip-icon-dark-hover: rgba(224, 133, 255, 0.75);
-    --code-snip-text-light: #3d3564;
-    --code-snip-text-light-hover: rgba(61, 53, 100, 0.75);
-    --code-snip-text-dark: #f0c2ff;
-    --code-snip-text-dark-hover: #ffb3d9;
+    --code-snip-icon-light: rgba(22, 20, 27, 0.4);
+    --code-snip-icon-light-hover: rgba(22, 20, 27, 0.65);
+    --code-snip-icon-dark: rgba(244, 237, 234, 0.4);
+    --code-snip-icon-dark-hover: rgba(244, 237, 234, 0.75);
+    --code-snip-text-light: #3a363f;
+    --code-snip-text-light-hover: rgba(22, 20, 27, 0.75);
+    --code-snip-text-dark: #f4edea;
+    --code-snip-text-dark-hover: #ff6b8b;
 
     /* select */
     --select-bg: #f4edea;
-    --select-border: rgba(61, 53, 100, 0.26);
+    --select-border: rgba(22, 20, 27, 0.26);
     --select-menu-bg: #f4edea;
-    --select-text: #201c36;
-    --select-option-hover: rgba(240, 194, 255, 0.22);
-    --select-option-selected: rgba(240, 194, 255, 0.34);
+    --select-text: #16141b;
+    --select-option-hover: rgba(22, 20, 27, 0.06);
+    --select-option-selected: rgba(255, 55, 100, 0.12);
 
     /* heatmap */
-    --heatmap-empty: rgba(61, 53, 100, 0.18);
-    --heatmap-1: rgba(240, 194, 255, 0.42);
-    --heatmap-2: rgba(240, 194, 255, 0.62);
-    --heatmap-3: rgba(224, 133, 255, 0.78);
-    --heatmap-4: #ff7cc8;
+    --heatmap-empty: rgba(22, 20, 27, 0.1);
+    --heatmap-1: rgba(255, 55, 100, 0.25);
+    --heatmap-2: rgba(255, 55, 100, 0.45);
+    --heatmap-3: rgba(255, 55, 100, 0.7);
+    --heatmap-4: #ff3764;
 
     /* statuses (kept on-theme; no harsh red/green) */
-    --danger: #ff7cc8;
-    --success: #a78bfa; /* lavender-ish */
-    --warning: #e085ff;
+    --danger: #c2123f;
+    --success: #2f7d55;
+    --warning: #9a5b00;
 
-    --disabled-bg: rgba(210, 212, 200, 0.55);
-    --disabled-text: rgba(32, 28, 54, 0.45);
+    --disabled-bg: rgba(22, 20, 27, 0.08);
+    --disabled-text: rgba(22, 20, 27, 0.45);
 
     --shadow: none;
 
-    --card-bg: rgba(191, 181, 215, 0.45);
+    --card-bg: rgba(22, 20, 27, 0.04);
     /* Solid background for modals/dropdowns — never translucent */
-    --modal-bg: #e8e1f0;
-    --modal-btn-bg: #6d3b9f;
-    --modal-btn-text: #f4edea;
-    --modal-btn-alt-bg: #efe3ff;
-    --modal-btn-alt-text: #2c1842;
-    --modal-btn-border: rgba(240, 194, 255, 0.34);
+    --modal-bg: #f7f2ef;
+    --modal-btn-bg: var(--btn-primary-bg);
+    --modal-btn-text: var(--btn-primary-text);
+    --modal-btn-alt-bg: transparent;
+    --modal-btn-alt-text: #16141b;
+    --modal-btn-border: rgba(22, 20, 27, 0.26);
   }
 
   body {
@@ -122,88 +135,89 @@
        hardcode their own base color -- use var(--bg-page). */
     --bg-page: #01000c;
     --bg-surface: #101010;
-    --bg-surface-alt: #15131f;
-    --bg-muted: #2e294e;
+    --bg-surface-alt: #121117;
+    --bg-muted: #1d1b23;
 
     --text-primary: #f4edea; /* cream (NOT white) */
-    --text-secondary: #d2d4c8;
-    --text-muted: rgba(210, 212, 200, 0.72);
-    --text-inverse: #201c36; /* for light chips */
+    --text-secondary: rgba(244, 237, 234, 0.8);
+    --text-muted: rgba(244, 237, 234, 0.64);
+    --text-inverse: #0b0a10; /* ink on light/red chips */
 
-    --border: rgba(210, 212, 200, 0.18);
-    --border-strong: rgba(210, 212, 200, 0.3);
+    --border: rgba(244, 237, 234, 0.12);
+    --border-strong: rgba(244, 237, 234, 0.22);
 
-    --focus: #f0c2ff;
+    --focus: #ff6b8b;
 
-    --accent: #f0c2ff;
-    --accent-strong: #e085ff;
-    --accent-glow: rgba(240, 194, 255, 0.4);
+    --accent: #ff6b8b;
+    --accent-strong: #ff3764;
+    --accent-glow: rgba(255, 55, 100, 0.32);
 
     /* pinkish tones in dark mode */
     --pink: #ff7cc8;
     --pink-soft: rgba(255, 124, 200, 0.18);
     --pink-glow: rgba(255, 124, 200, 0.32);
 
-    --accent-soft: rgba(240, 194, 255, 0.1);
-    --accent-soft-strong: rgba(240, 194, 255, 0.16);
+    --accent-soft: rgba(255, 55, 100, 0.1);
+    --accent-soft-strong: rgba(255, 55, 100, 0.16);
 
-    --accent-fill: #e085ff;
+    --accent-fill: #ff3764;
     --hero-glow: none;
 
     --banner-bg: var(--bg-surface-alt);
-    --banner-glow-from: #f0c2ff;
-    --banner-glow-to: #f0c2ff;
+    --banner-glow-from: transparent;
+    --banner-glow-to: transparent;
 
-    --sidebar-active-bg: rgba(240, 194, 255, 0.1);
-    --sidebar-hover-bg: oklch(0.51 0.1 295.72 / 0.22);
+    --sidebar-active-bg: rgba(244, 237, 234, 0.08);
+    --sidebar-hover-bg: rgba(244, 237, 234, 0.05);
 
-    --code-block-bg-light: #2a2547;
-    --code-block-bg-dark: #2a2547;
+    --code-block-bg-light: #16151c;
+    --code-block-bg-dark: #16151c;
     --code-fade-light: none;
     --code-fade-dark: none;
     --code-expand-icon-light: #f4edea;
     --code-expand-icon-dark: #f4edea;
 
-    --code-snip-icon-light: rgba(240, 194, 255, 0.4);
-    --code-snip-icon-light-hover: rgba(224, 133, 255, 0.75);
-    --code-snip-icon-dark: rgba(240, 194, 255, 0.4);
-    --code-snip-icon-dark-hover: rgba(224, 133, 255, 0.75);
-    --code-snip-text-light: #f0c2ff;
-    --code-snip-text-light-hover: #ffb3d9;
-    --code-snip-text-dark: #f0c2ff;
-    --code-snip-text-dark-hover: #ffb3d9;
+    --code-snip-icon-light: rgba(244, 237, 234, 0.4);
+    --code-snip-icon-light-hover: rgba(255, 107, 139, 0.8);
+    --code-snip-icon-dark: rgba(244, 237, 234, 0.4);
+    --code-snip-icon-dark-hover: rgba(255, 107, 139, 0.8);
+    --code-snip-text-light: rgba(244, 237, 234, 0.8);
+    --code-snip-text-light-hover: #ff6b8b;
+    --code-snip-text-dark: rgba(244, 237, 234, 0.8);
+    --code-snip-text-dark-hover: #ff6b8b;
 
     --select-bg: #101010;
     --select-border: rgba(210, 212, 200, 0.3);
-    --select-menu-bg: #050212;
+    --select-menu-bg: #0b0a10;
     --select-text: #f4edea;
-    --select-option-hover: rgba(240, 194, 255, 0.12);
-    --select-option-selected: rgba(240, 194, 255, 0.18);
+    --select-option-hover: rgba(244, 237, 234, 0.08);
+    --select-option-selected: rgba(255, 55, 100, 0.16);
 
-    --heatmap-empty: rgba(210, 212, 200, 0.14);
-    --heatmap-1: rgba(240, 194, 255, 0.35);
-    --heatmap-2: rgba(240, 194, 255, 0.55);
-    --heatmap-3: rgba(224, 133, 255, 0.74);
-    --heatmap-4: #ff7cc8;
+    --heatmap-empty: rgba(244, 237, 234, 0.1);
+    --heatmap-1: rgba(255, 55, 100, 0.3);
+    --heatmap-2: rgba(255, 55, 100, 0.5);
+    --heatmap-3: rgba(255, 55, 100, 0.75);
+    --heatmap-4: #ff3764;
 
-    --danger: #ff7cc8;
-    --success: #a78bfa;
-    --warning: #d2d4c8;
+    --danger: #ff6b8b;
+    --success: #6fcf97;
+    --warning: #f2c94c;
 
-    --disabled-bg: rgba(61, 53, 100, 0.45);
+    --disabled-bg: rgba(244, 237, 234, 0.08);
     --disabled-text: rgba(244, 237, 234, 0.45);
 
     --shadow: none;
 
-    --card-bg: rgba(45, 53, 85, 0.45);
+    --card-bg: rgba(244, 237, 234, 0.045);
     /* Solid background for modals/dropdowns — never translucent */
-    --modal-bg: #0b0919;
-    --modal-btn-bg: #6d3b9f;
-    --modal-btn-text: #f4edea;
-    --modal-btn-alt-bg: #efe3ff;
-    --modal-btn-alt-text: #2c1842;
-    --modal-btn-border: rgba(240, 194, 255, 0.34);
-    /*     --card-bg: rgba(72, 45, 85, 0.45);
-    --modal-bg: rgb(66, 45, 85); */
+    --modal-bg: #0e0d13;
+    --modal-btn-bg: var(--btn-primary-bg);
+    --modal-btn-text: var(--btn-primary-text);
+    --modal-btn-alt-bg: var(--btn-secondary-bg);
+    --modal-btn-alt-text: var(--btn-secondary-text);
+    --modal-btn-border: rgba(244, 237, 234, 0.16);
+
+    --btn-secondary-bg: #f4edea;
+    --btn-secondary-text: #0b0a10;
   }
 }

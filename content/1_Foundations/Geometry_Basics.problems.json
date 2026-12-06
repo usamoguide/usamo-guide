@@ -3574,11 +3574,11 @@
       "interaction": {
         "type": "mcq",
         "choices": [
-          "\\text{Karl's garden is larger by } 100 \\text{ square feet.}",
-          "\\text{Karl's garden is larger by } 25 \\text{ square feet.}",
-          "\\text{The gardens are the same size.}",
-          "\\text{Makenna's garden is larger by } 25 \\text{ square feet.}",
-          "\\text{Makenna's garden is larger by } 100 \\text{ square feet.}"
+          "$\\text{Karl's garden is larger by } 100 \\text{ square feet.}$",
+          "$\\text{Karl's garden is larger by } 25 \\text{ square feet.}$",
+          "$\\text{The gardens are the same size.}$",
+          "$\\text{Makenna's garden is larger by } 25 \\text{ square feet.}$",
+          "$\\text{Makenna's garden is larger by } 100 \\text{ square feet.}$"
         ],
         "correctIndex": 4
       },
@@ -3684,11 +3684,11 @@
       "interaction": {
         "type": "mcq",
         "choices": [
-          "\\frac{1}{2}",
+          "$\\frac{1}{2}$",
           "1",
-          "\\frac{3}{2}",
+          "$\\frac{3}{2}$",
           "2",
-          "\\frac{5}{2}"
+          "$\\frac{5}{2}$"
         ],
         "correctIndex": 0
       },
@@ -4151,11 +4151,11 @@
       "interaction": {
         "type": "mcq",
         "choices": [
-          "\\frac{11}{32}",
-          "\\frac{3}{8}",
-          "\\frac{13}{32}",
-          "\\frac{7}{16}",
-          "\\frac{15}{32}"
+          "$\\frac{11}{32}$",
+          "$\\frac{3}{8}$",
+          "$\\frac{13}{32}$",
+          "$\\frac{7}{16}$",
+          "$\\frac{15}{32}$"
         ],
         "correctIndex": 3
       },
@@ -4206,10 +4206,10 @@
       "interaction": {
         "type": "mcq",
         "choices": [
-          "6\\sqrt{2}",
+          "$6\\sqrt{2}$",
           "9",
           "12",
-          "9\\sqrt{2}",
+          "$9\\sqrt{2}$",
           "32"
         ],
         "correctIndex": 2
@@ -4235,9 +4235,9 @@
         "type": "mcq",
         "choices": [
           "9",
-          "12\\frac{1}{2}",
+          "$12\\frac{1}{2}$",
           "15",
-          "15\\frac{1}{2}",
+          "$15\\frac{1}{2}$",
           "17"
         ],
         "correctIndex": 2
@@ -4956,7 +4956,7 @@
           "$23.75$",
           "$25$"
         ],
-        "correctIndex": 2
+        "correctIndex": 3
       },
       "solutionMetadata": {
         "kind": "none"
@@ -4984,7 +4984,7 @@
           "$L$ and $S$",
           "$O$ and $T$"
         ],
-        "correctIndex": 3
+        "correctIndex": 2
       },
       "solutionMetadata": {
         "kind": "none"

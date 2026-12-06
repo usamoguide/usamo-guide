@@ -17,14 +17,14 @@ Even simple applications can simplify counting and recurrence problems.
 
 - The coefficient of $x^n$ in $(1+x+x^2+\cdots)^k$ counts solutions to
   $x_1+\cdots+x_k=n$ with nonnegative integers.
-- Finite options become finite polynomials like $(1+x+x^2)$. 
+- Finite options become finite polynomials like $(1+x+x^2)$.
 - Multiplying series corresponds to combining choices.
 
 ## Core Skills
 
 ### Notation
 
-When you want to extract the $x^n$ coefficient of the generating function $F(x)$, 
+When you want to extract the $x^n$ coefficient of the generating function $F(x)$,
 use the notation $[x^n]\ F(x)$
 
 ### Translate Choices to Factors
@@ -41,19 +41,18 @@ Use the geometric series: $1+x+x^2+x^3+\cdots=\frac{1}{1-x}$.
 
 ### Use Truncation
 
-When only low-degree terms matter, ignore higher powers after expansion. 
+When only low-degree terms matter, ignore higher powers after expansion.
 For example, when you want the coefficient of the term $x^3$, you can ignore multiplying by $x^4$ as it will only produce powers $\ge 4$.
 
 ### Representations
 
-Represent numbers such as cost or amount in the power. 
+Represent numbers such as cost or amount in the power.
 (e.g. an apple that costs 50 is represented as $x^{50}$)
 
 ### Recurrence Formula (ADVANCED)
 
-
 When given a recurrence formula that is to be solved by using generating functions, use the following method:
-1. Make sure that the values of the variable (e.g. $n$) such that the recurrence relation is true, is clearly described. 
+1. Make sure that the values of the variable (e.g. $n$) such that the recurrence relation is true, is clearly described.
 
 2. Give a name to the generating function that you will look for, andwrite out that function in terms of the unknown sequence (e.g., call it $A(x)=\sum_{n > 0} a_nx^n$).
 
@@ -95,7 +94,7 @@ Alice went to a store and saw three items: an apple (cost: 9 cents), a banana (c
 She has exactly 2 dollars and doesn't want any change. In how many ways can she achieve this?
 
 Convert this problem into equations: let $x$ be the number of apples, $y$ be the number of bananas, $z$ be the number of oranges.
-Then $x, y, z \ge 0$. So constraints is $9x + 14y + 17z = 200$. So we wish to find the $x^{200}$ coefficient of 
+Then $x, y, z \ge 0$. So constraints is $9x + 14y + 17z = 200$. So we wish to find the $x^{200}$ coefficient of
 $$
 \sum^{\infty}_{i=0} (x^9+x^{14}+x^{17})^i
 $$
@@ -113,7 +112,7 @@ $$
 
 Remember that $f_0 = 0$ and $f_1 = 1$.
 
-Then, 
+Then,
 
 $$
 \frac{F(x)-x}{x} = F(x) + xF(x)
@@ -142,13 +141,13 @@ $$
 [x^n]\ F(x) = \frac{1}{\alpha-\beta} (\alpha^n - \beta^n)
 $$
 
-By substituting the values of $\alpha$ and $\beta$, 
+By substituting the values of $\alpha$ and $\beta$,
 
 $$
 [x^n]\ F(x) = \frac{1}{\sqrt{5}} ((\frac{1+\sqrt{5}}{2})^n - (\frac{1-\sqrt{5}}{2})^n)
 $$
 
-When comparing this to Binet's formula for Fibonacci numbers, this is equal to 
+When comparing this to Binet's formula for Fibonacci numbers, this is equal to
 
 $$
 f_n = \frac{1}{\sqrt{5}} ((\frac{1+\sqrt{5}}{2})^n - (\frac{1-\sqrt{5}}{2})^n)
@@ -335,7 +334,7 @@ $$
 C(x)=\frac{1-\sqrt{1-4x}}{2x}.
 $$
 
-### Example 10: Derangements 
+### Example 10: Derangements
 
 Let $d_n$ denote the number of permutations of $\{1,2,\dots,n\}$ with no fixed points.
 

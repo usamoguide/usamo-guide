@@ -1,0 +1,104 @@
+/*
+  Problems page overrides for the Algolia theme. The theme itself is vendored
+  (vendor/instantsearch-algolia.css) in the base layer, so these win normally.
+*/
+
+.problems-page .problems-pagination.ais-Pagination {
+  display: flex;
+  justify-content: center;
+}
+
+.problems-page .problems-pagination .ais-Pagination-list {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.problems-page .problems-pagination .ais-Pagination-link {
+  display: inline-flex;
+  min-width: 2.15rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+  min-height: 2.75rem;
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--brand-cream);
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+.problems-page
+  .problems-pagination
+  .ais-Pagination-item--selected
+  .ais-Pagination-link,
+.problems-page .problems-pagination .ais-Pagination-link:hover {
+  background: rgba(244, 237, 234, 0.1);
+  border-color: rgba(244, 237, 234, 0.35);
+  color: var(--brand-cream);
+}
+
+.problems-page
+  .problems-pagination
+  .ais-Pagination-item--selected
+  .ais-Pagination-link {
+  background: var(--brand-red);
+  border-color: var(--brand-red);
+  color: var(--brand-ink);
+}
+
+.problems-page .problems-pagination .ais-Pagination-link:visited,
+.problems-page .problems-pagination .ais-Pagination-link:active {
+  color: inherit;
+}
+
+.problems-page
+  .problems-pagination
+  .ais-Pagination-item--disabled
+  .ais-Pagination-link {
+  opacity: 0.5;
+}
+
+.problems-page .problems-pagination .ais-Pagination-item,
+.problems-page .problems-pagination .ais-Pagination-item--selected,
+.problems-page .problems-pagination .ais-Pagination-item--disabled {
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+
+.problems-page .problems-pagination .ais-Pagination-link {
+  padding: 0 0.75rem;
+  box-shadow: none;
+}
+
+.problems-page .problems-pagination .ais-Pagination-link:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.problems-page .ais-HitsPerPage-select {
+  min-height: 2.75rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 0.5rem;
+  background-color: transparent;
+  color: var(--brand-cream);
+  box-shadow: none;
+}
+
+.problems-page .ais-HitsPerPage-option {
+  background: var(--bg-page);
+  color: var(--brand-cream);
+}
+
+.problems-page .ais-PoweredBy-logo path,
+.problems-page .ais-PoweredBy-text {
+  opacity: 0.7;
+}

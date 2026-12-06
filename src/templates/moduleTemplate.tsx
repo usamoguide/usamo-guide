@@ -82,7 +82,7 @@ export default function Template(props): JSX.Element {
 
       <div
         data-page-tone="dark"
-        className="relative overflow-hidden bg-[var(--bg-page)]"
+        className="relative overflow-clip bg-[var(--bg-page)]"
       >
         <div className="pointer-events-none absolute inset-0">
           <svg
@@ -101,7 +101,7 @@ export default function Template(props): JSX.Element {
                   fill="none"
                   stroke="currentColor"
                   strokeWidth="1"
-                  className="text-[#F0C2FF]/12"
+                  className="text-[var(--accent)]/12"
                 />
               </pattern>
             </defs>

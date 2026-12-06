@@ -19,9 +19,9 @@ export type ActiveItem = {
 const statusClasses: { [key in ActiveItemStatus]: string } = {
   Skipped: 'bg-[#2A2547] text-[#D2D4C8]',
   Ignored: 'bg-[#3D3564] text-[#D2D4C8]',
-  Reading: 'bg-[#F0C2FF33] text-[#F0C2FF]',
-  Practicing: 'bg-[#E085FF2E] text-[#F0C2FF]',
-  Solving: 'bg-[#F0C2FF33] text-[#F0C2FF]',
+  Reading: 'bg-[var(--accent-soft-strong)] text-[var(--accent)]',
+  Practicing: 'bg-[var(--accent-soft)] text-[var(--accent)]',
+  Solving: 'bg-[var(--accent-soft-strong)] text-[var(--accent)]',
   Reviewing: 'bg-[#FF7CC833] text-[#FFB3D9]',
 };
 
@@ -52,7 +52,13 @@ export default function ActiveItems({
     if (astatus != bstatus) return astatus - bstatus;
     const getLabel = x => {
       // put active modules in section order
-      const secs = ['General', 'Foundations', 'Intermediate', 'Advanced', 'USAMO'];
+      const secs = [
+        'General',
+        'Foundations',
+        'Intermediate',
+        'Advanced',
+        'USAMO',
+      ];
       for (let i = 0; i < secs.length; ++i) if (x.startsWith(secs[i])) return i;
       return 100;
     };
@@ -76,7 +82,7 @@ export default function ActiveItems({
               <Link
                 to={item.url}
                 className="font-medium transition duration-150 ease-in-out"
-                style={{ color: '#F0C2FF' }}
+                style={{ color: 'var(--accent)' }}
               >
                 {item.label}
                 <span

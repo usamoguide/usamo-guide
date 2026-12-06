@@ -71,7 +71,7 @@ const moduleProgressToIcon = (status: ModuleProgress): JSX.Element => {
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 20 20"
           fill="currentColor"
-          className="h-5 w-5 text-purple-400"
+          className="h-5 w-5 text-gray-400"
         >
           <path
             fillRule="evenodd"
@@ -106,11 +106,11 @@ const MarkCompleteButton = ({
               id={menuId}
               className={`inline-flex w-full justify-center rounded-full pr-4 ${
                 state === 'Not Started' ? 'pl-4' : 'pl-3'
-              } py-2 font-mono text-sm leading-5 font-bold focus:outline-hidden`}
+              } py-2 text-sm leading-5 font-semibold transition-colors hover:bg-[rgba(244,237,234,0.14)] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--focus)]`}
               style={{
-                background: '#6D3B9F',
-                border: '1px solid rgba(240, 194, 255, 0.34)',
-                color: '#F4EDEA',
+                background: 'rgba(244, 237, 234, 0.08)',
+                border: '1px solid var(--border-strong)',
+                color: 'var(--brand-cream)',
               }}
             >
               {moduleProgressToIcon(state as ModuleProgress)}
@@ -155,7 +155,7 @@ const MarkCompleteButton = ({
                       <button
                         onClick={() => onChange(option)}
                         className={classNames(
-                          'flex w-full items-center px-3 py-2 text-left font-mono text-sm',
+                          'flex w-full items-center px-3 py-2 text-left text-sm',
                           active
                             ? 'bg-white/10 text-[#F4EDEA]'
                             : 'text-[rgba(244,237,234,0.8)]'

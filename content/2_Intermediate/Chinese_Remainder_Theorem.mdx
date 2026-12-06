@@ -56,7 +56,7 @@ prerequisites: ["modular-arithmetic"]
 
 ## Overview
 
-The Chinese Remainder Theorem (CRT) states that if you know the remainders of a number $x$ when divided by several pairwise coprime integers, you can uniquely determine the remainder of $x$ when divided by the product of those integers. 
+The Chinese Remainder Theorem (CRT) states that if you know the remainders of a number $x$ when divided by several pairwise coprime integers, you can uniquely determine the remainder of $x$ when divided by the product of those integers.
 
 Structurally, CRT establishes a bijection (a perfect one-to-one correspondence) between a number modulo $M = m_1m_2\cdots m_k$ and a tuple of its remainders modulo each $m_i$. This means that any operation you do on the large modulus $M$ can be broken down, computed on the smaller moduli $m_i$ independently, and then stitched back together.
 
@@ -78,7 +78,7 @@ The sequences overlap at **8** and **23**. Notice that the distance between thes
 ## Key Ideas
 
 - **The Core Theorem:** If $m_1, m_2, \ldots, m_k$ are pairwise coprime positive integers ($\gcd(m_i, m_j) = 1$ for $i \neq j$), the system $x \equiv a_i \pmod{m_i}$ has a unique solution modulo $M = m_1 m_2 \cdots m_k$.
-- **Constructive Substitution:** To solve manually, write the congruence with the largest modulus as an algebraic equation (e.g., $x = m_1 \cdot k + a_1$), substitute it into the next congruence, and solve for $k$. 
+- **Constructive Substitution:** To solve manually, write the congruence with the largest modulus as an algebraic equation (e.g., $x = m_1 \cdot k + a_1$), substitute it into the next congruence, and solve for $k$.
 - **The Formulaic Approach (Using Inverses):** For a system of two congruences $x \equiv a \pmod{m}$ and $x \equiv b \pmod{n}$, you can use the Extended Euclidean Algorithm to find $u, v$ such that $mu + nv = 1$. The solution is then $x \equiv a(nv) + b(mu) \pmod{mn}$.
 
 ## Worked Examples
@@ -94,7 +94,7 @@ The sequences overlap at **8** and **23**. Notice that the distance between thes
 > $$
 
 **Solution:**
-First, look for shortcuts. Notice that $x \equiv 2 \pmod{3}$ and $x \equiv 2 \pmod{7}$. Because 3 and 7 are coprime, we can directly combine these into a single congruence: $x \equiv 2 \pmod{21}$. 
+First, look for shortcuts. Notice that $x \equiv 2 \pmod{3}$ and $x \equiv 2 \pmod{7}$. Because 3 and 7 are coprime, we can directly combine these into a single congruence: $x \equiv 2 \pmod{21}$.
 
 Now we have a two-congruence system:
 $$
@@ -131,11 +131,9 @@ $$
 $$
 
 **Modulo 25:**
-> We can use Euler's Totient Theorem. $\phi(25) = 25 \times (1 - 1/5) = 20$. 
+> We can use Euler's Totient Theorem. $\phi(25) = 25 \times (1 - 1/5) = 20$.
 > Therefore, $17^{20} \equiv 1 \pmod{25}$.
 > We divide the exponent: $2026 = 20 \times 101 + 6$.
-> $$
-> 17^{2026} \equiv (17^{20})^{101} \cdot 17^6 \equiv 1 \cdot 17^6 \pmod{25}
 > $$
 > 17^{2026} \equiv (17^{20})^{101} \cdot 17^6 \equiv 1 \cdot 17^6 \pmod{25}
 > $$

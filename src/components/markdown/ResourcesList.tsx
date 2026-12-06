@@ -17,10 +17,7 @@ export function ResourcesList({
       header={
         <>
           <tr>
-            <th
-              colSpan={6}
-              className={`border-b border-gray-200 bg-purple-50 px-4 py-3 text-left text-sm font-medium text-purple-500 uppercase sm:px-6 dark:border-transparent dark:bg-purple-700/25 dark:text-purple-200`}
-            >
+            <th colSpan={6} className="list-table-caption">
               Resources{title ? `: ${title}` : ''}
             </th>
           </tr>

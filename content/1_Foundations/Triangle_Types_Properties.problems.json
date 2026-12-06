@@ -324,11 +324,11 @@
       "interaction": {
         "type": "mcq",
         "choices": [
-          "A=\\frac{9}{16}B",
-          "A=\\frac{3}{4}B",
+          "$A=\\frac{9}{16}B$",
+          "$A=\\frac{3}{4}B$",
           "A=B",
-          "A=\\frac{4}{3}B",
-          "A=\\frac{16}{9}B"
+          "$A=\\frac{4}{3}B$",
+          "$A=\\frac{16}{9}B$"
         ],
         "correctIndex": 2
       },

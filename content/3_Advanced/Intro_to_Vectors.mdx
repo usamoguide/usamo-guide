@@ -33,15 +33,15 @@ We typically think of a vector as an arrow drawn in Euclidean space. A **two-dim
 <svg viewBox="0 0 320 220" role="img" aria-label="A two-dimensional vector from A to B" style={{ width: '100%', maxWidth: '340px', height: 'auto', display: 'block', margin: '1.5rem auto' }} xmlns="http://www.w3.org/2000/svg">
   <defs>
     <marker id="arr1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#e05c5c"/>
+      <path d="M0,0 L0,6 L8,3 z" fill="#ff6b81"/>
     </marker>
   </defs>
-  <line x1="80" y1="170" x2="228" y2="62" stroke="#e05c5c" strokeWidth="2.5" markerEnd="url(#arr1)"/>
-  <circle cx="80" cy="170" r="4" fill="#e05c5c"/>
-  <circle cx="232" cy="58" r="4" fill="#e05c5c"/>
-  <text x="62" y="186" fill="#e0e0e0" fontFamily="Georgia, serif" fontSize="15" fontStyle="italic">A</text>
-  <text x="238" y="54" fill="#e0e0e0" fontFamily="Georgia, serif" fontSize="15" fontStyle="italic">B</text>
-  <text x="160" y="215" fill="#aaaaaa" fontFamily="Georgia, serif" fontSize="12" textAnchor="middle">Figure 1: A two-dimensional vector.</text>
+  <line x1="80" y1="170" x2="228" y2="62" stroke="#ff6b81" strokeWidth="2.25" markerEnd="url(#arr1)"/>
+  <circle cx="80" cy="170" r="4" fill="#ff6b81"/>
+  <circle cx="232" cy="58" r="4" fill="#ff6b81"/>
+  <text x="62" y="186" fill="#f4edea" fontFamily="Georgia, serif" fontSize="15" fontStyle="italic">A</text>
+  <text x="238" y="54" fill="#f4edea" fontFamily="Georgia, serif" fontSize="15" fontStyle="italic">B</text>
+  <text x="160" y="215" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="12" textAnchor="middle">Figure 1: A two-dimensional vector.</text>
 </svg>
 
 Two vectors are considered equal as long as they have the same magnitude and the same direction. For example, two vectors can be considered the same even though they start and end at different points. When working with vectors, we can move a vector anywhere we want in the plane as long as we do not change its magnitude or direction.
@@ -49,23 +49,23 @@ Two vectors are considered equal as long as they have the same magnitude and the
 <svg viewBox="0 0 380 270" role="img" aria-label="Two equal vectors AB and CD with the same magnitude and direction" style={{ width: '100%', maxWidth: '400px', height: 'auto', display: 'block', margin: '1.5rem auto' }} xmlns="http://www.w3.org/2000/svg">
   <defs>
     <marker id="arr2a" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#e05c5c"/>
+      <path d="M0,0 L0,6 L8,3 z" fill="#ff6b81"/>
     </marker>
     <marker id="arr2b" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#5ca8e0"/>
+      <path d="M0,0 L0,6 L8,3 z" fill="#8fb5ff"/>
     </marker>
   </defs>
-  <line x1="60" y1="190" x2="188" y2="92" stroke="#e05c5c" strokeWidth="2.5" markerEnd="url(#arr2a)"/>
-  <circle cx="60" cy="190" r="4" fill="#e05c5c"/>
-  <circle cx="192" cy="88" r="4" fill="#e05c5c"/>
-  <text x="42" y="206" fill="#e0e0e0" fontFamily="Georgia, serif" fontSize="14" fontStyle="italic">A</text>
-  <text x="198" y="84" fill="#e0e0e0" fontFamily="Georgia, serif" fontSize="14" fontStyle="italic">B</text>
-  <line x1="180" y1="210" x2="308" y2="112" stroke="#5ca8e0" strokeWidth="2.5" markerEnd="url(#arr2b)"/>
-  <circle cx="180" cy="210" r="4" fill="#5ca8e0"/>
-  <circle cx="312" cy="108" r="4" fill="#5ca8e0"/>
-  <text x="162" y="226" fill="#e0e0e0" fontFamily="Georgia, serif" fontSize="14" fontStyle="italic">C</text>
-  <text x="318" y="104" fill="#e0e0e0" fontFamily="Georgia, serif" fontSize="14" fontStyle="italic">D</text>
-  <text x="190" y="256" fill="#aaaaaa" fontFamily="Georgia, serif" fontSize="12" textAnchor="middle">Figure 2: These two vectors are equal, since they have the same magnitude and direction.</text>
+  <line x1="60" y1="190" x2="188" y2="92" stroke="#ff6b81" strokeWidth="2.25" markerEnd="url(#arr2a)"/>
+  <circle cx="60" cy="190" r="4" fill="#ff6b81"/>
+  <circle cx="192" cy="88" r="4" fill="#ff6b81"/>
+  <text x="42" y="206" fill="#f4edea" fontFamily="Georgia, serif" fontSize="14" fontStyle="italic">A</text>
+  <text x="198" y="84" fill="#f4edea" fontFamily="Georgia, serif" fontSize="14" fontStyle="italic">B</text>
+  <line x1="180" y1="210" x2="308" y2="112" stroke="#8fb5ff" strokeWidth="2.25" markerEnd="url(#arr2b)"/>
+  <circle cx="180" cy="210" r="4" fill="#8fb5ff"/>
+  <circle cx="312" cy="108" r="4" fill="#8fb5ff"/>
+  <text x="162" y="226" fill="#f4edea" fontFamily="Georgia, serif" fontSize="14" fontStyle="italic">C</text>
+  <text x="318" y="104" fill="#f4edea" fontFamily="Georgia, serif" fontSize="14" fontStyle="italic">D</text>
+  <text x="190" y="256" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="12" textAnchor="middle">Figure 2: These two vectors are equal, since they have the same magnitude and direction.</text>
 </svg>
 
 ### Notation and Terminology
@@ -117,25 +117,25 @@ There is a way of combining two vectors known as **vector addition**. Given two 
 <svg viewBox="0 0 380 270" role="img" aria-label="Vector addition: v placed tip to tail with w, giving the sum v plus w" style={{ width: '100%', maxWidth: '400px', height: 'auto', display: 'block', margin: '1.5rem auto' }} xmlns="http://www.w3.org/2000/svg">
   <defs>
     <marker id="arr3v" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#e05c5c"/>
+      <path d="M0,0 L0,6 L8,3 z" fill="#ff6b81"/>
     </marker>
     <marker id="arr3w" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#5c9ee0"/>
+      <path d="M0,0 L0,6 L8,3 z" fill="#8fb5ff"/>
     </marker>
     <marker id="arr3s" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#6fca8a"/>
+      <path d="M0,0 L0,6 L8,3 z" fill="#7fd3a7"/>
     </marker>
   </defs>
-  <line x1="50" y1="200" x2="198" y2="142" stroke="#e05c5c" strokeWidth="2.5" markerEnd="url(#arr3v)"/>
-  <text x="112" y="188" fill="#e05c5c" fontFamily="Georgia, serif" fontSize="14" fontStyle="italic">v</text>
-  <line x1="202" y1="140" x2="288" y2="82" stroke="#5c9ee0" strokeWidth="2.5" markerEnd="url(#arr3w)"/>
-  <text x="258" y="122" fill="#5c9ee0" fontFamily="Georgia, serif" fontSize="14" fontStyle="italic">w</text>
-  <line x1="50" y1="200" x2="284" y2="86" stroke="#6fca8a" strokeWidth="2.5" strokeDasharray="6,3" markerEnd="url(#arr3s)"/>
-  <text x="148" y="162" fill="#6fca8a" fontFamily="Georgia, serif" fontSize="14" fontStyle="italic">v + w</text>
-  <circle cx="50" cy="200" r="3.5" fill="#e0e0e0"/>
-  <circle cx="202" cy="140" r="3.5" fill="#e0e0e0"/>
-  <circle cx="290" cy="80" r="3.5" fill="#e0e0e0"/>
-  <text x="190" y="256" fill="#aaaaaa" fontFamily="Georgia, serif" fontSize="12" textAnchor="middle">Figure 3: The sum of two vectors v and w.</text>
+  <line x1="50" y1="200" x2="198" y2="142" stroke="#ff6b81" strokeWidth="2.25" markerEnd="url(#arr3v)"/>
+  <text x="112" y="188" fill="#ff6b81" fontFamily="Georgia, serif" fontSize="14" fontStyle="italic">v</text>
+  <line x1="202" y1="140" x2="288" y2="82" stroke="#8fb5ff" strokeWidth="2.25" markerEnd="url(#arr3w)"/>
+  <text x="258" y="122" fill="#8fb5ff" fontFamily="Georgia, serif" fontSize="14" fontStyle="italic">w</text>
+  <line x1="50" y1="200" x2="284" y2="86" stroke="#7fd3a7" strokeWidth="2.25" strokeDasharray="6,3" markerEnd="url(#arr3s)"/>
+  <text x="148" y="162" fill="#7fd3a7" fontFamily="Georgia, serif" fontSize="14" fontStyle="italic">v + w</text>
+  <circle cx="50" cy="200" r="3.5" fill="#f4edea"/>
+  <circle cx="202" cy="140" r="3.5" fill="#f4edea"/>
+  <circle cx="290" cy="80" r="3.5" fill="#f4edea"/>
+  <text x="190" y="256" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="12" textAnchor="middle">Figure 3: The sum of two vectors v and w.</text>
 </svg>
 
 Vector addition has many of the same properties as addition of scalars.
@@ -153,63 +153,63 @@ The figures below show the geometry behind the commutative and associative prope
 <svg viewBox="0 0 380 290" role="img" aria-label="Parallelogram showing that v plus w equals w plus v" style={{ width: '100%', maxWidth: '400px', height: 'auto', display: 'block', margin: '1.5rem auto' }} xmlns="http://www.w3.org/2000/svg">
   <defs>
     <marker id="cv" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#e05c5c"/>
+      <path d="M0,0 L0,6 L8,3 z" fill="#ff6b81"/>
     </marker>
     <marker id="cw" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#5c9ee0"/>
+      <path d="M0,0 L0,6 L8,3 z" fill="#8fb5ff"/>
     </marker>
     <marker id="cv2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#e05c5c"/>
+      <path d="M0,0 L0,6 L8,3 z" fill="#ff6b81"/>
     </marker>
     <marker id="cw2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#5c9ee0"/>
+      <path d="M0,0 L0,6 L8,3 z" fill="#8fb5ff"/>
     </marker>
     <marker id="cs" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#6fca8a"/>
+      <path d="M0,0 L0,6 L8,3 z" fill="#7fd3a7"/>
     </marker>
   </defs>
-  <circle cx="80" cy="220" r="3.5" fill="#e0e0e0"/>
-  <circle cx="230" cy="160" r="3.5" fill="#e0e0e0"/>
-  <circle cx="160" cy="120" r="3.5" fill="#e0e0e0"/>
-  <circle cx="310" cy="60" r="3.5" fill="#6fca8a"/>
-  <line x1="80" y1="220" x2="226" y2="163" stroke="#e05c5c" strokeWidth="2.5" markerEnd="url(#cv)"/>
-  <text x="140" y="210" fill="#e05c5c" fontFamily="Georgia, serif" fontSize="14" fontStyle="italic">v</text>
-  <line x1="80" y1="220" x2="157" y2="124" stroke="#5c9ee0" strokeWidth="2.5" markerEnd="url(#cw)"/>
-  <text x="100" y="170" fill="#5c9ee0" fontFamily="Georgia, serif" fontSize="14" fontStyle="italic">w</text>
-  <line x1="230" y1="160" x2="307" y2="64" stroke="#5c9ee0" strokeWidth="2" strokeDasharray="5,3" markerEnd="url(#cw2)"/>
-  <line x1="160" y1="120" x2="307" y2="64" stroke="#e05c5c" strokeWidth="2" strokeDasharray="5,3" markerEnd="url(#cv2)"/>
-  <line x1="80" y1="220" x2="306" y2="67" stroke="#6fca8a" strokeWidth="2.5" markerEnd="url(#cs)"/>
-  <text x="210" y="122" fill="#6fca8a" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">v + w = w + v</text>
-  <text x="190" y="276" fill="#aaaaaa" fontFamily="Georgia, serif" fontSize="12" textAnchor="middle">Figure 4: Vector addition is commutative.</text>
+  <circle cx="80" cy="220" r="3.5" fill="#f4edea"/>
+  <circle cx="230" cy="160" r="3.5" fill="#f4edea"/>
+  <circle cx="160" cy="120" r="3.5" fill="#f4edea"/>
+  <circle cx="310" cy="60" r="3.5" fill="#7fd3a7"/>
+  <line x1="80" y1="220" x2="226" y2="163" stroke="#ff6b81" strokeWidth="2.25" markerEnd="url(#cv)"/>
+  <text x="140" y="210" fill="#ff6b81" fontFamily="Georgia, serif" fontSize="14" fontStyle="italic">v</text>
+  <line x1="80" y1="220" x2="157" y2="124" stroke="#8fb5ff" strokeWidth="2.25" markerEnd="url(#cw)"/>
+  <text x="100" y="170" fill="#8fb5ff" fontFamily="Georgia, serif" fontSize="14" fontStyle="italic">w</text>
+  <line x1="230" y1="160" x2="307" y2="64" stroke="#8fb5ff" strokeWidth="1.5" strokeDasharray="5,3" markerEnd="url(#cw2)"/>
+  <line x1="160" y1="120" x2="307" y2="64" stroke="#ff6b81" strokeWidth="1.5" strokeDasharray="5,3" markerEnd="url(#cv2)"/>
+  <line x1="80" y1="220" x2="306" y2="67" stroke="#7fd3a7" strokeWidth="2.25" markerEnd="url(#cs)"/>
+  <text x="210" y="122" fill="#7fd3a7" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">v + w = w + v</text>
+  <text x="190" y="276" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="12" textAnchor="middle">Figure 4: Vector addition is commutative.</text>
 </svg>
 
 <svg viewBox="0 0 420 250" role="img" aria-label="Three vectors u, v, w chained tip to tail demonstrating associativity" style={{ width: '100%', maxWidth: '440px', height: 'auto', display: 'block', margin: '1.5rem auto' }} xmlns="http://www.w3.org/2000/svg">
   <defs>
     <marker id="au" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#c97be0"/>
+      <path d="M0,0 L0,6 L8,3 z" fill="#6fd6d0"/>
     </marker>
     <marker id="av" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#e05c5c"/>
+      <path d="M0,0 L0,6 L8,3 z" fill="#ff6b81"/>
     </marker>
     <marker id="aw" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#5c9ee0"/>
+      <path d="M0,0 L0,6 L8,3 z" fill="#8fb5ff"/>
     </marker>
     <marker id="as" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#6fca8a"/>
+      <path d="M0,0 L0,6 L8,3 z" fill="#7fd3a7"/>
     </marker>
   </defs>
-  <circle cx="40" cy="190" r="3.5" fill="#e0e0e0"/>
-  <circle cx="150" cy="130" r="3.5" fill="#e0e0e0"/>
-  <circle cx="260" cy="100" r="3.5" fill="#e0e0e0"/>
-  <circle cx="370" cy="60" r="3.5" fill="#6fca8a"/>
-  <line x1="40" y1="190" x2="146" y2="133" stroke="#c97be0" strokeWidth="2.5" markerEnd="url(#au)"/>
-  <text x="75" y="178" fill="#c97be0" fontFamily="Georgia, serif" fontSize="14" fontStyle="italic">u</text>
-  <line x1="150" y1="130" x2="256" y2="103" stroke="#e05c5c" strokeWidth="2.5" markerEnd="url(#av)"/>
-  <text x="192" y="126" fill="#e05c5c" fontFamily="Georgia, serif" fontSize="14" fontStyle="italic">v</text>
-  <line x1="260" y1="100" x2="366" y2="63" stroke="#5c9ee0" strokeWidth="2.5" markerEnd="url(#aw)"/>
-  <text x="308" y="92" fill="#5c9ee0" fontFamily="Georgia, serif" fontSize="14" fontStyle="italic">w</text>
-  <line x1="40" y1="190" x2="366" y2="66" stroke="#6fca8a" strokeWidth="2" strokeDasharray="6,3" markerEnd="url(#as)"/>
-  <text x="210" y="234" fill="#aaaaaa" fontFamily="Georgia, serif" fontSize="12" textAnchor="middle">Figure 5: Vector addition is associative. The bottom arrow represents both (u+v)+w and u+(v+w).</text>
+  <circle cx="40" cy="190" r="3.5" fill="#f4edea"/>
+  <circle cx="150" cy="130" r="3.5" fill="#f4edea"/>
+  <circle cx="260" cy="100" r="3.5" fill="#f4edea"/>
+  <circle cx="370" cy="60" r="3.5" fill="#7fd3a7"/>
+  <line x1="40" y1="190" x2="146" y2="133" stroke="#6fd6d0" strokeWidth="2.25" markerEnd="url(#au)"/>
+  <text x="75" y="178" fill="#6fd6d0" fontFamily="Georgia, serif" fontSize="14" fontStyle="italic">u</text>
+  <line x1="150" y1="130" x2="256" y2="103" stroke="#ff6b81" strokeWidth="2.25" markerEnd="url(#av)"/>
+  <text x="192" y="126" fill="#ff6b81" fontFamily="Georgia, serif" fontSize="14" fontStyle="italic">v</text>
+  <line x1="260" y1="100" x2="366" y2="63" stroke="#8fb5ff" strokeWidth="2.25" markerEnd="url(#aw)"/>
+  <text x="308" y="92" fill="#8fb5ff" fontFamily="Georgia, serif" fontSize="14" fontStyle="italic">w</text>
+  <line x1="40" y1="190" x2="366" y2="66" stroke="#7fd3a7" strokeWidth="1.5" strokeDasharray="6,3" markerEnd="url(#as)"/>
+  <text x="210" y="234" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="12" textAnchor="middle">Figure 5: Vector addition is associative. The bottom arrow represents both (u+v)+w and u+(v+w).</text>
 </svg>
 
 The additive identity property follows immediately from the fact that the zero vector has the same starting and ending point.
@@ -221,21 +221,21 @@ The **negation** of a vector $\mathbf{v}$, denoted $-\mathbf{v}$, is the vector 
 <svg viewBox="0 0 340 190" role="img" aria-label="Vector v pointing up-right and its negation negative v pointing down-left" style={{ width: '100%', maxWidth: '360px', height: 'auto', display: 'block', margin: '1.5rem auto' }} xmlns="http://www.w3.org/2000/svg">
   <defs>
     <marker id="nv" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#e05c5c"/>
+      <path d="M0,0 L0,6 L8,3 z" fill="#ff6b81"/>
     </marker>
     <marker id="nnv" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#5c9ee0"/>
+      <path d="M0,0 L0,6 L8,3 z" fill="#8fb5ff"/>
     </marker>
   </defs>
-  <line x1="60" y1="140" x2="196" y2="62" stroke="#e05c5c" strokeWidth="2.5" markerEnd="url(#nv)"/>
-  <circle cx="60" cy="140" r="3.5" fill="#e05c5c"/>
-  <circle cx="200" cy="60" r="3.5" fill="#e05c5c"/>
-  <text x="116" y="116" fill="#e05c5c" fontFamily="Georgia, serif" fontSize="15" fontStyle="italic">v</text>
-  <line x1="268" y1="62" x2="132" y2="140" stroke="#5c9ee0" strokeWidth="2.5" markerEnd="url(#nnv)"/>
-  <circle cx="268" cy="62" r="3.5" fill="#5c9ee0"/>
-  <circle cx="128" cy="142" r="3.5" fill="#5c9ee0"/>
-  <text x="218" y="114" fill="#5c9ee0" fontFamily="Georgia, serif" fontSize="15" fontStyle="italic">−v</text>
-  <text x="170" y="178" fill="#aaaaaa" fontFamily="Georgia, serif" fontSize="12" textAnchor="middle">Figure 6: A vector v and its negation −v.</text>
+  <line x1="60" y1="140" x2="196" y2="62" stroke="#ff6b81" strokeWidth="2.25" markerEnd="url(#nv)"/>
+  <circle cx="60" cy="140" r="3.5" fill="#ff6b81"/>
+  <circle cx="200" cy="60" r="3.5" fill="#ff6b81"/>
+  <text x="116" y="116" fill="#ff6b81" fontFamily="Georgia, serif" fontSize="15" fontStyle="italic">v</text>
+  <line x1="268" y1="62" x2="132" y2="140" stroke="#8fb5ff" strokeWidth="2.25" markerEnd="url(#nnv)"/>
+  <circle cx="268" cy="62" r="3.5" fill="#8fb5ff"/>
+  <circle cx="128" cy="142" r="3.5" fill="#8fb5ff"/>
+  <text x="218" y="114" fill="#8fb5ff" fontFamily="Georgia, serif" fontSize="15" fontStyle="italic">−v</text>
+  <text x="170" y="178" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="12" textAnchor="middle">Figure 6: A vector v and its negation −v.</text>
 </svg>
 
 A vector and its negation are additive inverses, meaning that
@@ -259,25 +259,25 @@ If $\mathbf{v}$ and $\mathbf{w}$ are arranged to have the same beginning point, 
 <svg viewBox="0 0 360 270" role="img" aria-label="Vectors v and w from a common origin, with w minus v shown from the tip of v to the tip of w" style={{ width: '100%', maxWidth: '380px', height: 'auto', display: 'block', margin: '1.5rem auto' }} xmlns="http://www.w3.org/2000/svg">
   <defs>
     <marker id="sv" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#e05c5c"/>
+      <path d="M0,0 L0,6 L8,3 z" fill="#ff6b81"/>
     </marker>
     <marker id="sw" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#5c9ee0"/>
+      <path d="M0,0 L0,6 L8,3 z" fill="#8fb5ff"/>
     </marker>
     <marker id="sd" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#6fca8a"/>
+      <path d="M0,0 L0,6 L8,3 z" fill="#7fd3a7"/>
     </marker>
   </defs>
-  <circle cx="70" cy="210" r="3.5" fill="#e0e0e0"/>
-  <circle cx="220" cy="160" r="3.5" fill="#e05c5c"/>
-  <circle cx="160" cy="80" r="3.5" fill="#5c9ee0"/>
-  <line x1="70" y1="210" x2="216" y2="163" stroke="#e05c5c" strokeWidth="2.5" markerEnd="url(#sv)"/>
-  <text x="130" y="205" fill="#e05c5c" fontFamily="Georgia, serif" fontSize="14" fontStyle="italic">v</text>
-  <line x1="70" y1="210" x2="157" y2="83" stroke="#5c9ee0" strokeWidth="2.5" markerEnd="url(#sw)"/>
-  <text x="92" y="148" fill="#5c9ee0" fontFamily="Georgia, serif" fontSize="14" fontStyle="italic">w</text>
-  <line x1="220" y1="160" x2="163" y2="83" stroke="#6fca8a" strokeWidth="2.5" markerEnd="url(#sd)"/>
-  <text x="206" y="116" fill="#6fca8a" fontFamily="Georgia, serif" fontSize="14" fontStyle="italic">w − v</text>
-  <text x="180" y="256" fill="#aaaaaa" fontFamily="Georgia, serif" fontSize="12" textAnchor="middle">Figure 7: The difference of two vectors v and w.</text>
+  <circle cx="70" cy="210" r="3.5" fill="#f4edea"/>
+  <circle cx="220" cy="160" r="3.5" fill="#ff6b81"/>
+  <circle cx="160" cy="80" r="3.5" fill="#8fb5ff"/>
+  <line x1="70" y1="210" x2="216" y2="163" stroke="#ff6b81" strokeWidth="2.25" markerEnd="url(#sv)"/>
+  <text x="130" y="205" fill="#ff6b81" fontFamily="Georgia, serif" fontSize="14" fontStyle="italic">v</text>
+  <line x1="70" y1="210" x2="157" y2="83" stroke="#8fb5ff" strokeWidth="2.25" markerEnd="url(#sw)"/>
+  <text x="92" y="148" fill="#8fb5ff" fontFamily="Georgia, serif" fontSize="14" fontStyle="italic">w</text>
+  <line x1="220" y1="160" x2="163" y2="83" stroke="#7fd3a7" strokeWidth="2.25" markerEnd="url(#sd)"/>
+  <text x="206" y="116" fill="#7fd3a7" fontFamily="Georgia, serif" fontSize="14" fontStyle="italic">w − v</text>
+  <text x="180" y="256" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="12" textAnchor="middle">Figure 7: The difference of two vectors v and w.</text>
 </svg>
 
 ### Scalar Multiplication
@@ -292,24 +292,24 @@ $$
 
 <svg viewBox="0 0 420 240" role="img" aria-label="A vector v and several scalar multiples: one third v, one half v, three halves v, and 2v" style={{ width: '100%', maxWidth: '440px', height: 'auto', display: 'block', margin: '1.5rem auto' }} xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <marker id="sm1" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#e0e0e0"/></marker>
-    <marker id="sm2" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#e05c5c"/></marker>
-    <marker id="sm3" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#f0a030"/></marker>
-    <marker id="sm4" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#6fca8a"/></marker>
-    <marker id="sm5" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#a0c0f0"/></marker>
+    <marker id="sm1" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#f4edea"/></marker>
+    <marker id="sm2" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#ff6b81"/></marker>
+    <marker id="sm3" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#ff9a6b"/></marker>
+    <marker id="sm4" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#7fd3a7"/></marker>
+    <marker id="sm5" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#8fb5ff"/></marker>
   </defs>
-  <circle cx="60" cy="180" r="3.5" fill="#e0e0e0"/>
-  <line x1="60" y1="180" x2="156" y2="136" stroke="#e0e0e0" strokeWidth="2.5" markerEnd="url(#sm1)"/>
-  <text x="95" y="148" fill="#e0e0e0" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">v</text>
-  <line x1="60" y1="180" x2="252" y2="92" stroke="#e05c5c" strokeWidth="2.5" markerEnd="url(#sm2)"/>
-  <text x="170" y="115" fill="#e05c5c" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">2v</text>
-  <line x1="60" y1="180" x2="204" y2="114" stroke="#f0a030" strokeWidth="2.5" markerEnd="url(#sm3)"/>
-  <text x="145" y="128" fill="#f0a030" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">³⁄₂v</text>
-  <line x1="60" y1="180" x2="108" y2="158" stroke="#6fca8a" strokeWidth="2.5" markerEnd="url(#sm4)"/>
-  <text x="70" y="158" fill="#6fca8a" fontFamily="Georgia, serif" fontSize="12" fontStyle="italic">½v</text>
-  <line x1="60" y1="180" x2="92" y2="165" stroke="#a0c0f0" strokeWidth="2" markerEnd="url(#sm5)"/>
-  <text x="56" y="162" fill="#a0c0f0" fontFamily="Georgia, serif" fontSize="12" fontStyle="italic">⅓v</text>
-  <text x="210" y="225" fill="#aaaaaa" fontFamily="Georgia, serif" fontSize="12" textAnchor="middle">Figure 8: A vector v and several of its scalar multiples.</text>
+  <circle cx="60" cy="180" r="3.5" fill="#f4edea"/>
+  <line x1="60" y1="180" x2="156" y2="136" stroke="#f4edea" strokeWidth="2.25" markerEnd="url(#sm1)"/>
+  <text x="95" y="148" fill="#f4edea" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">v</text>
+  <line x1="60" y1="180" x2="252" y2="92" stroke="#ff6b81" strokeWidth="2.25" markerEnd="url(#sm2)"/>
+  <text x="170" y="115" fill="#ff6b81" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">2v</text>
+  <line x1="60" y1="180" x2="204" y2="114" stroke="#ff9a6b" strokeWidth="2.25" markerEnd="url(#sm3)"/>
+  <text x="145" y="128" fill="#ff9a6b" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">³⁄₂v</text>
+  <line x1="60" y1="180" x2="108" y2="158" stroke="#7fd3a7" strokeWidth="2.25" markerEnd="url(#sm4)"/>
+  <text x="70" y="158" fill="#7fd3a7" fontFamily="Georgia, serif" fontSize="12" fontStyle="italic">½v</text>
+  <line x1="60" y1="180" x2="92" y2="165" stroke="#8fb5ff" strokeWidth="1.5" markerEnd="url(#sm5)"/>
+  <text x="56" y="162" fill="#8fb5ff" fontFamily="Georgia, serif" fontSize="12" fontStyle="italic">⅓v</text>
+  <text x="210" y="225" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="12" textAnchor="middle">Figure 8: A vector v and several of its scalar multiples.</text>
 </svg>
 
 Multiplying a vector by a negative scalar both scales and negates the vector. Thus $(-1)\mathbf{v}$ is the same as $-\mathbf{v}$, and $(-k)\mathbf{v}$ is the same as $-(k\mathbf{v})$ for any scalar $k$. Note then that
@@ -347,44 +347,44 @@ where $a$ and $b$ are scalars.
 
 <svg viewBox="0 0 500 370" role="img" aria-label="Parallelogram grid showing several different linear combinations of vectors v and w" style={{ width: '100%', maxWidth: '520px', height: 'auto', display: 'block', margin: '1.5rem auto' }} xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <marker id="lv" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#e05c5c"/></marker>
-    <marker id="lw" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#5c9ee0"/></marker>
-    <marker id="lc1" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#f0a030"/></marker>
-    <marker id="lc2" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#6fca8a"/></marker>
-    <marker id="lc3" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#c97be0"/></marker>
-    <marker id="lc4" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#e0a0a0"/></marker>
+    <marker id="lv" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#ff6b81"/></marker>
+    <marker id="lw" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#8fb5ff"/></marker>
+    <marker id="lc1" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#ff9a6b"/></marker>
+    <marker id="lc2" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#7fd3a7"/></marker>
+    <marker id="lc3" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#6fd6d0"/></marker>
+    <marker id="lc4" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#ff6b81"/></marker>
   </defs>
   <!-- Faint parallelogram grid lines -->
   <!-- v direction: (76,−20) per unit; w direction: (30,−68) per unit -->
   <!-- Origin at (180, 280) -->
-  <line x1="104" y1="300" x2="332" y2="244" stroke="#3a3a3a" strokeWidth="1"/>
-  <line x1="134" y1="232" x2="362" y2="176" stroke="#3a3a3a" strokeWidth="1"/>
-  <line x1="164" y1="164" x2="392" y2="108" stroke="#3a3a3a" strokeWidth="1"/>
-  <line x1="104" y1="300" x2="164" y2="164" stroke="#3a3a3a" strokeWidth="1"/>
-  <line x1="180" y1="280" x2="240" y2="144" stroke="#3a3a3a" strokeWidth="1"/>
-  <line x1="256" y1="260" x2="316" y2="124" stroke="#3a3a3a" strokeWidth="1"/>
-  <line x1="332" y1="244" x2="392" y2="108" stroke="#3a3a3a" strokeWidth="1"/>
+  <line x1="104" y1="300" x2="332" y2="244" stroke="#f4edea" strokeWidth="1.25"/>
+  <line x1="134" y1="232" x2="362" y2="176" stroke="#f4edea" strokeWidth="1.25"/>
+  <line x1="164" y1="164" x2="392" y2="108" stroke="#f4edea" strokeWidth="1.25"/>
+  <line x1="104" y1="300" x2="164" y2="164" stroke="#f4edea" strokeWidth="1.25"/>
+  <line x1="180" y1="280" x2="240" y2="144" stroke="#f4edea" strokeWidth="1.25"/>
+  <line x1="256" y1="260" x2="316" y2="124" stroke="#f4edea" strokeWidth="1.25"/>
+  <line x1="332" y1="244" x2="392" y2="108" stroke="#f4edea" strokeWidth="1.25"/>
   <!-- Origin -->
-  <circle cx="180" cy="280" r="4" fill="#e0e0e0"/>
+  <circle cx="180" cy="280" r="4" fill="#0b0a10"/>
   <!-- v -->
-  <line x1="180" y1="280" x2="253" y2="261" stroke="#e05c5c" strokeWidth="2.5" markerEnd="url(#lv)"/>
-  <text x="205" y="283" fill="#e05c5c" fontFamily="Georgia, serif" fontSize="14" fontStyle="italic">v</text>
+  <line x1="180" y1="280" x2="253" y2="261" stroke="#ff6b81" strokeWidth="2.25" markerEnd="url(#lv)"/>
+  <text x="205" y="283" fill="#ff6b81" fontFamily="Georgia, serif" fontSize="14" fontStyle="italic">v</text>
   <!-- w -->
-  <line x1="180" y1="280" x2="207" y2="215" stroke="#5c9ee0" strokeWidth="2.5" markerEnd="url(#lw)"/>
-  <text x="180" y="248" fill="#5c9ee0" fontFamily="Georgia, serif" fontSize="14" fontStyle="italic">w</text>
+  <line x1="180" y1="280" x2="207" y2="215" stroke="#8fb5ff" strokeWidth="2.25" markerEnd="url(#lw)"/>
+  <text x="180" y="248" fill="#8fb5ff" fontFamily="Georgia, serif" fontSize="14" fontStyle="italic">w</text>
   <!-- v + 2w -->
-  <line x1="180" y1="280" x2="293" y2="148" stroke="#f0a030" strokeWidth="2" markerEnd="url(#lc1)"/>
-  <text x="246" y="192" fill="#f0a030" fontFamily="Georgia, serif" fontSize="12" fontStyle="italic">v + 2w</text>
+  <line x1="180" y1="280" x2="293" y2="148" stroke="#ff9a6b" strokeWidth="1.5" markerEnd="url(#lc1)"/>
+  <text x="246" y="192" fill="#ff9a6b" fontFamily="Georgia, serif" fontSize="12" fontStyle="italic">v + 2w</text>
   <!-- 2v + 2w -->
-  <line x1="180" y1="280" x2="369" y2="128" stroke="#6fca8a" strokeWidth="2" markerEnd="url(#lc2)"/>
-  <text x="295" y="178" fill="#6fca8a" fontFamily="Georgia, serif" fontSize="12" fontStyle="italic">2v + 2w</text>
+  <line x1="180" y1="280" x2="369" y2="128" stroke="#7fd3a7" strokeWidth="1.5" markerEnd="url(#lc2)"/>
+  <text x="295" y="178" fill="#7fd3a7" fontFamily="Georgia, serif" fontSize="12" fontStyle="italic">2v + 2w</text>
   <!-- −3/2 v -->
-  <line x1="180" y1="280" x2="66" y2="314" stroke="#c97be0" strokeWidth="2" markerEnd="url(#lc3)"/>
-  <text x="90" y="310" fill="#c97be0" fontFamily="Georgia, serif" fontSize="12" fontStyle="italic">−³⁄₂v</text>
+  <line x1="180" y1="280" x2="66" y2="314" stroke="#6fd6d0" strokeWidth="1.5" markerEnd="url(#lc3)"/>
+  <text x="90" y="310" fill="#6fd6d0" fontFamily="Georgia, serif" fontSize="12" fontStyle="italic">−³⁄₂v</text>
   <!-- −2v + 2w -->
-  <line x1="180" y1="280" x2="128" y2="80" stroke="#e0a0a0" strokeWidth="2" markerEnd="url(#lc4)"/>
-  <text x="120" y="168" fill="#e0a0a0" fontFamily="Georgia, serif" fontSize="12" fontStyle="italic">−2v + 2w</text>
-  <text x="250" y="358" fill="#aaaaaa" fontFamily="Georgia, serif" fontSize="12" textAnchor="middle">Figure 9: Several linear combinations of v and w. Each parallelogram in the grid has v and w along its sides.</text>
+  <line x1="180" y1="280" x2="128" y2="80" stroke="#ff6b81" strokeWidth="1.5" markerEnd="url(#lc4)"/>
+  <text x="120" y="168" fill="#ff6b81" fontFamily="Georgia, serif" fontSize="12" fontStyle="italic">−2v + 2w</text>
+  <text x="250" y="358" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="12" textAnchor="middle">Figure 9: Several linear combinations of v and w. Each parallelogram in the grid has v and w along its sides.</text>
 </svg>
 
 A linear combination is the most general way of combining two vectors $\mathbf{v}$ and $\mathbf{w}$ using vector addition and multiplication by scalars. That is, any expression involving $\mathbf{v}$ and $\mathbf{w}$ and these two operations can always be simplified algebraically to a linear combination of $\mathbf{v}$ and $\mathbf{w}$.
@@ -431,34 +431,34 @@ In the figure, point $D$ is the midpoint of line segment $\overline{BC}$. Expres
 
 <svg viewBox="0 0 380 270" role="img" aria-label="Triangle ABC with D as midpoint of BC; vectors u from A to C, v from A to B, and w from A to D are labelled" style={{ width: '100%', maxWidth: '400px', height: 'auto', display: 'block', margin: '1.5rem auto' }} xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <marker id="e2u" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#e05c5c"/></marker>
-    <marker id="e2v" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#5c9ee0"/></marker>
-    <marker id="e2w" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#6fca8a"/></marker>
-    <marker id="e2h" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#f0a030"/></marker>
+    <marker id="e2u" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#ff6b81"/></marker>
+    <marker id="e2v" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#8fb5ff"/></marker>
+    <marker id="e2w" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#7fd3a7"/></marker>
+    <marker id="e2h" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#ff9a6b"/></marker>
   </defs>
   <!-- A=(55,200), C=(180,60), B=(330,200), D=midpoint(B,C)=(255,130) -->
-  <circle cx="55" cy="200" r="4" fill="#e0e0e0"/>
-  <circle cx="180" cy="60" r="4" fill="#e0e0e0"/>
-  <circle cx="330" cy="200" r="4" fill="#e0e0e0"/>
-  <circle cx="255" cy="130" r="4" fill="#e0e0e0"/>
-  <text x="38" y="216" fill="#e0e0e0" fontFamily="Georgia, serif" fontSize="14" fontStyle="italic">A</text>
-  <text x="175" y="48" fill="#e0e0e0" fontFamily="Georgia, serif" fontSize="14" fontStyle="italic">C</text>
-  <text x="336" y="216" fill="#e0e0e0" fontFamily="Georgia, serif" fontSize="14" fontStyle="italic">B</text>
-  <text x="260" y="126" fill="#e0e0e0" fontFamily="Georgia, serif" fontSize="14" fontStyle="italic">D</text>
+  <circle cx="55" cy="200" r="4" fill="#f4edea"/>
+  <circle cx="180" cy="60" r="4" fill="#f4edea"/>
+  <circle cx="330" cy="200" r="4" fill="#f4edea"/>
+  <circle cx="255" cy="130" r="4" fill="#f4edea"/>
+  <text x="38" y="216" fill="#f4edea" fontFamily="Georgia, serif" fontSize="14" fontStyle="italic">A</text>
+  <text x="175" y="48" fill="#f4edea" fontFamily="Georgia, serif" fontSize="14" fontStyle="italic">C</text>
+  <text x="336" y="216" fill="#f4edea" fontFamily="Georgia, serif" fontSize="14" fontStyle="italic">B</text>
+  <text x="260" y="126" fill="#f4edea" fontFamily="Georgia, serif" fontSize="14" fontStyle="italic">D</text>
   <!-- u: A → C -->
-  <line x1="55" y1="200" x2="176" y2="64" stroke="#e05c5c" strokeWidth="2.5" markerEnd="url(#e2u)"/>
-  <text x="90" y="140" fill="#e05c5c" fontFamily="Georgia, serif" fontSize="14" fontStyle="italic">u</text>
+  <line x1="55" y1="200" x2="176" y2="64" stroke="#ff6b81" strokeWidth="2.25" markerEnd="url(#e2u)"/>
+  <text x="90" y="140" fill="#ff6b81" fontFamily="Georgia, serif" fontSize="14" fontStyle="italic">u</text>
   <!-- v: A → B -->
-  <line x1="55" y1="200" x2="326" y2="200" stroke="#5c9ee0" strokeWidth="2.5" markerEnd="url(#e2v)"/>
-  <text x="185" y="220" fill="#5c9ee0" fontFamily="Georgia, serif" fontSize="14" fontStyle="italic">v</text>
+  <line x1="55" y1="200" x2="326" y2="200" stroke="#8fb5ff" strokeWidth="2.25" markerEnd="url(#e2v)"/>
+  <text x="185" y="220" fill="#8fb5ff" fontFamily="Georgia, serif" fontSize="14" fontStyle="italic">v</text>
   <!-- w: A → D -->
-  <line x1="55" y1="200" x2="251" y2="133" stroke="#6fca8a" strokeWidth="2.5" markerEnd="url(#e2w)"/>
-  <text x="168" y="176" fill="#6fca8a" fontFamily="Georgia, serif" fontSize="14" fontStyle="italic">w</text>
+  <line x1="55" y1="200" x2="251" y2="133" stroke="#7fd3a7" strokeWidth="2.25" markerEnd="url(#e2w)"/>
+  <text x="168" y="176" fill="#7fd3a7" fontFamily="Georgia, serif" fontSize="14" fontStyle="italic">w</text>
   <!-- C to B (thin, shows ½(u+v)) -->
-  <line x1="180" y1="60" x2="330" y2="200" stroke="#888" strokeWidth="1" strokeDasharray="4,3"/>
+  <line x1="180" y1="60" x2="330" y2="200" stroke="#a39c9f" strokeWidth="1.25" strokeDasharray="4,3"/>
   <!-- label ½(u+v) near midpoint -->
-  <text x="260" y="96" fill="#f0a030" fontFamily="Georgia, serif" fontSize="12" fontStyle="italic">½(u+v)</text>
-  <text x="190" y="258" fill="#aaaaaa" fontFamily="Georgia, serif" fontSize="12" textAnchor="middle">Figure 10: D is the midpoint of BC.</text>
+  <text x="260" y="96" fill="#ff9a6b" fontFamily="Georgia, serif" fontSize="12" fontStyle="italic">½(u+v)</text>
+  <text x="190" y="258" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="12" textAnchor="middle">Figure 10: D is the midpoint of BC.</text>
 </svg>
 
 **Solution** Note first that the vector from $C$ to $B$ is equal to $\mathbf{u} + \mathbf{v}$. Since $D$ is the midpoint of $\overline{BC}$, the vector from $C$ to $D$ must be half of $\mathbf{u} + \mathbf{v}$. From the picture, we see that
@@ -513,25 +513,25 @@ The most important vectors in $\mathbb{R}^2$ are the **standard basis vectors** 
 
 <svg viewBox="0 0 260 260" role="img" aria-label="The standard basis vectors i pointing right and j pointing up in the xy-plane" style={{ width: '100%', maxWidth: '280px', height: 'auto', display: 'block', margin: '1.5rem auto' }} xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <marker id="bi" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#e05c5c"/></marker>
-    <marker id="bj" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#5c9ee0"/></marker>
-    <marker id="bax" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#888"/></marker>
-    <marker id="bay" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#888"/></marker>
+    <marker id="bi" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#ff6b81"/></marker>
+    <marker id="bj" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#8fb5ff"/></marker>
+    <marker id="bax" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#a39c9f"/></marker>
+    <marker id="bay" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#a39c9f"/></marker>
   </defs>
-  <line x1="50" y1="180" x2="220" y2="180" stroke="#888" strokeWidth="1.5" markerEnd="url(#bax)"/>
-  <line x1="80" y1="220" x2="80" y2="50" stroke="#888" strokeWidth="1.5" markerEnd="url(#bay)"/>
-  <text x="224" y="185" fill="#888" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">x</text>
-  <text x="76" y="44" fill="#888" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">y</text>
-  <line x1="80" y1="180" x2="136" y2="180" stroke="#e05c5c" strokeWidth="2.5" markerEnd="url(#bi)"/>
-  <text x="100" y="172" fill="#e05c5c" fontFamily="Georgia, serif" fontSize="15" fontWeight="bold">i</text>
-  <line x1="80" y1="180" x2="80" y2="124" stroke="#5c9ee0" strokeWidth="2.5" markerEnd="url(#bj)"/>
-  <text x="87" y="150" fill="#5c9ee0" fontFamily="Georgia, serif" fontSize="15" fontWeight="bold">j</text>
-  <line x1="140" y1="175" x2="140" y2="185" stroke="#888" strokeWidth="1"/>
-  <text x="137" y="198" fill="#888" fontFamily="Georgia, serif" fontSize="11">1</text>
-  <line x1="75" y1="120" x2="85" y2="120" stroke="#888" strokeWidth="1"/>
-  <text x="60" y="124" fill="#888" fontFamily="Georgia, serif" fontSize="11">1</text>
-  <circle cx="80" cy="180" r="3" fill="#e0e0e0"/>
-  <text x="130" y="245" fill="#aaaaaa" fontFamily="Georgia, serif" fontSize="12" textAnchor="middle">Figure 1: The standard basis vectors i and j.</text>
+  <line x1="50" y1="180" x2="220" y2="180" stroke="#a39c9f" strokeWidth="1.5" markerEnd="url(#bax)"/>
+  <line x1="80" y1="220" x2="80" y2="50" stroke="#a39c9f" strokeWidth="1.5" markerEnd="url(#bay)"/>
+  <text x="224" y="185" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">x</text>
+  <text x="76" y="44" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">y</text>
+  <line x1="80" y1="180" x2="136" y2="180" stroke="#ff6b81" strokeWidth="2.25" markerEnd="url(#bi)"/>
+  <text x="100" y="172" fill="#ff6b81" fontFamily="Georgia, serif" fontSize="15" fontWeight="bold">i</text>
+  <line x1="80" y1="180" x2="80" y2="124" stroke="#8fb5ff" strokeWidth="2.25" markerEnd="url(#bj)"/>
+  <text x="87" y="150" fill="#8fb5ff" fontFamily="Georgia, serif" fontSize="15" fontWeight="bold">j</text>
+  <line x1="140" y1="175" x2="140" y2="185" stroke="#a39c9f" strokeWidth="1.25"/>
+  <text x="137" y="198" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="11">1</text>
+  <line x1="75" y1="120" x2="85" y2="120" stroke="#a39c9f" strokeWidth="1.25"/>
+  <text x="60" y="124" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="11">1</text>
+  <circle cx="80" cy="180" r="3" fill="#f4edea"/>
+  <text x="130" y="245" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="12" textAnchor="middle">Figure 1: The standard basis vectors i and j.</text>
 </svg>
 
 The standard basis vectors both have a magnitude of 1, with $\mathbf{i}$ pointing in the positive $x$-direction and $\mathbf{j}$ pointing in the positive $y$-direction.
@@ -540,28 +540,28 @@ We can take linear combinations of $\mathbf{i}$ and $\mathbf{j}$ to get other ve
 
 <svg viewBox="0 0 320 280" role="img" aria-label="The vector 5i plus 3j shown in the xy-plane, with horizontal component 5i and vertical component 3j indicated" style={{ width: '100%', maxWidth: '340px', height: 'auto', display: 'block', margin: '1.5rem auto' }} xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <marker id="f2ax" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#888"/></marker>
-    <marker id="f2ay" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#888"/></marker>
-    <marker id="f2v" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#e05c5c"/></marker>
-    <marker id="f2i" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#5c9ee0"/></marker>
-    <marker id="f2j" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#6fca8a"/></marker>
+    <marker id="f2ax" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#a39c9f"/></marker>
+    <marker id="f2ay" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#a39c9f"/></marker>
+    <marker id="f2v" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#ff6b81"/></marker>
+    <marker id="f2i" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#8fb5ff"/></marker>
+    <marker id="f2j" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#7fd3a7"/></marker>
   </defs>
-  <line x1="40" y1="220" x2="290" y2="220" stroke="#888" strokeWidth="1.5" markerEnd="url(#f2ax)"/>
-  <line x1="60" y1="248" x2="60" y2="40" stroke="#888" strokeWidth="1.5" markerEnd="url(#f2ay)"/>
-  <text x="293" y="226" fill="#888" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">x</text>
-  <text x="56" y="36" fill="#888" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">y</text>
-  <circle cx="60" cy="220" r="3" fill="#e0e0e0"/>
+  <line x1="40" y1="220" x2="290" y2="220" stroke="#a39c9f" strokeWidth="1.5" markerEnd="url(#f2ax)"/>
+  <line x1="60" y1="248" x2="60" y2="40" stroke="#a39c9f" strokeWidth="1.5" markerEnd="url(#f2ay)"/>
+  <text x="293" y="226" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">x</text>
+  <text x="56" y="36" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">y</text>
+  <circle cx="60" cy="220" r="3" fill="#f4edea"/>
   <!-- 5i horizontal dashed component -->
-  <line x1="60" y1="220" x2="226" y2="220" stroke="#5c9ee0" strokeWidth="2" strokeDasharray="5,3" markerEnd="url(#f2i)"/>
-  <text x="133" y="238" fill="#5c9ee0" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">5i</text>
+  <line x1="60" y1="220" x2="226" y2="220" stroke="#8fb5ff" strokeWidth="1.5" strokeDasharray="5,3" markerEnd="url(#f2i)"/>
+  <text x="133" y="238" fill="#8fb5ff" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">5i</text>
   <!-- 3j vertical dashed component -->
-  <line x1="230" y1="220" x2="230" y2="122" stroke="#6fca8a" strokeWidth="2" strokeDasharray="5,3" markerEnd="url(#f2j)"/>
-  <text x="238" y="174" fill="#6fca8a" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">3j</text>
+  <line x1="230" y1="220" x2="230" y2="122" stroke="#7fd3a7" strokeWidth="1.5" strokeDasharray="5,3" markerEnd="url(#f2j)"/>
+  <text x="238" y="174" fill="#7fd3a7" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">3j</text>
   <!-- actual vector -->
-  <line x1="60" y1="220" x2="226" y2="124" stroke="#e05c5c" strokeWidth="2.5" markerEnd="url(#f2v)"/>
-  <text x="128" y="156" fill="#e05c5c" fontFamily="Georgia, serif" fontSize="14" fontStyle="italic">5i + 3j</text>
-  <circle cx="230" cy="120" r="3.5" fill="#e05c5c"/>
-  <text x="160" y="268" fill="#aaaaaa" fontFamily="Georgia, serif" fontSize="12" textAnchor="middle">Figure 2: A linear combination of i and j.</text>
+  <line x1="60" y1="220" x2="226" y2="124" stroke="#ff6b81" strokeWidth="2.25" markerEnd="url(#f2v)"/>
+  <text x="128" y="156" fill="#ff6b81" fontFamily="Georgia, serif" fontSize="14" fontStyle="italic">5i + 3j</text>
+  <circle cx="230" cy="120" r="3.5" fill="#ff6b81"/>
+  <text x="160" y="268" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="12" textAnchor="middle">Figure 2: A linear combination of i and j.</text>
 </svg>
 
 In fact, every vector $\mathbf{v}$ in $\mathbb{R}^2$ can be written as a linear combination of $\mathbf{i}$ and $\mathbf{j}$:
@@ -574,30 +574,30 @@ The coefficients $v_x$ and $v_y$ in this linear combination are called the **com
 
 <svg viewBox="0 0 300 280" role="img" aria-label="Vector v with horizontal component vx and vertical component vy shown as dashed lines" style={{ width: '100%', maxWidth: '320px', height: 'auto', display: 'block', margin: '1.5rem auto' }} xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <marker id="cmpax" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#888"/></marker>
-    <marker id="cmpay" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#888"/></marker>
-    <marker id="cmpv" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#e05c5c"/></marker>
+    <marker id="cmpax" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#a39c9f"/></marker>
+    <marker id="cmpay" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#a39c9f"/></marker>
+    <marker id="cmpv" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#ff6b81"/></marker>
   </defs>
-  <line x1="40" y1="210" x2="260" y2="210" stroke="#888" strokeWidth="1.5" markerEnd="url(#cmpax)"/>
-  <line x1="60" y1="240" x2="60" y2="40" stroke="#888" strokeWidth="1.5" markerEnd="url(#cmpay)"/>
-  <text x="264" y="216" fill="#888" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">x</text>
-  <text x="56" y="36" fill="#888" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">y</text>
-  <circle cx="60" cy="210" r="3" fill="#e0e0e0"/>
-  <line x1="60" y1="210" x2="216" y2="114" stroke="#e05c5c" strokeWidth="2.5" markerEnd="url(#cmpv)"/>
-  <text x="118" y="150" fill="#e05c5c" fontFamily="Georgia, serif" fontSize="15" fontWeight="bold">v</text>
-  <line x1="220" y1="210" x2="220" y2="114" stroke="#888" strokeWidth="1.2" strokeDasharray="5,3"/>
-  <line x1="60" y1="110" x2="220" y2="110" stroke="#888" strokeWidth="1.2" strokeDasharray="5,3"/>
+  <line x1="40" y1="210" x2="260" y2="210" stroke="#a39c9f" strokeWidth="1.5" markerEnd="url(#cmpax)"/>
+  <line x1="60" y1="240" x2="60" y2="40" stroke="#a39c9f" strokeWidth="1.5" markerEnd="url(#cmpay)"/>
+  <text x="264" y="216" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">x</text>
+  <text x="56" y="36" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">y</text>
+  <circle cx="60" cy="210" r="3" fill="#f4edea"/>
+  <line x1="60" y1="210" x2="216" y2="114" stroke="#ff6b81" strokeWidth="2.25" markerEnd="url(#cmpv)"/>
+  <text x="118" y="150" fill="#ff6b81" fontFamily="Georgia, serif" fontSize="15" fontWeight="bold">v</text>
+  <line x1="220" y1="210" x2="220" y2="114" stroke="#a39c9f" strokeWidth="1.25" strokeDasharray="5,3"/>
+  <line x1="60" y1="110" x2="220" y2="110" stroke="#a39c9f" strokeWidth="1.25" strokeDasharray="5,3"/>
   <!-- vx bracket -->
-  <line x1="60" y1="224" x2="220" y2="224" stroke="#5c9ee0" strokeWidth="1.5"/>
-  <line x1="60" y1="220" x2="60" y2="228" stroke="#5c9ee0" strokeWidth="1.5"/>
-  <line x1="220" y1="220" x2="220" y2="228" stroke="#5c9ee0" strokeWidth="1.5"/>
-  <text x="140" y="242" fill="#5c9ee0" fontFamily="Georgia, serif" fontSize="14" fontStyle="italic" textAnchor="middle">v_x</text>
+  <line x1="60" y1="224" x2="220" y2="224" stroke="#8fb5ff" strokeWidth="1.5"/>
+  <line x1="60" y1="220" x2="60" y2="228" stroke="#8fb5ff" strokeWidth="1.5"/>
+  <line x1="220" y1="220" x2="220" y2="228" stroke="#8fb5ff" strokeWidth="1.5"/>
+  <text x="140" y="242" fill="#8fb5ff" fontFamily="Georgia, serif" fontSize="14" fontStyle="italic" textAnchor="middle">v_x</text>
   <!-- vy bracket -->
-  <line x1="234" y1="110" x2="234" y2="210" stroke="#6fca8a" strokeWidth="1.5"/>
-  <line x1="230" y1="110" x2="238" y2="110" stroke="#6fca8a" strokeWidth="1.5"/>
-  <line x1="230" y1="210" x2="238" y2="210" stroke="#6fca8a" strokeWidth="1.5"/>
-  <text x="250" y="165" fill="#6fca8a" fontFamily="Georgia, serif" fontSize="14" fontStyle="italic">v_y</text>
-  <text x="150" y="270" fill="#aaaaaa" fontFamily="Georgia, serif" fontSize="12" textAnchor="middle">Figure 3: The two components v_x and v_y of a vector v.</text>
+  <line x1="234" y1="110" x2="234" y2="210" stroke="#7fd3a7" strokeWidth="1.5"/>
+  <line x1="230" y1="110" x2="238" y2="110" stroke="#7fd3a7" strokeWidth="1.5"/>
+  <line x1="230" y1="210" x2="238" y2="210" stroke="#7fd3a7" strokeWidth="1.5"/>
+  <text x="250" y="165" fill="#7fd3a7" fontFamily="Georgia, serif" fontSize="14" fontStyle="italic">v_y</text>
+  <text x="150" y="270" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="12" textAnchor="middle">Figure 3: The two components v_x and v_y of a vector v.</text>
 </svg>
 
 Note that each component may be positive or negative. For example, $v_x$ is positive if $\mathbf{v}$ points generally to the right, and $v_x$ is negative if $\mathbf{v}$ points generally to the left. Similarly, $v_y$ is positive if $\mathbf{v}$ points generally upwards, and $v_y$ is negative if $\mathbf{v}$ points generally downwards.
@@ -656,20 +656,20 @@ The direction of a vector $\mathbf{v}$ in $\mathbb{R}^2$ can be described by a s
 
 <svg viewBox="0 0 300 260" role="img" aria-label="Vector v in the xy-plane with its direction angle theta measured counterclockwise from the positive x-axis" style={{ width: '100%', maxWidth: '320px', height: 'auto', display: 'block', margin: '1.5rem auto' }} xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <marker id="tax" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#888"/></marker>
-    <marker id="tay" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#888"/></marker>
-    <marker id="tv" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#e05c5c"/></marker>
+    <marker id="tax" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#a39c9f"/></marker>
+    <marker id="tay" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#a39c9f"/></marker>
+    <marker id="tv" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#ff6b81"/></marker>
   </defs>
-  <line x1="40" y1="190" x2="260" y2="190" stroke="#888" strokeWidth="1.5" markerEnd="url(#tax)"/>
-  <line x1="80" y1="230" x2="80" y2="40" stroke="#888" strokeWidth="1.5" markerEnd="url(#tay)"/>
-  <text x="264" y="196" fill="#888" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">x</text>
-  <text x="76" y="36" fill="#888" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">y</text>
-  <circle cx="80" cy="190" r="3" fill="#e0e0e0"/>
-  <line x1="80" y1="190" x2="224" y2="96" stroke="#e05c5c" strokeWidth="2.5" markerEnd="url(#tv)"/>
-  <text x="160" y="126" fill="#e05c5c" fontFamily="Georgia, serif" fontSize="15" fontWeight="bold">v</text>
-  <path d="M 116 190 A 36 36 0 0 0 107 164" fill="none" stroke="#f0a030" strokeWidth="1.8"/>
-  <text x="120" y="180" fill="#f0a030" fontFamily="Georgia, serif" fontSize="15" fontStyle="italic">θ</text>
-  <text x="150" y="248" fill="#aaaaaa" fontFamily="Georgia, serif" fontSize="12" textAnchor="middle">Figure 5: The direction of v is the angle θ.</text>
+  <line x1="40" y1="190" x2="260" y2="190" stroke="#a39c9f" strokeWidth="1.5" markerEnd="url(#tax)"/>
+  <line x1="80" y1="230" x2="80" y2="40" stroke="#a39c9f" strokeWidth="1.5" markerEnd="url(#tay)"/>
+  <text x="264" y="196" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">x</text>
+  <text x="76" y="36" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">y</text>
+  <circle cx="80" cy="190" r="3" fill="#f4edea"/>
+  <line x1="80" y1="190" x2="224" y2="96" stroke="#ff6b81" strokeWidth="2.25" markerEnd="url(#tv)"/>
+  <text x="160" y="126" fill="#ff6b81" fontFamily="Georgia, serif" fontSize="15" fontWeight="bold">v</text>
+  <path d="M 116 190 A 36 36 0 0 0 107 164" fill="none" stroke="#ff9a6b" strokeWidth="1.5"/>
+  <text x="120" y="180" fill="#ff9a6b" fontFamily="Georgia, serif" fontSize="15" fontStyle="italic">θ</text>
+  <text x="150" y="248" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="12" textAnchor="middle">Figure 5: The direction of v is the angle θ.</text>
 </svg>
 
 Given the direction $\theta$ and magnitude $|\mathbf{v}|$ for a vector, we can find the components of the vector using the formulas
@@ -686,25 +686,25 @@ $$
 
 <svg viewBox="0 0 300 268" role="img" aria-label="Right triangle with hypotenuse labeled as the magnitude of v, horizontal leg as vx, vertical leg as vy, and base angle as theta" style={{ width: '100%', maxWidth: '320px', height: 'auto', display: 'block', margin: '1.5rem auto' }} xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <marker id="rtax" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#888"/></marker>
-    <marker id="rtay" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#888"/></marker>
-    <marker id="rtv" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#e05c5c"/></marker>
+    <marker id="rtax" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#a39c9f"/></marker>
+    <marker id="rtay" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#a39c9f"/></marker>
+    <marker id="rtv" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#ff6b81"/></marker>
   </defs>
-  <line x1="40" y1="200" x2="260" y2="200" stroke="#888" strokeWidth="1.5" markerEnd="url(#rtax)"/>
-  <line x1="70" y1="230" x2="70" y2="40" stroke="#888" strokeWidth="1.5" markerEnd="url(#rtay)"/>
-  <text x="264" y="206" fill="#888" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">x</text>
-  <text x="66" y="36" fill="#888" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">y</text>
-  <line x1="70" y1="200" x2="216" y2="94" stroke="#e05c5c" strokeWidth="2.5" markerEnd="url(#rtv)"/>
-  <text x="120" y="130" fill="#e05c5c" fontFamily="Georgia, serif" fontSize="15" fontStyle="italic">|v|</text>
-  <line x1="70" y1="200" x2="220" y2="200" stroke="#5c9ee0" strokeWidth="2"/>
-  <text x="138" y="218" fill="#5c9ee0" fontFamily="Georgia, serif" fontSize="14" fontStyle="italic">v_x</text>
-  <line x1="220" y1="200" x2="220" y2="90" stroke="#6fca8a" strokeWidth="2"/>
-  <text x="228" y="148" fill="#6fca8a" fontFamily="Georgia, serif" fontSize="14" fontStyle="italic">v_y</text>
-  <rect x="208" y="188" width="12" height="12" fill="none" stroke="#aaa" strokeWidth="1.2"/>
-  <path d="M 106 200 A 36 36 0 0 0 96 174" fill="none" stroke="#f0a030" strokeWidth="1.8"/>
-  <text x="110" y="192" fill="#f0a030" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">θ</text>
-  <circle cx="70" cy="200" r="3" fill="#e0e0e0"/>
-  <text x="150" y="256" fill="#aaaaaa" fontFamily="Georgia, serif" fontSize="12" textAnchor="middle">Figure 6: The components of v are the legs of a right triangle with hypotenuse |v|.</text>
+  <line x1="40" y1="200" x2="260" y2="200" stroke="#a39c9f" strokeWidth="1.5" markerEnd="url(#rtax)"/>
+  <line x1="70" y1="230" x2="70" y2="40" stroke="#a39c9f" strokeWidth="1.5" markerEnd="url(#rtay)"/>
+  <text x="264" y="206" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">x</text>
+  <text x="66" y="36" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">y</text>
+  <line x1="70" y1="200" x2="216" y2="94" stroke="#ff6b81" strokeWidth="2.25" markerEnd="url(#rtv)"/>
+  <text x="120" y="130" fill="#ff6b81" fontFamily="Georgia, serif" fontSize="15" fontStyle="italic">|v|</text>
+  <line x1="70" y1="200" x2="220" y2="200" stroke="#8fb5ff" strokeWidth="1.5"/>
+  <text x="138" y="218" fill="#8fb5ff" fontFamily="Georgia, serif" fontSize="14" fontStyle="italic">v_x</text>
+  <line x1="220" y1="200" x2="220" y2="90" stroke="#7fd3a7" strokeWidth="1.5"/>
+  <text x="228" y="148" fill="#7fd3a7" fontFamily="Georgia, serif" fontSize="14" fontStyle="italic">v_y</text>
+  <rect x="208" y="188" width="12" height="12" fill="none" stroke="#a39c9f" strokeWidth="1.25"/>
+  <path d="M 106 200 A 36 36 0 0 0 96 174" fill="none" stroke="#ff9a6b" strokeWidth="1.5"/>
+  <text x="110" y="192" fill="#ff9a6b" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">θ</text>
+  <circle cx="70" cy="200" r="3" fill="#f4edea"/>
+  <text x="150" y="256" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="12" textAnchor="middle">Figure 6: The components of v are the legs of a right triangle with hypotenuse |v|.</text>
 </svg>
 
 The first of these formulas follows from the Pythagorean theorem. The second allows us to find the angle $\theta$ using $v_x$ and $v_y$, though we must be careful about the direction that the vector points.
@@ -743,27 +743,27 @@ Vectors in science are often drawn as arrows, even if the vectors themselves do 
 
 <svg viewBox="0 0 280 240" role="img" aria-label="Free body diagram showing forces N, mg, and a friction force f acting on a block on a ramp at angle theta" style={{ width: '100%', maxWidth: '300px', height: 'auto', display: 'block', margin: '1.5rem auto' }} xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <marker id="fbn" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#5c9ee0"/></marker>
-    <marker id="fbmg" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#e05c5c"/></marker>
-    <marker id="fbf" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#6fca8a"/></marker>
+    <marker id="fbn" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#8fb5ff"/></marker>
+    <marker id="fbmg" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#ff6b81"/></marker>
+    <marker id="fbf" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#7fd3a7"/></marker>
   </defs>
   <!-- ramp -->
-  <polygon points="30,200 220,200 220,120" fill="none" stroke="#888" strokeWidth="1.5"/>
+  <polygon points="30,200 220,200 220,120" fill="none" stroke="#a39c9f" strokeWidth="1.5"/>
   <!-- angle label -->
-  <path d="M 60 200 A 30 30 0 0 0 54 178" fill="none" stroke="#aaa" strokeWidth="1.2"/>
-  <text x="65" y="195" fill="#aaa" fontFamily="Georgia, serif" fontSize="12" fontStyle="italic">θ</text>
+  <path d="M 60 200 A 30 30 0 0 0 54 178" fill="none" stroke="#a39c9f" strokeWidth="1.25"/>
+  <text x="65" y="195" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="12" fontStyle="italic">θ</text>
   <!-- block (rotated square on ramp) -->
-  <rect x="118" y="142" width="28" height="28" fill="#555" stroke="#888" strokeWidth="1" transform="rotate(-20,132,156)"/>
+  <rect x="118" y="142" width="28" height="28" fill="#5d5862" stroke="#a39c9f" strokeWidth="1.25" transform="rotate(-20,132,156)"/>
   <!-- Normal force N (perpendicular to ramp surface) -->
-  <line x1="132" y1="148" x2="104" y2="96" stroke="#5c9ee0" strokeWidth="2" markerEnd="url(#fbn)"/>
-  <text x="88" y="92" fill="#5c9ee0" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">N</text>
+  <line x1="132" y1="148" x2="104" y2="96" stroke="#8fb5ff" strokeWidth="1.5" markerEnd="url(#fbn)"/>
+  <text x="88" y="92" fill="#8fb5ff" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">N</text>
   <!-- gravity mg (straight down) -->
-  <line x1="132" y1="162" x2="132" y2="218" stroke="#e05c5c" strokeWidth="2" markerEnd="url(#fbmg)"/>
-  <text x="136" y="224" fill="#e05c5c" fontFamily="Georgia, serif" fontSize="12" fontStyle="italic">mg</text>
+  <line x1="132" y1="162" x2="132" y2="218" stroke="#ff6b81" strokeWidth="1.5" markerEnd="url(#fbmg)"/>
+  <text x="136" y="224" fill="#ff6b81" fontFamily="Georgia, serif" fontSize="12" fontStyle="italic">mg</text>
   <!-- friction f (up the ramp) -->
-  <line x1="118" y1="155" x2="82" y2="140" stroke="#6fca8a" strokeWidth="2" markerEnd="url(#fbf)"/>
-  <text x="64" y="138" fill="#6fca8a" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">f</text>
-  <text x="140" y="226" fill="#aaaaaa" fontFamily="Georgia, serif" fontSize="11" textAnchor="middle">Figure 7: A free body diagram.</text>
+  <line x1="118" y1="155" x2="82" y2="140" stroke="#7fd3a7" strokeWidth="1.5" markerEnd="url(#ff8fb3)"/>
+  <text x="64" y="138" fill="#7fd3a7" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">f</text>
+  <text x="140" y="226" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="11" textAnchor="middle">Figure 7: A free body diagram.</text>
 </svg>
 
 Vector addition is very important for force vectors in physics. For a given object, the sum of all of the force vectors acting on it is called the **net force**, and determines the motion of the object. An object is in **static equilibrium** if it is at rest and the net force on it is equal to zero.
@@ -852,31 +852,31 @@ $$
 
 <svg viewBox="0 0 320 260" role="img" aria-label="Vector v and the shorter unit vector u in the same direction, labelled u equals one over magnitude v times v" style={{ width: '100%', maxWidth: '340px', height: 'auto', display: 'block', margin: '1.5rem auto' }} xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <marker id="nrax" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#888"/></marker>
-    <marker id="nray" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#888"/></marker>
-    <marker id="nrv" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#e05c5c"/></marker>
-    <marker id="nru" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#6fca8a"/></marker>
+    <marker id="nrax" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#a39c9f"/></marker>
+    <marker id="nray" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#a39c9f"/></marker>
+    <marker id="nrv" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#ff6b81"/></marker>
+    <marker id="nru" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#7fd3a7"/></marker>
   </defs>
-  <line x1="40" y1="200" x2="280" y2="200" stroke="#888" strokeWidth="1.5" markerEnd="url(#nrax)"/>
-  <line x1="70" y1="230" x2="70" y2="40" stroke="#888" strokeWidth="1.5" markerEnd="url(#nray)"/>
-  <text x="283" y="206" fill="#888" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">x</text>
-  <text x="66" y="36" fill="#888" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">y</text>
-  <line x1="110" y1="196" x2="110" y2="204" stroke="#888" strokeWidth="1"/>
-  <text x="107" y="216" fill="#888" fontFamily="Georgia, serif" fontSize="11">1</text>
-  <line x1="150" y1="196" x2="150" y2="204" stroke="#888" strokeWidth="1"/>
-  <text x="147" y="216" fill="#888" fontFamily="Georgia, serif" fontSize="11">2</text>
-  <line x1="66" y1="160" x2="74" y2="160" stroke="#888" strokeWidth="1"/>
-  <text x="54" y="164" fill="#888" fontFamily="Georgia, serif" fontSize="11">1</text>
-  <line x1="66" y1="120" x2="74" y2="120" stroke="#888" strokeWidth="1"/>
-  <text x="54" y="124" fill="#888" fontFamily="Georgia, serif" fontSize="11">2</text>
+  <line x1="40" y1="200" x2="280" y2="200" stroke="#a39c9f" strokeWidth="1.5" markerEnd="url(#nrax)"/>
+  <line x1="70" y1="230" x2="70" y2="40" stroke="#a39c9f" strokeWidth="1.5" markerEnd="url(#nray)"/>
+  <text x="283" y="206" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">x</text>
+  <text x="66" y="36" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">y</text>
+  <line x1="110" y1="196" x2="110" y2="204" stroke="#a39c9f" strokeWidth="1.25"/>
+  <text x="107" y="216" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="11">1</text>
+  <line x1="150" y1="196" x2="150" y2="204" stroke="#a39c9f" strokeWidth="1.25"/>
+  <text x="147" y="216" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="11">2</text>
+  <line x1="66" y1="160" x2="74" y2="160" stroke="#a39c9f" strokeWidth="1.25"/>
+  <text x="54" y="164" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="11">1</text>
+  <line x1="66" y1="120" x2="74" y2="120" stroke="#a39c9f" strokeWidth="1.25"/>
+  <text x="54" y="124" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="11">2</text>
   <!-- v: long vector -->
-  <line x1="70" y1="200" x2="224" y2="84" stroke="#e05c5c" strokeWidth="2.5" markerEnd="url(#nrv)"/>
-  <text x="162" y="128" fill="#e05c5c" fontFamily="Georgia, serif" fontSize="15" fontWeight="bold">v</text>
+  <line x1="70" y1="200" x2="224" y2="84" stroke="#ff6b81" strokeWidth="2.25" markerEnd="url(#nrv)"/>
+  <text x="162" y="128" fill="#ff6b81" fontFamily="Georgia, serif" fontSize="15" fontWeight="bold">v</text>
   <!-- u: unit vector (shorter, same direction) -->
-  <line x1="70" y1="200" x2="121" y2="162" stroke="#6fca8a" strokeWidth="2.5" markerEnd="url(#nru)"/>
-  <text x="76" y="170" fill="#6fca8a" fontFamily="Georgia, serif" fontSize="12" fontStyle="italic">u = 1/|v| v</text>
-  <circle cx="70" cy="200" r="3" fill="#e0e0e0"/>
-  <text x="160" y="248" fill="#aaaaaa" fontFamily="Georgia, serif" fontSize="12" textAnchor="middle">Figure 1: Dividing v by its magnitude gives a unit vector.</text>
+  <line x1="70" y1="200" x2="121" y2="162" stroke="#7fd3a7" strokeWidth="2.25" markerEnd="url(#nru)"/>
+  <text x="76" y="170" fill="#7fd3a7" fontFamily="Georgia, serif" fontSize="12" fontStyle="italic">u = 1/|v| v</text>
+  <circle cx="70" cy="200" r="3" fill="#f4edea"/>
+  <text x="160" y="248" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="12" textAnchor="middle">Figure 1: Dividing v by its magnitude gives a unit vector.</text>
 </svg>
 
 The vector $\mathbf{u}$ is sometimes called the **normalization** of $\mathbf{v}$.
@@ -899,29 +899,29 @@ $$
 
 <svg viewBox="0 0 300 260" role="img" aria-label="The point (3,2) in the xy-plane with its radial vector drawn from the origin" style={{ width: '100%', maxWidth: '320px', height: 'auto', display: 'block', margin: '1.5rem auto' }} xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <marker id="rvax" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#888"/></marker>
-    <marker id="rvay" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#888"/></marker>
-    <marker id="rvr" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#e05c5c"/></marker>
+    <marker id="rvax" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#a39c9f"/></marker>
+    <marker id="rvay" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#a39c9f"/></marker>
+    <marker id="rvr" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#ff6b81"/></marker>
   </defs>
-  <line x1="40" y1="200" x2="260" y2="200" stroke="#888" strokeWidth="1.5" markerEnd="url(#rvax)"/>
-  <line x1="70" y1="230" x2="70" y2="40" stroke="#888" strokeWidth="1.5" markerEnd="url(#rvay)"/>
-  <text x="264" y="206" fill="#888" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">x</text>
-  <text x="66" y="36" fill="#888" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">y</text>
-  <line x1="110" y1="196" x2="110" y2="204" stroke="#888" strokeWidth="1"/>
-  <text x="107" y="216" fill="#888" fontFamily="Georgia, serif" fontSize="11">1</text>
-  <line x1="150" y1="196" x2="150" y2="204" stroke="#888" strokeWidth="1"/>
-  <text x="147" y="216" fill="#888" fontFamily="Georgia, serif" fontSize="11">2</text>
-  <line x1="190" y1="196" x2="190" y2="204" stroke="#888" strokeWidth="1"/>
-  <text x="187" y="216" fill="#888" fontFamily="Georgia, serif" fontSize="11">3</text>
-  <line x1="66" y1="160" x2="74" y2="160" stroke="#888" strokeWidth="1"/>
-  <text x="54" y="164" fill="#888" fontFamily="Georgia, serif" fontSize="11">1</text>
-  <line x1="66" y1="120" x2="74" y2="120" stroke="#888" strokeWidth="1"/>
-  <text x="54" y="124" fill="#888" fontFamily="Georgia, serif" fontSize="11">2</text>
-  <line x1="70" y1="200" x2="186" y2="124" stroke="#e05c5c" strokeWidth="2.5" markerEnd="url(#rvr)"/>
-  <circle cx="190" cy="120" r="4" fill="#e0e0e0"/>
-  <text x="196" y="116" fill="#e0e0e0" fontFamily="Georgia, serif" fontSize="13">(3, 2)</text>
-  <circle cx="70" cy="200" r="3" fill="#e0e0e0"/>
-  <text x="150" y="248" fill="#aaaaaa" fontFamily="Georgia, serif" fontSize="12" textAnchor="middle">Figure 3: The point (3, 2) and its radial vector.</text>
+  <line x1="40" y1="200" x2="260" y2="200" stroke="#a39c9f" strokeWidth="1.5" markerEnd="url(#rvax)"/>
+  <line x1="70" y1="230" x2="70" y2="40" stroke="#a39c9f" strokeWidth="1.5" markerEnd="url(#rvay)"/>
+  <text x="264" y="206" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">x</text>
+  <text x="66" y="36" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">y</text>
+  <line x1="110" y1="196" x2="110" y2="204" stroke="#a39c9f" strokeWidth="1.25"/>
+  <text x="107" y="216" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="11">1</text>
+  <line x1="150" y1="196" x2="150" y2="204" stroke="#a39c9f" strokeWidth="1.25"/>
+  <text x="147" y="216" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="11">2</text>
+  <line x1="190" y1="196" x2="190" y2="204" stroke="#a39c9f" strokeWidth="1.25"/>
+  <text x="187" y="216" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="11">3</text>
+  <line x1="66" y1="160" x2="74" y2="160" stroke="#a39c9f" strokeWidth="1.25"/>
+  <text x="54" y="164" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="11">1</text>
+  <line x1="66" y1="120" x2="74" y2="120" stroke="#a39c9f" strokeWidth="1.25"/>
+  <text x="54" y="124" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="11">2</text>
+  <line x1="70" y1="200" x2="186" y2="124" stroke="#ff6b81" strokeWidth="2.25" markerEnd="url(#rvr)"/>
+  <circle cx="190" cy="120" r="4" fill="#f4edea"/>
+  <text x="196" y="116" fill="#f4edea" fontFamily="Georgia, serif" fontSize="13">(3, 2)</text>
+  <circle cx="70" cy="200" r="3" fill="#f4edea"/>
+  <text x="150" y="248" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="12" textAnchor="middle">Figure 3: The point (3, 2) and its radial vector.</text>
 </svg>
 
 Although we think of a point and its radial vector very differently, they are both described by the same pair of real numbers $x$, $y$. This makes it possible to regard points and vectors as the same thing. Indeed, from now on we will make **no distinction between a point in the plane and its radial vector**. Thus
@@ -942,19 +942,19 @@ First observe that the magnitude of a point $\mathbf{p}$ is the same as the dist
 
 <svg viewBox="0 0 300 240" role="img" aria-label="A point p in the plane with a dashed line showing its distance from the origin, labelled as the magnitude of p" style={{ width: '100%', maxWidth: '320px', height: 'auto', display: 'block', margin: '1.5rem auto' }} xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <marker id="mpax" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#888"/></marker>
-    <marker id="mpay" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#888"/></marker>
+    <marker id="mpax" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#a39c9f"/></marker>
+    <marker id="mpay" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#a39c9f"/></marker>
   </defs>
-  <line x1="40" y1="190" x2="260" y2="190" stroke="#888" strokeWidth="1.5" markerEnd="url(#mpax)"/>
-  <line x1="70" y1="215" x2="70" y2="40" stroke="#888" strokeWidth="1.5" markerEnd="url(#mpay)"/>
-  <text x="264" y="196" fill="#888" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">x</text>
-  <text x="66" y="36" fill="#888" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">y</text>
-  <circle cx="70" cy="190" r="3" fill="#e0e0e0"/>
-  <circle cx="200" cy="100" r="5" fill="#e05c5c"/>
-  <text x="206" y="97" fill="#e0e0e0" fontFamily="Georgia, serif" fontSize="15" fontWeight="bold">p</text>
-  <line x1="70" y1="190" x2="197" y2="103" stroke="#e05c5c" strokeWidth="2" strokeDasharray="6,3"/>
-  <text x="118" y="140" fill="#e05c5c" fontFamily="Georgia, serif" fontSize="14" fontStyle="italic">|p|</text>
-  <text x="150" y="228" fill="#aaaaaa" fontFamily="Georgia, serif" fontSize="12" textAnchor="middle">Figure 4: The magnitude of a point is its distance from the origin.</text>
+  <line x1="40" y1="190" x2="260" y2="190" stroke="#a39c9f" strokeWidth="1.5" markerEnd="url(#mpax)"/>
+  <line x1="70" y1="215" x2="70" y2="40" stroke="#a39c9f" strokeWidth="1.5" markerEnd="url(#mpay)"/>
+  <text x="264" y="196" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">x</text>
+  <text x="66" y="36" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">y</text>
+  <circle cx="70" cy="190" r="3" fill="#f4edea"/>
+  <circle cx="200" cy="100" r="5" fill="#ff6b81"/>
+  <text x="206" y="97" fill="#f4edea" fontFamily="Georgia, serif" fontSize="15" fontWeight="bold">p</text>
+  <line x1="70" y1="190" x2="197" y2="103" stroke="#ff6b81" strokeWidth="1.5" strokeDasharray="6,3"/>
+  <text x="118" y="140" fill="#ff6b81" fontFamily="Georgia, serif" fontSize="14" fontStyle="italic">|p|</text>
+  <text x="150" y="228" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="12" textAnchor="middle">Figure 4: The magnitude of a point is its distance from the origin.</text>
 </svg>
 
 Indeed, the formula for magnitude is the same as the familiar distance formula:
@@ -967,106 +967,106 @@ Next we consider the vector sum of two points. Given points $\mathbf{p}$ and $\m
 
 <svg viewBox="0 0 340 280" role="img" aria-label="Parallelogram law: points p and q from the origin, with p plus q at the fourth vertex of the parallelogram" style={{ width: '100%', maxWidth: '360px', height: 'auto', display: 'block', margin: '1.5rem auto' }} xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <marker id="plax" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#888"/></marker>
-    <marker id="play" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#888"/></marker>
-    <marker id="plp" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#e05c5c"/></marker>
-    <marker id="plq" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#5c9ee0"/></marker>
-    <marker id="pls" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#6fca8a"/></marker>
+    <marker id="plax" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#a39c9f"/></marker>
+    <marker id="play" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#a39c9f"/></marker>
+    <marker id="plp" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#ff6b81"/></marker>
+    <marker id="plq" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#8fb5ff"/></marker>
+    <marker id="pls" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#7fd3a7"/></marker>
   </defs>
-  <line x1="40" y1="220" x2="300" y2="220" stroke="#888" strokeWidth="1.5" markerEnd="url(#plax)"/>
-  <line x1="70" y1="248" x2="70" y2="40" stroke="#888" strokeWidth="1.5" markerEnd="url(#play)"/>
-  <text x="304" y="226" fill="#888" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">x</text>
-  <text x="66" y="36" fill="#888" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">y</text>
-  <circle cx="70" cy="220" r="3.5" fill="#e0e0e0"/>
-  <circle cx="200" cy="160" r="4" fill="#e05c5c"/>
-  <circle cx="130" cy="100" r="4" fill="#5c9ee0"/>
-  <circle cx="260" cy="40" r="4" fill="#6fca8a"/>
-  <text x="206" y="157" fill="#e05c5c" fontFamily="Georgia, serif" fontSize="14" fontWeight="bold">p</text>
-  <text x="118" y="96" fill="#5c9ee0" fontFamily="Georgia, serif" fontSize="14" fontWeight="bold">q</text>
-  <text x="264" y="36" fill="#6fca8a" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">p + q</text>
-  <line x1="70" y1="220" x2="196" y2="163" stroke="#e05c5c" strokeWidth="2.5" markerEnd="url(#plp)"/>
-  <line x1="70" y1="220" x2="127" y2="103" stroke="#5c9ee0" strokeWidth="2.5" markerEnd="url(#plq)"/>
-  <line x1="70" y1="220" x2="257" y2="43" stroke="#6fca8a" strokeWidth="2.5" markerEnd="url(#pls)"/>
-  <line x1="200" y1="160" x2="260" y2="40" stroke="#e05c5c" strokeWidth="1.5" strokeDasharray="5,3"/>
-  <line x1="130" y1="100" x2="260" y2="40" stroke="#5c9ee0" strokeWidth="1.5" strokeDasharray="5,3"/>
-  <text x="170" y="268" fill="#aaaaaa" fontFamily="Georgia, serif" fontSize="12" textAnchor="middle">Figure 5: The sum of two points p and q.</text>
+  <line x1="40" y1="220" x2="300" y2="220" stroke="#a39c9f" strokeWidth="1.5" markerEnd="url(#plax)"/>
+  <line x1="70" y1="248" x2="70" y2="40" stroke="#a39c9f" strokeWidth="1.5" markerEnd="url(#play)"/>
+  <text x="304" y="226" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">x</text>
+  <text x="66" y="36" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">y</text>
+  <circle cx="70" cy="220" r="3.5" fill="#f4edea"/>
+  <circle cx="200" cy="160" r="4" fill="#ff6b81"/>
+  <circle cx="130" cy="100" r="4" fill="#8fb5ff"/>
+  <circle cx="260" cy="40" r="4" fill="#7fd3a7"/>
+  <text x="206" y="157" fill="#ff6b81" fontFamily="Georgia, serif" fontSize="14" fontWeight="bold">p</text>
+  <text x="118" y="96" fill="#8fb5ff" fontFamily="Georgia, serif" fontSize="14" fontWeight="bold">q</text>
+  <text x="264" y="36" fill="#7fd3a7" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">p + q</text>
+  <line x1="70" y1="220" x2="196" y2="163" stroke="#ff6b81" strokeWidth="2.25" markerEnd="url(#plp)"/>
+  <line x1="70" y1="220" x2="127" y2="103" stroke="#8fb5ff" strokeWidth="2.25" markerEnd="url(#plq)"/>
+  <line x1="70" y1="220" x2="257" y2="43" stroke="#7fd3a7" strokeWidth="2.25" markerEnd="url(#pls)"/>
+  <line x1="200" y1="160" x2="260" y2="40" stroke="#ff6b81" strokeWidth="1.5" strokeDasharray="5,3"/>
+  <line x1="130" y1="100" x2="260" y2="40" stroke="#8fb5ff" strokeWidth="1.5" strokeDasharray="5,3"/>
+  <text x="170" y="268" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="12" textAnchor="middle">Figure 5: The sum of two points p and q.</text>
 </svg>
 
 There is also a geometric interpretation for adding a point to an arrow. Given a point $\mathbf{p}$ and a vector $\mathbf{v}$, if we move the arrow for $\mathbf{v}$ so that it begins at $\mathbf{p}$, then the other end of the arrow will be at $\mathbf{p} + \mathbf{v}$.
 
 <svg viewBox="0 0 340 260" role="img" aria-label="Vector v displaced to start at point p, with its head showing the location of p plus v" style={{ width: '100%', maxWidth: '360px', height: 'auto', display: 'block', margin: '1.5rem auto' }} xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <marker id="pvax" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#888"/></marker>
-    <marker id="pvay" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#888"/></marker>
-    <marker id="pvv" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#5c9ee0"/></marker>
+    <marker id="pvax" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#a39c9f"/></marker>
+    <marker id="pvay" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#a39c9f"/></marker>
+    <marker id="pvv" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#8fb5ff"/></marker>
   </defs>
-  <line x1="40" y1="200" x2="300" y2="200" stroke="#888" strokeWidth="1.5" markerEnd="url(#pvax)"/>
-  <line x1="70" y1="228" x2="70" y2="40" stroke="#888" strokeWidth="1.5" markerEnd="url(#pvay)"/>
-  <text x="304" y="206" fill="#888" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">x</text>
-  <text x="66" y="36" fill="#888" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">y</text>
-  <circle cx="70" cy="200" r="3" fill="#e0e0e0"/>
-  <circle cx="100" cy="130" r="4.5" fill="#e05c5c"/>
-  <circle cx="230" cy="90" r="4.5" fill="#6fca8a"/>
-  <text x="84" y="128" fill="#e05c5c" fontFamily="Georgia, serif" fontSize="15" fontWeight="bold">p</text>
-  <text x="236" y="87" fill="#6fca8a" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">p + v</text>
-  <line x1="70" y1="200" x2="97" y2="133" stroke="#e05c5c" strokeWidth="1.5" strokeDasharray="4,3"/>
-  <line x1="100" y1="130" x2="226" y2="93" stroke="#5c9ee0" strokeWidth="2.5" markerEnd="url(#pvv)"/>
-  <text x="160" y="103" fill="#5c9ee0" fontFamily="Georgia, serif" fontSize="14" fontWeight="bold">v</text>
-  <text x="170" y="248" fill="#aaaaaa" fontFamily="Georgia, serif" fontSize="12" textAnchor="middle">Figure 6: The sum of a point p and a vector v.</text>
+  <line x1="40" y1="200" x2="300" y2="200" stroke="#a39c9f" strokeWidth="1.5" markerEnd="url(#pvax)"/>
+  <line x1="70" y1="228" x2="70" y2="40" stroke="#a39c9f" strokeWidth="1.5" markerEnd="url(#pvay)"/>
+  <text x="304" y="206" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">x</text>
+  <text x="66" y="36" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">y</text>
+  <circle cx="70" cy="200" r="3" fill="#f4edea"/>
+  <circle cx="100" cy="130" r="4.5" fill="#ff6b81"/>
+  <circle cx="230" cy="90" r="4.5" fill="#7fd3a7"/>
+  <text x="84" y="128" fill="#ff6b81" fontFamily="Georgia, serif" fontSize="15" fontWeight="bold">p</text>
+  <text x="236" y="87" fill="#7fd3a7" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">p + v</text>
+  <line x1="70" y1="200" x2="97" y2="133" stroke="#ff6b81" strokeWidth="1.5" strokeDasharray="4,3"/>
+  <line x1="100" y1="130" x2="226" y2="93" stroke="#8fb5ff" strokeWidth="2.25" markerEnd="url(#pvv)"/>
+  <text x="160" y="103" fill="#8fb5ff" fontFamily="Georgia, serif" fontSize="14" fontWeight="bold">v</text>
+  <text x="170" y="248" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="12" textAnchor="middle">Figure 6: The sum of a point p and a vector v.</text>
 </svg>
 
 Similarly, if $\mathbf{p}$ and $\mathbf{q}$ are two points in the plane, the difference $\mathbf{q} - \mathbf{p}$ can be interpreted as the vector that goes from $\mathbf{p}$ to $\mathbf{q}$. This vector $\mathbf{q} - \mathbf{p}$ is sometimes called the **displacement** from the point $\mathbf{p}$ to the point $\mathbf{q}$.
 
 <svg viewBox="0 0 340 260" role="img" aria-label="Two points p and q with a vector from p to q labelled q minus p, and dashed radial vectors from the origin" style={{ width: '100%', maxWidth: '360px', height: 'auto', display: 'block', margin: '1.5rem auto' }} xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <marker id="dpax" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#888"/></marker>
-    <marker id="dpay" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#888"/></marker>
-    <marker id="dpd" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#6fca8a"/></marker>
+    <marker id="dpax" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#a39c9f"/></marker>
+    <marker id="dpay" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#a39c9f"/></marker>
+    <marker id="dpd" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#7fd3a7"/></marker>
   </defs>
-  <line x1="40" y1="210" x2="290" y2="210" stroke="#888" strokeWidth="1.5" markerEnd="url(#dpax)"/>
-  <line x1="70" y1="238" x2="70" y2="40" stroke="#888" strokeWidth="1.5" markerEnd="url(#dpay)"/>
-  <text x="294" y="216" fill="#888" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">x</text>
-  <text x="66" y="36" fill="#888" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">y</text>
-  <circle cx="70" cy="210" r="3" fill="#e0e0e0"/>
-  <circle cx="110" cy="170" r="4.5" fill="#e05c5c"/>
-  <circle cx="240" cy="90" r="4.5" fill="#5c9ee0"/>
-  <text x="94" y="168" fill="#e05c5c" fontFamily="Georgia, serif" fontSize="15" fontWeight="bold">p</text>
-  <text x="246" y="87" fill="#5c9ee0" fontFamily="Georgia, serif" fontSize="15" fontWeight="bold">q</text>
-  <line x1="70" y1="210" x2="107" y2="173" stroke="#e05c5c" strokeWidth="1.5" strokeDasharray="4,3"/>
-  <line x1="70" y1="210" x2="237" y2="93" stroke="#5c9ee0" strokeWidth="1.5" strokeDasharray="4,3"/>
-  <line x1="110" y1="170" x2="236" y2="93" stroke="#6fca8a" strokeWidth="2.5" markerEnd="url(#dpd)"/>
-  <text x="178" y="120" fill="#6fca8a" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">q − p</text>
-  <text x="170" y="250" fill="#aaaaaa" fontFamily="Georgia, serif" fontSize="12" textAnchor="middle">Figure 7: The difference of two points p and q.</text>
+  <line x1="40" y1="210" x2="290" y2="210" stroke="#a39c9f" strokeWidth="1.5" markerEnd="url(#dpax)"/>
+  <line x1="70" y1="238" x2="70" y2="40" stroke="#a39c9f" strokeWidth="1.5" markerEnd="url(#dpay)"/>
+  <text x="294" y="216" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">x</text>
+  <text x="66" y="36" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">y</text>
+  <circle cx="70" cy="210" r="3" fill="#f4edea"/>
+  <circle cx="110" cy="170" r="4.5" fill="#ff6b81"/>
+  <circle cx="240" cy="90" r="4.5" fill="#8fb5ff"/>
+  <text x="94" y="168" fill="#ff6b81" fontFamily="Georgia, serif" fontSize="15" fontWeight="bold">p</text>
+  <text x="246" y="87" fill="#8fb5ff" fontFamily="Georgia, serif" fontSize="15" fontWeight="bold">q</text>
+  <line x1="70" y1="210" x2="107" y2="173" stroke="#ff6b81" strokeWidth="1.5" strokeDasharray="4,3"/>
+  <line x1="70" y1="210" x2="237" y2="93" stroke="#8fb5ff" strokeWidth="1.5" strokeDasharray="4,3"/>
+  <line x1="110" y1="170" x2="236" y2="93" stroke="#7fd3a7" strokeWidth="2.25" markerEnd="url(#dpd)"/>
+  <text x="178" y="120" fill="#7fd3a7" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">q − p</text>
+  <text x="170" y="250" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="12" textAnchor="middle">Figure 7: The difference of two points p and q.</text>
 </svg>
 
 Note that all of the scalar multiples of a point $\mathbf{p}$ lie on a line, namely the line that goes through the origin and the point $\mathbf{p}$.
 
 <svg viewBox="0 0 320 260" role="img" aria-label="Point p and several scalar multiples including negative p, one quarter p, one half p, three quarters p, p itself, and 2p, all collinear" style={{ width: '100%', maxWidth: '340px', height: 'auto', display: 'block', margin: '1.5rem auto' }} xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <marker id="spax" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#888"/></marker>
-    <marker id="spay" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#888"/></marker>
+    <marker id="spax" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#a39c9f"/></marker>
+    <marker id="spay" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#a39c9f"/></marker>
   </defs>
-  <line x1="40" y1="190" x2="270" y2="190" stroke="#888" strokeWidth="1.5" markerEnd="url(#spax)"/>
-  <line x1="80" y1="230" x2="80" y2="30" stroke="#888" strokeWidth="1.5" markerEnd="url(#spay)"/>
-  <text x="274" y="196" fill="#888" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">x</text>
-  <text x="76" y="26" fill="#888" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">y</text>
+  <line x1="40" y1="190" x2="270" y2="190" stroke="#a39c9f" strokeWidth="1.5" markerEnd="url(#spax)"/>
+  <line x1="80" y1="230" x2="80" y2="30" stroke="#a39c9f" strokeWidth="1.5" markerEnd="url(#spay)"/>
+  <text x="274" y="196" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">x</text>
+  <text x="76" y="26" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">y</text>
   <!-- line through origin and p -->
-  <line x1="20" y1="230" x2="260" y2="50" stroke="#555" strokeWidth="1" strokeDasharray="4,3"/>
-  <circle cx="80" cy="190" r="3" fill="#e0e0e0"/>
+  <line x1="20" y1="230" x2="260" y2="50" stroke="#5d5862" strokeWidth="1.25" strokeDasharray="4,3"/>
+  <circle cx="80" cy="190" r="3" fill="#f4edea"/>
   <!-- scalar multiples -->
-  <circle cx="44" cy="214" r="4" fill="#c97be0"/>
-  <text x="26" y="212" fill="#c97be0" fontFamily="Georgia, serif" fontSize="12" fontStyle="italic">−p</text>
-  <circle cx="98" cy="177" r="4" fill="#5c9ee0"/>
-  <text x="102" y="175" fill="#5c9ee0" fontFamily="Georgia, serif" fontSize="11" fontStyle="italic">¼p</text>
-  <circle cx="116" cy="163" r="4" fill="#6fca8a"/>
-  <text x="120" y="161" fill="#6fca8a" fontFamily="Georgia, serif" fontSize="11" fontStyle="italic">½p</text>
-  <circle cx="134" cy="149" r="4" fill="#f0a030"/>
-  <text x="138" y="147" fill="#f0a030" fontFamily="Georgia, serif" fontSize="11" fontStyle="italic">¾p</text>
-  <circle cx="152" cy="136" r="5" fill="#e05c5c"/>
-  <text x="157" y="133" fill="#e05c5c" fontFamily="Georgia, serif" fontSize="14" fontWeight="bold">p</text>
-  <circle cx="224" cy="82" r="4" fill="#e0e0e0"/>
-  <text x="228" y="80" fill="#e0e0e0" fontFamily="Georgia, serif" fontSize="12" fontStyle="italic">2p</text>
-  <text x="160" y="248" fill="#aaaaaa" fontFamily="Georgia, serif" fontSize="12" textAnchor="middle">Figure 9: Several scalar multiples of a point p.</text>
+  <circle cx="44" cy="214" r="4" fill="#6fd6d0"/>
+  <text x="26" y="212" fill="#6fd6d0" fontFamily="Georgia, serif" fontSize="12" fontStyle="italic">−p</text>
+  <circle cx="98" cy="177" r="4" fill="#8fb5ff"/>
+  <text x="102" y="175" fill="#8fb5ff" fontFamily="Georgia, serif" fontSize="11" fontStyle="italic">¼p</text>
+  <circle cx="116" cy="163" r="4" fill="#7fd3a7"/>
+  <text x="120" y="161" fill="#7fd3a7" fontFamily="Georgia, serif" fontSize="11" fontStyle="italic">½p</text>
+  <circle cx="134" cy="149" r="4" fill="#ff9a6b"/>
+  <text x="138" y="147" fill="#ff9a6b" fontFamily="Georgia, serif" fontSize="11" fontStyle="italic">¾p</text>
+  <circle cx="152" cy="136" r="5" fill="#ff6b81"/>
+  <text x="157" y="133" fill="#ff6b81" fontFamily="Georgia, serif" fontSize="14" fontWeight="bold">p</text>
+  <circle cx="224" cy="82" r="4" fill="#f4edea"/>
+  <text x="228" y="80" fill="#f4edea" fontFamily="Georgia, serif" fontSize="12" fontStyle="italic">2p</text>
+  <text x="160" y="248" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="12" textAnchor="middle">Figure 9: Several scalar multiples of a point p.</text>
 </svg>
 
 Certain linear combinations of $\mathbf{p}$ and $\mathbf{q}$ also have nice geometric interpretations. For example, the linear combination
@@ -1079,25 +1079,25 @@ can be interpreted as the midpoint of the line segment between $\mathbf{p}$ and 
 
 <svg viewBox="0 0 320 240" role="img" aria-label="Two points p and q with the midpoint labelled one half p plus one half q shown between them" style={{ width: '100%', maxWidth: '340px', height: 'auto', display: 'block', margin: '1.5rem auto' }} xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <marker id="mpqax" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#888"/></marker>
-    <marker id="mpqay" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#888"/></marker>
+    <marker id="mpqax" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#a39c9f"/></marker>
+    <marker id="mpqay" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#a39c9f"/></marker>
   </defs>
-  <line x1="40" y1="190" x2="270" y2="190" stroke="#888" strokeWidth="1.5" markerEnd="url(#mpqax)"/>
-  <line x1="70" y1="215" x2="70" y2="40" stroke="#888" strokeWidth="1.5" markerEnd="url(#mpqay)"/>
-  <text x="274" y="196" fill="#888" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">x</text>
-  <text x="66" y="36" fill="#888" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">y</text>
-  <circle cx="70" cy="190" r="3" fill="#e0e0e0"/>
-  <circle cx="100" cy="140" r="4.5" fill="#e05c5c"/>
-  <circle cx="240" cy="80" r="4.5" fill="#5c9ee0"/>
-  <text x="84" y="138" fill="#e05c5c" fontFamily="Georgia, serif" fontSize="15" fontWeight="bold">p</text>
-  <text x="246" y="77" fill="#5c9ee0" fontFamily="Georgia, serif" fontSize="15" fontWeight="bold">q</text>
-  <line x1="100" y1="140" x2="240" y2="80" stroke="#888" strokeWidth="1.5" strokeDasharray="5,3"/>
-  <circle cx="170" cy="110" r="5" fill="#6fca8a"/>
-  <text x="176" y="106" fill="#6fca8a" fontFamily="Georgia, serif" fontSize="12" fontStyle="italic">½p + ½q</text>
-  <line x1="70" y1="190" x2="97" y2="143" stroke="#e05c5c" strokeWidth="1.2" strokeDasharray="4,3"/>
-  <line x1="70" y1="190" x2="237" y2="83" stroke="#5c9ee0" strokeWidth="1.2" strokeDasharray="4,3"/>
-  <line x1="70" y1="190" x2="167" y2="113" stroke="#6fca8a" strokeWidth="1.2" strokeDasharray="4,3"/>
-  <text x="160" y="230" fill="#aaaaaa" fontFamily="Georgia, serif" fontSize="12" textAnchor="middle">Figure 10: The midpoint between p and q is ½p + ½q.</text>
+  <line x1="40" y1="190" x2="270" y2="190" stroke="#a39c9f" strokeWidth="1.5" markerEnd="url(#mpqax)"/>
+  <line x1="70" y1="215" x2="70" y2="40" stroke="#a39c9f" strokeWidth="1.5" markerEnd="url(#mpqay)"/>
+  <text x="274" y="196" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">x</text>
+  <text x="66" y="36" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">y</text>
+  <circle cx="70" cy="190" r="3" fill="#f4edea"/>
+  <circle cx="100" cy="140" r="4.5" fill="#ff6b81"/>
+  <circle cx="240" cy="80" r="4.5" fill="#8fb5ff"/>
+  <text x="84" y="138" fill="#ff6b81" fontFamily="Georgia, serif" fontSize="15" fontWeight="bold">p</text>
+  <text x="246" y="77" fill="#8fb5ff" fontFamily="Georgia, serif" fontSize="15" fontWeight="bold">q</text>
+  <line x1="100" y1="140" x2="240" y2="80" stroke="#a39c9f" strokeWidth="1.5" strokeDasharray="5,3"/>
+  <circle cx="170" cy="110" r="5" fill="#7fd3a7"/>
+  <text x="176" y="106" fill="#7fd3a7" fontFamily="Georgia, serif" fontSize="12" fontStyle="italic">½p + ½q</text>
+  <line x1="70" y1="190" x2="97" y2="143" stroke="#ff6b81" strokeWidth="1.25" strokeDasharray="4,3"/>
+  <line x1="70" y1="190" x2="237" y2="83" stroke="#8fb5ff" strokeWidth="1.25" strokeDasharray="4,3"/>
+  <line x1="70" y1="190" x2="167" y2="113" stroke="#7fd3a7" strokeWidth="1.25" strokeDasharray="4,3"/>
+  <text x="160" y="230" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="12" textAnchor="middle">Figure 10: The midpoint between p and q is ½p + ½q.</text>
 </svg>
 
 ### Turning Vectors 90°
@@ -1108,31 +1108,31 @@ Of course, the direction in which you turn the vector depends on which of the tw
 
 <svg viewBox="0 0 380 300" role="img" aria-label="Four vectors showing the four 90-degree rotations of the vector (5,2): the original, its 90-degree counterclockwise rotation to negative 2 comma 5, its opposite negative 5 comma negative 2, and its 90-degree clockwise rotation 2 comma negative 5" style={{ width: '100%', maxWidth: '400px', height: 'auto', display: 'block', margin: '1.5rem auto' }} xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <marker id="t9ax" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#888"/></marker>
-    <marker id="t9ay" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#888"/></marker>
-    <marker id="t9v1" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#e05c5c"/></marker>
-    <marker id="t9v2" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#5c9ee0"/></marker>
-    <marker id="t9v3" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#6fca8a"/></marker>
-    <marker id="t9v4" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#f0a030"/></marker>
+    <marker id="t9ax" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#a39c9f"/></marker>
+    <marker id="t9ay" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#a39c9f"/></marker>
+    <marker id="t9v1" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#ff6b81"/></marker>
+    <marker id="t9v2" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#8fb5ff"/></marker>
+    <marker id="t9v3" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#7fd3a7"/></marker>
+    <marker id="t9v4" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#ff9a6b"/></marker>
   </defs>
-  <line x1="40" y1="180" x2="340" y2="180" stroke="#888" strokeWidth="1.5" markerEnd="url(#t9ax)"/>
-  <line x1="180" y1="270" x2="180" y2="30" stroke="#888" strokeWidth="1.5" markerEnd="url(#t9ay)"/>
-  <text x="344" y="186" fill="#888" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">x</text>
-  <text x="176" y="26" fill="#888" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">y</text>
-  <circle cx="180" cy="180" r="3.5" fill="#e0e0e0"/>
+  <line x1="40" y1="180" x2="340" y2="180" stroke="#a39c9f" strokeWidth="1.5" markerEnd="url(#t9ax)"/>
+  <line x1="180" y1="270" x2="180" y2="30" stroke="#a39c9f" strokeWidth="1.5" markerEnd="url(#t9ay)"/>
+  <text x="344" y="186" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">x</text>
+  <text x="176" y="26" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="13" fontStyle="italic">y</text>
+  <circle cx="180" cy="180" r="3.5" fill="#f4edea"/>
   <!-- (5,2) -->
-  <line x1="180" y1="180" x2="276" y2="142" stroke="#e05c5c" strokeWidth="2.5" markerEnd="url(#t9v1)"/>
-  <text x="248" y="174" fill="#e05c5c" fontFamily="Georgia, serif" fontSize="12">(5, 2)</text>
+  <line x1="180" y1="180" x2="276" y2="142" stroke="#ff6b81" strokeWidth="2.25" markerEnd="url(#t9v1)"/>
+  <text x="248" y="174" fill="#ff6b81" fontFamily="Georgia, serif" fontSize="12">(5, 2)</text>
   <!-- (−2,5) = 90° CCW -->
-  <line x1="180" y1="180" x2="142" y2="84" stroke="#5c9ee0" strokeWidth="2.5" markerEnd="url(#t9v2)"/>
-  <text x="106" y="100" fill="#5c9ee0" fontFamily="Georgia, serif" fontSize="12">(−2, 5)</text>
+  <line x1="180" y1="180" x2="142" y2="84" stroke="#8fb5ff" strokeWidth="2.25" markerEnd="url(#t9v2)"/>
+  <text x="106" y="100" fill="#8fb5ff" fontFamily="Georgia, serif" fontSize="12">(−2, 5)</text>
   <!-- (−5,−2) = 180° -->
-  <line x1="180" y1="180" x2="84" y2="218" stroke="#6fca8a" strokeWidth="2.5" markerEnd="url(#t9v3)"/>
-  <text x="46" y="238" fill="#6fca8a" fontFamily="Georgia, serif" fontSize="12">(−5,−2)</text>
+  <line x1="180" y1="180" x2="84" y2="218" stroke="#7fd3a7" strokeWidth="2.25" markerEnd="url(#t9v3)"/>
+  <text x="46" y="238" fill="#7fd3a7" fontFamily="Georgia, serif" fontSize="12">(−5,−2)</text>
   <!-- (2,−5) = 90° CW -->
-  <line x1="180" y1="180" x2="218" y2="276" stroke="#f0a030" strokeWidth="2.5" markerEnd="url(#t9v4)"/>
-  <text x="222" y="274" fill="#f0a030" fontFamily="Georgia, serif" fontSize="12">(2,−5)</text>
-  <text x="190" y="295" fill="#aaaaaa" fontFamily="Georgia, serif" fontSize="12" textAnchor="middle">Figure 11: Turning a vector 90° by switching components and negating one.</text>
+  <line x1="180" y1="180" x2="218" y2="276" stroke="#ff9a6b" strokeWidth="2.25" markerEnd="url(#t9v4)"/>
+  <text x="222" y="274" fill="#ff9a6b" fontFamily="Georgia, serif" fontSize="12">(2,−5)</text>
+  <text x="190" y="295" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="12" textAnchor="middle">Figure 11: Turning a vector 90° by switching components and negating one.</text>
 </svg>
 
 ## Examples
@@ -1175,51 +1175,51 @@ A rectangle in the plane has vertices at $(3, 2)$, $(9, 4)$, and $(2, 5)$. Find 
 
 <svg viewBox="0 0 680 300" role="img" aria-label="Rectangle with known vertices at (3,2), (9,4), and (2,5). Left diagram shows the plain rectangle with unknown vertex p. Right diagram shows the same rectangle with the repeated vector v labelling both the bottom and top edges." style={{ width: '100%', maxWidth: '700px', height: 'auto', display: 'block', margin: '1.5rem auto' }} xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <marker id="recv" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#e05c5c"/></marker>
-    <marker id="recv2" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#e05c5c"/></marker>
-    <marker id="recax" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#888"/></marker>
-    <marker id="recay" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#888"/></marker>
-    <marker id="recax2" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#888"/></marker>
-    <marker id="recay2" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#888"/></marker>
+    <marker id="recv" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#ff6b81"/></marker>
+    <marker id="recv2" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#ff6b81"/></marker>
+    <marker id="recax" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#a39c9f"/></marker>
+    <marker id="recay" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#a39c9f"/></marker>
+    <marker id="recax2" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#a39c9f"/></marker>
+    <marker id="recay2" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#a39c9f"/></marker>
   </defs>
   <!-- LEFT: plain rectangle (a) -->
-  <line x1="40" y1="260" x2="280" y2="260" stroke="#888" strokeWidth="1.2" markerEnd="url(#recax)"/>
-  <line x1="40" y1="270" x2="40" y2="60" stroke="#888" strokeWidth="1.2" markerEnd="url(#recay)"/>
-  <text x="283" y="266" fill="#888" fontFamily="Georgia, serif" fontSize="12" fontStyle="italic">x</text>
-  <text x="36" y="56" fill="#888" fontFamily="Georgia, serif" fontSize="12" fontStyle="italic">y</text>
+  <line x1="40" y1="260" x2="280" y2="260" stroke="#a39c9f" strokeWidth="1.25" markerEnd="url(#recax)"/>
+  <line x1="40" y1="270" x2="40" y2="60" stroke="#a39c9f" strokeWidth="1.25" markerEnd="url(#recay)"/>
+  <text x="283" y="266" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="12" fontStyle="italic">x</text>
+  <text x="36" y="56" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="12" fontStyle="italic">y</text>
   <!-- vertices: scale 22px/unit, O=(40,260) -->
   <!-- (3,2)→(106,216), (9,4)→(238,172), (2,5)→(84,150), p=(8,7)→(216,106) -->
-  <polygon points="106,216 238,172 216,106 84,150" fill="none" stroke="#e0e0e0" strokeWidth="1.8"/>
-  <rect x="98" y="207" width="9" height="9" fill="none" stroke="#aaa" strokeWidth="1" transform="rotate(-20,106,216)"/>
-  <rect x="229" y="164" width="9" height="9" fill="none" stroke="#aaa" strokeWidth="1" transform="rotate(70,238,172)"/>
-  <circle cx="106" cy="216" r="3.5" fill="#e0e0e0"/>
-  <text x="86" y="232" fill="#e0e0e0" fontFamily="Georgia, serif" fontSize="11">(3, 2)</text>
-  <circle cx="238" cy="172" r="3.5" fill="#e0e0e0"/>
-  <text x="242" y="170" fill="#e0e0e0" fontFamily="Georgia, serif" fontSize="11">(9, 4)</text>
-  <circle cx="84" cy="150" r="3.5" fill="#e0e0e0"/>
-  <text x="56" y="148" fill="#e0e0e0" fontFamily="Georgia, serif" fontSize="11">(2, 5)</text>
-  <circle cx="216" cy="106" r="4" fill="#e05c5c"/>
-  <text x="220" y="102" fill="#e05c5c" fontFamily="Georgia, serif" fontSize="13" fontWeight="bold">p</text>
-  <text x="150" y="290" fill="#aaaaaa" fontFamily="Georgia, serif" fontSize="11" textAnchor="middle">(a)</text>
+  <polygon points="106,216 238,172 216,106 84,150" fill="none" stroke="#f4edea" strokeWidth="1.5"/>
+  <rect x="98" y="207" width="9" height="9" fill="none" stroke="#a39c9f" strokeWidth="1.25" transform="rotate(-20,106,216)"/>
+  <rect x="229" y="164" width="9" height="9" fill="none" stroke="#a39c9f" strokeWidth="1.25" transform="rotate(70,238,172)"/>
+  <circle cx="106" cy="216" r="3.5" fill="#f4edea"/>
+  <text x="86" y="232" fill="#f4edea" fontFamily="Georgia, serif" fontSize="11">(3, 2)</text>
+  <circle cx="238" cy="172" r="3.5" fill="#f4edea"/>
+  <text x="242" y="170" fill="#f4edea" fontFamily="Georgia, serif" fontSize="11">(9, 4)</text>
+  <circle cx="84" cy="150" r="3.5" fill="#f4edea"/>
+  <text x="56" y="148" fill="#f4edea" fontFamily="Georgia, serif" fontSize="11">(2, 5)</text>
+  <circle cx="216" cy="106" r="4" fill="#ff6b81"/>
+  <text x="220" y="102" fill="#ff6b81" fontFamily="Georgia, serif" fontSize="13" fontWeight="bold">p</text>
+  <text x="150" y="290" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="11" textAnchor="middle">(a)</text>
   <!-- RIGHT: with v vectors (b) -->
-  <line x1="390" y1="260" x2="630" y2="260" stroke="#888" strokeWidth="1.2" markerEnd="url(#recax2)"/>
-  <line x1="390" y1="270" x2="390" y2="60" stroke="#888" strokeWidth="1.2" markerEnd="url(#recay2)"/>
-  <text x="633" y="266" fill="#888" fontFamily="Georgia, serif" fontSize="12" fontStyle="italic">x</text>
-  <text x="386" y="56" fill="#888" fontFamily="Georgia, serif" fontSize="12" fontStyle="italic">y</text>
-  <polygon points="456,216 588,172 566,106 434,150" fill="none" stroke="#888" strokeWidth="1.2" strokeDasharray="4,3"/>
-  <circle cx="456" cy="216" r="3.5" fill="#e0e0e0"/>
-  <text x="436" y="232" fill="#e0e0e0" fontFamily="Georgia, serif" fontSize="11">(3, 2)</text>
-  <circle cx="588" cy="172" r="3.5" fill="#e0e0e0"/>
-  <text x="592" y="170" fill="#e0e0e0" fontFamily="Georgia, serif" fontSize="11">(9, 4)</text>
-  <circle cx="434" cy="150" r="3.5" fill="#e0e0e0"/>
-  <text x="406" y="148" fill="#e0e0e0" fontFamily="Georgia, serif" fontSize="11">(2, 5)</text>
-  <circle cx="566" cy="106" r="4" fill="#e05c5c"/>
-  <text x="570" y="102" fill="#e05c5c" fontFamily="Georgia, serif" fontSize="13" fontWeight="bold">p</text>
-  <line x1="456" y1="216" x2="584" y2="174" stroke="#e05c5c" strokeWidth="2.5" markerEnd="url(#recv)"/>
-  <text x="504" y="206" fill="#e05c5c" fontFamily="Georgia, serif" fontSize="14" fontWeight="bold">v</text>
-  <line x1="434" y1="150" x2="562" y2="108" stroke="#e05c5c" strokeWidth="2.5" markerEnd="url(#recv2)"/>
-  <text x="480" y="118" fill="#e05c5c" fontFamily="Georgia, serif" fontSize="14" fontWeight="bold">v</text>
-  <text x="500" y="290" fill="#aaaaaa" fontFamily="Georgia, serif" fontSize="11" textAnchor="middle">(b) The vector v appears along both the top and bottom edges.</text>
+  <line x1="390" y1="260" x2="630" y2="260" stroke="#a39c9f" strokeWidth="1.25" markerEnd="url(#recax2)"/>
+  <line x1="390" y1="270" x2="390" y2="60" stroke="#a39c9f" strokeWidth="1.25" markerEnd="url(#recay2)"/>
+  <text x="633" y="266" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="12" fontStyle="italic">x</text>
+  <text x="386" y="56" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="12" fontStyle="italic">y</text>
+  <polygon points="456,216 588,172 566,106 434,150" fill="none" stroke="#a39c9f" strokeWidth="1.25" strokeDasharray="4,3"/>
+  <circle cx="456" cy="216" r="3.5" fill="#f4edea"/>
+  <text x="436" y="232" fill="#f4edea" fontFamily="Georgia, serif" fontSize="11">(3, 2)</text>
+  <circle cx="588" cy="172" r="3.5" fill="#f4edea"/>
+  <text x="592" y="170" fill="#f4edea" fontFamily="Georgia, serif" fontSize="11">(9, 4)</text>
+  <circle cx="434" cy="150" r="3.5" fill="#f4edea"/>
+  <text x="406" y="148" fill="#f4edea" fontFamily="Georgia, serif" fontSize="11">(2, 5)</text>
+  <circle cx="566" cy="106" r="4" fill="#ff6b81"/>
+  <text x="570" y="102" fill="#ff6b81" fontFamily="Georgia, serif" fontSize="13" fontWeight="bold">p</text>
+  <line x1="456" y1="216" x2="584" y2="174" stroke="#ff6b81" strokeWidth="2.25" markerEnd="url(#recv)"/>
+  <text x="504" y="206" fill="#ff6b81" fontFamily="Georgia, serif" fontSize="14" fontWeight="bold">v</text>
+  <line x1="434" y1="150" x2="562" y2="108" stroke="#ff6b81" strokeWidth="2.25" markerEnd="url(#recv2)"/>
+  <text x="480" y="118" fill="#ff6b81" fontFamily="Georgia, serif" fontSize="14" fontWeight="bold">v</text>
+  <text x="500" y="290" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="11" textAnchor="middle">(b) The vector v appears along both the top and bottom edges.</text>
 </svg>
 
 **Solution** Let $\mathbf{v}$ be the vector that appears along both the top and bottom edges of the rectangle. Using the bottom edge, we have
@@ -1240,50 +1240,50 @@ Figure shows a square in the plane. Find the coordinates of the point $\mathbf{p
 
 <svg viewBox="0 0 680 290" role="img" aria-label="Square with vertices at (2,1) and (6,2) and unknown vertex p. Left diagram shows the plain square. Right diagram labels the bottom edge vector v and the left edge vector w." style={{ width: '100%', maxWidth: '700px', height: 'auto', display: 'block', margin: '1.5rem auto' }} xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <marker id="sqv" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#e05c5c"/></marker>
-    <marker id="sqw" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#5c9ee0"/></marker>
-    <marker id="sqax" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#888"/></marker>
-    <marker id="sqay" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#888"/></marker>
-    <marker id="sqax2" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#888"/></marker>
-    <marker id="sqay2" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#888"/></marker>
+    <marker id="sqv" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#ff6b81"/></marker>
+    <marker id="sqw" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#8fb5ff"/></marker>
+    <marker id="sqax" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#a39c9f"/></marker>
+    <marker id="sqay" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#a39c9f"/></marker>
+    <marker id="sqax2" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#a39c9f"/></marker>
+    <marker id="sqay2" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#a39c9f"/></marker>
   </defs>
   <!-- LEFT (a): scale 28px/unit, O=(40,250) -->
   <!-- (2,1)→(96,222), (6,2)→(208,194), (5,6)→(180,82), (1,5)→(68,110) -->
-  <line x1="40" y1="250" x2="250" y2="250" stroke="#888" strokeWidth="1.2" markerEnd="url(#sqax)"/>
-  <line x1="40" y1="260" x2="40" y2="50" stroke="#888" strokeWidth="1.2" markerEnd="url(#sqay)"/>
-  <text x="253" y="256" fill="#888" fontFamily="Georgia, serif" fontSize="12" fontStyle="italic">x</text>
-  <text x="36" y="46" fill="#888" fontFamily="Georgia, serif" fontSize="12" fontStyle="italic">y</text>
-  <polygon points="96,222 208,194 180,82 68,110" fill="none" stroke="#e0e0e0" strokeWidth="1.8"/>
-  <rect x="96" y="210" width="10" height="10" fill="none" stroke="#aaa" strokeWidth="1" transform="rotate(-14,96,220)"/>
-  <rect x="197" y="186" width="10" height="10" fill="none" stroke="#aaa" strokeWidth="1" transform="rotate(76,207,194)"/>
-  <circle cx="96" cy="222" r="3.5" fill="#e0e0e0"/>
-  <text x="78" y="237" fill="#e0e0e0" fontFamily="Georgia, serif" fontSize="12">(2, 1)</text>
-  <circle cx="208" cy="194" r="3.5" fill="#e0e0e0"/>
-  <text x="212" y="192" fill="#e0e0e0" fontFamily="Georgia, serif" fontSize="12">(6, 2)</text>
-  <circle cx="180" cy="82" r="3.5" fill="#e05c5c"/>
-  <text x="183" y="78" fill="#e05c5c" fontFamily="Georgia, serif" fontSize="13" fontWeight="bold">p</text>
-  <circle cx="68" cy="110" r="3.5" fill="#e0e0e0"/>
-  <text x="125" y="278" fill="#aaaaaa" fontFamily="Georgia, serif" fontSize="11" textAnchor="middle">(a)</text>
+  <line x1="40" y1="250" x2="250" y2="250" stroke="#a39c9f" strokeWidth="1.25" markerEnd="url(#sqax)"/>
+  <line x1="40" y1="260" x2="40" y2="50" stroke="#a39c9f" strokeWidth="1.25" markerEnd="url(#sqay)"/>
+  <text x="253" y="256" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="12" fontStyle="italic">x</text>
+  <text x="36" y="46" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="12" fontStyle="italic">y</text>
+  <polygon points="96,222 208,194 180,82 68,110" fill="none" stroke="#f4edea" strokeWidth="1.5"/>
+  <rect x="96" y="210" width="10" height="10" fill="none" stroke="#a39c9f" strokeWidth="1.25" transform="rotate(-14,96,220)"/>
+  <rect x="197" y="186" width="10" height="10" fill="none" stroke="#a39c9f" strokeWidth="1.25" transform="rotate(76,207,194)"/>
+  <circle cx="96" cy="222" r="3.5" fill="#f4edea"/>
+  <text x="78" y="237" fill="#f4edea" fontFamily="Georgia, serif" fontSize="12">(2, 1)</text>
+  <circle cx="208" cy="194" r="3.5" fill="#f4edea"/>
+  <text x="212" y="192" fill="#f4edea" fontFamily="Georgia, serif" fontSize="12">(6, 2)</text>
+  <circle cx="180" cy="82" r="3.5" fill="#ff6b81"/>
+  <text x="183" y="78" fill="#ff6b81" fontFamily="Georgia, serif" fontSize="13" fontWeight="bold">p</text>
+  <circle cx="68" cy="110" r="3.5" fill="#f4edea"/>
+  <text x="125" y="278" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="11" textAnchor="middle">(a)</text>
   <!-- RIGHT (b): shifted +360 -->
-  <line x1="400" y1="250" x2="610" y2="250" stroke="#888" strokeWidth="1.2" markerEnd="url(#sqax2)"/>
-  <line x1="400" y1="260" x2="400" y2="50" stroke="#888" strokeWidth="1.2" markerEnd="url(#sqay2)"/>
-  <text x="614" y="256" fill="#888" fontFamily="Georgia, serif" fontSize="12" fontStyle="italic">x</text>
-  <text x="396" y="46" fill="#888" fontFamily="Georgia, serif" fontSize="12" fontStyle="italic">y</text>
-  <polygon points="456,222 568,194 540,82 428,110" fill="none" stroke="#888" strokeWidth="1.2" strokeDasharray="4,3"/>
-  <circle cx="456" cy="222" r="3.5" fill="#e0e0e0"/>
-  <text x="438" y="237" fill="#e0e0e0" fontFamily="Georgia, serif" fontSize="12">(2, 1)</text>
-  <circle cx="568" cy="194" r="3.5" fill="#e0e0e0"/>
-  <text x="572" y="192" fill="#e0e0e0" fontFamily="Georgia, serif" fontSize="12">(6, 2)</text>
-  <circle cx="540" cy="82" r="4" fill="#e05c5c"/>
-  <text x="544" y="78" fill="#e05c5c" fontFamily="Georgia, serif" fontSize="13" fontWeight="bold">p</text>
-  <circle cx="428" cy="110" r="3.5" fill="#e0e0e0"/>
+  <line x1="400" y1="250" x2="610" y2="250" stroke="#a39c9f" strokeWidth="1.25" markerEnd="url(#sqax2)"/>
+  <line x1="400" y1="260" x2="400" y2="50" stroke="#a39c9f" strokeWidth="1.25" markerEnd="url(#sqay2)"/>
+  <text x="614" y="256" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="12" fontStyle="italic">x</text>
+  <text x="396" y="46" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="12" fontStyle="italic">y</text>
+  <polygon points="456,222 568,194 540,82 428,110" fill="none" stroke="#a39c9f" strokeWidth="1.25" strokeDasharray="4,3"/>
+  <circle cx="456" cy="222" r="3.5" fill="#f4edea"/>
+  <text x="438" y="237" fill="#f4edea" fontFamily="Georgia, serif" fontSize="12">(2, 1)</text>
+  <circle cx="568" cy="194" r="3.5" fill="#f4edea"/>
+  <text x="572" y="192" fill="#f4edea" fontFamily="Georgia, serif" fontSize="12">(6, 2)</text>
+  <circle cx="540" cy="82" r="4" fill="#ff6b81"/>
+  <text x="544" y="78" fill="#ff6b81" fontFamily="Georgia, serif" fontSize="13" fontWeight="bold">p</text>
+  <circle cx="428" cy="110" r="3.5" fill="#f4edea"/>
   <!-- v: bottom edge -->
-  <line x1="456" y1="222" x2="564" y2="196" stroke="#e05c5c" strokeWidth="2.5" markerEnd="url(#sqv)"/>
-  <text x="494" y="222" fill="#e05c5c" fontFamily="Georgia, serif" fontSize="14" fontWeight="bold">v</text>
+  <line x1="456" y1="222" x2="564" y2="196" stroke="#ff6b81" strokeWidth="2.25" markerEnd="url(#sqv)"/>
+  <text x="494" y="222" fill="#ff6b81" fontFamily="Georgia, serif" fontSize="14" fontWeight="bold">v</text>
   <!-- w: right edge -->
-  <line x1="568" y1="194" x2="543" y2="86" stroke="#5c9ee0" strokeWidth="2.5" markerEnd="url(#sqw)"/>
-  <text x="572" y="142" fill="#5c9ee0" fontFamily="Georgia, serif" fontSize="14" fontWeight="bold">w</text>
-  <text x="485" y="278" fill="#aaaaaa" fontFamily="Georgia, serif" fontSize="11" textAnchor="middle">(b) The vectors v and w used in the solution.</text>
+  <line x1="568" y1="194" x2="543" y2="86" stroke="#8fb5ff" strokeWidth="2.25" markerEnd="url(#sqw)"/>
+  <text x="572" y="142" fill="#8fb5ff" fontFamily="Georgia, serif" fontSize="14" fontWeight="bold">w</text>
+  <text x="485" y="278" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="11" textAnchor="middle">(b) The vectors v and w used in the solution.</text>
 </svg>
 
 **Solution** Let $\mathbf{v}$ and $\mathbf{w}$ be the vectors shown. Then
@@ -1310,49 +1310,49 @@ A circle of radius 2 is tangent to the line $y = 9 - 3x$ at the point $(2, 3)$. 
 
 <svg viewBox="0 0 680 300" role="img" aria-label="Left: circle of radius 2 tangent to the line y equals 9 minus 3x at the point (2,3). Right: the vector v drawn from (2,3) perpendicular to the line, pointing toward the circle's center p, with direction vectors (negative 1, 3) and (3,1) indicated." style={{ width: '100%', maxWidth: '700px', height: 'auto', display: 'block', margin: '1.5rem auto' }} xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <marker id="ctax" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#888"/></marker>
-    <marker id="ctay" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#888"/></marker>
-    <marker id="ctax2" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#888"/></marker>
-    <marker id="ctay2" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#888"/></marker>
-    <marker id="ctv" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#e05c5c"/></marker>
+    <marker id="ctax" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#a39c9f"/></marker>
+    <marker id="ctay" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#a39c9f"/></marker>
+    <marker id="ctax2" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#a39c9f"/></marker>
+    <marker id="ctay2" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#a39c9f"/></marker>
+    <marker id="ctv" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#ff6b81"/></marker>
   </defs>
   <!-- LEFT (Figure 13): scale 26px/unit, O=(40,260) -->
   <!-- line y=9-3x: (0,9)→(40,26); (3,0)→(118,260) -->
   <!-- tangent pt (2,3)→(92,182). circle centre ≈(3.9,3.63)→(141,166), r=2→52px -->
-  <line x1="40" y1="260" x2="200" y2="260" stroke="#888" strokeWidth="1.2" markerEnd="url(#ctax)"/>
-  <line x1="40" y1="270" x2="40" y2="20" stroke="#888" strokeWidth="1.2" markerEnd="url(#ctay)"/>
-  <text x="203" y="266" fill="#888" fontFamily="Georgia, serif" fontSize="12" fontStyle="italic">x</text>
-  <text x="36" y="16" fill="#888" fontFamily="Georgia, serif" fontSize="12" fontStyle="italic">y</text>
-  <line x1="40" y1="26" x2="118" y2="260" stroke="#f0a030" strokeWidth="1.8"/>
-  <text x="24" y="36" fill="#f0a030" fontFamily="Georgia, serif" fontSize="11" fontStyle="italic">y=9−3x</text>
-  <circle cx="140" cy="167" r="52" fill="none" stroke="#5c9ee0" strokeWidth="1.8"/>
-  <circle cx="92" cy="182" r="4" fill="#e0e0e0"/>
-  <text x="70" y="198" fill="#e0e0e0" fontFamily="Georgia, serif" fontSize="12">(2, 3)</text>
-  <text x="100" y="287" fill="#aaaaaa" fontFamily="Georgia, serif" fontSize="11" textAnchor="middle">Figure 13</text>
+  <line x1="40" y1="260" x2="200" y2="260" stroke="#a39c9f" strokeWidth="1.25" markerEnd="url(#ctax)"/>
+  <line x1="40" y1="270" x2="40" y2="20" stroke="#a39c9f" strokeWidth="1.25" markerEnd="url(#ctay)"/>
+  <text x="203" y="266" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="12" fontStyle="italic">x</text>
+  <text x="36" y="16" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="12" fontStyle="italic">y</text>
+  <line x1="40" y1="26" x2="118" y2="260" stroke="#ff9a6b" strokeWidth="1.5"/>
+  <text x="24" y="36" fill="#ff9a6b" fontFamily="Georgia, serif" fontSize="11" fontStyle="italic">y=9−3x</text>
+  <circle cx="140" cy="167" r="52" fill="none" stroke="#8fb5ff" strokeWidth="1.5"/>
+  <circle cx="92" cy="182" r="4" fill="#f4edea"/>
+  <text x="70" y="198" fill="#f4edea" fontFamily="Georgia, serif" fontSize="12">(2, 3)</text>
+  <text x="100" y="287" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="11" textAnchor="middle">Figure 13</text>
   <!-- RIGHT (Figure 14) -->
-  <line x1="380" y1="260" x2="540" y2="260" stroke="#888" strokeWidth="1.2" markerEnd="url(#ctax2)"/>
-  <line x1="380" y1="270" x2="380" y2="20" stroke="#888" strokeWidth="1.2" markerEnd="url(#ctay2)"/>
-  <text x="543" y="266" fill="#888" fontFamily="Georgia, serif" fontSize="12" fontStyle="italic">x</text>
-  <text x="376" y="16" fill="#888" fontFamily="Georgia, serif" fontSize="12" fontStyle="italic">y</text>
-  <line x1="380" y1="26" x2="458" y2="260" stroke="#f0a030" strokeWidth="1.8"/>
-  <text x="364" y="36" fill="#f0a030" fontFamily="Georgia, serif" fontSize="11" fontStyle="italic">y=9−3x</text>
-  <circle cx="480" cy="167" r="52" fill="none" stroke="#5c9ee0" strokeWidth="1.8"/>
+  <line x1="380" y1="260" x2="540" y2="260" stroke="#a39c9f" strokeWidth="1.25" markerEnd="url(#ctax2)"/>
+  <line x1="380" y1="270" x2="380" y2="20" stroke="#a39c9f" strokeWidth="1.25" markerEnd="url(#ctay2)"/>
+  <text x="543" y="266" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="12" fontStyle="italic">x</text>
+  <text x="376" y="16" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="12" fontStyle="italic">y</text>
+  <line x1="380" y1="26" x2="458" y2="260" stroke="#ff9a6b" strokeWidth="1.5"/>
+  <text x="364" y="36" fill="#ff9a6b" fontFamily="Georgia, serif" fontSize="11" fontStyle="italic">y=9−3x</text>
+  <circle cx="480" cy="167" r="52" fill="none" stroke="#8fb5ff" strokeWidth="1.5"/>
   <!-- tangent point -->
-  <circle cx="432" cy="182" r="4" fill="#e0e0e0"/>
-  <text x="410" y="198" fill="#e0e0e0" fontFamily="Georgia, serif" fontSize="12">(2, 3)</text>
+  <circle cx="432" cy="182" r="4" fill="#f4edea"/>
+  <text x="410" y="198" fill="#f4edea" fontFamily="Georgia, serif" fontSize="12">(2, 3)</text>
   <!-- direction vector (-1,3) parallel to line -->
-  <circle cx="406" cy="104" r="3.5" fill="#aaa"/>
-  <text x="384" y="100" fill="#aaa" fontFamily="Georgia, serif" fontSize="11">(−1, 3)</text>
+  <circle cx="406" cy="104" r="3.5" fill="#a39c9f"/>
+  <text x="384" y="100" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="11">(−1, 3)</text>
   <!-- direction vector (3,1) perpendicular -->
-  <circle cx="484" cy="174" r="3.5" fill="#aaa"/>
-  <text x="488" y="170" fill="#aaa" fontFamily="Georgia, serif" fontSize="11">(3, 1)</text>
+  <circle cx="484" cy="174" r="3.5" fill="#a39c9f"/>
+  <text x="488" y="170" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="11">(3, 1)</text>
   <!-- vector v from tangent point to centre -->
-  <line x1="432" y1="182" x2="475" y2="170" stroke="#e05c5c" strokeWidth="2.5" markerEnd="url(#ctv)"/>
-  <text x="436" y="168" fill="#e05c5c" fontFamily="Georgia, serif" fontSize="14" fontWeight="bold">v</text>
+  <line x1="432" y1="182" x2="475" y2="170" stroke="#ff6b81" strokeWidth="2.25" markerEnd="url(#ctv)"/>
+  <text x="436" y="168" fill="#ff6b81" fontFamily="Georgia, serif" fontSize="14" fontWeight="bold">v</text>
   <!-- centre dot labelled p -->
-  <circle cx="480" cy="167" r="3" fill="#5c9ee0"/>
-  <text x="483" y="163" fill="#5c9ee0" fontFamily="Georgia, serif" fontSize="12" fontWeight="bold">p</text>
-  <text x="435" y="287" fill="#aaaaaa" fontFamily="Georgia, serif" fontSize="11" textAnchor="middle">Figure 14: Finding the vector v.</text>
+  <circle cx="480" cy="167" r="3" fill="#8fb5ff"/>
+  <text x="483" y="163" fill="#8fb5ff" fontFamily="Georgia, serif" fontSize="12" fontWeight="bold">p</text>
+  <text x="435" y="287" fill="#a39c9f" fontFamily="Georgia, serif" fontSize="11" textAnchor="middle">Figure 14: Finding the vector v.</text>
 </svg>
 
 **Solution** We wish to find the vector $\mathbf{v}$ that stretches from the point $(2, 3)$ to the center of the circle. We know that the magnitude of $\mathbf{v}$ is 2, so we need only find its direction.

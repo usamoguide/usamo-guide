@@ -16,9 +16,8 @@ Managing information is hard! There are many problems which concern a number of 
 
 Throughout this module, you should know a little bit of set notation. To give a refresher:
 
-
 A **set** is a collection of distinct objects, called its **elements**, written inside curly braces like $A = \{1, 2, 3\}$. Order doesn't matter and repeats don't count.
- 
+
 1) $x \in A$ means "$x$ is an element of $A$"; $x \notin A$ means it isn't.
 2) $|A|$ is the **cardinality** — the number of elements in $A$.
 3) $\varnothing$ is the **empty set**, with $|\varnothing| = 0$.
@@ -44,7 +43,7 @@ The key steps you should take are:
 Here are a couple of useful techniques that are nice to know for pattern recognition:
 
 ### Inclusion-Exclusion
- 
+
 For two sets,
 $$
 |A \cup B| = |A| + |B| - |A \cap B|,
@@ -54,62 +53,60 @@ $$
 |A \cup B \cup C| = |A| + |B| + |C| - |A \cap B| - |A \cap C| - |B \cap C| + |A \cap B \cap C|.
 $$
 The pattern continues for more sets: add all single sets, subtract all pairwise intersections, add all triples, subtract all quadruples, and so on, alternating signs. This is also known as the **Principle of Inclusion-Exclusion** or **PIE**.
- 
+
 ### Complementary Counting
- 
+
 Often "at least one" is annoying to count directly, but "none" is easy. Since every element is either in $A \cup B$ or outside it,
 $$
 |A \cup B| = |U| - |\overline{A} \cap \overline{B}|.
 $$
 Whenever a problem gives you the "neither" count (or asks for it), use this!
- 
+
 ### Watch the Wording
- 
+
 A few phrases that trip people up:
 - "$|A|$" usually means *everyone* in $A$, including those also in $B$ — not the "only $A$" region.
 - "exactly one of $A$, $B$" means $|A| + |B| - 2|A \cap B|$, since the overlap is removed from both $|A|$ and $|B|$ — that is, *twice*.
 - "at least two of $A$, $B$, $C$" means add the three pairwise overlaps but subtract $2|A \cap B \cap C|$, since the triple region was counted three times.
- 
+
 ## Demonstration
 
 Like most concepts, Venn diagrams are best explained through example problems. Consider this one:
- 
+
 > **(2002 AMC 8)** At Euler Middle School, $198$ students voted on two issues in a school referendum with the following results: $149$ voted in favor of the first issue and $119$ voted in favor of the second issue. If there were exactly $29$ students who voted against both issues, how many students voted in favor of both issues?
- 
+
 This is the inclusion-exclusion formula run *backwards*: we are handed the two totals and the "neither" count, and asked for the overlap.
- 
+
 First, the number of students who voted in favor of **at least one** issue is everyone except the $29$ who opposed both:
 $$
 |A \cup B| = 198 - 29 = 169.
 $$
- 
+
 Now apply $|A \cup B| = |A| + |B| - |A \cap B|$ and solve for the overlap:
 $$
 |A \cap B| = |A| + |B| - |A \cup B| = 149 + 119 - 169 = \boxed{99}.
 $$
- 
+
 It helps to see where every student lands. Once the overlap is $99$, the "only Issue 1" region is $149 - 99 = 50$ and the "only Issue 2" region is $119 - 99 = 20$. As a check, all four regions sum back to the total: $50 + 99 + 20 + 29 = 198$.
- 
+
 <svg width="100%" viewBox="0 0 680 380" role="img" aria-label="Venn diagram of the Euler Middle School referendum">
-  <rect x="40" y="40" width="600" height="300" rx="12" fill="none" stroke="#888780" stroke-width="1" opacity="0.5"/>
-  <text x="56" y="64" font-family="sans-serif" font-size="14" fill="#888780">U = 198 students</text>
-  <circle cx="290" cy="200" r="130" fill="#378ADD" fill-opacity="0.18" stroke="#185FA5" stroke-width="1"/>
-  <circle cx="410" cy="200" r="130" fill="#D85A30" fill-opacity="0.18" stroke="#993C1D" stroke-width="1"/>
-  <text x="215" y="95" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="500" fill="#0C447C">Issue 1</text>
-  <text x="215" y="113" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#185FA5">149 in favor</text>
-  <text x="485" y="95" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="500" fill="#712B13">Issue 2</text>
-  <text x="485" y="113" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#993C1D">119 in favor</text>
-  <text x="215" y="200" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="14" fill="#2C2C2A">50</text>
-  <text x="215" y="218" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="12" fill="#5F5E5A">only Issue 1</text>
-  <text x="350" y="200" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="14" fill="#2C2C2A">99</text>
-  <text x="350" y="218" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="12" fill="#5F5E5A">both</text>
-  <text x="485" y="200" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="14" fill="#2C2C2A">20</text>
-  <text x="485" y="218" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="12" fill="#5F5E5A">only Issue 2</text>
-  <text x="585" y="305" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="14" fill="#2C2C2A">29</text>
-  <text x="585" y="323" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="12" fill="#5F5E5A">neither</text>
+  <rect x="40" y="40" width="600" height="300" rx="12" fill="none" stroke="#a39c9f" stroke-width="8.5" opacity="0.5"/>
+  <text x="56" y="64" font-family="sans-serif" font-size="14" fill="#a39c9f">U = 198 students</text>
+  <circle cx="290" cy="200" r="130" fill="#8fb5ff" fill-opacity="0.18" stroke="#8fb5ff" stroke-width="8.5"/>
+  <circle cx="410" cy="200" r="130" fill="#ff9a6b" fill-opacity="0.18" stroke="#ff9a6b" stroke-width="8.5"/>
+  <text x="215" y="95" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="500" fill="#8fb5ff">Issue 1</text>
+  <text x="215" y="113" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#8fb5ff">149 in favor</text>
+  <text x="485" y="95" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="500" fill="#ff9a6b">Issue 2</text>
+  <text x="485" y="113" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#ff9a6b">119 in favor</text>
+  <text x="215" y="200" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="14" fill="#f4edea">50</text>
+  <text x="215" y="218" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="12" fill="#f4edea">only Issue 1</text>
+  <text x="350" y="200" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="14" fill="#f4edea">99</text>
+  <text x="350" y="218" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="12" fill="#f4edea">both</text>
+  <text x="485" y="200" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="14" fill="#f4edea">20</text>
+  <text x="485" y="218" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="12" fill="#f4edea">only Issue 2</text>
+  <text x="585" y="305" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="14" fill="#f4edea">29</text>
+  <text x="585" y="323" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="12" fill="#f4edea">neither</text>
 </svg>
-
-
 
 ## Practice Problems
 

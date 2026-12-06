@@ -43,7 +43,7 @@ export default function ResourcesListItem({
   const id = `resource-${encodeURIComponent(resource.url!)}`;
 
   const statusCol = (
-    <ListTableCell className="pl-4 font-medium whitespace-nowrap sm:pl-6">
+    <ListTableCell className="w-10 pl-4 sm:pl-5">
       <div
         style={{ height: '1.25rem' }}
         className="flex items-center justify-center"
@@ -53,7 +53,7 @@ export default function ResourcesListItem({
     </ListTableCell>
   );
   const sourceCol = (
-    <ListTableCell className="dark:text-dark-med-emphasis whitespace-nowrap text-gray-500">
+    <ListTableCell className="list-table-source">
       {resource.source && (
         <>
           {resource.sourceDescription ? (
@@ -68,12 +68,12 @@ export default function ResourcesListItem({
     </ListTableCell>
   );
   const urlCol = (
-    <ListTableCell className="dark:text-dark-high-emphasis font-medium whitespace-nowrap text-gray-900">
-      <div className="flex items-center">
+    <ListTableCell className="max-w-[16rem] min-w-[11rem]">
+      <div className="flex items-center gap-2">
         {resource.starred && (
           <Tooltip content="You should read all starred resources (unless you already know it) before proceeding!">
             <svg
-              className="h-4 w-4 text-blue-400"
+              className="list-table-star"
               fill="currentColor"
               viewBox="0 0 20 20"
             >
@@ -83,7 +83,7 @@ export default function ResourcesListItem({
         )}
         <a
           href={resource.url}
-          className={resource.starred ? 'pl-1 sm:pl-2' : 'sm:pl-6'}
+          className="list-table-title"
           target="_blank"
           rel="nofollow noopener noreferrer"
         >
@@ -93,7 +93,7 @@ export default function ResourcesListItem({
     </ListTableCell>
   );
   const childrenCol = (
-    <ListTableCell className="dark:text-dark-med-emphasis no-y-margin w-full text-gray-500">
+    <ListTableCell className="list-table-desc no-y-margin w-full">
       {React.Children.map(resource.children, child => enforceAopsNewTab(child))}
     </ListTableCell>
   );

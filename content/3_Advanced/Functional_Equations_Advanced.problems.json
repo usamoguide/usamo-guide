@@ -11,7 +11,7 @@
       "tags": [
         "Functional Equations"
       ],
-      "statement": "For each integer $n \\ge 2$, let $A(n)$ be the area of the region in the coordinate plane defined by the inequalities $1\\le x \\le n$ and $0\\le y \\le x \\left\\lfloor \\sqrt x \right\rfloor$, where $\\left\\lfloor \\sqrt x \right\rfloor$ is the greatest integer not exceeding $\\sqrt x$. Find the number of values of $n$ with $2\\le n \\le 1000$ for which $A(n)$ is an integer.",
+      "statement": "For each integer $n \\ge 2$, let $A(n)$ be the area of the region in the coordinate plane defined by the inequalities $1\\le x \\le n$ and $0\\le y \\le x \\left\\lfloor \\sqrt x \\right\\rfloor$, where $\\left\\lfloor \\sqrt x \\right\\rfloor$ is the greatest integer not exceeding $\\sqrt x$. Find the number of values of $n$ with $2\\le n \\le 1000$ for which $A(n)$ is an integer.",
       "solutionMetadata": {
         "kind": "none"
       }
@@ -27,7 +27,7 @@
         "Functional Equations",
         "Substitution"
       ],
-      "statement": "Let $(a,b,c)$ be the real solution of the system of equations $x^3 - xyz = 2$, $y^3 - xyz = 6$, $z^3 - xyz = 20$. The greatest possible value of $a^3 + b^3 + c^3$ can be written in the form $\frac {m}{n}$, where $m$ and $n$ are relatively prime positive integers. Find $m + n$.",
+      "statement": "Let $(a,b,c)$ be the real solution of the system of equations $x^3 - xyz = 2$, $y^3 - xyz = 6$, $z^3 - xyz = 20$. The greatest possible value of $a^3 + b^3 + c^3$ can be written in the form $\\frac {m}{n}$, where $m$ and $n$ are relatively prime positive integers. Find $m + n$.",
       "solutionMetadata": {
         "kind": "none"
       }
@@ -72,7 +72,7 @@
       },
       "solutionReveal": {
         "mode": "inline",
-        "markdown": "## Solution\n\nThe equation $f(x+y) = f(x) + f(y)$ is the Cauchy Functional Equation. For rational numbers $q$, $f(q) = f(1)q = q$.\n\nThe additional constraint $f(x^2) = f(x)^2$ implies that for any $z \\ge 0$, $f(z) = f(\\sqrt{z}^2) = f(\\sqrt{z})^2 \\ge 0$. \n\nA Cauchy function that is non-negative for all $x \\ge 0$ must be linear of the form $f(x) = cx$. Since $f(1) = 1$, we have $c = 1$. \n\nThus, $f(x) = x$ for all real $x$. \n\nFinal Answer: **\\\\sqrt{2026}**"
+        "markdown": "## Solution\n\nThe equation $f(x+y) = f(x) + f(y)$ is the Cauchy Functional Equation. For rational numbers $q$, $f(q) = f(1)q = q$.\n\nThe additional constraint $f(x^2) = f(x)^2$ implies that for any $z \\ge 0$, $f(z) = f(\\sqrt{z}^2) = f(\\sqrt{z})^2 \\ge 0$. \n\nA Cauchy function that is non-negative for all $x \\ge 0$ must be linear of the form $f(x) = cx$. Since $f(1) = 1$, we have $c = 1$. \n\nThus, $f(x) = x$ for all real $x$. \n\nFinal Answer: **$\\sqrt{2026}$**"
       },
       "solutionMetadata": {
         "kind": "none"
@@ -118,7 +118,7 @@
       },
       "solutionReveal": {
         "mode": "inline",
-        "markdown": "## Solution\n\nLet $g(x) = \frac{x-1}{x} = 1 - \frac{1}{x}$.\nNotice the iterations of $g(x)$:\n$g(g(x)) = 1 - \frac{1}{1 - 1/x} = 1 - \frac{x}{x-1} = \frac{x-1-x}{x-1} = \frac{-1}{x-1} = \frac{1}{1-x}$.\n$g(g(g(x))) = 1 - \frac{1}{1/(1-x)} = 1 - (1-x) = x$.\n\nThis is a 3-cycle involution. Let:\n1) $f(x) + f(g(x)) = 1 + x$\n2) $f(g(x)) + f(g(g(x))) = 1 + g(x)$\n3) $f(g(g(x))) + f(x) = 1 + g(g(x))$\n\nAdd (1) and (3), then subtract (2):\n$2f(x) = (1+x) + (1+g(g(x))) - (1+g(x))$\n$2f(x) = 1 + x + \frac{1}{1-x} - (1 - \frac{1}{x}) = x + \frac{1}{1-x} + \frac{1}{x}$\n\nFor $x=2$:\n$2f(2) = 2 + \frac{1}{1-2} + \frac{1}{2} = 2 - 1 + 0.5 = 1.5$\n$f(2) = 0.75 = 3/4$\n\nFinal Answer: **3/4**"
+        "markdown": "## Solution\n\nLet $g(x) = \\frac{x-1}{x} = 1 - \\frac{1}{x}$.\nNotice the iterations of $g(x)$:\n$g(g(x)) = 1 - \\frac{1}{1 - 1/x} = 1 - \\frac{x}{x-1} = \\frac{x-1-x}{x-1} = \\frac{-1}{x-1} = \\frac{1}{1-x}$.\n$g(g(g(x))) = 1 - \\frac{1}{1/(1-x)} = 1 - (1-x) = x$.\n\nThis is a 3-cycle involution. Let:\n1) $f(x) + f(g(x)) = 1 + x$\n2) $f(g(x)) + f(g(g(x))) = 1 + g(x)$\n3) $f(g(g(x))) + f(x) = 1 + g(g(x))$\n\nAdd (1) and (3), then subtract (2):\n$2f(x) = (1+x) + (1+g(g(x))) - (1+g(x))$\n$2f(x) = 1 + x + \\frac{1}{1-x} - (1 - \\frac{1}{x}) = x + \\frac{1}{1-x} + \\frac{1}{x}$\n\nFor $x=2$:\n$2f(2) = 2 + \\frac{1}{1-2} + \\frac{1}{2} = 2 - 1 + 0.5 = 1.5$\n$f(2) = 0.75 = 3/4$\n\nFinal Answer: **3/4**"
       },
       "solutionMetadata": {
         "kind": "none"
