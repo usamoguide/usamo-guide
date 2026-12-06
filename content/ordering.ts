@@ -316,6 +316,7 @@ const MODULE_ORDERING: { [key in SectionID]: Chapter[] } = {
       items: [
         'angle-chasing',
         'geometry-advanced',
+        'euclidean-transformations',
         'homothety-spiral-similarity',
         'sphere-geometry',
       ],
