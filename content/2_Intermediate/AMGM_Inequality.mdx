@@ -9,7 +9,7 @@ prerequisites: []
 ## Overview
 
 AM-GM is the fastest way to bound expressions with fixed products or sums. It
-also provides clean equality conditions. In general, there are usually two types of inequality problems that appear. 
+also provides clean equality conditions. In general, there are usually two types of inequality problems that appear.
 
 - The Olympiad version, which is generally the more common version, asks you to prove or find the minimum or maximum.
 - The Computational version is far more unique. Usually, they give you an equation that is the equality case, and you have to determine how to use it to your advantage.
@@ -23,18 +23,18 @@ also provides clean equality conditions. In general, there are usually two types
 
 ### Check Nonnegativity
 
-Firstly, it is important to ensure that one carefully checks that the terms on which the inequality is applied are nonnegative terms. 
+Firstly, it is important to ensure that one carefully checks that the terms on which the inequality is applied are nonnegative terms.
 If the variables can be negative, you should try to play around with them a bit more. For instance, reframe the expression with squares before applying it.
 
 ### Normalize Expressions
 
-Recall, the right-hand side is a product. Rewrite the expression to look like a sum of terms with a fixed product. 
+Recall, the right-hand side is a product. Rewrite the expression to look like a sum of terms with a fixed product.
 Then apply AM-GM directly.
 
 ### Use Equality Cases
 
 The equality condition tells you where the minimum or maximum occurs. Use it
-to solve for parameters. For instance, in many computational competitions, they won't ask you to prove an inequality. 
+to solve for parameters. For instance, in many computational competitions, they won't ask you to prove an inequality.
 Instead, they may give you the equality, and you have to spot it!
 
 ## Examples
@@ -63,7 +63,7 @@ This occurs when $a = b = c = 1$.
 
 > **Problem.** Let $x$ and $y$ be positive real numbers such that $x+y=10$. Compute the maximum possible value of $xy$.
 
-*Solution.* By AM-GM, 
+*Solution.* By AM-GM,
 
 $$
 \frac{x+y}{2} \ge \sqrt{xy} \iff 5 \geq \sqrt{xy}
@@ -75,7 +75,7 @@ so $xy \le \boxed{25}$ at $x=y=5$.
 
 > **Problem.** Let $x$ be a positive real number. Compute the minimum possible value of $x^2 + \frac{16}{x}$.
 
-*Solution.* By AM-GM, 
+*Solution.* By AM-GM,
 
 $$
 x^2 + \frac{8}{x}+\dfrac{8}{x} \ge 3 \sqrt[3]{x^2 \cdot \frac{64}{x^2}} = 3 \cdot 4 = 12.

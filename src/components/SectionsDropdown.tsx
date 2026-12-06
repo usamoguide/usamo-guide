@@ -45,7 +45,7 @@ export default function SectionsDropdown({
             >
               <div className="sections-dropdown-list py-1">
                 {SECTIONS.map(section => {
-                  const className = `sections-dropdown-item relative block w-full rounded-lg px-5 py-2.5 text-left font-['Phantom_Sans'] text-[18px] leading-normal whitespace-nowrap text-[#F4EDEA] transition-[background-color,color,padding-left,box-shadow] duration-200 hover:bg-white/10 hover:pl-[26px] hover:text-[#FF3764] hover:shadow-[0_4px_12px_rgba(236,55,80,0.12)] focus:outline-hidden data-[active]:bg-white/10 data-[active]:text-[#F4EDEA] data-[disabled]:text-[#F4EDEA]/45 ${section === currentSection ? 'sections-dropdown-item-current' : ''}`;
+                  const className = `sections-dropdown-item relative block w-full rounded-lg px-5 py-2.5 text-left font-sans text-base leading-normal whitespace-nowrap text-[#F4EDEA] transition-[background-color,color,padding-left,box-shadow] duration-200 hover:bg-white/10 hover:pl-[26px] hover:text-[#FF3764] focus:outline-hidden data-[active]:bg-white/10 data-[active]:text-[#F4EDEA] data-[disabled]:text-[#F4EDEA]/45 ${section === currentSection ? 'sections-dropdown-item-current' : ''}`;
                   const children = (
                     <>
                       {SECTION_LABELS[section]}

@@ -17,40 +17,40 @@ The key idea is ~~surprisingly simple~~ this: a complex number $a + bi$ carries 
 <div style={{ display: 'flex', justifyContent: 'center', margin: '2rem 0' }}>
   <svg viewBox="0 0 420 340" width="100%" height="340" xmlns="http://www.w3.org/2000/svg">
     {[60,100,140,180,220,260,300,340,380].map(x => (
-      <line key={x} x1={x} y1="20" x2={x} y2="310" stroke="rgba(255,255,255,0.07)" strokeWidth="1"/>
+      <line key={x} x1={x} y1="20" x2={x} y2="310" stroke="rgba(244,237,234,0.07)" strokeWidth="5.25"/>
     ))}
     {[40,80,120,160,200,240,280].map(y => (
-      <line key={y} x1="30" y1={y} x2="400" y2={y} stroke="rgba(255,255,255,0.07)" strokeWidth="1"/>
+      <line key={y} x1="30" y1={y} x2="400" y2={y} stroke="rgba(244,237,234,0.07)" strokeWidth="5.25"/>
     ))}
-    <line x1="30" y1="160" x2="400" y2="160" stroke="white" strokeWidth="1.5"/>
-    <polygon points="400,156 410,160 400,164" fill="white"/>
-    <line x1="220" y1="310" x2="220" y2="20" stroke="white" strokeWidth="1.5"/>
-    <polygon points="216,20 220,10 224,20" fill="white"/>
-    <text x="405" y="165" fontFamily="sans-serif" fontSize="13" fill="white">Re</text>
-    <text x="226" y="18" fontFamily="sans-serif" fontSize="13" fill="white">Im</text>
+    <line x1="30" y1="160" x2="400" y2="160" stroke="#f4edea" strokeWidth="5.25"/>
+    <polygon points="400,156 410,160 400,164" fill="#f4edea"/>
+    <line x1="220" y1="310" x2="220" y2="20" stroke="#f4edea" strokeWidth="5.25"/>
+    <polygon points="216,20 220,10 224,20" fill="#f4edea"/>
+    <text x="405" y="165" fontFamily="sans-serif" fontSize="13" fill="#f4edea">Re</text>
+    <text x="226" y="18" fontFamily="sans-serif" fontSize="13" fill="#f4edea">Im</text>
     {[-3,-2,-1,1,2,3,4].map(n => (
       <g key={n}>
-        <line x1={220+n*40} y1="156" x2={220+n*40} y2="164" stroke="white" strokeWidth="1"/>
-        <text x={220+n*40} y="176" textAnchor="middle" fontFamily="sans-serif" fontSize="11" fill="rgba(255,255,255,0.6)">{n}</text>
+        <line x1={220+n*40} y1="156" x2={220+n*40} y2="164" stroke="#f4edea" strokeWidth="5.25"/>
+        <text x={220+n*40} y="176" textAnchor="middle" fontFamily="sans-serif" fontSize="11" fill="rgba(244,237,234,0.6)">{n}</text>
       </g>
     ))}
     {[-3,-2,-1,1,2,3].map(n => (
       <g key={n}>
-        <line x1="216" y1={160-n*40} x2="224" y2={160-n*40} stroke="white" strokeWidth="1"/>
-        <text x="210" y={164-n*40} textAnchor="end" fontFamily="sans-serif" fontSize="11" fill="rgba(255,255,255,0.6)">{n}</text>
+        <line x1="216" y1={160-n*40} x2="224" y2={160-n*40} stroke="#f4edea" strokeWidth="5.25"/>
+        <text x="210" y={164-n*40} textAnchor="end" fontFamily="sans-serif" fontSize="11" fill="rgba(244,237,234,0.6)">{n}</text>
       </g>
     ))}
-    <line x1="220" y1="160" x2="258" y2="82" stroke="#818cf8" strokeWidth="1.2" strokeDasharray="4 3"/>
-    <circle cx="260" cy="80" r="5" fill="#818cf8"/>
-    <text x="268" y="76" fontFamily="sans-serif" fontSize="13" fill="#818cf8">1 + 2i</text>
-    <line x1="220" y1="160" x2="102" y2="238" stroke="#f87171" strokeWidth="1.2" strokeDasharray="4 3"/>
-    <circle cx="100" cy="240" r="5" fill="#f87171"/>
-    <text x="20" y="250" fontFamily="sans-serif" fontSize="13" fill="#f87171">−3 − 2i</text>
-    <line x1="220" y1="160" x2="338" y2="238" stroke="#34d399" strokeWidth="1.2" strokeDasharray="4 3"/>
-    <circle cx="340" cy="240" r="5" fill="#34d399"/>
-    <text x="348" y="256" fontFamily="sans-serif" fontSize="13" fill="#34d399">3 − 2i</text>
-    <circle cx="220" cy="160" r="3" fill="rgba(255,255,255,0.5)"/>
-    <text x="208" y="178" textAnchor="end" fontFamily="sans-serif" fontSize="11" fill="rgba(255,255,255,0.5)">O</text>
+    <line x1="220" y1="160" x2="258" y2="82" stroke="#8fb5ff" strokeWidth="5.25" strokeDasharray="4 3"/>
+    <circle cx="260" cy="80" r="5" fill="#8fb5ff"/>
+    <text x="268" y="76" fontFamily="sans-serif" fontSize="13" fill="#8fb5ff">1 + 2i</text>
+    <line x1="220" y1="160" x2="102" y2="238" stroke="#ff6b81" strokeWidth="5.25" strokeDasharray="4 3"/>
+    <circle cx="100" cy="240" r="5" fill="#ff6b81"/>
+    <text x="20" y="250" fontFamily="sans-serif" fontSize="13" fill="#ff6b81">−3 − 2i</text>
+    <line x1="220" y1="160" x2="338" y2="238" stroke="#7fd3a7" strokeWidth="5.25" strokeDasharray="4 3"/>
+    <circle cx="340" cy="240" r="5" fill="#7fd3a7"/>
+    <text x="348" y="256" fontFamily="sans-serif" fontSize="13" fill="#7fd3a7">3 − 2i</text>
+    <circle cx="220" cy="160" r="3" fill="rgba(244,237,234,0.5)"/>
+    <text x="208" y="178" textAnchor="end" fontFamily="sans-serif" fontSize="11" fill="rgba(244,237,234,0.5)">O</text>
   </svg>
 </div>
 
@@ -73,31 +73,31 @@ For $z = a + bi$, recall the two cousins: $\bar{z} = a - bi$ (conjugate) and $-z
 
 <div style={{ display: 'flex', justifyContent: 'center', margin: '2rem 0' }}>
   <svg viewBox="0 0 400 360" width="100%" height="360" xmlns="http://www.w3.org/2000/svg">
-    <line x1="20" y1="180" x2="380" y2="180" stroke="white" strokeWidth="1.5"/>
-    <polygon points="380,176 390,180 380,184" fill="white"/>
-    <line x1="200" y1="350" x2="200" y2="20" stroke="white" strokeWidth="1.5"/>
-    <polygon points="196,20 200,10 204,20" fill="white"/>
-    <text x="385" y="185" fontFamily="sans-serif" fontSize="13" fill="white">Re</text>
-    <text x="206" y="18" fontFamily="sans-serif" fontSize="13" fill="white">Im</text>
-    <rect x="90" y="70" width="220" height="220" fill="none" stroke="rgba(255,255,255,0.12)" strokeWidth="1" strokeDasharray="4 4"/>
-    <line x1="310" y1="70" x2="310" y2="290" stroke="#818cf8" strokeWidth="1" strokeDasharray="5 4"/>
-    <line x1="90" y1="70" x2="310" y2="70" stroke="#fbbf24" strokeWidth="1" strokeDasharray="5 4"/>
-    <line x1="90" y1="290" x2="310" y2="70" stroke="#f87171" strokeWidth="1" strokeDasharray="5 4"/>
-    <circle cx="310" cy="70" r="7" fill="#818cf8"/>
-    <text x="318" y="66" fontFamily="sans-serif" fontSize="13" fill="#818cf8">z = 2+2i</text>
-    <circle cx="310" cy="290" r="7" fill="#34d399"/>
-    <text x="318" y="306" fontFamily="sans-serif" fontSize="13" fill="#34d399">z̄ = 2−2i</text>
-    <text x="340" y="186" fontFamily="sans-serif" fontSize="11" fill="#34d399">reflect</text>
-    <text x="340" y="200" fontFamily="sans-serif" fontSize="11" fill="#34d399">over Re</text>
-    <circle cx="90" cy="70" r="7" fill="#fbbf24"/>
-    <text x="5" y="66" fontFamily="sans-serif" fontSize="13" fill="#fbbf24">−z̄</text>
-    <text x="200" y="58" textAnchor="middle" fontFamily="sans-serif" fontSize="11" fill="#fbbf24">reflect over Im</text>
-    <circle cx="90" cy="290" r="7" fill="#f87171"/>
-    <text x="5" y="296" fontFamily="sans-serif" fontSize="13" fill="#f87171">−z</text>
-    <text x="168" y="222" fontFamily="sans-serif" fontSize="11" fill="#f87171">180°</text>
-    <text x="152" y="236" fontFamily="sans-serif" fontSize="11" fill="#f87171">rotation</text>
-    <circle cx="200" cy="180" r="3" fill="rgba(255,255,255,0.5)"/>
-    <text x="188" y="198" textAnchor="end" fontFamily="sans-serif" fontSize="11" fill="rgba(255,255,255,0.5)">O</text>
+    <line x1="20" y1="180" x2="380" y2="180" stroke="#f4edea" strokeWidth="5"/>
+    <polygon points="380,176 390,180 380,184" fill="#f4edea"/>
+    <line x1="200" y1="350" x2="200" y2="20" stroke="#f4edea" strokeWidth="5"/>
+    <polygon points="196,20 200,10 204,20" fill="#f4edea"/>
+    <text x="385" y="185" fontFamily="sans-serif" fontSize="13" fill="#f4edea">Re</text>
+    <text x="206" y="18" fontFamily="sans-serif" fontSize="13" fill="#f4edea">Im</text>
+    <rect x="90" y="70" width="220" height="220" fill="none" stroke="rgba(244,237,234,0.12)" strokeWidth="5" strokeDasharray="4 4"/>
+    <line x1="310" y1="70" x2="310" y2="290" stroke="#8fb5ff" strokeWidth="5" strokeDasharray="5 4"/>
+    <line x1="90" y1="70" x2="310" y2="70" stroke="#f2c46d" strokeWidth="5" strokeDasharray="5 4"/>
+    <line x1="90" y1="290" x2="310" y2="70" stroke="#ff6b81" strokeWidth="5" strokeDasharray="5 4"/>
+    <circle cx="310" cy="70" r="7" fill="#8fb5ff"/>
+    <text x="318" y="66" fontFamily="sans-serif" fontSize="13" fill="#8fb5ff">z = 2+2i</text>
+    <circle cx="310" cy="290" r="7" fill="#7fd3a7"/>
+    <text x="318" y="306" fontFamily="sans-serif" fontSize="13" fill="#7fd3a7">z̄ = 2−2i</text>
+    <text x="340" y="186" fontFamily="sans-serif" fontSize="11" fill="#7fd3a7">reflect</text>
+    <text x="340" y="200" fontFamily="sans-serif" fontSize="11" fill="#7fd3a7">over Re</text>
+    <circle cx="90" cy="70" r="7" fill="#f2c46d"/>
+    <text x="5" y="66" fontFamily="sans-serif" fontSize="13" fill="#f2c46d">−z̄</text>
+    <text x="200" y="58" textAnchor="middle" fontFamily="sans-serif" fontSize="11" fill="#f2c46d">reflect over Im</text>
+    <circle cx="90" cy="290" r="7" fill="#ff6b81"/>
+    <text x="5" y="296" fontFamily="sans-serif" fontSize="13" fill="#ff6b81">−z</text>
+    <text x="168" y="222" fontFamily="sans-serif" fontSize="11" fill="#ff6b81">180°</text>
+    <text x="152" y="236" fontFamily="sans-serif" fontSize="11" fill="#ff6b81">rotation</text>
+    <circle cx="200" cy="180" r="3" fill="rgba(244,237,234,0.5)"/>
+    <text x="188" y="198" textAnchor="end" fontFamily="sans-serif" fontSize="11" fill="rgba(244,237,234,0.5)">O</text>
   </svg>
 </div>
 
@@ -125,31 +125,31 @@ Every complex number $z = a + bi$ corresponds to a point $(a, b)$, but also to t
 
 <div style={{ display: 'flex', justifyContent: 'center', margin: '2rem 0' }}>
   <svg viewBox="0 0 400 320" width="100%" height="320" xmlns="http://www.w3.org/2000/svg">
-    <line x1="40" y1="260" x2="390" y2="260" stroke="white" strokeWidth="1.5"/>
-    <polygon points="390,256 400,260 390,264" fill="white"/>
-    <line x1="60" y1="300" x2="60" y2="20" stroke="white" strokeWidth="1.5"/>
-    <polygon points="56,20 60,10 64,20" fill="white"/>
-    <text x="395" y="265" fontFamily="sans-serif" fontSize="13" fill="white">Re</text>
-    <text x="66" y="18" fontFamily="sans-serif" fontSize="13" fill="white">Im</text>
-    <polygon points="60,260 170,95 335,40 225,205" fill="rgba(129,140,248,0.08)" stroke="none"/>
-    <line x1="60" y1="260" x2="164" y2="101" stroke="#818cf8" strokeWidth="2.5" strokeLinecap="round"/>
-    <polygon points="164,101 170,95 158,97" fill="#818cf8"/>
-    <line x1="60" y1="260" x2="219" y2="211" stroke="#34d399" strokeWidth="2.5" strokeLinecap="round"/>
-    <polygon points="219,211 225,205 213,207" fill="#34d399"/>
-    <line x1="170" y1="95" x2="329" y2="46" stroke="#34d399" strokeWidth="2" strokeDasharray="6 4" strokeLinecap="round"/>
-    <polygon points="329,46 335,40 323,42" fill="#34d399"/>
-    <line x1="225" y1="205" x2="329" y2="46" stroke="#818cf8" strokeWidth="2" strokeDasharray="6 4" strokeLinecap="round"/>
-    <polygon points="329,46 335,40 323,42" fill="#818cf8"/>
-    <line x1="60" y1="260" x2="329" y2="46" stroke="rgba(255,255,255,0.2)" strokeWidth="1" strokeDasharray="4 4"/>
-    <circle cx="60" cy="260" r="4" fill="white"/>
-    <text x="48" y="276" fontFamily="sans-serif" fontSize="13" fill="white">O</text>
-    <circle cx="170" cy="95" r="6" fill="#818cf8"/>
-    <text x="118" y="88" fontFamily="sans-serif" fontSize="13" fill="#818cf8">w = 2+3i</text>
-    <circle cx="225" cy="205" r="6" fill="#34d399"/>
-    <text x="232" y="222" fontFamily="sans-serif" fontSize="13" fill="#34d399">z = 3+1i</text>
-    <circle cx="335" cy="40" r="6" fill="#fbbf24"/>
-    <text x="290" y="34" fontFamily="sans-serif" fontSize="13" fill="#fbbf24">w+z = 5+4i</text>
-    <text x="190" y="185" textAnchor="middle" fontFamily="sans-serif" fontSize="12" fill="rgba(255,255,255,0.35)" fontStyle="italic">parallelogram</text>
+    <line x1="40" y1="260" x2="390" y2="260" stroke="#f4edea" strokeWidth="5"/>
+    <polygon points="390,256 400,260 390,264" fill="#f4edea"/>
+    <line x1="60" y1="300" x2="60" y2="20" stroke="#f4edea" strokeWidth="5"/>
+    <polygon points="56,20 60,10 64,20" fill="#f4edea"/>
+    <text x="395" y="265" fontFamily="sans-serif" fontSize="13" fill="#f4edea">Re</text>
+    <text x="66" y="18" fontFamily="sans-serif" fontSize="13" fill="#f4edea">Im</text>
+    <polygon points="60,260 170,95 335,40 225,205" fill="rgba(143,181,255,0.08)" stroke="none"/>
+    <line x1="60" y1="260" x2="164" y2="101" stroke="#8fb5ff" strokeWidth="5" strokeLinecap="round"/>
+    <polygon points="164,101 170,95 158,97" fill="#8fb5ff"/>
+    <line x1="60" y1="260" x2="219" y2="211" stroke="#7fd3a7" strokeWidth="5" strokeLinecap="round"/>
+    <polygon points="219,211 225,205 213,207" fill="#7fd3a7"/>
+    <line x1="170" y1="95" x2="329" y2="46" stroke="#7fd3a7" strokeWidth="5" strokeDasharray="6 4" strokeLinecap="round"/>
+    <polygon points="329,46 335,40 323,42" fill="#7fd3a7"/>
+    <line x1="225" y1="205" x2="329" y2="46" stroke="#8fb5ff" strokeWidth="5" strokeDasharray="6 4" strokeLinecap="round"/>
+    <polygon points="329,46 335,40 323,42" fill="#8fb5ff"/>
+    <line x1="60" y1="260" x2="329" y2="46" stroke="rgba(244,237,234,0.2)" strokeWidth="5" strokeDasharray="4 4"/>
+    <circle cx="60" cy="260" r="4" fill="#f4edea"/>
+    <text x="48" y="276" fontFamily="sans-serif" fontSize="13" fill="#f4edea">O</text>
+    <circle cx="170" cy="95" r="6" fill="#8fb5ff"/>
+    <text x="118" y="88" fontFamily="sans-serif" fontSize="13" fill="#8fb5ff">w = 2+3i</text>
+    <circle cx="225" cy="205" r="6" fill="#7fd3a7"/>
+    <text x="232" y="222" fontFamily="sans-serif" fontSize="13" fill="#7fd3a7">z = 3+1i</text>
+    <circle cx="335" cy="40" r="6" fill="#f2c46d"/>
+    <text x="290" y="34" fontFamily="sans-serif" fontSize="13" fill="#f2c46d">w+z = 5+4i</text>
+    <text x="190" y="185" textAnchor="middle" fontFamily="sans-serif" fontSize="12" fill="rgba(244,237,234,0.35)" fontStyle="italic">parallelogram</text>
   </svg>
 </div>
 
@@ -167,24 +167,24 @@ This is just the Pythagorean theorem applied to the right triangle with legs $a$
 
 <div style={{ display: 'flex', justifyContent: 'center', margin: '2rem 0' }}>
   <svg viewBox="0 0 360 280" width="100%" height="280" xmlns="http://www.w3.org/2000/svg">
-    <line x1="40" y1="220" x2="340" y2="220" stroke="white" strokeWidth="1.5"/>
-    <polygon points="340,216 350,220 340,224" fill="white"/>
-    <line x1="60" y1="260" x2="60" y2="30" stroke="white" strokeWidth="1.5"/>
-    <polygon points="56,30 60,20 64,30" fill="white"/>
-    <text x="345" y="225" fontFamily="sans-serif" fontSize="13" fill="white">Re</text>
-    <text x="66" y="28" fontFamily="sans-serif" fontSize="13" fill="white">Im</text>
-    <polygon points="60,220 210,220 210,70" fill="rgba(255,255,255,0.04)" stroke="none"/>
-    <line x1="60" y1="220" x2="210" y2="220" stroke="#60a5fa" strokeWidth="2.5" strokeLinecap="round"/>
-    <text x="135" y="242" textAnchor="middle" fontFamily="sans-serif" fontSize="13" fill="#60a5fa">Re(z) = 3</text>
-    <line x1="210" y1="220" x2="210" y2="70" stroke="#34d399" strokeWidth="2.5" strokeLinecap="round"/>
-    <text x="255" y="148" textAnchor="middle" fontFamily="sans-serif" fontSize="13" fill="#34d399">Im(z) = 3</text>
-    <line x1="60" y1="220" x2="210" y2="70" stroke="#818cf8" strokeWidth="2.5" strokeLinecap="round"/>
-    <text x="108" y="130" fontFamily="sans-serif" fontSize="13" fill="#818cf8" transform="rotate(-45,108,130)">|z| = 3√2</text>
-    <rect x="196" y="206" width="14" height="14" fill="none" stroke="rgba(255,255,255,0.4)" strokeWidth="1"/>
-    <circle cx="210" cy="70" r="6" fill="#818cf8"/>
-    <text x="218" y="64" fontFamily="sans-serif" fontSize="13" fill="#818cf8">z = 3+3i</text>
-    <circle cx="60" cy="220" r="4" fill="rgba(255,255,255,0.5)"/>
-    <text x="48" y="238" fontFamily="sans-serif" fontSize="11" fill="rgba(255,255,255,0.5)">O</text>
+    <line x1="40" y1="220" x2="340" y2="220" stroke="#f4edea" strokeWidth="4.5"/>
+    <polygon points="340,216 350,220 340,224" fill="#f4edea"/>
+    <line x1="60" y1="260" x2="60" y2="30" stroke="#f4edea" strokeWidth="4.5"/>
+    <polygon points="56,30 60,20 64,30" fill="#f4edea"/>
+    <text x="345" y="225" fontFamily="sans-serif" fontSize="13" fill="#f4edea">Re</text>
+    <text x="66" y="28" fontFamily="sans-serif" fontSize="13" fill="#f4edea">Im</text>
+    <polygon points="60,220 210,220 210,70" fill="rgba(244,237,234,0.04)" stroke="none"/>
+    <line x1="60" y1="220" x2="210" y2="220" stroke="#8fb5ff" strokeWidth="4.5" strokeLinecap="round"/>
+    <text x="135" y="242" textAnchor="middle" fontFamily="sans-serif" fontSize="13" fill="#8fb5ff">Re(z) = 3</text>
+    <line x1="210" y1="220" x2="210" y2="70" stroke="#7fd3a7" strokeWidth="4.5" strokeLinecap="round"/>
+    <text x="255" y="148" textAnchor="middle" fontFamily="sans-serif" fontSize="13" fill="#7fd3a7">Im(z) = 3</text>
+    <line x1="60" y1="220" x2="210" y2="70" stroke="#8fb5ff" strokeWidth="4.5" strokeLinecap="round"/>
+    <text x="108" y="130" fontFamily="sans-serif" fontSize="13" fill="#8fb5ff" transform="rotate(-45,108,130)">|z| = 3√2</text>
+    <rect x="196" y="206" width="14" height="14" fill="none" stroke="rgba(244,237,234,0.4)" strokeWidth="4.5"/>
+    <circle cx="210" cy="70" r="6" fill="#8fb5ff"/>
+    <text x="218" y="64" fontFamily="sans-serif" fontSize="13" fill="#8fb5ff">z = 3+3i</text>
+    <circle cx="60" cy="220" r="4" fill="rgba(244,237,234,0.5)"/>
+    <text x="48" y="238" fontFamily="sans-serif" fontSize="11" fill="rgba(244,237,234,0.5)">O</text>
   </svg>
 </div>
 
@@ -263,25 +263,25 @@ The most important graphing result in this module:
 
 <div style={{ display: 'flex', justifyContent: 'center', margin: '2rem 0' }}>
   <svg viewBox="0 0 420 220" width="100%" height="220" xmlns="http://www.w3.org/2000/svg">
-    <line x1="30" y1="110" x2="195" y2="110" stroke="white" strokeWidth="1"/>
-    <polygon points="195,107 200,110 195,113" fill="white"/>
-    <line x1="105" y1="195" x2="105" y2="25" stroke="white" strokeWidth="1"/>
-    <polygon points="102,25 105,20 108,25" fill="white"/>
-    <circle cx="105" cy="110" r="55" fill="rgba(129,140,248,0.1)" stroke="#818cf8" strokeWidth="2"/>
-    <circle cx="105" cy="110" r="3" fill="#818cf8"/>
-    <line x1="105" y1="110" x2="144" y2="71" stroke="#818cf8" strokeWidth="1.5" strokeDasharray="4 3"/>
-    <text x="150" y="68" fontFamily="sans-serif" fontSize="11" fill="#818cf8">r=2</text>
-    <text x="105" y="212" textAnchor="middle" fontFamily="sans-serif" fontSize="12" fill="#818cf8">|z| = 2</text>
-    <line x1="210" y1="110" x2="410" y2="110" stroke="white" strokeWidth="1"/>
-    <polygon points="410,107 415,110 410,113" fill="white"/>
-    <line x1="245" y1="195" x2="245" y2="25" stroke="white" strokeWidth="1"/>
-    <polygon points="242,25 245,20 248,25" fill="white"/>
-    <circle cx="329" cy="110" r="56" fill="rgba(52,211,153,0.08)" stroke="#34d399" strokeWidth="2"/>
-    <circle cx="329" cy="110" r="3" fill="#34d399"/>
-    <line x1="329" y1="110" x2="368" y2="71" stroke="#34d399" strokeWidth="1.5" strokeDasharray="4 3"/>
-    <text x="373" y="68" fontFamily="sans-serif" fontSize="11" fill="#34d399">r=2</text>
-    <text x="329" y="124" textAnchor="middle" fontFamily="sans-serif" fontSize="11" fill="rgba(255,255,255,0.5)">3</text>
-    <text x="310" y="212" textAnchor="middle" fontFamily="sans-serif" fontSize="12" fill="#34d399">|z − 3| = 2</text>
+    <line x1="30" y1="110" x2="195" y2="110" stroke="#f4edea" strokeWidth="5.25"/>
+    <polygon points="195,107 200,110 195,113" fill="#f4edea"/>
+    <line x1="105" y1="195" x2="105" y2="25" stroke="#f4edea" strokeWidth="5.25"/>
+    <polygon points="102,25 105,20 108,25" fill="#f4edea"/>
+    <circle cx="105" cy="110" r="55" fill="rgba(143,181,255,0.1)" stroke="#8fb5ff" strokeWidth="5.25"/>
+    <circle cx="105" cy="110" r="3" fill="#8fb5ff"/>
+    <line x1="105" y1="110" x2="144" y2="71" stroke="#8fb5ff" strokeWidth="5.25" strokeDasharray="4 3"/>
+    <text x="150" y="68" fontFamily="sans-serif" fontSize="11" fill="#8fb5ff">r=2</text>
+    <text x="105" y="212" textAnchor="middle" fontFamily="sans-serif" fontSize="12" fill="#8fb5ff">|z| = 2</text>
+    <line x1="210" y1="110" x2="410" y2="110" stroke="#f4edea" strokeWidth="5.25"/>
+    <polygon points="410,107 415,110 410,113" fill="#f4edea"/>
+    <line x1="245" y1="195" x2="245" y2="25" stroke="#f4edea" strokeWidth="5.25"/>
+    <polygon points="242,25 245,20 248,25" fill="#f4edea"/>
+    <circle cx="329" cy="110" r="56" fill="rgba(127,211,167,0.08)" stroke="#7fd3a7" strokeWidth="5.25"/>
+    <circle cx="329" cy="110" r="3" fill="#7fd3a7"/>
+    <line x1="329" y1="110" x2="368" y2="71" stroke="#7fd3a7" strokeWidth="5.25" strokeDasharray="4 3"/>
+    <text x="373" y="68" fontFamily="sans-serif" fontSize="11" fill="#7fd3a7">r=2</text>
+    <text x="329" y="124" textAnchor="middle" fontFamily="sans-serif" fontSize="11" fill="rgba(244,237,234,0.5)">3</text>
+    <text x="310" y="212" textAnchor="middle" fontFamily="sans-serif" fontSize="12" fill="#7fd3a7">|z − 3| = 2</text>
   </svg>
 </div>
 

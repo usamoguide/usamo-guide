@@ -120,14 +120,14 @@ const TestimonialsSection = () => {
         <div className="mb-12 text-center">
           <div className="mb-2">
             <h2
-              className="text-4xl font-black tracking-tight md:text-5xl 2xl:text-6xl"
+              className="text-4xl font-semibold tracking-tight md:text-5xl 2xl:text-6xl"
               style={{ color: VANILLA }}
             >
               What Our Users
             </h2>
             <p
-              className="mt-1 text-4xl font-black tracking-tight italic md:text-5xl 2xl:text-6xl"
-              style={{ color: 'rgba(240, 194, 255, 0.85)' }}
+              className="mt-1 text-4xl font-semibold tracking-tight italic md:text-5xl 2xl:text-6xl"
+              style={{ color: 'rgba(244,237,234,0.85)' }}
             >
               Are Saying
             </p>
@@ -192,7 +192,7 @@ const TestimonialsSection = () => {
                         </p>
                         <p
                           className="mt-1 text-base"
-                          style={{ color: 'rgba(240, 194, 255, 0.62)' }}
+                          style={{ color: 'rgba(244,237,234,0.62)' }}
                         >
                           {testimonial.role}
                         </p>

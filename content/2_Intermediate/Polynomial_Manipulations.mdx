@@ -10,7 +10,7 @@ prerequisites: [vieta-formulas, symmetric-polynomials, polynomial-factoring-and-
 
 Changing variables transforms roots and can make symmetric sums easier. Common
 moves include shifting and taking reciprocals.
-Changing variables transforms roots and can make symmetric sums way easier. For instance, instead of computing a complicated expression directly over the roots of $P(x)$, we find a new polynomial whose roots are exactly the transformed values, then apply either Vieta's formulas or other useful information given by the question to that new polynomial. Hence there are many ways for polynomial expressions that can be made. 
+Changing variables transforms roots and can make symmetric sums way easier. For instance, instead of computing a complicated expression directly over the roots of $P(x)$, we find a new polynomial whose roots are exactly the transformed values, then apply either Vieta's formulas or other useful information given by the question to that new polynomial. Hence there are many ways for polynomial expressions that can be made.
 
 ## Key Ideas
 
@@ -19,7 +19,7 @@ Changing variables transforms roots and can make symmetric sums way easier. For 
   polynomial when the constant term is nonzero.
 - Use these to compute sums over transformed roots.
 - If $r$ is a root of $P(x)$, then $1/r$ is a root of the reversed-coefficient polynomial when $a_0 \ne 0$.
-- When scaling roots by $k$, one should replace $x$ with $x/k$ and make denominators simple. 
+- When scaling roots by $k$, one should replace $x$ with $x/k$ and make denominators simple.
 
 ## Core Skills
 ## Shifting Roots
@@ -42,26 +42,26 @@ $Q(r + k) = P((r+k) - k) = P(r) = 0$.
 ### Use Vieta After Transformations
 ### Reciprocal Roots
 
-Similarly, If $P(x) = a_n x^n + \cdots + a_0$ with $a_0 \ne 0$, the polynomial with roots $1/r_1, \ldots, 1/r_n$ can be found by reversing the coefficients. 
+Similarly, If $P(x) = a_n x^n + \cdots + a_0$ with $a_0 \ne 0$, the polynomial with roots $1/r_1, \ldots, 1/r_n$ can be found by reversing the coefficients.
 
 $$
 Q(x) = x^n P\!\left(\frac{1}{x}\right) = a_0 x^n + a_1 x^{n-1} + \cdots + a_n.
 $$
 
-Further, creating the condition $a_0 \ne 0$ ensures none of the original roots is zero. If $a_0 = 0$, we factor out $x$ first. 
+Further, creating the condition $a_0 \ne 0$ ensures none of the original roots is zero. If $a_0 = 0$, we factor out $x$ first.
 
 ### Scaling Roots
 
-To get roots $k \cdot r_1, k \cdot r_2, \ldots$, replace $x$ with $x/k$, and hence obtaining 
+To get roots $k \cdot r_1, k \cdot r_2, \ldots$, replace $x$ with $x/k$, and hence obtaining
 $$
 Q(x) = k^n \cdot P\!\left(\frac{x}{k}\right).
 $$
 
 ### Polynomial Equations After Transformations/Manipultaions
 
-Once the new polynomial $Q(x)$ is found, we can apply Vieta's formulas directly from its coefficients. 
+Once the new polynomial $Q(x)$ is found, we can apply Vieta's formulas directly from its coefficients.
 
-For quick computations like $\sum 1/r_i$, it is often faster to use Vieta on the original directly, 
+For quick computations like $\sum 1/r_i$, it is often faster to use Vieta on the original directly,
 
 $$
 \frac{1}{r} + \frac{1}{s} + \frac{1}{t} = \frac{rs + st + tr}{rst}.
@@ -100,16 +100,16 @@ $$
 (x+2)^2 - 2(x+2) - 3 = x^2 + 4x + 4 - 2x - 4 - 3 = x^2 + 2x - 3.
 $$
 
-### Example 2: Roots that are in reciprocal 
+### Example 2: Roots that are in reciprocal
 
 If $P(x) = x^2 - 3x + 2$, find a polynomial with roots $1/r, 1/s$.
 
-We create a new $Q(x) = 2x^2 - 3x + 1$. (Here, the polynomials has been reversed.) 
+We create a new $Q(x) = 2x^2 - 3x + 1$. (Here, the polynomials has been reversed.)
 
 The roots of $P$ are $1$ and $2$, so the roots of reciprocal form are $1$ and $1/2$.
 $Q(1) = 2-3+1 = 0$, $Q(1/2) = 1/2 - 3/2 + 1 = 0$.
 
-### Example 3: Applying Vieta's Formulas in Polynomial Manipulations 
+### Example 3: Applying Vieta's Formulas in Polynomial Manipulations
 
 If $x^2-2x-3=0$ has roots $r,s$, find the polynomial with roots $r-2, s-2$.
 The roots of $2x^3 - 3x^2 + x - 5 = 0$ are $r, s, t$. Find $\dfrac{1}{r} + \dfrac{1}{s} + \dfrac{1}{t}$.
@@ -123,7 +123,7 @@ $$
 $$
 
 If $P(x)=x^2-3x+2$, find a polynomial with roots $1/r,1/s$.
-### Example 4: Cubic Polynomials 
+### Example 4: Cubic Polynomials
 
 Compute $x^2P(1/x)=1-3x+2x^2$, so the polynomial is $2x^2-3x+1$.
 The cubic $x^3 - 6x^2 + 11x - 6 = 0$ has $r+s+t = 6$. Find the cubic with roots $r-2, s-2, t-2$ (which will sum to zero).
@@ -149,7 +149,7 @@ The new roots sum to $0$. Hence factoring: $x(x-1)(x+1)$ gives shifted roots of 
 - Use Vieta to extract root sums/products.
 - There are many forms of polynomial manipulations, shift, a reciprocal, or a scale.
 - For a shift of $k$, we replace $x$ with $x - k$ and expand the polynomial.
-- A lot of graphing can also be done with polynomials manipulation, for visual intuition. More about this is covered on other modules. 
+- A lot of graphing can also be done with polynomials manipulation, for visual intuition. More about this is covered on other modules.
 
 ## Common Pitfalls
 

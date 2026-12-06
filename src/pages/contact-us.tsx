@@ -28,7 +28,7 @@ const Field = ({
           type="text"
           id={id}
           className={
-            'w-full rounded-md border border-[rgba(240,194,255,0.25)] bg-[rgba(10,8,24,0.60)] px-3 py-2 text-sm text-[#F4EDEA] placeholder-[rgba(244,237,234,0.35)] focus:border-[#70428A] focus:ring-1 focus:ring-[#70428A] focus:outline-none' +
+            'w-full rounded-md border border-[rgba(244,237,234,0.25)] bg-[rgba(244,237,234,0.04)] px-3 py-2 text-sm text-[#F4EDEA] placeholder-[rgba(244,237,234,0.55)] focus:border-[var(--brand-red)] focus:ring-1 focus:ring-[var(--brand-red)] focus:outline-none' +
             (errorMsg
               ? ' border-red-400 focus:border-red-400 focus:ring-red-400'
               : '')
@@ -165,7 +165,7 @@ export default function ContactUsPage(props: PageProps) {
                 href="https://github.com/usamoguide/usamo-guide/issues"
                 target="_blank"
                 rel="noreferrer"
-                className="text-[#F0C2FF] underline hover:text-[#F4EDEA]"
+                className="text-[var(--accent)] underline hover:text-[#F4EDEA]"
               >
                 Github issue
               </a>
@@ -271,7 +271,7 @@ export default function ContactUsPage(props: PageProps) {
                                 id={`contact_topic_${idx}`}
                                 type="radio"
                                 name="type"
-                                className="form-radio h-4 w-4 border-[rgba(240,194,255,0.30)] bg-[rgba(18,15,36,0.80)] accent-[#70428A]"
+                                className="form-radio h-4 w-4 border-[rgba(244,237,234,0.30)] bg-[rgba(244,237,234,0.06)] accent-[var(--brand-red)]"
                                 checked={topic === t[0]}
                                 onChange={() => setTopic(t[0])}
                               />
@@ -287,7 +287,7 @@ export default function ContactUsPage(props: PageProps) {
                                 <div>
                                   Submitting a pull request{' '}
                                   <a
-                                    className="text-[#F0C2FF] hover:underline"
+                                    className="text-[var(--accent)] hover:underline"
                                     target="_blank"
                                     rel="noreferrer"
                                     href="https://github.com/usamoguide/usamo-guide/pulls"
@@ -357,7 +357,7 @@ export default function ContactUsPage(props: PageProps) {
                         id="contact_message"
                         rows={5}
                         className={
-                          'w-full rounded-md border border-[rgba(240,194,255,0.25)] bg-[rgba(10,8,24,0.60)] px-3 py-2 text-sm text-[#F4EDEA] placeholder-[rgba(244,237,234,0.35)] focus:border-[#70428A] focus:ring-1 focus:ring-[#70428A] focus:outline-none ' +
+                          'w-full rounded-md border border-[rgba(244,237,234,0.25)] bg-[rgba(244,237,234,0.04)] px-3 py-2 text-sm text-[#F4EDEA] placeholder-[rgba(244,237,234,0.55)] focus:border-[var(--brand-red)] focus:ring-1 focus:ring-[var(--brand-red)] focus:outline-none ' +
                           (showErrors && message.length < 10
                             ? 'border-red-400 focus:border-red-400 focus:ring-red-400'
                             : '')
@@ -391,7 +391,7 @@ export default function ContactUsPage(props: PageProps) {
                     <button
                       type="submit"
                       disabled={!submitEnabled}
-                      className="rounded-lg bg-[#70428A] px-5 py-2 text-sm font-semibold text-[#F4EDEA] transition-colors hover:bg-[#8A52AA] disabled:opacity-50"
+                      className="btn btn-primary"
                     >
                       Contact Us
                     </button>

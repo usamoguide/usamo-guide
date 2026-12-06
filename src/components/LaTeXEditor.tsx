@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
-import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
+import remarkMath from 'remark-math';
 
 import 'katex/dist/katex.min.css';
 
@@ -32,7 +32,7 @@ export default function LaTeXEditor({
       '/latexjs/css/katex.css',
     ];
 
-    links.forEach((href) => {
+    links.forEach(href => {
       const id = `latexjs-${href.replace(/[^a-z0-9]/gi, '-')}`;
       if (document.getElementById(id)) return;
       const link = document.createElement('link');
@@ -51,8 +51,10 @@ export default function LaTeXEditor({
     const renderLatex = async () => {
       try {
         const latexjs = await import('latex.js');
-        const lib = (latexjs as unknown as { default?: any })?.default ?? latexjs;
-        const HtmlGenerator = lib.HtmlGenerator ?? (latexjs as any).HtmlGenerator;
+        const lib =
+          (latexjs as unknown as { default?: any })?.default ?? latexjs;
+        const HtmlGenerator =
+          lib.HtmlGenerator ?? (latexjs as any).HtmlGenerator;
         const parse = lib.parse ?? (latexjs as any).parse;
 
         if (!HtmlGenerator || !parse) {
@@ -92,7 +94,9 @@ export default function LaTeXEditor({
         <select
           className="ui-select max-w-[160px] text-sm"
           value={previewMode}
-          onChange={(event) => setPreviewMode(event.target.value as 'latex' | 'markdown')}
+          onChange={event =>
+            setPreviewMode(event.target.value as 'latex' | 'markdown')
+          }
         >
           <option value="latex">LaTeX Preview</option>
           <option value="markdown">Markdown Preview</option>
@@ -103,7 +107,7 @@ export default function LaTeXEditor({
         rows={10}
         value={content}
         placeholder={placeholder}
-        onChange={(event) => onChange(event.target.value)}
+        onChange={event => onChange(event.target.value)}
       />
       <div className="ui-surface p-4">
         {previewMode === 'latex' ? (
@@ -113,7 +117,10 @@ export default function LaTeXEditor({
             <div dangerouslySetInnerHTML={{ __html: latexHtml }} />
           )
         ) : (
-          <ReactMarkdown remarkPlugins={[remarkMath]} rehypePlugins={[rehypeKatex]}>
+          <ReactMarkdown
+            remarkPlugins={[remarkMath]}
+            rehypePlugins={[rehypeKatex]}
+          >
             {content}
           </ReactMarkdown>
         )}

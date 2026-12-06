@@ -9,8 +9,7 @@ const TableOfContentsBlock = ({
 }) => {
   const links = genLinksFromTOCHeadings(
     tableOfContents,
-    _ =>
-      'block mb-1 text-sm transition hover:underline text-[rgba(244,237,234,0.72)] hover:text-[#F0C2FF]'
+    _ => 'lesson-toc-link'
   );
 
   if (tableOfContents.length <= 1) {
@@ -18,19 +17,11 @@ const TableOfContentsBlock = ({
   }
 
   return (
-    <aside
-      className="mb-6 rounded-2xl p-5 lg:float-right lg:mb-4 lg:ml-6 lg:w-72"
-      style={{
-        background: 'var(--card-bg)',
-      }}
-    >
-      <h2
-        className="mb-4 text-sm font-bold tracking-wider uppercase"
-        style={{ color: 'rgba(244,237,234,0.6)' }}
-      >
+    <aside className="lesson-toc" aria-labelledby="lesson-toc-title">
+      <h2 id="lesson-toc-title" className="lesson-toc-title">
         Table of Contents
       </h2>
-      {links}
+      <nav>{links}</nav>
     </aside>
   );
 };

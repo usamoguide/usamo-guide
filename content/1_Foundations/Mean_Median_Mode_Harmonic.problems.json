@@ -827,11 +827,11 @@
       "interaction": {
         "type": "mcq",
         "choices": [
-          "\\text{median} < \\text{mean} < \\text{mode}",
-          "\\text{mean} < \\text{mode} < \\text{median}",
-          "\\text{mean} < \\text{median} < \\text{mode}",
-          "\\text{median} < \\text{mode} < \\text{mean}",
-          "\\text{mode} < \\text{median} < \\text{mean}"
+          "$\\text{median} < \\text{mean} < \\text{mode}$",
+          "$\\text{mean} < \\text{mode} < \\text{median}$",
+          "$\\text{mean} < \\text{median} < \\text{mode}$",
+          "$\\text{median} < \\text{mode} < \\text{mean}$",
+          "$\\text{mode} < \\text{median} < \\text{mean}$"
         ],
         "correctIndex": 2
       },
@@ -987,11 +987,11 @@
       "interaction": {
         "type": "mcq",
         "choices": [
-          "\\text{range}",
-          "\\text{median}",
-          "\\text{mean}",
-          "\\text{mode}",
-          "\\text{mid-range}"
+          "$\\text{range}$",
+          "$\\text{median}$",
+          "$\\text{mean}$",
+          "$\\text{mode}$",
+          "$\\text{mid-range}$"
         ],
         "correctIndex": 0
       },
@@ -1292,7 +1292,7 @@
           "$9.5$",
           "$12$"
         ],
-        "correctIndex": 2
+        "correctIndex": 1
       },
       "solutionMetadata": {
         "kind": "none"
@@ -1320,7 +1320,7 @@
           "$28$",
           "$34$"
         ],
-        "correctIndex": 3
+        "correctIndex": 4
       },
       "solutionMetadata": {
         "kind": "none"

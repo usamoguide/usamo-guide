@@ -1,9 +1,68 @@
 import * as React from 'react';
 import { useDarkMode } from '../../context/DarkModeContext';
+import {
+  classifyHeading,
+  classifyLabel,
+  KindIcon,
+  kindStyle,
+  SECTION_KINDS,
+  textOf,
+} from '../../utils/sectionKinds';
 import CodeBlock from './CodeBlock/CodeBlock';
+import { FigureImage } from './FigureBox';
 
 // Note: try to avoid adding inline styles here; rather, use css selectors to target them.
 // Otherwise it's really hard to override some of these styles
+
+// Headings link to themselves without an icon: remark-autolink-headings'
+// ".anchor" is dropped, and the heading text is the link. Hovering draws an
+// underline in the section's hue; clicking copies the section's URL and a
+// small "Link copied" tag answers. Styles: .heading-link in generalStyles.css.
+function withoutAnchor(children: React.ReactNode): React.ReactNode {
+  return React.Children.toArray(children).filter(
+    child =>
+      !(
+        React.isValidElement(child) &&
+        String(
+          (child.props as { className?: string }).className ?? ''
+        ).includes('anchor')
+      )
+  );
+}
+
+function HeadingLink({
+  id,
+  children,
+}: {
+  id?: string;
+  children: React.ReactNode;
+}): JSX.Element {
+  const [copied, setCopied] = React.useState(false);
+  const timer = React.useRef<number>();
+  React.useEffect(() => () => window.clearTimeout(timer.current), []);
+  const content = withoutAnchor(children);
+  if (!id) return <span>{content}</span>;
+  const copy = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+    event.preventDefault();
+    const url = `${window.location.origin}${window.location.pathname}#${id}`;
+    window.history.replaceState(null, '', `#${id}`);
+    navigator.clipboard?.writeText(url).catch(() => undefined);
+    setCopied(true);
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setCopied(false), 1600);
+  };
+  return (
+    <>
+      <a href={`#${id}`} className="heading-link" onClick={copy}>
+        {content}
+      </a>
+      <span className="heading-copied" data-on={copied} aria-live="polite">
+        {copied ? 'Link copied' : ''}
+      </span>
+    </>
+  );
+}
 
 export const OffsetAnchor = ({ id, ...props }): JSX.Element => (
   <span
@@ -17,34 +76,80 @@ export const OffsetAnchor = ({ id, ...props }): JSX.Element => (
 const h1 = ({ id, children, ...props }): JSX.Element => (
   <h1
     {...props}
-    className="dark:text-dark-high-emphasis mt-12 mb-5 text-4xl leading-tight font-bold text-gray-700"
+    className="dark:text-dark-high-emphasis mt-14 mb-5 text-4xl leading-tight font-semibold tracking-[-0.025em] text-gray-700"
   >
     <OffsetAnchor id={id} />
     {children}
   </h1>
 );
-const h2 = ({ id, children, ...props }): JSX.Element => (
-  <h2
-    className="dark:text-dark-high-emphasis mt-12 mb-5 text-3xl leading-tight font-bold text-gray-700"
+// Section headings carry their kind (src/utils/sectionKinds.tsx): an icon
+// tile in the kind's hue, and a data-kind for the hairline beneath.
+const h2 = ({ id, children, ...props }): JSX.Element => {
+  const kind = classifyHeading(textOf(children));
+  return (
+    <h2
+      className="md-h2 mt-16 mb-5 text-3xl leading-tight font-semibold tracking-[-0.022em] text-[var(--text-primary)]"
+      data-kind={kind ?? undefined}
+      style={kind ? kindStyle(kind) : undefined}
+      {...props}
+    >
+      <OffsetAnchor id={id} />
+      {kind && (
+        <span className="kind-tile" title={SECTION_KINDS[kind].label}>
+          <KindIcon kind={kind} />
+        </span>
+      )}
+      <span className="min-w-0">
+        <HeadingLink id={id}>{children}</HeadingLink>
+      </span>
+    </h2>
+  );
+};
+const h3 = ({ id, children, ...props }): JSX.Element => {
+  const kind = classifyHeading(textOf(children));
+  return (
+    <h3
+      {...props}
+      className="md-h3 mt-10 mb-3 text-2xl leading-snug font-semibold tracking-[-0.018em]"
+      data-kind={kind ?? undefined}
+      style={kind ? kindStyle(kind) : undefined}
+    >
+      <OffsetAnchor id={id} />
+      {kind && <span className="kind-dot" aria-hidden="true" />}
+      <HeadingLink id={id}>{children}</HeadingLink>
+    </h3>
+  );
+};
+const h4 = ({ id, children, ...props }): JSX.Element => (
+  <h4
     {...props}
+    className="mt-8 mb-2 text-xl leading-snug font-semibold tracking-[-0.012em]"
   >
     <OffsetAnchor id={id} />
-    {children}
-  </h2>
-);
-const h3 = ({ id, children, ...props }): JSX.Element => (
-  <h3 {...props} className="mt-8 mb-4 text-2xl leading-snug font-semibold">
-    <OffsetAnchor id={id} />
-    {children}
-  </h3>
-);
-const h4 = ({ id, children, ...props }): JSX.Element => (
-  <h4 {...props} className="mt-6 mb-2 text-xl leading-none font-semibold">
-    <OffsetAnchor id={id} />
-    {children}
+    <HeadingLink id={id}>{children}</HeadingLink>
   </h4>
 );
-const p = (props): JSX.Element => <p {...props} />;
+// A paragraph that opens with a bold label ("**Solution:**", "**Example
+// 2.**") becomes a labelled block: the label turns into a tag in its kind's
+// hue and the block takes a rule on its left. Other paragraphs are untouched.
+const p = ({ children, ...props }): JSX.Element => {
+  const first = React.Children.toArray(children)[0];
+  const kind =
+    React.isValidElement(first) && first.type === 'strong'
+      ? classifyLabel(textOf(first).replace(/[:.]\s*$/, ''))
+      : null;
+  if (!kind) return <p {...props}>{children}</p>;
+  return (
+    <p
+      {...props}
+      className="kind-block"
+      data-kind={kind}
+      style={kindStyle(kind)}
+    >
+      {children}
+    </p>
+  );
+};
 // Note: for the following li component, this is only really necessary for ol.li. It's not needed for anything else.
 // But XDM removed support for ol.li so this sort of works :P
 const li = ({ children, ...props }): JSX.Element => (
@@ -96,7 +201,17 @@ const HeaderLink: React.FC = props => {
   );
 };
 
+// Markdown images (![alt](src)) sit on the figure ground in a frame, like
+// FigureBox; the frame is outside the image so figure-tones.css can invert
+// a light diagram without inverting its frame.
+const img = ({ src, alt, className }): JSX.Element => (
+  <span className="figure-inline">
+    <FigureImage src={src} alt={alt ?? ''} className={className ?? ''} />
+  </span>
+);
+
 const HTMLComponents = {
+  img,
   h1,
   h2,
   h3,

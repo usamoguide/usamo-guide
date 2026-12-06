@@ -20,7 +20,7 @@ Power of a point is a key strategy when working with circles, lines, and points 
 
 ## Cases
 
-Power of a point changes slightly depending on whether the point of intersection is inside or outside the circle, and whether the lines through the point are tangent or secant lines. 
+Power of a point changes slightly depending on whether the point of intersection is inside or outside the circle, and whether the lines through the point are tangent or secant lines.
 
 ### Case 1: Inside (two intersecting chords)
 
@@ -33,35 +33,35 @@ $$
 <div style={{ display: 'flex', justifyContent: 'center', margin: '2rem 0' }}>
   <svg viewBox="0 0 300 300" width="260" height="260">
     {/* Circle: Center (150,150), Radius 120 */}
-    <circle cx="150" cy="150" r="120" fill="none" stroke="white" strokeWidth="2"/>
-    
+    <circle cx="150" cy="150" r="120" fill="none" stroke="#f4edea" strokeWidth="1.731"/>
+
     {/* A: Positioned bottom-left, shifted slightly further clockwise */}
-    <circle cx="58" cy="216" r="4" fill="white"/>
-    <text x="38" y="230" fontSize="14" fill="red">A</text>
+    <circle cx="58" cy="216" r="4" fill="#f4edea"/>
+    <text x="38" y="230" fontSize="14" fill="#ff6b81">A</text>
 
     {/* B: Kept top-right as a anchor point */}
-    <circle cx="235" cy="65" r="4" fill="white"/>
-    <text x="242" y="60" fontSize="14" fill="red">B</text>
+    <circle cx="235" cy="65" r="4" fill="#f4edea"/>
+    <text x="242" y="60" fontSize="14" fill="#ff6b81">B</text>
 
     {/* C: Positioned top-left, lower than the original symmetric spot */}
-    <circle cx="80" cy="53" r="4" fill="white"/>
-    <text x="65" y="45" fontSize="14" fill="red">C</text>
+    <circle cx="80" cy="53" r="4" fill="#f4edea"/>
+    <text x="65" y="45" fontSize="14" fill="#ff6b81">C</text>
 
     {/* D: Positioned bottom-right, very close to the bottom axis */}
-    <circle cx="196" cy="261" r="4" fill="white"/>
-    <text x="196" y="278" fontSize="14" fill="red">D</text>
+    <circle cx="196" cy="261" r="4" fill="#f4edea"/>
+    <text x="196" y="278" fontSize="14" fill="#ff6b81">D</text>
 
     {/* Chords (Main connections) */}
-    <line x1="58" y1="216" x2="235" y2="65" stroke="white" strokeWidth="2"/> {/* A-B */}
-    <line x1="80" y1="53" x2="196" y2="261" stroke="white" strokeWidth="2"/> {/* C-D */}
-    
+    <line x1="58" y1="216" x2="235" y2="65" stroke="#f4edea" strokeWidth="1.731"/> {/* A-B */}
+    <line x1="80" y1="53" x2="196" y2="261" stroke="#f4edea" strokeWidth="1.731"/> {/* C-D */}
+
     {/* Auxiliary Connections */}
-    <line x1="58" y1="216" x2="80" y2="53" stroke="lightblue" strokeWidth="1.5" strokeDasharray="4"/> {/* A-C */}
-    <line x1="196" y1="261" x2="235" y2="65" stroke="lightblue" strokeWidth="1.5" strokeDasharray="4"/> {/* D-B */}
+    <line x1="58" y1="216" x2="80" y2="53" stroke="#8fb5ff" strokeWidth="1.731" strokeDasharray="4"/> {/* A-C */}
+    <line x1="196" y1="261" x2="235" y2="65" stroke="#8fb5ff" strokeWidth="1.731" strokeDasharray="4"/> {/* D-B */}
 
     {/* Intersection point P */}
-    <circle cx="132" cy="152" r="4" fill="red"/>
-    <text x="145" y="160" fontSize="14" fill="red" fontWeight="bold">P</text>
+    <circle cx="132" cy="152" r="4" fill="#ff6b81"/>
+    <text x="145" y="160" fontSize="14" fill="#ff6b81" fontWeight="bold">P</text>
   </svg>
 </div>
 
@@ -85,29 +85,29 @@ $$
 
 <div style={{ display: 'flex', justifyContent: 'center', margin: '2rem 0' }}>
   <svg viewBox="0 0 350 300" width="300" height="260">
-    <circle cx="210" cy="150" r="100" fill="none" stroke="white" strokeWidth="2"/>
+    <circle cx="210" cy="150" r="100" fill="none" stroke="#f4edea" strokeWidth="1.75"/>
 
-    <circle cx="115.9" cy="115.9" r="4" fill="white"/> {/* A */}
-    <text x="100" y="110" fontSize="16" fill="red">A</text>
+    <circle cx="115.9" cy="115.9" r="4" fill="#f4edea"/> {/* A */}
+    <text x="100" y="110" fontSize="16" fill="#ff6b81">A</text>
 
-    <circle cx="284.1" cy="82.9" r="4" fill="white"/> {/* B */}
-    <text x="295" y="75" fontSize="16" fill="red">B</text>
+    <circle cx="284.1" cy="82.9" r="4" fill="#f4edea"/> {/* B */}
+    <text x="295" y="75" fontSize="16" fill="#ff6b81">B</text>
 
-    <circle cx="305.8" cy="179.3" r="4" fill="white"/> {/* C */}
-    <text x="315" y="195" fontSize="16" fill="red">C</text>
+    <circle cx="305.8" cy="179.3" r="4" fill="#f4edea"/> {/* C */}
+    <text x="315" y="195" fontSize="16" fill="#ff6b81">C</text>
 
-    <circle cx="110.1" cy="143.1" r="4" fill="white"/> {/* D */}
-    <text x="96" y="159" fontSize="16" fill="red">D</text>
+    <circle cx="110.1" cy="143.1" r="4" fill="#f4edea"/> {/* D */}
+    <text x="96" y="159" fontSize="16" fill="#ff6b81">D</text>
 
-    <circle cx="156.4" cy="65.6" r="4" fill="white"/> {/* X */}
-    <text x="150" y="55" fontSize="16" fill="red">X</text>
+    <circle cx="156.4" cy="65.6" r="4" fill="#f4edea"/> {/* X */}
+    <text x="150" y="55" fontSize="16" fill="#ff6b81">X</text>
 
-    <circle cx="40" cy="130" r="5" fill="red"/> {/* P */}
-    <text x="30" y="115" fontSize="16" fill="red" fontWeight="bold">P</text>
+    <circle cx="40" cy="130" r="5" fill="#ff6b81"/> {/* P */}
+    <text x="30" y="115" fontSize="16" fill="#ff6b81" fontWeight="bold">P</text>
 
-    <line x1="40" y1="130" x2="284.1" y2="82.9" stroke="white" strokeWidth="2"/> {/* P-B */}
-    <line x1="40" y1="130" x2="305.8" y2="179.3" stroke="white" strokeWidth="2"/> {/* P-C */}
-    <line x1="40" y1="130" x2="156.4" y2="65.6" stroke="white" strokeWidth="2"/> {/* P-X */}
+    <line x1="40" y1="130" x2="284.1" y2="82.9" stroke="#f4edea" strokeWidth="1.75"/> {/* P-B */}
+    <line x1="40" y1="130" x2="305.8" y2="179.3" stroke="#f4edea" strokeWidth="1.75"/> {/* P-C */}
+    <line x1="40" y1="130" x2="156.4" y2="65.6" stroke="#f4edea" strokeWidth="1.75"/> {/* P-X */}
   </svg>
 </div>
 
@@ -133,7 +133,7 @@ If you see two intersecting secants, chords, or tangents, consider applying powe
 
 ### Combine with Triangle Similarity or Angle Chasing
 
-Triangle similarity and angle chasing were the two key strategies used in the proof of power of a point. 
+Triangle similarity and angle chasing were the two key strategies used in the proof of power of a point.
 
 ### Alternate Form
 
@@ -143,26 +143,26 @@ In the below diagram, $(PA)(PB) = (r-OP)(r+OP) = r^2-OP^2 = (PC)(PD).$
 
 <div style={{ display: 'flex', justifyContent: 'center', margin: '2rem 0' }}>
   <svg viewBox="0 0 350 300" width="300" height="260">
-    <circle cx="210" cy="150" r="100" fill="none" stroke="white" strokeWidth="2" />
+    <circle cx="210" cy="150" r="100" fill="none" stroke="#f4edea" strokeWidth="1.75" />
 
-    <circle cx="210" cy="150" r="3" fill="white" /> {/* O (Center) */}
-    <text x="215" y="165" fontSize="16" fill="red">O</text>
+    <circle cx="210" cy="150" r="3" fill="#f4edea" /> {/* O (Center) */}
+    <text x="215" y="165" fontSize="16" fill="#ff6b81">O</text>
 
-    <circle cx="110" cy="150" r="4" fill="white" /> {/* A */}
-    <text x="110" y="140" fontSize="16"fill="red" >A</text>
+    <circle cx="110" cy="150" r="4" fill="#f4edea" /> {/* A */}
+    <text x="110" y="140" fontSize="16"fill="#ff6b81" >A</text>
 
-    <circle cx="310" cy="150" r="4" fill="white" /> {/* B */}
-    <text x="315" y="145" fontSize="16" fill="red">B</text>
+    <circle cx="310" cy="150" r="4" fill="#f4edea" /> {/* B */}
+    <text x="315" y="145" fontSize="16" fill="#ff6b81">B</text>
 
-    <circle cx="150" cy="230" r="4" fill="white" /> {/* C */}
-    <text x="150" y="250" fontSize="16" fill="red">C</text>
+    <circle cx="150" cy="230" r="4" fill="#f4edea" /> {/* C */}
+    <text x="150" y="250" fontSize="16" fill="#ff6b81">C</text>
 
-    <circle cx="170" cy="59" r="4" fill="white" /> {/* D */}
-    <text x="175" y="65" fontSize="16" fill="red">D</text>
-    <line x1="110" y1="150" x2="310" y2="150" stroke="white" strokeWidth="2" /> {/* A-B chord through P */}
-    <line x1="150" y1="230" x2="170" y2="59" stroke="white" strokeWidth="2" /> {/* C-D chord through P */}
-		<circle cx="160" cy="150" r="5" fill="red" /> {/* P */}
-    <text x="165" y="165" fontSize="16" fill="red" fontWeight="bold">P</text>
+    <circle cx="170" cy="59" r="4" fill="#f4edea" /> {/* D */}
+    <text x="175" y="65" fontSize="16" fill="#ff6b81">D</text>
+    <line x1="110" y1="150" x2="310" y2="150" stroke="#f4edea" strokeWidth="1.75" /> {/* A-B chord through P */}
+    <line x1="150" y1="230" x2="170" y2="59" stroke="#f4edea" strokeWidth="1.75" /> {/* C-D chord through P */}
+		<circle cx="160" cy="150" r="5" fill="#ff6b81" /> {/* P */}
+    <text x="165" y="165" fontSize="16" fill="#ff6b81" fontWeight="bold">P</text>
 
   </svg>
 </div>
@@ -171,41 +171,37 @@ In the below diagram, $(PA)(PB) = (OP-r)(OP+r) = OP^2-r^2 = (PC)(PD).$
 
 <div style={{ display: 'flex', justifyContent: 'center', margin: '2rem 0' }}>
   <svg viewBox="0 0 350 300" width="300" height="260">
-    <circle cx="210" cy="150" r="100" fill="none" stroke="white" strokeWidth="2"/>
+    <circle cx="210" cy="150" r="100" fill="none" stroke="#f4edea" strokeWidth="1.75"/>
 
-    <circle cx="210" cy="150" r="3" fill="white"/> {/* O (Center) */}
-    <text x="210" y="170" fontSize="16"  fill="red">O</text>
+    <circle cx="210" cy="150" r="3" fill="#f4edea"/> {/* O (Center) */}
+    <text x="210" y="170" fontSize="16"  fill="#ff6b81">O</text>
 
-    <circle cx="110" cy="150" r="4" fill="white"/> {/* A */}
-    <text x="110" y="140" fontSize="16" fill="red">A</text>
+    <circle cx="110" cy="150" r="4" fill="#f4edea"/> {/* A */}
+    <text x="110" y="140" fontSize="16" fill="#ff6b81">A</text>
 
-    <circle cx="310" cy="150" r="4" fill="white"/> {/* B */}
-    <text x="315" y="145" fontSize="16" fill="red">B</text>
+    <circle cx="310" cy="150" r="4" fill="#f4edea"/> {/* B */}
+    <text x="315" y="145" fontSize="16" fill="#ff6b81">B</text>
 
-    <circle cx="296.6" cy="200" r="4" fill="white"/> {/* C */}
-    <text x="305" y="215" fontSize="16" fill="red">C</text>
+    <circle cx="296.6" cy="200" r="4" fill="#f4edea"/> {/* C */}
+    <text x="305" y="215" fontSize="16" fill="#ff6b81">C</text>
 
-    <circle cx="115.4" cy="164.7" r="4" fill="white"/> {/* D */}
-    <text x="100" y="185" fontSize="16" fill="red">D</text>
+    <circle cx="115.4" cy="164.7" r="4" fill="#f4edea"/> {/* D */}
+    <text x="100" y="185" fontSize="16" fill="#ff6b81">D</text>
 
-    <line x1="40" y1="150" x2="310" y2="150" stroke="white" strokeWidth="2"/> {/* P-B (thru center) */}
-    <line x1="40" y1="150" x2="296.6" y2="200" stroke="white" strokeWidth="2"/> {/* P-C (secant) */}
-	
-    <circle cx="40" cy="150" r="5" fill="red"/> {/* P */}
-    <text x="25" y="145" fontSize="16" fill="red" fontWeight="bold">P</text>
+    <line x1="40" y1="150" x2="310" y2="150" stroke="#f4edea" strokeWidth="1.75"/> {/* P-B (thru center) */}
+    <line x1="40" y1="150" x2="296.6" y2="200" stroke="#f4edea" strokeWidth="1.75"/> {/* P-C (secant) */}
+
+    <circle cx="40" cy="150" r="5" fill="#ff6b81"/> {/* P */}
+    <text x="25" y="145" fontSize="16" fill="#ff6b81" fontWeight="bold">P</text>
   </svg>
 </div>
 
-
-
 ## Common Mistakes
 
-- **Mixing up order along a secant:** In the case where $P$ is outside the circle, ensure you are multiplying $PA \cdot PB,$ and not $PA \cdot AB$ or similar. Be especially cautious of this mistake when the lengths for $PA$ and $AB$ are marked, as it may be tempting to multiply by $AB$ instead of $PB.$ 
+- **Mixing up order along a secant:** In the case where $P$ is outside the circle, ensure you are multiplying $PA \cdot PB,$ and not $PA \cdot AB$ or similar. Be especially cautious of this mistake when the lengths for $PA$ and $AB$ are marked, as it may be tempting to multiply by $AB$ instead of $PB.$
 <!-- Using power-of-point for an interior point without absolute values. -->
 - **Mixing up secant and tangent:** Accidentally squaring a secant length (e.g. $PA^2$ instead of using the product $(PA)(PB).$)
-- **Incorrectly applying:** Applying power of a point when two segments through $P$ appear to be part of the same line, but are actually not. 
-
-
+- **Incorrectly applying:** Applying power of a point when two segments through $P$ appear to be part of the same line, but are actually not.
 
 ## Worked Example
 
@@ -220,14 +216,14 @@ Power is $8^2-5^2=39$. So $2\cdot PB = 39$, giving $PB=39/2$.
 >
 >Point $P$ is $13$ units from the center of a circle of radius $5$. Find the
 >tangent length.
-Solution: 
+Solution:
 $PT^2=13^2-5^2=144$, so $PT=12$.
 
 > ### Example 2: Two Secants
 >
 > From $P$, one secant has $PA=3$ and $PB=15$. Another secant has $PC=5$.
 > Find $PD$.
-Solution: 
+Solution:
 $3\cdot 15 = 5\cdot PD$, so $PD=9$.
 
 > ### Example 3: 2020 AMC 12B Problems/Problem 12
@@ -244,8 +240,8 @@ $3\cdot 15 = 5\cdot PD$, so $PD=9$.
       cy="150"
       r="100"
       fill="none"
-      stroke="white"
-      strokeWidth="2"
+      stroke="#f4edea"
+      strokeWidth="1.75"
     />
 
     {/* Diameter AB */}
@@ -254,8 +250,8 @@ $3\cdot 15 = 5\cdot PD$, so $PD=9$.
       y1="150"
       x2="275"
       y2="150"
-      stroke="white"
-      strokeWidth="2"
+      stroke="#f4edea"
+      strokeWidth="1.75"
     />
 
     {/* Chord CD through E */}
@@ -264,33 +260,33 @@ $3\cdot 15 = 5\cdot PD$, so $PD=9$.
       y1="55"
       x2="267"
       y2="187"
-      stroke="white"
-      strokeWidth="2"
+      stroke="#f4edea"
+      strokeWidth="1.75"
     />
 
     {/* Center O */}
-    <circle cx="175" cy="150" r="3" fill="white" />
-    <text x="182" y="166" fontSize="15" fill="red">O</text>
+    <circle cx="175" cy="150" r="3" fill="#f4edea" />
+    <text x="182" y="166" fontSize="15" fill="#ff6b81">O</text>
 
     {/* A */}
-    <circle cx="75" cy="150" r="4" fill="white" />
-    <text x="65" y="140" fontSize="15" fill="red">A</text>
+    <circle cx="75" cy="150" r="4" fill="#f4edea" />
+    <text x="65" y="140" fontSize="15" fill="#ff6b81">A</text>
 
     {/* B */}
-    <circle cx="275" cy="150" r="4" fill="white" />
-    <text x="282" y="140" fontSize="15" fill="red">B</text>
+    <circle cx="275" cy="150" r="4" fill="#f4edea" />
+    <text x="282" y="140" fontSize="15" fill="#ff6b81">B</text>
 
     {/* E */}
-    <circle cx="230" cy="150" r="5" fill="red" />
-    <text x="236" y="145" fontSize="15" fill="red" fontWeight="bold">E</text>
+    <circle cx="230" cy="150" r="5" fill="#ff6b81" />
+    <text x="236" y="145" fontSize="15" fill="#ff6b81" fontWeight="bold">E</text>
 
     {/* C on circle */}
-    <circle cx="135" cy="55" r="4" fill="white" />
-    <text x="123" y="48" fontSize="15" fill="red">C</text>
+    <circle cx="135" cy="55" r="4" fill="#f4edea" />
+    <text x="123" y="48" fontSize="15" fill="#ff6b81">C</text>
 
     {/* D on circle */}
-    <circle cx="267" cy="187" r="4" fill="white" />
-    <text x="278" y="190" fontSize="15" fill="red">D</text>
+    <circle cx="267" cy="187" r="4" fill="#f4edea" />
+    <text x="278" y="190" fontSize="15" fill="#ff6b81">D</text>
 
   </svg>
 </div>
@@ -304,7 +300,6 @@ Because $CE + DE = CD = 2\sqrt{15 + 10\sqrt{10}}$, $(CE + DE)^2 = CD^2=4(15 + 10
 By Power of a Point, $CE \cdot DE = AE \cdot BE = 2\sqrt5\cdot(10\sqrt2 - 2\sqrt5) = 20\sqrt{10} - 20$, so $2 \cdot CE \cdot DE = 40\sqrt{10} - 40$.
 
 Finally, $CE^2 + DE^2 = (CE+ED)^2-2\cdot CE \cdot DE=(60 + 40\sqrt{10}) - (40\sqrt{10} - 40) = \boxed{\textbf{(E)}\ 100}$.
-
 
 ## Practice Problems
 

@@ -56,8 +56,7 @@ prerequisites: []
 
 ## Overview
 
-### Quick Refresher:
-
+### Quick Refresher
 **Polynomial**: a mathematical expression consisting of variables (also called indeterminates), coefficients, and constants, combined using addition, subtraction, and multiplication. e.g. $5x^2 - 16x + 7$
 
 **Roots**: Any constant that when plugged into a polynomial results in a value of 0. The roots of $x^2 - 5x + 6$ are $2$ and $3$.
@@ -186,7 +185,7 @@ The key here is to realize that we don't care about the entire polynomial. Since
 
 To get an $x$, you must have $2024$ constant terms and one '$x$' term. There are $\binom{2025}{1}$ = 2025 ways this can happen (as we need one $x$ term and we have a total of $2025$). So, the coefficient will be $-2025\cdot4\cdot3^{2024}$. The quantity is negative as all $x$ terms have a negative sign attached, so getting one $x$ term will give a negative factor. Also, note that to find the sum of the reciprocal of the roots, we also need the coefficient of the largest degree term in the reversed polynomial, i.e, the constant term in the non-reversed/original polynomial. This is simply $-3^{2025}$. Hence, the sum of the reciprocal of the roots = $-\left(\dfrac{-2025 \cdot4\cdot 3^{2024}}{-3^{2025}}\right) = \dfrac{-8100}{3} = -2700$
 
-Since we wanted the arithmetic *mean* of the sum of reciprocal of roots, we need to divide by the number of roots (recall arithmetic mean = sum of all values divided by the number of values) which is $2\cdot2025 = 4050$ (2025 quadratic each with $2$ roots). 
+Since we wanted the arithmetic *mean* of the sum of reciprocal of roots, we need to divide by the number of roots (recall arithmetic mean = sum of all values divided by the number of values) which is $2\cdot2025 = 4050$ (2025 quadratic each with $2$ roots).
 
 Dividing the above result by $4050$ and taking the reciprocal of that we get: $\dfrac{1}{\frac{-2700}{4050}} = \boxed{-\dfrac{3}{2}}$
 

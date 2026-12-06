@@ -11,9 +11,9 @@ prerequisites: ["quadratic-formula"]
 This section will be an introduction into factoring polynomials and some crucial factoring identities. Factoring is a fundamental skill needed if you
 want to go anywhere in competition math. There are ofcourse more advanced techniques which will be taught in later sections.
 
-# Key Ideas
+## Key Ideas
 
-Factoring is the process of simplifying expressions into a product of several terms called factors, as opposed sums of terms. 
+Factoring is the process of simplifying expressions into a product of several terms called factors, as opposed sums of terms.
 This can be used to solve for the roots of polynomials or simplify expressions to extract information.
 
 ## Factoring identities
@@ -21,25 +21,25 @@ This can be used to solve for the roots of polynomials or simplify expressions t
 using basic algebra, we can derive the following identities.
 
 $$
-\text{Difference of squares  : } a^{2} - b^{2} = (a-b)(a+b) 
-$$ 
+\text{Difference of squares  : } a^{2} - b^{2} = (a-b)(a+b)
 $$
-\text{Difference of cubes  : } a^{3} - a^{3} = (a-b)(a^{2}+ab+b^{2})
 $$
-
-$$
-\text{Sum of cubes  : } a^{3} + a^{3} = (a+b)(a^{2}-ab+b^{2})
+\text{Difference of cubes  : } a^{3} - b^{3} = (a-b)(a^{2}+ab+b^{2})
 $$
 
-If n is a positive integer, then 
 $$
-a^{n} - b^{n} = (a-b)(a^{n-1} - a^{n-2}b + \cdots + b^{n-1})
+\text{Sum of cubes  : } a^{3} + b^{3} = (a+b)(a^{2}-ab+b^{2})
+$$
+
+If n is a positive integer, then
+$$
+a^{n} - b^{n} = (a-b)(a^{n-1} + a^{n-2}b + \cdots + b^{n-1})
 $$
 
 ## Basic polynomial factoring
 
-The first thing you should always look at if you want to factor a polynomial is to see if there is a possible GCF (Greatest Common Factor) which you can 
-factor from the polynomial. The GCF is simply the largest expression which can be divided from every term in the polynomial. For example in the polynomial 
+The first thing you should always look at if you want to factor a polynomial is to see if there is a possible GCF (Greatest Common Factor) which you can
+factor from the polynomial. The GCF is simply the largest expression which can be divided from every term in the polynomial. For example in the polynomial
 $4x^{3} - 2x^{2} + 2x$, the GCF is $2x$, since 2x can be divided from each term in the polynomial.
 
 Example 1:
@@ -91,7 +91,7 @@ Factoring polynomials like so is colloquilly known as factoring by "grouping". T
 however many polynomials may be factored this way and it appears a fair amount of times in AMC-like problems.
 
 Now lets look at ways to factor a more specific kind of polynomial: quadratics. Quadratics are a second degree polynomial, meaning that no term will have
-an x raised to a power greater than 2. This also means that quadratics will have at most 3 terms. Using this definition, we can see that 
+an x raised to a power greater than 2. This also means that quadratics will have at most 3 terms. Using this definition, we can see that
 all quadratics are of the form
 
 $ax^{2} + bx + c$
@@ -124,33 +124,33 @@ $(x + 2)^2 - 9 = (x - 1)(x + 5)$
 By using the difference of squares, and adding the square of half the coefficient of the x term (i.e $(\frac{b}{2a})^{2})$),
 we can rearrange the polynomial without having to use the quadratic formula.
 
-One of the ways we can find roots to a polynomial is by using the Rational Root Theorem. The Rational Root Theorem states that for a polynomial with integer coefficients, any possible rational root 
-$\frac{q}{p}$ (in lowest terms) must have p dividing the constant term and q dividing the leading coefficient. For example
+One of the ways we can find roots to a polynomial is by using the Rational Root Theorem. The Rational Root Theorem states that for a polynomial with integer coefficients, any possible rational root
+$\frac{p}{q}$ (in lowest terms) must have $p$ dividing the constant term and $q$ dividing the leading coefficient. For example
 
 Example 1 :
-Factorise 
+Factorise
 $$
 f(x)=2x^3-3x^2-8x+12
 $$
 
-from the rational root theorem we can see that the possible rational roots are $
-\( \pm1,\pm2,\pm3,\pm4,\pm6,\pm12,\pm\frac{1}{2},\pm\frac{3}{2} \)$
+from the rational root theorem we can see that the possible rational roots are
+$\pm1,\pm2,\pm3,\pm4,\pm6,\pm12,\pm\frac{1}{2},\pm\frac{3}{2}$.
 
-Testing $( x=2 )$, we get $\( f(2)=0 \)$, so $( x-2 )$ is a factor. 
+Testing $x=2$, we get $f(2)=0$, so $x-2$ is a factor.
 
 Dividing gives  
 $f(x)=(x-2)(2x^2+x-6)=(x-2)(2x-3)(x+2).$
 
 Example 2
-Factor $(g(x)=x^3+2x^2-5x-6 )$.
+Factor $g(x)=x^3+2x^2-5x-6$.
 
-From the rational root theorem, we can see that the possible rational roots are $( \pm1,\pm2,\pm3,\pm6 ).$ 
-Testing $( x=2 ), we get \( g(2)=0 \), so \( x-2 \)$ is a factor. 
+From the rational root theorem, we can see that the possible rational roots are $\pm1,\pm2,\pm3,\pm6$.
+Testing $x=2$, we get $g(2)=0$, so $x-2$ is a factor.
 
 Dividing gives  
 $g(x)=(x-2)(x^2+4x+3)=(x-2)(x+1)(x+3).$
 
-If n is an odd integer, then $a^{n} + b^{n} = (a+b)(a^{n-1} + a^{n-2}b + \cdots + b^{n-1})$ 
+If n is an odd integer, then $a^{n} + b^{n} = (a+b)(a^{n-1} - a^{n-2}b + \cdots + b^{n-1})$
 
 ## Worked Example
 

@@ -66,10 +66,13 @@ const PhotoCard = ({ text, day, tomorrowMilliseconds, hiddenOnDesktop }) => {
               tomorrowMilliseconds >= 0
                 ? {
                     background: 'rgba(244, 237, 234, 0.08)',
-                    color: '#F0C2FF',
+                    color: 'var(--accent)',
                     filter: 'blur(6px)',
                   }
-                : { background: 'rgba(244, 237, 234, 0.08)', color: '#F0C2FF' }
+                : {
+                    background: 'rgba(244, 237, 234, 0.08)',
+                    color: 'var(--accent)',
+                  }
             }
           >
             {text}

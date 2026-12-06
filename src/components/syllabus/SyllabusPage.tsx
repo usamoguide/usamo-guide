@@ -6,6 +6,9 @@ import {
   SECTION_SEO_TITLES,
   SectionID,
 } from '../../../content/ordering';
+import { DISCORD_URL } from '../../constants/links';
+import { useLastViewedModule } from '../../context/UserDataContext/properties/simpleProperties';
+import { useUserProgressOnModules } from '../../context/UserDataContext/properties/userProgress';
 import { ModuleFrequency, ModuleLinkInfo } from '../../models/module';
 import {
   useModulesProgressInfo,
@@ -19,9 +22,6 @@ import Layout from '../layout';
 import SEO from '../seo';
 import TopNavigationBar from '../TopNavigationBar/TopNavigationBar';
 import ModuleLink from './ModuleLink';
-import { useLastViewedModule } from '../../context/UserDataContext/properties/simpleProperties';
-import { useUserProgressOnModules } from '../../context/UserDataContext/properties/userProgress';
-
 
 /* All sections share the one page background; see --bg-page in src/styles/theme.css. */
 const HeroAccentColor: { [key in SectionID]: string } = {
@@ -120,12 +120,12 @@ export default function SyllabusPage({
   const userProgressOnModules = useUserProgressOnModules();
   const hasStarted = moduleIDs.some(
     id =>
-      userProgressOnModules[id] &&
-      userProgressOnModules[id] !== 'Not Started'
+      userProgressOnModules[id] && userProgressOnModules[id] !== 'Not Started'
   );
 
   // Build per-module URLs for this division: /{division}/{id}
-  const firstModuleURL = moduleIDs.length > 0 ? `/${division}/${moduleIDs[0]}` : '/dashboard';
+  const firstModuleURL =
+    moduleIDs.length > 0 ? `/${division}/${moduleIDs[0]}` : '/dashboard';
 
   // Last viewed module URL — only use it if it belongs to this division
   const lastViewedModuleID = useLastViewedModule();
@@ -136,7 +136,6 @@ export default function SyllabusPage({
 
   // The button destination: prefer last-viewed in this division, else first module
   const continueLearningURL = lastViewedModuleURL || firstModuleURL;
-
 
   const useProgressBarForCategory = (category: (typeof section)[0]) => {
     const categoryModuleIDs = category.items
@@ -181,7 +180,7 @@ export default function SyllabusPage({
                     fill="none"
                     stroke="currentColor"
                     strokeWidth="1"
-                    className="text-[#F0C2FF]/30"
+                    className="text-[var(--accent)]/30"
                   />
                 </pattern>
               </defs>
@@ -203,7 +202,7 @@ export default function SyllabusPage({
             />
 
             <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-              <h1 className="mb-6 text-center text-5xl leading-10 font-black tracking-tight text-[#F4EDEA] sm:leading-none md:text-6xl">
+              <h1 className="mb-6 text-center text-5xl leading-10 font-semibold tracking-tight text-[#F4EDEA] sm:leading-none md:text-6xl">
                 {SECTION_LABELS[division]}
               </h1>
               <p className="mx-auto mb-8 max-w-4xl text-center text-[#F4EDEA]/90 sm:mb-10">
@@ -212,7 +211,7 @@ export default function SyllabusPage({
 
               {(division === 'advanced' || division === 'usamo') && (
                 <div className="mx-auto mb-8 max-w-4xl rounded-2xl bg-[var(--card-bg)] px-6 py-4 text-center">
-                  <p className="text-sm font-semibold text-[#F0C2FF] sm:text-base">
+                  <p className="text-sm font-semibold text-[var(--accent)] sm:text-base">
                     This section is currently under development. The content you
                     see here is filler for now.
                   </p>
@@ -222,35 +221,15 @@ export default function SyllabusPage({
               <div className="mb-8 flex flex-wrap items-center justify-center gap-4">
                 <Link
                   to={continueLearningURL}
-                  className="purple-motion-effect inline-flex items-center justify-center rounded-full px-6 py-3 font-mono text-lg leading-tight font-bold md:px-8 md:py-3"
-                  style={
-                    {
-                      border: '1px solid rgba(240, 194, 255, 0.34)',
-                      background: '#6D3B9F',
-                      boxShadow: 'none',
-                      '--pme-color': '#F4EDEA',
-                      '--pme-hover-color': '#201C36',
-                      '--pme-wipe-bg': '#F0C2FF',
-                    } as React.CSSProperties
-                  }
+                  className="btn btn-primary btn-lg"
                 >
-                  {hasStarted ? 'Continue Learning >' : 'Start Learning >'}
+                  {hasStarted ? 'Continue Learning' : 'Start Learning'}
                 </Link>
                 <a
-                  href="https://discord.gg/WZge4DWUuy"
+                  href={DISCORD_URL}
                   target="_blank"
                   rel="noreferrer"
-                  className="purple-motion-effect inline-flex items-center justify-center rounded-full px-6 py-3 font-mono text-lg leading-tight font-bold md:px-8 md:py-3"
-                  style={
-                    {
-                      border: '1px solid rgba(240, 194, 255, 0.34)',
-                      background: '#EFE3FF',
-                      boxShadow: 'none',
-                      '--pme-color': '#2C1842',
-                      '--pme-hover-color': '#201C36',
-                      '--pme-wipe-bg': '#F0C2FF',
-                    } as React.CSSProperties
-                  }
+                  className="btn btn-secondary btn-lg"
                 >
                   Join Community
                 </a>
@@ -296,7 +275,7 @@ export default function SyllabusPage({
                 className="group/category flex flex-col rounded-2xl bg-[var(--card-bg)] p-4 transition md:flex-row"
               >
                 <div className="flex flex-1 flex-col items-center justify-center pr-0 text-center md:pr-12">
-                  <h2 className="py-3 text-2xl leading-tight font-bold tracking-tight text-[#F4EDEA] transition group-hover/category:text-[#F0C2FF] md:text-3xl">
+                  <h2 className="py-3 text-2xl leading-tight font-bold tracking-tight text-[#F4EDEA] transition group-hover/category:text-[var(--accent)] md:text-3xl">
                     {category.name}
                   </h2>
                   <div className="py-2 leading-6 text-[#D2D4C8] transition group-hover/category:text-[#F4EDEA]">

@@ -11,3 +11,7 @@ export function extractFigureBlocks(markdown: string): {
 }[];
 export function transformFigureBlocks(markdown: string): string;
 export function normalizeTexDelimiters(markdown: string): string;
+export function normalizeCurrency(markdown: string): string;
+export function normalizeMathDollars(markdown: string): string;
+export function normalizeDisplayFences(markdown: string): string;
+export function wrapBareDisplayEnvs(markdown: string): string;

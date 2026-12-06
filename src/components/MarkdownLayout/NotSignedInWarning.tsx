@@ -18,7 +18,8 @@ export default function NotSignedInWarning() {
         <div
           className="overflow-hidden rounded-2xl"
           style={{
-            background: 'rgba(242, 216, 244, 0.9)',
+            background: 'rgba(244, 237, 234, 0.05)',
+            border: '1px solid var(--border)',
           }}
         >
           <div className="px-4 py-5 sm:p-6">
@@ -26,13 +27,13 @@ export default function NotSignedInWarning() {
               <div className="max-w-2xl text-center lg:text-left">
                 <h3
                   className="text-lg leading-6 font-medium"
-                  style={{ color: '#120F24' }}
+                  style={{ color: 'var(--brand-cream)' }}
                 >
                   You're not signed in!
                 </h3>
                 <div
                   className="mt-2 text-sm leading-6"
-                  style={{ color: 'rgba(18, 15, 36, 0.8)' }}
+                  style={{ color: 'var(--text-secondary)' }}
                 >
                   <p>
                     Track progress, unlock problem sets, and sync across
@@ -43,17 +44,7 @@ export default function NotSignedInWarning() {
                   <button
                     type="button"
                     onClick={() => signIn()}
-                    className="purple-motion-effect inline-flex items-center justify-center rounded-full px-6 py-2.5 font-mono text-sm leading-tight font-bold focus:outline-hidden"
-                    style={
-                      {
-                        border: '1px solid rgba(240, 194, 255, 0.34)',
-                        background: '#6D3B9F',
-                        boxShadow: 'none',
-                        '--pme-color': '#F4EDEA',
-                        '--pme-hover-color': '#201C36',
-                        '--pme-wipe-bg': '#F0C2FF',
-                      } as React.CSSProperties
-                    }
+                    className="btn btn-primary"
                   >
                     Save Progress
                   </button>

@@ -152,7 +152,7 @@ Set up the characteristic equation:
 $$
 r^2 - 5r + 6 = 0
 $$
-Factoring yields $(r-2)(r-3) = 0$, so the roots are $r_1 = 2$ and $r_2 = 3$. 
+Factoring yields $(r-2)(r-3) = 0$, so the roots are $r_1 = 2$ and $r_2 = 3$.
 General solution: $a_n = C_1(2)^n + C_2(3)^n$.
 Using initial conditions:
 $n=0 \implies 0 = C_1 + C_2 \implies C_1 = -C_2$
@@ -169,7 +169,7 @@ Rewrite the fraction:
 $$
 \frac{(k+1)^2 - k^2}{k^2(k+1)^2} = \frac{(k+1)^2}{k^2(k+1)^2} - \frac{k^2}{k^2(k+1)^2} = \frac{1}{k^2} - \frac{1}{(k+1)^2}
 $$
-The fraction telescopes perfectly! 
+The fraction telescopes perfectly!
 $$
 \left(\frac{1}{1^2} - \frac{1}{2^2}\right) + \left(\frac{1}{2^2} - \frac{1}{3^2}\right) + \dots + \left(\frac{1}{100^2} - \frac{1}{101^2}\right)
 $$
@@ -181,7 +181,7 @@ The sum completely collapses to $1 - \frac{1}{101^2}$.
 **Solution:**
 While you could expand this into $101\sum k - \sum k^2$ and use power formulas, you can also recognize pairing symmetry.
 Let the sum be $S = 1(100) + 2(99) + 3(98) + \dots + 99(2) + 100(1)$.
-Notice that term 1 equals term 100, term 2 equals term 99, etc. 
+Notice that term 1 equals term 100, term 2 equals term 99, etc.
 This symmetric behavior implies you only need to evaluate the first 50 terms and double it:
 $$
 S = 2 \sum_{k=1}^{50} k(101-k)
