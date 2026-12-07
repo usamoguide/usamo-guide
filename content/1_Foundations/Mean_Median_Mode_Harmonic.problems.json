@@ -2,55 +2,6 @@
   "MODULE_ID": "mean-median-mode-range",
   "practice": [
     {
-      "uniqueId": "amc10b-2019-13",
-      "name": "Problem 13 (2019 AMC 10B)",
-      "url": "https://artofproblemsolving.com/wiki/index.php/2019_AMC_10B_Problems/Problem_13",
-      "source": "AMC 10B",
-      "difficulty": "Medium",
-      "isStarred": false,
-      "tags": [
-        "Statistics",
-        "Mean",
-        "Median"
-      ],
-      "statement": "What is the sum of all real numbers $x$ for which the median of the numbers $4,6,8,17,$ and $x$ is equal to the mean of those five numbers?",
-      "solutionMetadata": {
-        "kind": "none"
-      }
-    },
-    {
-      "uniqueId": "amc10a-2021-5",
-      "name": "Problem 5 (2021 AMC 10A)",
-      "url": "https://artofproblemsolving.com/wiki/index.php/2021_AMC_10A_Problems/Problem_5",
-      "source": "AMC 10A",
-      "difficulty": "Easy",
-      "isStarred": false,
-      "tags": [
-        "Number Theory",
-        "Primes"
-      ],
-      "statement": "The quiz scores of a class with $k > 12$ students have a mean of $8$. The mean of a collection of $12$ of these quiz scores is $14$. What is the mean of the remaining quiz scores in terms of $k$?",
-      "solutionMetadata": {
-        "kind": "none"
-      }
-    },
-    {
-      "uniqueId": "amc12b-2021-4",
-      "name": "Problem 4 (2021 AMC 12B)",
-      "url": "https://artofproblemsolving.com/wiki/index.php/2021_AMC_12B_Problems/Problem_4",
-      "source": "AMC 12B",
-      "difficulty": "Easy",
-      "isStarred": false,
-      "tags": [
-        "Arithmetic",
-        "Statistics"
-      ],
-      "statement": "Ms. Blackwell gives an exam to two classes. The mean of the scores of the students in the morning class is $84$, and the afternoon class's mean score is $70$. The ratio of the number of students in the morning class to the number of students in the afternoon class is $\\frac{3}{4}$. What is the mean of the scores of all the students?",
-      "solutionMetadata": {
-        "kind": "none"
-      }
-    },
-    {
       "uniqueId": "amc12a-2021-16",
       "name": "Problem 16 (2021 AMC 12A)",
       "url": "https://artofproblemsolving.com/wiki/index.php/2021_AMC_12A_Problems/Problem_16",
@@ -62,22 +13,6 @@
         "Statistics"
       ],
       "statement": "In the following list of numbers, the integer $n$ appears $n$ times in the list for $1 \\leq n \\leq 200$: $1, 2, 2, 3, 3, 3, 4, 4, 4, 4, \\dots, 200, \\dots, 200$. What is the median of the numbers in this list?",
-      "solutionMetadata": {
-        "kind": "none"
-      }
-    },
-    {
-      "uniqueId": "amc12b-2023-18",
-      "name": "Problem 18 (2023 AMC 12B)",
-      "url": "https://artofproblemsolving.com/wiki/index.php/2023_AMC_12B_Problems/Problem_18",
-      "source": "AMC 12B",
-      "difficulty": "Hard",
-      "isStarred": false,
-      "tags": [
-        "Statistics",
-        "Averages"
-      ],
-      "statement": "Last academic year Yolanda and Zelda took different courses that did not necessarily administer the same number of quizzes during each of the two semesters. Yolanda's average on all the quizzes she took during the first semester was $3$ points higher than Zelda's average on all the quizzes she took during the first semester. Yolanda's average on all the quizzes she took during the second semester was also $3$ points higher than Zelda's average on all the quizzes she took during the second semester. Which of the following statements must be true?",
       "solutionMetadata": {
         "kind": "none"
       }
@@ -131,87 +66,6 @@
           "multiples of $6$ between $1$ and $101$"
         ],
         "correctIndex": 3
-      },
-      "solutionMetadata": {
-        "kind": "none"
-      }
-    },
-    {
-      "uniqueId": "ajhsme-1988-18",
-      "name": "Problem 18 (1988 AJHSME)",
-      "url": "https://artofproblemsolving.com/wiki/index.php?title=1988_AJHSME_Problems/Problem_18",
-      "source": "AJHSME",
-      "difficulty": "Easy",
-      "isStarred": false,
-      "tags": [
-        "Weighted Average"
-      ],
-      "statement": "The average weight of $6$ boys is $150$ pounds and the average weight of $4$ girls is $120$ pounds. The average weight of the $10$ children is",
-      "interaction": {
-        "type": "mcq",
-        "choices": [
-          "$135$ pounds",
-          "$137$ pounds",
-          "$138$ pounds",
-          "$140$ pounds",
-          "$141$ pounds"
-        ],
-        "correctIndex": 2
-      },
-      "solutionMetadata": {
-        "kind": "none"
-      }
-    },
-    {
-      "uniqueId": "ajhsme-1988-21",
-      "name": "Problem 21 (1988 AJHSME)",
-      "url": "https://artofproblemsolving.com/wiki/index.php?title=1988_AJHSME_Problems/Problem_21",
-      "source": "AJHSME",
-      "difficulty": "Normal",
-      "isStarred": false,
-      "tags": [
-        "Mean",
-        "Median",
-        "Casework"
-      ],
-      "statement": "A fifth number, $n$, is added to the set $\\{3, 6, 9, 10\\}$ to make the mean of the set of five numbers equal to its median. The number of possible values of $n$ is",
-      "interaction": {
-        "type": "mcq",
-        "choices": [
-          "$1$",
-          "$2$",
-          "$3$",
-          "$4$",
-          "more than $4$"
-        ],
-        "correctIndex": 2
-      },
-      "solutionMetadata": {
-        "kind": "none"
-      }
-    },
-    {
-      "uniqueId": "ajhsme-1989-17",
-      "name": "Problem 17 (1989 AJHSME)",
-      "url": "https://artofproblemsolving.com/wiki/index.php?title=1989_AJHSME_Problems/Problem_17",
-      "source": "AJHSME",
-      "difficulty": "Easy",
-      "isStarred": false,
-      "tags": [
-        "Averages",
-        "Inequalities"
-      ],
-      "statement": "The number $N$ is between $9$ and $17$. The average of $6$, $10$, and $N$ could be",
-      "interaction": {
-        "type": "mcq",
-        "choices": [
-          "$8$",
-          "$10$",
-          "$12$",
-          "$14$",
-          "$16$"
-        ],
-        "correctIndex": 1
       },
       "solutionMetadata": {
         "kind": "none"
@@ -272,33 +126,6 @@
       }
     },
     {
-      "uniqueId": "ajhsme-1991-19",
-      "name": "Problem 19 (1991 AJHSME)",
-      "url": "https://artofproblemsolving.com/wiki/index.php?title=1991_AJHSME_Problems/Problem_19",
-      "source": "AJHSME",
-      "difficulty": "Normal",
-      "isStarred": false,
-      "tags": [
-        "Averages",
-        "Extremal Values"
-      ],
-      "statement": "The average (arithmetic mean) of $10$ different positive whole numbers is $10$. The largest possible value of any of these numbers is",
-      "interaction": {
-        "type": "mcq",
-        "choices": [
-          "$10$",
-          "$50$",
-          "$55$",
-          "$90$",
-          "$91$"
-        ],
-        "correctIndex": 2
-      },
-      "solutionMetadata": {
-        "kind": "none"
-      }
-    },
-    {
       "uniqueId": "ajhsme-1992-13",
       "name": "Problem 13 (1992 AJHSME)",
       "url": "https://artofproblemsolving.com/wiki/index.php?title=1992_AJHSME_Problems/Problem_13",
@@ -348,87 +175,6 @@
           "$80$"
         ],
         "correctIndex": 2
-      },
-      "solutionMetadata": {
-        "kind": "none"
-      }
-    },
-    {
-      "uniqueId": "ajhsme-1993-15",
-      "name": "Problem 15 (1993 AJHSME)",
-      "url": "https://artofproblemsolving.com/wiki/index.php?title=1993_AJHSME_Problems/Problem_15",
-      "source": "AJHSME",
-      "difficulty": "Easy",
-      "isStarred": false,
-      "tags": [
-        "Averages",
-        "Sums"
-      ],
-      "statement": "The arithmetic mean (average) of four numbers is $85$. If the largest of these numbers is $97$, then the mean of the remaining three numbers is",
-      "interaction": {
-        "type": "mcq",
-        "choices": [
-          "$81.0$",
-          "$82.7$",
-          "$83.0$",
-          "$84.0$",
-          "$84.3$"
-        ],
-        "correctIndex": 0
-      },
-      "solutionMetadata": {
-        "kind": "none"
-      }
-    },
-    {
-      "uniqueId": "ajhsme-1995-19",
-      "name": "Problem 19 (1995 AJHSME)",
-      "url": "https://artofproblemsolving.com/wiki/index.php?title=1995_AJHSME_Problems/Problem_19",
-      "source": "AJHSME",
-      "difficulty": "Normal",
-      "isStarred": false,
-      "tags": [
-        "Statistics",
-        "Median"
-      ],
-      "statement": "The graph shows the distribution of the number of children in the families of the students in Ms. Jordan's English class. The median number of children in the family for this distribution is [See figure in original PDF]",
-      "interaction": {
-        "type": "mcq",
-        "choices": [
-          "$1$",
-          "$2$",
-          "$3$",
-          "$4$",
-          "$5$"
-        ],
-        "correctIndex": 3
-      },
-      "solutionMetadata": {
-        "kind": "none"
-      }
-    },
-    {
-      "uniqueId": "ajhsme-1996-12",
-      "name": "Problem 12 (1996 AJHSME)",
-      "url": "https://artofproblemsolving.com/wiki/index.php?title=1996_AJHSME_Problems/Problem_12",
-      "source": "AJHSME",
-      "difficulty": "Easy",
-      "isStarred": false,
-      "tags": [
-        "Average",
-        "Sum of Sequence"
-      ],
-      "statement": "What number should be removed from the list $1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11$ so that the average of the remaining numbers is $6.1$?",
-      "interaction": {
-        "type": "mcq",
-        "choices": [
-          "$4$",
-          "$5$",
-          "$6$",
-          "$7$",
-          "$8$"
-        ],
-        "correctIndex": 1
       },
       "solutionMetadata": {
         "kind": "none"
@@ -516,33 +262,6 @@
       }
     },
     {
-      "uniqueId": "amc8-2002-3",
-      "name": "Problem 3 (2002 AMC 8)",
-      "url": "https://artofproblemsolving.com/wiki/index.php?title=2002_AMC_8_Problems/Problem_3",
-      "source": "AMC 8",
-      "difficulty": "Very Easy",
-      "isStarred": false,
-      "tags": [
-        "Averages",
-        "Optimization"
-      ],
-      "statement": "What is the smallest possible average of four distinct positive even integers?",
-      "interaction": {
-        "type": "mcq",
-        "choices": [
-          "$3$",
-          "$4$",
-          "$5$",
-          "$6$",
-          "$7$"
-        ],
-        "correctIndex": 2
-      },
-      "solutionMetadata": {
-        "kind": "none"
-      }
-    },
-    {
       "uniqueId": "amc8-2002-10",
       "name": "Problem 10 (2002 AMC 8)",
       "url": "https://artofproblemsolving.com/wiki/index.php?title=2002_AMC_8_Problems/Problem_10",
@@ -624,113 +343,6 @@
       }
     },
     {
-      "uniqueId": "amc8-2004-9",
-      "name": "Problem 9 (2004 AMC 8)",
-      "url": "https://artofproblemsolving.com/wiki/index.php?title=2004_AMC_8_Problems/Problem_9",
-      "source": "AMC 8",
-      "difficulty": "Very Easy",
-      "isStarred": false,
-      "tags": [
-        "Averages",
-        "Sums"
-      ],
-      "statement": "The average of the five numbers in a list is $54$. The average of the first two numbers is $48$. What is the average of the last three numbers?",
-      "interaction": {
-        "type": "mcq",
-        "choices": [
-          "$55$",
-          "$56$",
-          "$57$",
-          "$58$",
-          "$59$"
-        ],
-        "correctIndex": 3
-      },
-      "solutionMetadata": {
-        "kind": "none"
-      }
-    },
-    {
-      "uniqueId": "amc8-2006-12",
-      "name": "Problem 12 (2006 AMC 8)",
-      "url": "https://artofproblemsolving.com/wiki/index.php?title=2006_AMC_8_Problems/Problem_12",
-      "source": "AMC 8",
-      "difficulty": "Easy",
-      "isStarred": false,
-      "tags": [
-        "Weighted Average",
-        "Percentages"
-      ],
-      "statement": "Antonette gets $70\\%$ on a $10$-problem test, $80\\%$ on a $20$-problem test and $90\\%$ on a $30$-problem test. If the three tests are combined into one $60$-problem test, which percent is closest to her overall score?",
-      "interaction": {
-        "type": "mcq",
-        "choices": [
-          "$40$",
-          "$77$",
-          "$80$",
-          "$83$",
-          "$87$"
-        ],
-        "correctIndex": 3
-      },
-      "solutionMetadata": {
-        "kind": "none"
-      }
-    },
-    {
-      "uniqueId": "amc8-2008-8",
-      "name": "Problem 8 (2008 AMC 8)",
-      "url": "https://artofproblemsolving.com/wiki/index.php?title=2008_AMC_8_Problems/Problem_8",
-      "source": "AMC 8",
-      "difficulty": "Very Easy",
-      "isStarred": false,
-      "tags": [
-        "Bar Charts",
-        "Averages"
-      ],
-      "statement": "Candy sales from the Boosters Club from January through April are shown. What were the average sales per month in dollars? [See figure in original PDF]",
-      "interaction": {
-        "type": "mcq",
-        "choices": [
-          "$60$",
-          "$70$",
-          "$75$",
-          "$80$",
-          "$85$"
-        ],
-        "correctIndex": 3
-      },
-      "solutionMetadata": {
-        "kind": "none"
-      }
-    },
-    {
-      "uniqueId": "amc8-2008-10",
-      "name": "Problem 10 (2008 AMC 8)",
-      "url": "https://artofproblemsolving.com/wiki/index.php?title=2008_AMC_8_Problems/Problem_10",
-      "source": "AMC 8",
-      "difficulty": "Easy",
-      "isStarred": false,
-      "tags": [
-        "Weighted Average"
-      ],
-      "statement": "The average age of the $6$ people in Room A is $40$. The average age of the $4$ people in Room B is $25$. If the two groups are combined, what is the average age of all the people?",
-      "interaction": {
-        "type": "mcq",
-        "choices": [
-          "$32.5$",
-          "$33$",
-          "$33.5$",
-          "$34$",
-          "$35$"
-        ],
-        "correctIndex": 3
-      },
-      "solutionMetadata": {
-        "kind": "none"
-      }
-    },
-    {
       "uniqueId": "amc8-2008-15",
       "name": "Problem 15 (2008 AMC 8)",
       "url": "https://artofproblemsolving.com/wiki/index.php?title=2008_AMC_8_Problems/Problem_15",
@@ -751,34 +363,6 @@
           "$48$",
           "$56$",
           "$72$"
-        ],
-        "correctIndex": 1
-      },
-      "solutionMetadata": {
-        "kind": "none"
-      }
-    },
-    {
-      "uniqueId": "amc8-2009-14",
-      "name": "Problem 14 (2009 AMC 8)",
-      "url": "https://artofproblemsolving.com/wiki/index.php?title=2009_AMC_8_Problems/Problem_14",
-      "source": "AMC 8",
-      "difficulty": "Normal",
-      "isStarred": false,
-      "tags": [
-        "Average Speed",
-        "Harmonic Mean",
-        "Rate"
-      ],
-      "statement": "Austin and Temple are $50$ miles apart along Interstate $35$. Bonnie drove from Austin to her daughter's house in Temple, averaging $60$ miles per hour. Leaving the car with her daughter, Bonnie rode a bus back to Austin along the same route and averaged $40$ miles per hour on the return trip. What was the average speed for the round trip, in miles per hour?",
-      "interaction": {
-        "type": "mcq",
-        "choices": [
-          "$46$",
-          "$48$",
-          "$50$",
-          "$52$",
-          "$54$"
         ],
         "correctIndex": 1
       },
@@ -840,33 +424,6 @@
       }
     },
     {
-      "uniqueId": "amc8-2011-11",
-      "name": "Problem 11 (2011 AMC 8)",
-      "url": "https://artofproblemsolving.com/wiki/index.php?title=2011_AMC_8_Problems/Problem_11",
-      "source": "AMC 8",
-      "difficulty": "Easy",
-      "isStarred": false,
-      "tags": [
-        "Statistics",
-        "Bar Chart Interpretation"
-      ],
-      "statement": "The graph shows the number of minutes studied by both Asha (black bar) and Sasha (grey bar) in one week. On the average, how many more minutes per day did Sasha study than Asha? [See figure in original PDF]",
-      "interaction": {
-        "type": "mcq",
-        "choices": [
-          "6",
-          "8",
-          "9",
-          "10",
-          "12"
-        ],
-        "correctIndex": 0
-      },
-      "solutionMetadata": {
-        "kind": "none"
-      }
-    },
-    {
       "uniqueId": "amc8-2012-11",
       "name": "Problem 11 (2012 AMC 8)",
       "url": "https://artofproblemsolving.com/wiki/index.php?title=2012_AMC_8_Problems/Problem_11",
@@ -885,33 +442,6 @@
           "$7$",
           "$11$",
           "$12$"
-        ],
-        "correctIndex": 3
-      },
-      "solutionMetadata": {
-        "kind": "none"
-      }
-    },
-    {
-      "uniqueId": "amc8-2012-22",
-      "name": "Problem 22 (2012 AMC 8)",
-      "url": "https://artofproblemsolving.com/wiki/index.php?title=2012_AMC_8_Problems/Problem_22",
-      "source": "AMC 8",
-      "difficulty": "Normal",
-      "isStarred": false,
-      "tags": [
-        "Statistics",
-        "Median"
-      ],
-      "statement": "Let $R$ be a set of nine distinct integers. Six of the elements are $2$, $3$, $4$, $6$, $9$, and $14$. What is the number of possible values of the median of $R$?",
-      "interaction": {
-        "type": "mcq",
-        "choices": [
-          "$4$",
-          "$5$",
-          "$6$",
-          "$7$",
-          "$8$"
         ],
         "correctIndex": 3
       },
@@ -1000,33 +530,6 @@
       }
     },
     {
-      "uniqueId": "amc8-2015-13",
-      "name": "Problem 13 (2015 AMC 8)",
-      "url": "https://artofproblemsolving.com/wiki/index.php?title=2015_AMC_8_Problems/Problem_13",
-      "source": "AMC 8",
-      "difficulty": "Easy",
-      "isStarred": false,
-      "tags": [
-        "Average",
-        "Set Operations"
-      ],
-      "statement": "How many subsets of $2$ elements can be removed from the set $\\{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11\\}$ so that the mean (average) of the remaining numbers is $6$?",
-      "interaction": {
-        "type": "mcq",
-        "choices": [
-          "1",
-          "2",
-          "3",
-          "5",
-          "6"
-        ],
-        "correctIndex": 3
-      },
-      "solutionMetadata": {
-        "kind": "none"
-      }
-    },
-    {
       "uniqueId": "amc8-2016-3",
       "name": "Problem 3 (2016 AMC 8)",
       "url": "https://artofproblemsolving.com/wiki/index.php?title=2016_AMC_8_Problems/Problem_3",
@@ -1048,87 +551,6 @@
           "$70$"
         ],
         "correctIndex": 0
-      },
-      "solutionMetadata": {
-        "kind": "none"
-      }
-    },
-    {
-      "uniqueId": "amc8-2016-6",
-      "name": "Problem 6 (2016 AMC 8)",
-      "url": "https://artofproblemsolving.com/wiki/index.php/2016_AMC_8_Problems/Problem_6",
-      "source": "AMC 8",
-      "difficulty": "Very Easy",
-      "isStarred": false,
-      "tags": [
-        "Median",
-        "Bar Graph Interpretation"
-      ],
-      "statement": "The following bar graph represents the length (in letters) of the names of $19$ people. What is the median length of these names? [See figure in original PDF]",
-      "interaction": {
-        "type": "mcq",
-        "choices": [
-          "$3$",
-          "$4$",
-          "$5$",
-          "$6$",
-          "$7$"
-        ],
-        "correctIndex": 1
-      },
-      "solutionMetadata": {
-        "kind": "none"
-      }
-    },
-    {
-      "uniqueId": "amc8-2018-8",
-      "name": "Problem 8 (2018 AMC 8)",
-      "url": "https://artofproblemsolving.com/wiki/index.php?title=2018_AMC_8_Problems/Problem_8",
-      "source": "AMC 8",
-      "difficulty": "Very Easy",
-      "isStarred": false,
-      "tags": [
-        "Weighted Average",
-        "Bar Graph"
-      ],
-      "statement": "Mr. Garcia asked the members of his health class how many days last week they exercised for at least $30$ minutes. The results are summarized in the following bar graph, where the heights of the bars represent the number of students. What was the mean number of days of exercise last week, rounded to the nearest hundredth, reported by the students in Mr. Garcia's class? [See figure in original PDF]",
-      "interaction": {
-        "type": "mcq",
-        "choices": [
-          "$3.50$",
-          "$3.57$",
-          "$4.36$",
-          "$4.50$",
-          "$5.00$"
-        ],
-        "correctIndex": 2
-      },
-      "solutionMetadata": {
-        "kind": "none"
-      }
-    },
-    {
-      "uniqueId": "amc8-2018-10",
-      "name": "Problem 10 (2018 AMC 8)",
-      "url": "https://artofproblemsolving.com/wiki/index.php?title=2018_AMC_8_Problems/Problem_10",
-      "source": "AMC 8",
-      "difficulty": "Easy",
-      "isStarred": false,
-      "tags": [
-        "Harmonic Mean",
-        "Fractions"
-      ],
-      "statement": "The harmonic mean of a set of non-zero numbers is the reciprocal of the average of the reciprocals of the numbers. What is the harmonic mean of $1$, $2$, and $4$?",
-      "interaction": {
-        "type": "mcq",
-        "choices": [
-          "$\\frac{3}{7}$",
-          "$\\frac{7}{12}$",
-          "$\\frac{12}{7}$",
-          "$\\frac{7}{4}$",
-          "$\\frac{7}{3}$"
-        ],
-        "correctIndex": 2
       },
       "solutionMetadata": {
         "kind": "none"
@@ -1189,33 +611,6 @@
       }
     },
     {
-      "uniqueId": "amc8-2019-10",
-      "name": "Problem 10 (2019 AMC 8)",
-      "url": "https://artofproblemsolving.com/wiki/index.php?title=2019_AMC_8_Problems/Problem_10",
-      "source": "AMC 8",
-      "difficulty": "Easy",
-      "isStarred": false,
-      "tags": [
-        "Data Interpretation",
-        "Statistics"
-      ],
-      "statement": "The diagram shows the number of students at soccer practice each weekday during last week. After computing the mean and median values, Coach discovers that there were actually $21$ participants on Wednesday. Which of the following statements describes the change in the mean and median after the correction is made? [See figure in original PDF]",
-      "interaction": {
-        "type": "mcq",
-        "choices": [
-          "The mean increases by $1$ and the median does not change.",
-          "The mean increases by $1$ and the median increases by $1$.",
-          "The mean increases by $1$ and the median increases by $5$.",
-          "The mean increases by $5$ and the median increases by $1$.",
-          "The mean increases by $5$ and the median increases by $5$."
-        ],
-        "correctIndex": 1
-      },
-      "solutionMetadata": {
-        "kind": "none"
-      }
-    },
-    {
       "uniqueId": "amc8-2022-19",
       "name": "Problem 19 (2022 AMC 8)",
       "url": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_19",
@@ -1266,61 +661,6 @@
           "$61$"
         ],
         "correctIndex": 3
-      },
-      "solutionMetadata": {
-        "kind": "none"
-      }
-    },
-    {
-      "uniqueId": "amc8-2025-9",
-      "name": "Problem 9 (2025 AMC 8)",
-      "url": "https://artofproblemsolving.com/wiki/index.php?title=2025_AMC_8_Problems/Problem_5",
-      "source": "AMC 8",
-      "difficulty": "Easy",
-      "isStarred": false,
-      "tags": [
-        "Averages",
-        "Clock"
-      ],
-      "statement": "Nigli looks at the $6$ pairs of numbers directly across from each other on a clock. She takes the average of each pair of numbers. What is the average of the resulting $6$ numbers?",
-      "interaction": {
-        "type": "mcq",
-        "choices": [
-          "$5$",
-          "$6.5$",
-          "$8$",
-          "$9.5$",
-          "$12$"
-        ],
-        "correctIndex": 1
-      },
-      "solutionMetadata": {
-        "kind": "none"
-      }
-    },
-    {
-      "uniqueId": "amc8-2025-15",
-      "name": "Problem 15 (2025 AMC 8)",
-      "url": "https://artofproblemsolving.com/wiki/index.php?title=2025_AMC_8_Problems/Problem_15",
-      "source": "AMC 8",
-      "difficulty": "Normal",
-      "isStarred": false,
-      "tags": [
-        "Mean",
-        "Median",
-        "Casework"
-      ],
-      "statement": "A number $N$ is inserted into the list $2, 6, 7, 7, 28$. The mean is now twice as great as the median. What is $N$?",
-      "interaction": {
-        "type": "mcq",
-        "choices": [
-          "$7$",
-          "$14$",
-          "$20$",
-          "$28$",
-          "$34$"
-        ],
-        "correctIndex": 4
       },
       "solutionMetadata": {
         "kind": "none"

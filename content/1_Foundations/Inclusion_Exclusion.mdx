@@ -1,11 +1,11 @@
 ---
 id: inclusion-exclusion
 title: Inclusion-Exclusion
+frequency: 3
 author: USAMO Guide Team - Wonwoo Choi
 description: Basic Two and three set inclusion exclusion, Venn diagram interpretation, and methods of solveing "at least one" problems.
 prerequisites: [counting-fundamentals, intro-probability]
 ---
-## Overview
 The Principle of Inclusion-Exclusion (abbreviated PIE) provides an organized method/formula to find the number of elements in the union of a given group of sets, the size of each set, and the size of all possible intersections among the sets.
 When using PIE, one should understand how to strategically overcount and undercount, in the end making sure every element is counted once and only once. In particular, memorizing a formula for PIE is a bad idea for problem solving.
 Hence, when one wants to count elements belonging to at least one of several sets, the inclusion-exclusion principle fixes this by alternately adding and subtracting overlaps.
@@ -60,7 +60,7 @@ $$
 $$
 
 An integer is divisible by both $a$ and $b$ if and only if it is divisible by
-$\text{lcm}(a, b)$ — not $ab$ (those differ when $\gcd(a,b) > 1$).
+$\text{lcm}(a, b)$, not $ab$ (those differ when $\gcd(a,b) > 1$).
 
 ## Worked Example - Core
 How many integers from 1 to 100 are divisible by 2 or 3?

@@ -1,4 +1,292 @@
 {
-    "MODULE_ID":  "functional-equations-p1",
-    "practice":  []
+    "MODULE_ID": "functional-equations-p1",
+    "practice": [
+        {
+            "uniqueId": "algebra-algebraic-expressions-functional-equations-auto-0074",
+            "name": "Berkeley Math Circle #0hkq",
+            "url": "https://usamoguide.com/",
+            "source": "Berkeley Math Circle",
+            "difficulty": "Hard",
+            "isStarred": false,
+            "tags": [
+                "Functional Equations",
+                "Induction / smoothing"
+            ],
+            "statement": "Problem:\nFind all functions $f: \\mathbb{R} \\rightarrow \\mathbb{R}$ satisfying $f(x)+f(y) \\neq 0$ and\n$$\n\\frac{f(x)-f(x-y)}{f(x)+f(x+y)}+\\frac{f(x)-f(x+y)}{f(x)+f(x-y)}=0\n$$\nfor all $x, y \\in \\mathbb{R}$.",
+            "interaction": {
+                "type": "none"
+            },
+            "solutionReveal": {
+                "mode": "inline",
+                "markdown": "Solution:\nAny function of the form $f(x)=c$, where $c$ is a nonzero constant, clearly satisfies the requirements; we will show these are the only solutions. Bringing the original equation to a common denominator yields $2 f(x)^2 - f(x-y)^2 - f(x+y)^2 = 0$ for all $x$, $y$. Define $g(x)=f(x)^2$; clearly $g(x) \\geq 0$ for all $x$. Our equation states that $2 g(x) = g(x-y) + g(x+y)$. We will show this forces $g$ to be constant.\n\nIf $g$ is not constant, there exist some $a, b$ with $g(a) < g(b)$. We claim that $g(n a - (n-1) b) = n g(a) - (n-1) g(b)$ for all nonnegative integers $n$. This is shown by induction: the base cases $n=0,1$ are clear; if $n>1$ then our equation (with $x=(n-1)a-(n-2)b$, $y=a-b$) yields\n$$\n2 g((n-1)a-(n-2)b) = g(n a-(n-1) b) + g((n-2)a-(n-3)b)\n$$\n$\\Rightarrow 2(n-1) g(a) - 2(n-2) g(b) = g(n a-(n-1) b) + (n-2) g(a) - (n-3) g(b)$ (by induction hypothesis)\n$$\n\\Rightarrow g(n a-(n-1) b) = n g(a) - (n-1) g(b)\n$$\nand the induction step is complete. However, if $n > g(b)/(g(b)-g(a))$ then $g(n a-(n-1) b) = n g(a) - (n-1) g(b) < 0$ and we have a contradiction. This shows that $g$ must be constant.\n\nSo $g(x) = d$ for some constant $d \\geq 0$; then $f(x) = \\pm \\sqrt{d}$ for all $x$. If both values occur, then the $f(x)+f(y) \\neq 0$ constraint is violated; hence we must have $f(x) = \\sqrt{d}$ for all $x$ or $f(x) = -\\sqrt{d}$ for all $x$ (and $d \\neq 0$)."
+            },
+            "solutionMetadata": {
+                "kind": "none"
+            }
+        },
+        {
+            "uniqueId": "algebra-algebraic-expressions-functional-equations-auto-0483",
+            "name": "Berkeley Math Circle Monthly Contest 8 #0hw3",
+            "url": "https://usamoguide.com/",
+            "source": "Berkeley Math Circle Monthly Contest 8",
+            "difficulty": "Hard",
+            "isStarred": false,
+            "tags": [
+                "Functional Equations",
+                "Recurrence relations"
+            ],
+            "statement": "Problem:\nLet $f: \\mathbb{Z} \\rightarrow \\mathbb{Z}$ be a function such that $f(0)=2$ and for all integers $x$,\n$$\nf(x+1)+f(x-1)=f(x) f(1) .\n$$\nProve that for all integers $x$ and $y$,\n$$\nf(x+y)+f(x-y)=f(x) f(y) .\n$$",
+            "interaction": {
+                "type": "none"
+            },
+            "solutionReveal": {
+                "mode": "inline",
+                "markdown": "Solution:\nLet us first prove the result for nonnegative $y$ by strong induction on $y$. If $y=0$, (2) becomes\n$$\nf(x)+f(x)=f(x) f(0),\n$$\nwhich is true since $f(0)=2$, and if $y=1$, (2) is the same as (1). Let us assume (2) for $y=z-1$ and $y=z$ and try to prove it for $y=z+1$. We have\n$$\n\\begin{gathered}\nf(x+z-1)+f(x-z+1)=f(x) f(z-1) \\\\\nf(x+z)+f(x-z)=f(x) f(z)\n\\end{gathered}\n$$\nMultiplying (4) by $f(1)$ and subtracting (3) yields\n$$\n\\begin{gathered}\nf(x+z) f(1)-f(x+z-1)+f(x-z) f(1)-f(x-z+1)=f(x)[f(z) f(1)-f(z-1)] \\\\\nf(x+z+1)+f(x-z-1)=f(x) f(z+1)\n\\end{gathered}\n$$\nas desired.\nIt remains to prove (2) for $y<0$. If $y=-z$ and $z>0$, (2) becomes\n$$\nf(x-z)+f(x+z)=f(x) f(-z)\n$$\nwhich would follow from (2) for $y=z$ if $f(-z)=f(z)$. To prove this, let $x=0$ and $y=z$ in (2), getting\n$$\n\\begin{aligned}\nf(z)+f(-z) & =f(0) f(z) \\\\\nf(z)+f(-z) & =2 f(z) \\\\\nf(-z) & =f(z) .\n\\end{aligned}\n$$"
+            },
+            "solutionMetadata": {
+                "kind": "none"
+            }
+        },
+        {
+            "uniqueId": "algebra-algebraic-expressions-functional-equations-auto-2617",
+            "name": "HMMT 2014 #0jjd",
+            "url": "https://usamoguide.com/",
+            "source": "HMMT 2014",
+            "difficulty": "Hard",
+            "isStarred": false,
+            "tags": [
+                "Functional Equations",
+                "Recursion, bijection"
+            ],
+            "statement": "Problem:\n\nLet $f: \\mathbb{N} \\rightarrow \\mathbb{N}$ be a function satisfying the following conditions:\n(a) $f(1)=1$.\n(b) $f(a) \\leq f(b)$ whenever $a$ and $b$ are positive integers with $a \\leq b$.\n(c) $f(2 a)=f(a)+1$ for all positive integers $a$.\n\nHow many possible values can the 2014-tuple $(f(1), f(2), \\ldots, f(2014))$ take?",
+            "interaction": {
+                "type": "none"
+            },
+            "solutionReveal": {
+                "mode": "inline",
+                "markdown": "Solution:\n\nAnswer: $1007$\n\nNote that $f(2014)=f(1007)+1$, so there must be exactly one index $1008 \\leq i \\leq 2014$ such that $f(i)=f(i-1)+1$, and for all $1008 \\leq j \\leq 2014$, $j \\neq i$ we must have $f(j)=f(j-1)$. We first claim that each value of $i$ corresponds to exactly one 2014-tuple $(f(1), \\ldots, f(2014))$. To prove this, note that $f(1024)=11$, so each $i$ uniquely determines the values of $f(1007), \\ldots, f(2014)$. Then all of $f(1), \\ldots, f(1006)$ can be uniquely determined from these values because for any $1 \\leq k \\leq 1006$, there exists a unique $n$ such that $1007 \\leq k \\cdot 2^{n} \\leq 2014$. It's also clear that these values satisfy the condition that $f$ is nondecreasing, so we have a correspondence from each $1008 \\leq i \\leq 2014$ to a unique 2014-tuple.\n\nAlso, given any valid 2014-tuple $(f(1), \\ldots, f(2014))$, we know that $f(1), \\ldots, f(1006)$ can be uniquely determined by $f(1007), \\ldots, f(2014)$, which yields some $1008 \\leq i \\leq 2014$ where $f(i)=f(i-1)+1$, so we actually have a bijection between possible values of $i$ and 2014-tuples. Therefore, the total number of possible 2014-tuples is $1007$."
+            },
+            "solutionMetadata": {
+                "kind": "none"
+            }
+        },
+        {
+            "uniqueId": "algebra-algebraic-expressions-functional-equations-auto-0370",
+            "name": "Berkeley Math Circle #0hsy",
+            "url": "https://usamoguide.com/",
+            "source": "Berkeley Math Circle",
+            "difficulty": "Hard",
+            "isStarred": false,
+            "tags": [
+                "Functional Equations"
+            ],
+            "statement": "Problem:\nProve that the functional equations\n$$\n\\begin{aligned}\nf(x+y) &= f(x) + f(y) \\\\\n\\text{and}\\quad f(x+y+xy) &= f(x) + f(y) + f(xy) \\quad (x, y \\in \\mathbb{R})\n\\end{aligned}\n$$\nare equivalent.",
+            "interaction": {
+                "type": "none"
+            },
+            "solutionReveal": {
+                "mode": "inline",
+                "markdown": "Solution:\nLet us assume that $f(x+y) = f(x) + f(y)$ for all reals. In this case we trivially apply the equation to get $f(x+y+xy) = f(x+y) + f(xy) = f(x) + f(y) + f(xy)$. Hence the equivalence is proved in the first direction.\n\nNow let us assume that $f(x+y+xy) = f(x) + f(y) + f(xy)$ for all reals. Plugging in $x = y = 0$ we get $f(0) = 0$. Plugging in $y = -1$ we get $f(x) = -f(-x)$. Plugging in $y = 1$ we get $f(2x+1) = 2f(x) + f(1)$ and hence $f(2(u+v+uv)+1) = 2f(u+v+uv) + f(1) = 2f(uv) + 2f(u) + 2f(v) + f(1)$ for all real $u$ and $v$. On the other hand, plugging in $x = u$ and $y = 2v+1$ we get $f(2(u+v+uv)+1) = f(u + (2v+1) + u(2v+1)) = f(u) + 2f(v) + f(1) + f(2uv + u)$. Hence it follows that $2f(uv) + 2f(u) + 2f(v) + f(1) = f(u) + 2f(v) + f(1) + f(2uv + u)$, i.e.,\n$$\nf(2uv + u) = 2f(uv) + f(u).\n$$\nPlugging in $v = -1/2$ we get $0 = 2f(-u/2) + f(u) = -2f(u/2) + f(u)$. Hence, $f(u) = 2f(u/2)$ and consequently $f(2x) = 2f(x)$ for all reals. Now (1) reduces to $f(2uv + u) = f(2uv) + f(u)$. Plugging in $u = y$ and $x = 2uv$, we obtain $f(x) + f(y) = f(x + y)$ for all nonzero reals $x$ and $y$. Since $f(0) = 0$, it trivially holds that $f(x + y) = f(x) + f(y)$ when one of $x$ and $y$ is $0$."
+            },
+            "solutionMetadata": {
+                "kind": "none"
+            }
+        },
+        {
+            "uniqueId": "algebra-algebraic-expressions-functional-equations-auto-2537",
+            "name": "Berkeley Math Circle Monthly Contest 4 #0jh5",
+            "url": "https://usamoguide.com/",
+            "source": "Berkeley Math Circle Monthly Contest 4",
+            "difficulty": "Hard",
+            "isStarred": false,
+            "tags": [
+                "Recurrence relations",
+                "Roots of unity",
+                "Complex numbers",
+                "Functional Equations"
+            ],
+            "statement": "Problem:\n\nHow many functions $f: \\mathbb{Z} \\rightarrow \\mathbb{R}$ satisfy the following three properties?\n(a) $f(1)=1$;\n(b) For all $m, n \\in \\mathbb{Z}$, $f(m)^2 - f(n)^2 = f(m+n) f(m-n)$;\n(c) For all $n \\in \\mathbb{Z}$, $f(n) = f(n+2013)$.",
+            "interaction": {
+                "type": "none"
+            },
+            "solutionReveal": {
+                "mode": "inline",
+                "markdown": "Solution:\n\nBy plugging $m=n=0$ into (b) we easily get $f(0)=0$. For any $u \\in \\mathbb{Z}$, we have\n$$\n\\begin{aligned}\nf(u+1)^2 - f(u-1)^2 & = f(2u) f(2) \\\\\nf(u+1)^2 - f(u)^2 & = f(2u+1) f(1) = f(2u+1) \\\\\nf(u)^2 - f(u-1)^2 & = f(2u-1) f(1) = f(2u-1)\n\\end{aligned}\n$$\nwhence\n$$\nf(2u) f(2) = f(2u+1) + f(2u-1) .\n$$\nWe would like to conclude that\n$$\nf(n+1) + f(n-1) = f(2) f(n)\n$$\nfor all $n \\in \\mathbb{Z}$. This is indubitable if $n$ is even; otherwise we may use (c) and the fact that $n+2013$ is even.\nFor any given value of $t = f(2)$, there is a unique function $f$ satisfying the recursive definition\n$$\nf(1) = 1, \\quad f(2) = t, \\quad f(n+1) + f(n-1) = t f(n) .\n$$\nIf $t \\neq \\pm 2$, this solution is given by\n$$\nf(n) = \\frac{\\lambda_1^n - \\lambda_2^n}{\\lambda_1 - \\lambda_2} \\quad \\text{ where } \\lambda_{1,2} \\in \\mathbb{C} \\text{ are the roots of } \\lambda^2 - t \\lambda + 1 = 0\n$$\nThose familiar with the theory of linear recurrences will know a heuristic derivation of this formula. For our purposes it suffices to note that this function $f$ does indeed satisfy definition (3) and in fact the condition (b) as well; thus the problem is to find out how many values of $t$ cause condition (c) to hold.\nIf $t = \\pm 2$, the solution (4) is invalid due to the fact that $\\lambda_1 = \\lambda_2$. In these cases the corresponding functions $f$ satisfying (3) are $f(n) = n$ and $f(n) = (-1)^{n+1} n$, both of which fail condition (c) and hence can be discarded.\nFrom the condition $f(2013) = f(0) = 0$, we derive that $\\lambda_1^{2013} = \\lambda_2^{2013} = \\lambda_1^{-2013}$, so $\\lambda_1^{4026} = 1$. We must have $\\lambda^{2013} = 1$ or $\\lambda^{2013} = -1$. If the latter holds, then from $f(2014) = f(1)$ we get\n$$\n\\begin{aligned}\n\\lambda_1^{2014} - \\lambda_2^{2014} & = \\lambda_1 - \\lambda_2 \\\\\n\\lambda_1 \\cdot \\lambda_1^{2013} - \\lambda_2 \\cdot \\lambda_2^{2013} & = \\lambda_1 - \\lambda_2 \\\\\n-\\lambda_1 + \\lambda_2 & = \\lambda_1 - \\lambda_2 \\\\\n\\lambda_1 & = \\lambda_2,\n\\end{aligned}\n$$\na contradiction. So $\\lambda_1$, and hence its reciprocal $\\lambda_2$, are 2013th roots of unity, a condition that is clearly sufficient to imply (c).\nThe trivial root $\\lambda_1 = \\lambda_2 = 1$ must be discarded. The remaining roots come in 1006 conjugate pairs yielding 1006 distinct real values of $t$. We conclude that there are 1006 such functions $f$."
+            },
+            "solutionMetadata": {
+                "kind": "none"
+            }
+        },
+        {
+            "uniqueId": "algebra-algebraic-expressions-polynomials-roots-of-unity-auto-2537",
+            "name": "Berkeley Math Circle Monthly Contest 4 #0jh5",
+            "url": "https://usamoguide.com/",
+            "source": "Berkeley Math Circle Monthly Contest 4",
+            "difficulty": "Hard",
+            "isStarred": false,
+            "tags": [
+                "Recurrence relations",
+                "Roots of unity",
+                "Complex numbers",
+                "Functional Equations"
+            ],
+            "statement": "Problem:\n\nHow many functions $f: \\mathbb{Z} \\rightarrow \\mathbb{R}$ satisfy the following three properties?\n(a) $f(1)=1$;\n(b) For all $m, n \\in \\mathbb{Z}$, $f(m)^2 - f(n)^2 = f(m+n) f(m-n)$;\n(c) For all $n \\in \\mathbb{Z}$, $f(n) = f(n+2013)$.",
+            "interaction": {
+                "type": "none"
+            },
+            "solutionReveal": {
+                "mode": "inline",
+                "markdown": "Solution:\n\nBy plugging $m=n=0$ into (b) we easily get $f(0)=0$. For any $u \\in \\mathbb{Z}$, we have\n$$\n\\begin{aligned}\nf(u+1)^2 - f(u-1)^2 & = f(2u) f(2) \\\\\nf(u+1)^2 - f(u)^2 & = f(2u+1) f(1) = f(2u+1) \\\\\nf(u)^2 - f(u-1)^2 & = f(2u-1) f(1) = f(2u-1)\n\\end{aligned}\n$$\nwhence\n$$\nf(2u) f(2) = f(2u+1) + f(2u-1) .\n$$\nWe would like to conclude that\n$$\nf(n+1) + f(n-1) = f(2) f(n)\n$$\nfor all $n \\in \\mathbb{Z}$. This is indubitable if $n$ is even; otherwise we may use (c) and the fact that $n+2013$ is even.\nFor any given value of $t = f(2)$, there is a unique function $f$ satisfying the recursive definition\n$$\nf(1) = 1, \\quad f(2) = t, \\quad f(n+1) + f(n-1) = t f(n) .\n$$\nIf $t \\neq \\pm 2$, this solution is given by\n$$\nf(n) = \\frac{\\lambda_1^n - \\lambda_2^n}{\\lambda_1 - \\lambda_2} \\quad \\text{ where } \\lambda_{1,2} \\in \\mathbb{C} \\text{ are the roots of } \\lambda^2 - t \\lambda + 1 = 0\n$$\nThose familiar with the theory of linear recurrences will know a heuristic derivation of this formula. For our purposes it suffices to note that this function $f$ does indeed satisfy definition (3) and in fact the condition (b) as well; thus the problem is to find out how many values of $t$ cause condition (c) to hold.\nIf $t = \\pm 2$, the solution (4) is invalid due to the fact that $\\lambda_1 = \\lambda_2$. In these cases the corresponding functions $f$ satisfying (3) are $f(n) = n$ and $f(n) = (-1)^{n+1} n$, both of which fail condition (c) and hence can be discarded.\nFrom the condition $f(2013) = f(0) = 0$, we derive that $\\lambda_1^{2013} = \\lambda_2^{2013} = \\lambda_1^{-2013}$, so $\\lambda_1^{4026} = 1$. We must have $\\lambda^{2013} = 1$ or $\\lambda^{2013} = -1$. If the latter holds, then from $f(2014) = f(1)$ we get\n$$\n\\begin{aligned}\n\\lambda_1^{2014} - \\lambda_2^{2014} & = \\lambda_1 - \\lambda_2 \\\\\n\\lambda_1 \\cdot \\lambda_1^{2013} - \\lambda_2 \\cdot \\lambda_2^{2013} & = \\lambda_1 - \\lambda_2 \\\\\n-\\lambda_1 + \\lambda_2 & = \\lambda_1 - \\lambda_2 \\\\\n\\lambda_1 & = \\lambda_2,\n\\end{aligned}\n$$\na contradiction. So $\\lambda_1$, and hence its reciprocal $\\lambda_2$, are 2013th roots of unity, a condition that is clearly sufficient to imply (c).\nThe trivial root $\\lambda_1 = \\lambda_2 = 1$ must be discarded. The remaining roots come in 1006 conjugate pairs yielding 1006 distinct real values of $t$. We conclude that there are 1006 such functions $f$."
+            },
+            "solutionMetadata": {
+                "kind": "none"
+            }
+        },
+        {
+            "uniqueId": "algebra-algebraic-expressions-functional-equations-auto-2973",
+            "name": "HMMT November #0jt9",
+            "url": "https://usamoguide.com/",
+            "source": "HMMT November",
+            "difficulty": "Hard",
+            "isStarred": false,
+            "tags": [
+                "Functional Equations",
+                "Recurrence relations"
+            ],
+            "statement": "Problem:\nLet the function $f: \\mathbb{Z} \\rightarrow \\mathbb{Z}$ take only integer inputs and have integer outputs. For any integers $x$ and $y$, $f$ satisfies\n$$\nf(x)+f(y)=f(x+1)+f(y-1)\n$$\nIf $f(2016)=6102$ and $f(6102)=2016$, what is $f(1)$?",
+            "interaction": {
+                "type": "none"
+            },
+            "solutionReveal": {
+                "mode": "inline",
+                "markdown": "Solution:\nWe have\n$$\nf(x+1)=f(x)+f(y)-f(y-1)\n$$\nIf $y$ is fixed, we have\n$$\nf(x+1)=f(x)+\\text{ constant }\n$$\nimplying $f$ is linear. Using our two points, then, we get $f(x)=8118-x$, so $f(1)=8117$"
+            },
+            "solutionMetadata": {
+                "kind": "none"
+            }
+        },
+        {
+            "uniqueId": "hong-kong-preliminary-selection-contest-06ib",
+            "name": "Hong Kong Preliminary Selection Contest #06ib",
+            "url": "https://usamoguide.com/",
+            "source": "Hong Kong Preliminary Selection Contest",
+            "difficulty": "Hard",
+            "isStarred": false,
+            "tags": [
+                "Algebraic Expressions",
+                "Functional Equations",
+                "Sequences and Series",
+                "Sums and products"
+            ],
+            "statement": "Let $f(x) = ax + b$ where $a$ and $b$ are integers. If $f(f(0)) = 0$ and $f(f(f(4))) = 9$, find the value of $f(f(f(1))) + f(f(f(2))) + \\dots + f(f(f(2014)))$.",
+            "interaction": {
+                "type": "integer",
+                "correct": "2029105"
+            },
+            "solutionReveal": {
+                "mode": "inline",
+                "markdown": "## Solution 1\n\nFrom $0 = f(f(0)) = f(b) = ab + b = (a+1)b$, we get $a = -1$ or $b = 0$.\nIf $b = 0$, i.e. $f(x) = ax$, then we have $9 = f(f(f(4))) = f(f(4a)) = f(4a^2) = 4a^3$, which has no solution as $a$ is an integer.\n\nSo we must have $a = -1$. Then $f(x) = -x + b$, and hence $f(f(x)) = -(-x + b) + b = x$. It follows that $f(f(f(x))) = f(f(x)) = x$ for all $x$, and thus the answer is\n$$\n1 + 2 + \\cdots + 2014 = \\frac{2014 \\times 2015}{2} = 2029105.\n$$"
+            },
+            "solutionMetadata": {
+                "kind": "none"
+            }
+        },
+        {
+            "uniqueId": "estonian-mathematical-olympiad-05bn",
+            "name": "Estonian Mathematical Olympiad #05bn",
+            "url": "https://usamoguide.com/",
+            "source": "Estonian Mathematical Olympiad",
+            "difficulty": "Hard",
+            "isStarred": false,
+            "tags": [
+                "Algebraic Expressions",
+                "Algorithms",
+                "Combinatorics",
+                "Functional Equations"
+            ],
+            "statement": "Fix a natural number $n$. A function $f : \\{0, 1, \\dots, n\\} \\to \\{0, 1, \\dots, n\\}$ is called *regular* if $f(0) = 0$ and $f(i) \\in \\{i-1, f(i-1), f(f(i-1)), \\dots\\}$ for every $i = 1, \\dots, n$. If, for instance, $n = 3$, then the function $f(0) = f(1) = 0, f(2) = f(3) = 1$ is regular, but the function $f(0) = f(1) = f(2) = 0, f(3) = 1$ is not (in the latter case, $f(3)$ violates the regularity condition). Juku chooses a regular function $f$ and tells Miku for each number $k = 0, 1, \\dots, n$, how many different arguments $i$ are there such that $f(i) = k$. Can Miku always determine based on this information which regular function Juku had chosen?",
+            "interaction": {
+                "type": "none"
+            },
+            "solutionReveal": {
+                "mode": "inline",
+                "markdown": "## Solution 1\n\nFirstly, we prove by induction that if $f$ is a regular function then $f(i) < i$ for each positive argument $i$. For that, assume that the claim holds for all smaller arguments. We have $f(i) \\in \\{i-1, f(i-1), f(f(i-1)), \\dots\\}$ by regularity. By the induction hypothesis and the assumption $f(0) = 0$, we have $i-1 \\ge f(i-1) \\ge f(f(i-1)) \\ge \\dots$. Hence $f(i) < i$ indeed.\n\nNow we prove by induction on $n$ that the information given to Miku by Juku uniquely determines the regular function. If $n = 0$ then only one regular function exists whence the claim holds trivially. Assume in the rest that $n > 0$ and that the claim holds for all smaller numbers. As $f(1) < 1$ by the lemma proven in the beginning, we must have $f(1) = 0$.\n\nLet $k$ be the largest number in $\\{0, 1, \\dots, n\\}$ such that $f(k) = 0$. Then $k \\ge 1$ since $f(1) = 0$. By the lemma proven in the beginning, $0 < i \\le k$ always implies $f(i) < i$ and hence also $f(i) < k$. On the other hand, $k < i \\le n$ implies $f(i) \\ge k$. Indeed, assume that $f(j) \\ge k$ for each $j = k+1, \\dots, i-1$; let exactly $s$ initial members of the sequence $i-1, f(i-1), f(f(i-1)), \\dots$ be larger than or equal to $k$. Then the $s$th member must be $k$ because otherwise the $s$ initial members would all be in $\\{k+1, \\dots, i-1\\}$, implying that the next member would be larger than or equal to $k$, too. Thus the next member is $f(k)$ which equals 0 and all following members are 0, too. But as $f(i) \\ne 0$, we must have $f(i) \\ge k$. We can conclude that the number of arguments $i$ such that $f(i) \\ge k$ is exactly $n-k$.\n\nNow if $0 < l < k$ then similarly to what we did before we can prove that $0 < i \\le l$ always implies $f(i) < l$. But among the arguments $i$ such that $l < i \\le n$, there is $k$ for which $f(k) = 0$. Thus the number of arguments $i$ such that $f(i) \\ge l$ is less than $n-l$. Consequently, $k$ is the least positive integer for which the number of arguments $i$ such that $f(i) \\ge k$ is $n-k$. According to this property, Miku can determine $k$.\n\nRestricting $f$ to $\\{0, 1, \\dots, k-1\\}$, all conditions of regularity hold. Hence, by the induction hypothesis, Miku can determine $f(1), \\dots, f(k-1)$. Note that if we forget about arguments $1, \\dots, k$ and decrease the other argument-value pairs of $f$ by exactly $k$, the conditions of regularity again hold. Hence, by the induction hypothesis, Miku can also determine $f(k+1), \\dots, f(n)$. Consequently, Miku can determine the values of $f$ at all its arguments.\n\n## Solution 2\n\nWe start like in Solution 1 by showing that if $f$ is regular then $f(i) < i$ for every positive argument $i$.\n\nNow we prove the following lemma: Whenever $0 < k \\le i \\le n$, either $f(i) \\ge k$ or $f(i) \\le f(k)$. To this end, fix $k$ and proceed by induction on $i$. The base case $i = k$ is trivial. Assume now that $i > k$ and, for every $i'$ such that $k \\le i' < i$, either $f(i') \\ge k$ or $f(i') \\le f(k)$. By regularity, $f(i)$ is a term in the sequence $i-1, f(i-1), f(f(i-1)), \\dots$. This sequence decreases until it reaches zero. Let the sequence contain exactly $s$ terms larger than or equal to $k$. As all terms are less than $i$, the induction hypothesis implies that the term number $s+1$ is at least $k$ (which is impossible by the choice of $s$) or at most $f(k)$. Then the following terms are also at most $f(k)$. Thus $f(i)$ must be either at least $k$ or at most $f(k)$.\n\nMiku can determine Juku's regular function as follows. Let Miku put the numbers of repetitions of values in the order of decreasing value (i.e., the number of repetitions of $n$ first, then the number of repetitions of $n-1$, etc.). Every time a number of repetitions of some value $k$ equals a positive number $a$, let Miku define the value of $f$ on the least $a$ arguments greater than $k$ where the value is not defined so far to be $k$. We show that this results in the only possible regular function with the given numbers of repetitions of values. Suppose the contrary. Let $k$ be the largest value of the function for which a divergence appears. We know that all arguments on which the function obtains the value $k$ must be larger than $k$. Hence there exist $i'$ and $i$ such that $k < i' < i$, $f(i) = k$ and $f(i') \\neq k$. Since all values greater than $k$ are already assigned by the algorithm and they are correct by the choice of $k$, the only option is $f(i') < k$. But then the lemma proven above implies either $f(i) \\ge i' > k$ or $f(i) \\le f(i') < k$, contradiction. Consequently, no divergence between the actual function and the one constructed by the algorithm can arise. Hence Miku can always determine Juku's function.\n\n## Solution 3\n\nLike in Solution 1, we show that if $f$ is regular then $f(i) < i$ for every positive argument $i$. Like in Solution 2, we show that $0 < k \\le i \\le n$ always implies either $f(i) \\ge k$ or $f(i) \\le f(k)$.\n\nMiku can determine Juku's regular function as follows. Let Miku start by defining $f(0) = 0, f(1) = 0$. These are clearly the only options. Whenever $f(0), f(1), \\dots, f(i-1)$ have been fixed, let Miku define $f(i)$ to be the largest number among $0, 1, \\dots, i-1$ whose presumed number of occurrences is not achieved yet. As $f(i) < i$, such number must exist. We show now that this definition is the only possible. Suppose the contrary. Let the first divergence arise at the definition of $f(i)$. Let the algorithm assign the value $k$ to it; then actually $f(i) < k < i$, because the algorithm finds the largest number less than $i$ that can be used. But since the value $k$ is not yet saturated, there must exist $i'$ such that $i' > i$ and $f(i') = k$. By the lemma proven at the beginning of the solution, either $f(i') \\ge i > k$ or $f(i') \\le f(i) < k$, contradiction. Hence Miku can always determine Juku's function.\n\nNow we prove by induction on $n$ that the information given to Miku by Juku uniquely determines the regular function. For $n=0$, there exists only one regular function, whence the claim holds. Assume in the following that $n > 0$ and the claim holds for $n - 1$. Let $a_0, a_1, \\dots, a_n$ be the numbers of repetitions of values of $f$. By the property proven at the beginning of the solution, $n$ cannot occur among the values of $f$, hence $a_n = 0$. Let $l$ be the least positive integer such that $a_l = 0$. As $a_{l-1} > 0$, we have $f(l) = l - 1$ by the above. Define $b_0, b_1, \\dots, b_{n-1}$ by\n$$\nb_i = \\begin{cases} a_i, & \\text{if } i < l - 1, \\\\ a_i - 1, & \\text{if } i = l - 1, \\\\ a_{i+1}, & \\text{if } i \\ge l. \\end{cases}\n$$\nNote that $b_0, b_1, \\dots, b_{n-1}$ are the numbers of repetitions of values of function $g$ defined by\n$$\ng(i) = \\begin{cases} f(i), & \\text{if } i < l, \\\\ f(i+1), & \\text{if } f(i+1) < l \\le i, \\\\ f(i+1) - 1, & \\text{if } l < f(i+1). \\end{cases}\n$$\nIn other words, function $g$ is obtained from $f$ by removing the argument-value pair $(l, l-1)$ (this removes the only occurrence of $l$ in these pairs) and decreasing the numbers $l+1, \\dots, n$ by 1 in all other pairs. It is easy to check that regularity of $f$ implies regularity of $g$. By the induction hypothesis, $g$ is the only regular function with numbers of repetitions of values are $b_0, b_1, \\dots, b_{n-1}$. But $f$ can be defined in terms of $g$:\n$$\nf(i) = \\begin{cases} g(i), & \\text{if } i < l, \\\\ l-1, & \\text{if } i = l, \\\\ g(i-1), & \\text{if } g(i-1) < l < i, \\\\ g(i-1)+1, & \\text{if } l \\le g(i-1). \\end{cases}\n$$\nIn other words, add the argument-value pair $(l, l-1)$ and increase all numbers $l, \\dots, n-1$ by 1 in other pairs. This completes the solution.\n\n## Solution 4\n\nLike in Solution 1, we show that if $f$ is regular then $f(i) < i$ for every positive argument $i$. Next we show that $f(i) = i-1$ whenever $f$ is regular and $i-1$ occurs among the values of $f$. Indeed, let $k$ be the least positive integer such that $f(k) = i-1$; by the above, $k \\ge i$. By regularity, $i-1$ occurs in the sequence $k-1, f(k-1), f(f(k-1)), \\dots$. If $i-1 = k-1$ then $f(i) = i-1$, otherwise $i-1$ can be represented in the form $f(j)$ where $j \\le k-1 < k$, which contradicts the choice of $k$.\n\nNow we prove by induction on $n$ that the information given to Miku by Juku uniquely determines the regular function. For $n=0$, there exists only one regular function, whence the claim holds. Assume in the following that $n > 0$ and the claim holds for $n - 1$. Let $a_0, a_1, \\dots, a_n$ be the numbers of repetitions of values of $f$. By the property proven at the beginning of the solution, $n$ cannot occur among the values of $f$, hence $a_n = 0$. Let $l$ be the least positive integer such that $a_l = 0$. As $a_{l-1} > 0$, we have $f(l) = l - 1$ by the above. Define $b_0, b_1, \\dots, b_{n-1}$ by\n$$\nb_i = \\begin{cases} a_i, & \\text{if } i < l - 1, \\\\ a_i - 1, & \\text{if } i = l - 1, \\\\ a_{i+1}, & \\text{if } i \\ge l. \\end{cases}\n$$\nNote that $b_0, b_1, \\dots, b_{n-1}$ are the numbers of repetitions of values of function $g$ defined by\n$$\ng(i) = \\begin{cases} f(i), & \\text{if } i < l, \\\\ f(i+1), & \\text{if } f(i+1) < l \\le i, \\\\ f(i+1) - 1, & \\text{if } l < f(i+1). \\end{cases}\n$$\nIn other words, function $g$ is obtained from $f$ by removing the argument-value pair $(l, l-1)$ (this removes the only occurrence of $l$ in these pairs) and decreasing the numbers $l+1, \\dots, n$ by 1 in all other pairs. It is easy to check that regularity of $f$ implies regularity of $g$. By the induction hypothesis, $g$ is the only regular function with numbers of repetitions of values are $b_0, b_1, \\dots, b_{n-1}$. But $f$ can be defined in terms of $g$:\n$$\nf(i) = \\begin{cases} g(i), & \\text{if } i < l, \\\\ l-1, & \\text{if } i = l, \\\\ g(i-1), & \\text{if } g(i-1) < l < i, \\\\ g(i-1)+1, & \\text{if } l \\le g(i-1). \\end{cases}\n$$\nIn other words, add the argument-value pair $(l, l-1)$ and increase all numbers $l, \\dots, n-1$ by 1 in other pairs. This completes the solution."
+            },
+            "solutionMetadata": {
+                "kind": "none"
+            }
+        },
+        {
+            "uniqueId": "inmo-075m",
+            "name": "INMO #075m",
+            "url": "https://usamoguide.com/",
+            "source": "INMO",
+            "difficulty": "Hard",
+            "isStarred": false,
+            "tags": [
+                "Algebraic Expressions",
+                "Functional Equations",
+                "Inverses mod n",
+                "Modular Arithmetic"
+            ],
+            "statement": "Problem:\n\nLet $f: \\mathbb{Z} \\rightarrow \\mathbb{Z}$ be a function satisfying $f(0) \\neq 0$, $f(1)=0$ and\n\n(i) $f(xy)+f(x)f(y)=f(x)+f(y)$;\n\n(ii) $(f(x-y)-f(0)) f(x) f(y)=0$,\n\nfor all $x, y \\in \\mathbb{Z}$, simultaneously.\n\na. Find the set of all possible values of the function $f$.\n\nb. If $f(10) \\neq 0$ and $f(2)=0$, find the set of all integers $n$ such that $f(n) \\neq 0$.",
+            "interaction": {
+                "type": "none"
+            },
+            "solutionReveal": {
+                "mode": "inline",
+                "markdown": "## Solution 1\n\nSolution:\n\nSetting $y=0$ in the condition (ii), we get\n$$\n(f(x)-f(0)) f(x)=0\n$$\nfor all $x$ (since $f(0) \\neq 0$). Thus either $f(x)=0$ or $f(x)=f(0)$, for all $x \\in \\mathbb{Z}$. Now taking $x=y=0$ in (i), we see that $f(0)+f(0)^2=2 f(0)$. This shows that $f(0)=0$ or $f(0)=1$. Since $f(0) \\neq 0$, we must have $f(0)=1$. We conclude that\n$$\n\\text{either } f(x)=0 \\text{ or } f(x)=1 \\text{ for each } x \\in \\mathbb{Z}\n$$\nThis shows that the set of all possible values of $f(x)$ is $\\{0,1\\}$. This completes (a).\n\nLet $S=\\{n \\in \\mathbb{Z} \\mid f(n) \\neq 0\\}$. Hence we must have $S=\\{n \\in \\mathbb{Z} \\mid f(n)=1\\}$ by (a). Since $f(1)=0$, $1$ is not in $S$. And $f(0)=1$ implies that $0 \\in S$. Take any $x \\in \\mathbb{Z}$ and $y \\in S$. Using (ii), we get\n$$\nf(xy)+f(x)=f(x)+1\n$$\nThis shows that $xy \\in S$. If $x \\in \\mathbb{Z}$ and $y \\in \\mathbb{Z}$ are such that $xy \\in S$, then (ii) gives\n$$\n1+f(x)f(y)=f(x)+f(y)\n$$\nThus $(f(x)-1)(f(y)-1)=0$. It follows that $f(x)=1$ or $f(y)=1$; i.e., either $x \\in S$ or $y \\in S$. We also observe from (ii) that $x \\in S$ and $y \\in S$ implies that $f(x-y)=1$ so that $x-y \\in S$. Thus $S$ has the properties:\n\n(A) $x \\in \\mathbb{Z}$ and $y \\in S$ implies $xy \\in S$;\n\n(B) $x, y \\in \\mathbb{Z}$ and $xy \\in S$ implies $x \\in S$ or $y \\in S$;\n\n(C) $x, y \\in S$ implies $x-y \\in S$.\n\nNow we know that $f(10) \\neq 0$ and $f(2)=0$. Hence $f(10)=1$ and $10 \\in S$; and $2 \\notin S$. Writing $10=2 \\times 5$ and using (B), we conclude that $5 \\in S$ and $f(5)=1$. Hence $f(5k)=1$ for all $k \\in \\mathbb{Z}$ by (A).\n\nSuppose $f(5k+l)=1$ for some $l$, $1 \\leq l \\leq 4$. Then $5k+l \\in S$. Choose $u \\in \\mathbb{Z}$ such that $lu \\equiv 1 \\pmod{5}$. We have $(5k+l)u \\in S$ by (A). Moreover, $lu=1+5m$ for some $m \\in \\mathbb{Z}$ and\n$$\n(5k+l)u=5ku+lu=5ku+5m+1=5(ku+m)+1\n$$\nThis shows that $5(ku+m)+1 \\in S$. However, we know that $5(ku+m) \\in S$. By (C), $1 \\in S$ which is a contradiction. We conclude that $5k+l \\notin S$ for any $l$, $1 \\leq l \\leq 4$. Thus\n$$\nS=\\{5k \\mid k \\in \\mathbb{Z}\\}\n$$"
+            },
+            "solutionMetadata": {
+                "kind": "none"
+            }
+        },
+        {
+            "uniqueId": "algebra-algebraic-expressions-functional-equations-auto-2782",
+            "name": "HMMT November 2015 #0jny",
+            "url": "https://usamoguide.com/",
+            "source": "HMMT November 2015",
+            "difficulty": "Hard",
+            "isStarred": false,
+            "tags": [
+                "Functional Equations",
+                "Recurrence relations",
+                "Greatest common divisors (gcd)"
+            ],
+            "statement": "Problem:\nA function $f$ satisfies, for all nonnegative integers $x$ and $y$:\n- $f(0, x) = f(x, 0) = x$\n- If $x \\geq y \\geq 0$, $f(x, y) = f(x - y, y) + 1$\n- If $y \\geq x \\geq 0$, $f(x, y) = f(x, y - x) + 1$\nFind the maximum value of $f$ over $0 \\leq x, y \\leq 100$.",
+            "interaction": {
+                "type": "none"
+            },
+            "solutionReveal": {
+                "mode": "inline",
+                "markdown": "Solution:\nAnswer: $101$\n\nFirstly, $f(100, 100) = 101$.\n\nTo see this is maximal, note that $f(x, y) \\leq \\max \\{x, y\\} + 1$, say by induction on $x + y$."
+            },
+            "solutionMetadata": {
+                "kind": "none"
+            }
+        },
+        {
+            "uniqueId": "algebra-algebraic-expressions-functional-equations-auto-4620",
+            "name": "HMMT November #0l30",
+            "url": "https://usamoguide.com/",
+            "source": "HMMT November",
+            "difficulty": "Hard",
+            "isStarred": false,
+            "tags": [
+                "Functional Equations",
+                "Integers"
+            ],
+            "statement": "Problem:\nLet $f$ be a function on nonnegative integers such that $f(0)=0$ and\n$$\nf(3 n+2)=f(3 n+1)=f(3 n)+1=3 f(n)+1\n$$\nfor all integers $n \\geq 0$. Compute the sum of all nonnegative integers $m$ such that $f(m)=13$.",
+            "interaction": {
+                "type": "none"
+            },
+            "solutionReveal": {
+                "mode": "inline",
+                "markdown": "Solution:\nLet $\\underline{x}_{k}$ denote the number $x$ in base $k$. Observe that if $f\\left(\\underline{x}_{3}\\right)=\\underline{y}_{3}$, then\n$$\nf\\left(\\underline{x 0}_{3}\\right)=f(3 x)=3 f(x)=\\underline{y 0}_{3}\n$$\nand\n$$\nf\\left(\\underline{x 1}_{3}\\right)=f\\left(\\underline{x 2}_{3}\\right)=3 f(x)+1=\\underline{y 1}_{3} .\n$$\nThus, $\\underline{f(n)}_{3}$ is simply $\\underline{n}_{3}$ with all 2's replaced with 1's. We also see that $13=111_{3}$. Thus, $f(m)=13$ if and only if $m=\\underline{a b c_{3}}$ for digits $a, b, c \\in\\{1,2\\}$. Each of $a, b$, and $c$ takes on each possible value exactly 4 times, so the sum is\n$$\n(4 \\cdot 1+4 \\cdot 2)\\left(3^{2}+3^{1}+3^{0}\\right)=156\n$$"
+            },
+            "solutionMetadata": {
+                "kind": "none"
+            }
+        }
+    ]
 }

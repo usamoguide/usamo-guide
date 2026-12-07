@@ -112,6 +112,142 @@
       "solutionMetadata": {
         "kind": "none"
       }
+    },
+    {
+      "uniqueId": "amc8-2023-3",
+      "name": "Problem 3 (2023 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_3",
+      "source": "AMC 8",
+      "difficulty": "Very Easy",
+      "isStarred": false,
+      "tags": [
+        "Evaluating Expressions",
+        "Approximation"
+      ],
+      "statement": "Wind chill is a measure of how cold people feel when exposed to wind outside. A good estimate for wind chill can be found using this calculation: $\\text{wind chill} = \\text{air temperature} - 0.7 \\times \\text{wind speed}$, where temperature is measured in degrees Fahrenheit ($^{\\circ}\\text{F}$) and the wind speed is measured in miles per hour (mph). Suppose the air temperature is $36^{\\circ}\\text{F}$ and the wind speed is $18$ mph. Which of the following is closest to the approximate wind chill?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$18$",
+          "$23$",
+          "$28$",
+          "$32$",
+          "$35$"
+        ],
+        "correctIndex": 1
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "ajhsme-1991-21",
+      "name": "Problem 21 (1991 AJHSME)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=1991_AJHSME_Problems/Problem_21",
+      "source": "AJHSME",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "Linear Relationships",
+        "Rates"
+      ],
+      "statement": "For every $3^{\\circ}$ rise in temperature, the volume of a certain gas expands by $4$ cubic centimeters. If the volume of the gas is $24$ cubic centimeters when the temperature is $32^{\\circ}$ what was the volume of the gas in cubic centimeters when the temperature was $20^{\\circ}$?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$8$",
+          "$12$",
+          "$15$",
+          "$16$",
+          "$40$"
+        ],
+        "correctIndex": 0
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "ajhsme-1996-4",
+      "name": "Problem 4 (1996 AJHSME)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=1996_AJHSME_Problems/Problem_4",
+      "source": "AJHSME",
+      "difficulty": "Very Easy",
+      "isStarred": false,
+      "tags": [
+        "Number Line",
+        "Signs"
+      ],
+      "statement": "The letters $P$, $Q$, $R$, $S$, and $T$ represent numbers located on the number line as shown. [See figure in original PDF]\nWhich of the following expressions represents a negative number?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$P-Q$",
+          "$P\\cdot Q$",
+          "$\\frac{S}{Q}\\cdot P$",
+          "$\\frac{R}{P\\cdot Q}$",
+          "$\\frac{S+T}{R}$"
+        ],
+        "correctIndex": 1
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "ajhsme-1985-10",
+      "name": "Problem 10 (1985 AJHSME)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=1985_AJHSME_Problems/Problem_10",
+      "source": "AJHSME",
+      "difficulty": "Very Easy",
+      "isStarred": false,
+      "tags": [
+        "Fractions",
+        "Number Line",
+        "Averages"
+      ],
+      "statement": "The fraction halfway between $\\frac{1}{5}$ and $\\frac{1}{3}$ (on the number line) is",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$\\frac{1}{4}$",
+          "$\\frac{2}{15}$",
+          "$\\frac{4}{15}$",
+          "$\\frac{53}{200}$",
+          "$\\frac{8}{15}$"
+        ],
+        "correctIndex": 2
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "ajhsme-1989-6",
+      "name": "Problem 6 (1989 AJHSME)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=1989_AJHSME_Problems/Problem_6",
+      "source": "AJHSME",
+      "difficulty": "Very Easy",
+      "isStarred": false,
+      "tags": [
+        "Number Line",
+        "Distance"
+      ],
+      "statement": "If the markings on the number line are equally spaced, what is the number $y$? [See figure in original PDF]",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$3$",
+          "$10$",
+          "$12$",
+          "$15$",
+          "$16$"
+        ],
+        "correctIndex": 2
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
     }
   ]
 }

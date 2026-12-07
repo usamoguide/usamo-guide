@@ -1,8 +1,9 @@
 ---
 id: complex-plane
 title: The Complex Plane
+frequency: 2
 author: Pranav Ramesh
-description: Geometry of complex numbers — the Argand plane, magnitude, vectors, and graphing
+description: "Geometry of complex numbers: the Argand plane, magnitude, vectors, and graphing"
 prerequisites: [complex-basics]
 ---
 
@@ -10,7 +11,7 @@ prerequisites: [complex-basics]
 
 So far, complex numbers have been purely algebraic objects: symbols of the form $a + bi$ that we add, multiply, and conjugate by following rules. But there is a stunning geometric world hiding underneath all of that algebra, and unlocking it will make problems that look intractable suddenly obvious.
 
-The key idea is ~~surprisingly simple~~ this: a complex number $a + bi$ carries exactly two pieces of information — its real part $a$ and its imaginary part $b$. That is the same amount of information as a point $(a, b)$ in the plane. So we can *draw* complex numbers.
+The key idea is ~~surprisingly simple~~ this: a complex number $a + bi$ carries exactly two pieces of information: its real part $a$ and its imaginary part $b$. That is the same amount of information as a point $(a, b)$ in the plane. So we can *draw* complex numbers.
 
 **The Argand Plane (Complex Plane)**: A coordinate plane with a horizontal **real axis** (labeled $\text{Re}$) and a vertical **imaginary axis** (labeled $\text{Im}$). The complex number $z = a + bi$ corresponds to the point $(a, b)$.
 
@@ -69,7 +70,7 @@ For $z = a + bi$, recall the two cousins: $\bar{z} = a - bi$ (conjugate) and $-z
 - $-\bar{z}$ is the reflection of $z$ over the **imaginary axis**.
 - $-z$ is the $180°$ rotation of $z$ about the origin.
 
-*Why?* If $z = a + bi$, then $\bar{z} = a + (-b)i$: same real part, opposite imaginary part. Flipping the imaginary coordinate is exactly a reflection over the real axis. Similarly, $-\bar{z} = -a + bi$: same imaginary part, opposite real part — a reflection over the imaginary axis. Finally, $-z = -a - bi$ has both coordinates negated, which is a $180°$ rotation about the origin.
+*Why?* If $z = a + bi$, then $\bar{z} = a + (-b)i$: same real part, opposite imaginary part. Flipping the imaginary coordinate is exactly a reflection over the real axis. Similarly, $-\bar{z} = -a + bi$: same imaginary part, opposite real part, a reflection over the imaginary axis. Finally, $-z = -a - bi$ has both coordinates negated, which is a $180°$ rotation about the origin.
 
 <div style={{ display: 'flex', justifyContent: 'center', margin: '2rem 0' }}>
   <svg viewBox="0 0 400 360" width="100%" height="360" xmlns="http://www.w3.org/2000/svg">
@@ -101,7 +102,7 @@ For $z = a + bi$, recall the two cousins: $\bar{z} = a - bi$ (conjugate) and $-z
   </svg>
 </div>
 
-> **Rule of thumb**: Don't memorize these as facts — derive them in five seconds from the definition. If you truly understand that $\bar{z}$ flips the imaginary part, the reflection over the real axis is immediate.
+> **Rule of thumb**: Don't memorize these as facts; derive them in five seconds from the definition. If you truly understand that $\bar{z}$ flips the imaginary part, the reflection over the real axis is immediate.
 
 A handy algebraic consequence: for any complex $z$,
 
@@ -111,17 +112,17 @@ $$
 
 *Proof*: Let $z = a + bi$, so $\bar{z} = a - bi$. Then $z + \bar{z} = 2a$ and $z - \bar{z} = 2bi$, giving $\dfrac{z-\bar{z}}{2i} = \dfrac{2bi}{2i} = b$.
 
-These identities convert between expressions in $z, \bar{z}$ and geometric constraints on $\text{Re}(z), \text{Im}(z)$ — extremely useful for graphing.
+These identities convert between expressions in $z, \bar{z}$ and geometric constraints on $\text{Re}(z), \text{Im}(z)$, extremely useful for graphing.
 
 ## Complex Numbers as Vectors
 
 Every complex number $z = a + bi$ corresponds to a point $(a, b)$, but also to the **vector** $\langle a, b \rangle$ from the origin to that point. Both views pay dividends.
 
-**Addition = vector addition.** If $w = a + bi$ and $z = c + di$, then $w + z = (a+c) + (b+d)i$ — the componentwise sum $\langle a,b \rangle + \langle c,d \rangle$. Geometrically, this is the parallelogram law.
+**Addition = vector addition.** If $w = a + bi$ and $z = c + di$, then $w + z = (a+c) + (b+d)i$, the componentwise sum $\langle a,b \rangle + \langle c,d \rangle$. Geometrically, this is the parallelogram law.
 
 **Theorem (Parallelogram Law)**: For nonzero $w$ and $z$ where $w/z$ is not real, the four points $O$, $w$, $w + z$, and $z$ form a **parallelogram**.
 
-*Why?* The vector from $O$ to $w$ equals the vector from $z$ to $w+z$ (both are $\langle a, b\rangle$). Similarly, the vector from $O$ to $z$ equals the vector from $w$ to $w+z$. Two pairs of parallel, equal sides — that is a parallelogram by definition.
+*Why?* The vector from $O$ to $w$ equals the vector from $z$ to $w+z$ (both are $\langle a, b\rangle$). Similarly, the vector from $O$ to $z$ equals the vector from $w$ to $w+z$. Two pairs of parallel, equal sides, that is a parallelogram by definition.
 
 <div style={{ display: 'flex', justifyContent: 'center', margin: '2rem 0' }}>
   <svg viewBox="0 0 400 320" width="100%" height="320" xmlns="http://www.w3.org/2000/svg">
@@ -200,7 +201,7 @@ $$
 |wz| = |w|\cdot|z|, \qquad \left|\frac{w}{z}\right| = \frac{|w|}{|z|}
 $$
 
-The last two say magnitude is **multiplicative** — one of its most useful properties in competition math.
+The last two say magnitude is **multiplicative**, one of its most useful properties in competition math.
 
 **Examples:**
 - $|5 - 12i| = \sqrt{25 + 144} = 13$
@@ -249,7 +250,7 @@ Since $z + \bar{z} = 2\text{Re}(z)$, we get $\text{Re}(z) = 6$: a vertical line 
 
 **Example:** Graph all $z$ satisfying $(3 + 2i)z + (3 - 2i)\bar{z} = 36$.
 
-Write $z = a + bi$ and expand. Since $3 - 2i = \overline{3+2i}$, the left side simplifies to $2(3a - 2b)$, giving $3a - 2b = 18$, i.e. $3\text{Re}(z) - 2\text{Im}(z) = 18$ — a line.
+Write $z = a + bi$ and expand. Since $3 - 2i = \overline{3+2i}$, the left side simplifies to $2(3a - 2b)$, giving $3a - 2b = 18$, i.e. $3\text{Re}(z) - 2\text{Im}(z) = 18$, a line.
 
 > **Pattern to memorize**: An equation of the form $\alpha z + \bar{\alpha}\bar{z} = c$ (with $\alpha \in \mathbb{C}$, $c \in \mathbb{R}$) always graphs as a **line**. Write $\alpha = p + qi$; the line has equation $2p \cdot \text{Re}(z) - 2q \cdot \text{Im}(z) = c$.
 
@@ -296,7 +297,7 @@ The most important graphing result in this module:
 
 **Example:** Find and graph all $z$ such that $|z - 3| = |z + 2i|$.
 
-**Geometric reading**: $|z - 3|$ is the distance from $z$ to $3$; $|z + 2i| = |z - (-2i)|$ is the distance from $z$ to $-2i$. So the equation says $z$ is equidistant from $3$ and $-2i$ — that is the **perpendicular bisector** of the segment joining $3$ and $-2i$.
+**Geometric reading**: $|z - 3|$ is the distance from $z$ to $3$; $|z + 2i| = |z - (-2i)|$ is the distance from $z$ to $-2i$. So the equation says $z$ is equidistant from $3$ and $-2i$: that is the **perpendicular bisector** of the segment joining $3$ and $-2i$.
 
 **Algebraic check**: Let $z = a + bi$.
 
@@ -331,13 +332,13 @@ Likewise, $w \parallel z$ (same or opposite direction) if and only if $w/z$ is *
 
 ## Worked Examples
 
-> **AMC 12 — Four vertices of a square**
+> **AMC 12: Four vertices of a square**
 >
 > Three vertices of a square in the complex plane are $1 + 2i$, $-2 + i$, and $-1 - 2i$. Find the fourth.
 >
-> Check: $(-1-2i) = -(1+2i)$, so these two are negatives of each other — they lie symmetrically about the origin, hence the origin is the center of the square. The fourth vertex must be the negative of $-2+i$, which is $\mathbf{2-i}$.
+> Check: $(-1-2i) = -(1+2i)$, so these two are negatives of each other; they lie symmetrically about the origin, hence the origin is the center of the square. The fourth vertex must be the negative of $-2+i$, which is $\mathbf{2-i}$.
 
-> **AMC 12 — $S$ is real**
+> **AMC 12: $S$ is real**
 >
 > Let $S$ be the set of $z$ such that $(3+4i)z$ is real. Describe $S$.
 >

@@ -1,0 +1,59 @@
+{
+  "MODULE_ID": "circular-permutations",
+  "practice": [
+    {
+      "uniqueId": "amc8-2018-3",
+      "name": "Problem 3 (2018 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2018_AMC_8_Problems/Problem_3",
+      "source": "AMC 8",
+      "difficulty": "Very Easy",
+      "isStarred": false,
+      "tags": [
+        "Modular Arithmetic",
+        "Simulation"
+      ],
+      "statement": "Students Arn, Bob, Cyd, Dan, Eve, and Fon are arranged in that order in a circle. They start counting: Arn first, then Bob, and so forth. When the number contains a $7$ as a digit (such as $47$) or is a multiple of $7$ that person leaves the circle and the counting continues. Who is the last one present in the circle?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "Arn",
+          "Bob",
+          "Cyd",
+          "Dan",
+          "Eve"
+        ],
+        "correctIndex": 3
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "ajhsme-1990-22",
+      "name": "Problem 22 (1990 AJHSME)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=1990_AJHSME_Problems/Problem_22",
+      "source": "AJHSME",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "Modulo Arithmetic",
+        "Division"
+      ],
+      "statement": "Several students are seated at a large circular table. They pass around a bag containing $100$ pieces of candy. Each person receives the bag, takes one piece of candy and then passes the bag to the next person. If Chris takes the first and last piece of candy, then the number of students at the table could be",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$10$",
+          "$11$",
+          "$19$",
+          "$20$",
+          "$25$"
+        ],
+        "correctIndex": 1
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    }
+  ]
+}

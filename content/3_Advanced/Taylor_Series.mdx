@@ -1,6 +1,7 @@
 ---
 id: taylor-series
 title: Taylor Series
+frequency: 0
 author: Pranav Ramesh
 description: Taylor Series and their applications in physics and mathematics
 prerequisites: [differentiation-rules, chain-rule]
@@ -34,7 +35,7 @@ If $S(x)$ converges and equals $f(x)$ everywhere, it is said that the **Taylor E
 When $a = 0$ (i.e. the expansion is centered around the origin), the Taylor Expansion is called the **Maclaurin Expansion**.
 
 </Info>
-To get an intuition of how this works, consider $f(x) = \sin(x)$. Close to the origin, the graph of $\sin(x)$ looks very similar to the linear function $y = x$. The reason for their similarity is that their **first derivatives match** near the origin: differentiating $\sin(x)$ gives $\cos(x)$, and at $x = 0$, $\cos(0) = 1$ — the same as the slope of $y = x$.
+To get an intuition of how this works, consider $f(x) = \sin(x)$. Close to the origin, the graph of $\sin(x)$ looks very similar to the linear function $y = x$. The reason for their similarity is that their **first derivatives match** near the origin: differentiating $\sin(x)$ gives $\cos(x)$, and at $x = 0$, $\cos(0) = 1$, the same as the slope of $y = x$.
 
 Can we improve on this? Since $\sin(x)$ is an **odd** function ($\sin(-x) = -\sin(x)$), our polynomial approximation must also be odd, ruling out all even powers of $x$. Our next best guess is to add a cubic term: $y = x - cx^3$. Differentiating:
 
@@ -56,7 +57,7 @@ And that's the core idea of Taylor Series! Each time we match a higher derivativ
 
 ### Binomial Expansion
 
-You might have learned this in school and be thinking "this isn't a Taylor Series!" — and you're right, but since these two ideas share many similar principles, it's fitting to discuss them together.
+You might have learned this in school and be thinking "this isn't a Taylor Series!", and you're right, but since these two ideas share many similar principles, it's fitting to discuss them together.
 
 Given a binomial raised to a power, its expanded form is:
 
@@ -66,7 +67,7 @@ $$
 
 where $\dbinom{n}{k} = \dfrac{n!}{k!(n-k)!}$ is the **binomial coefficient**.
 
-To see why this is true, consider $x = 0$. On the RHS, all terms vanish except the $k = 0$ term, leaving $\dbinom{n}{0}a^n = a^n$, which matches the LHS. Taking derivatives of both sides and evaluating at $x = 0$ likewise confirms that each successive term is correct — the binomial expansion can be understood as a Taylor polynomial.
+To see why this is true, consider $x = 0$. On the RHS, all terms vanish except the $k = 0$ term, leaving $\dbinom{n}{0}a^n = a^n$, which matches the LHS. Taking derivatives of both sides and evaluating at $x = 0$ likewise confirms that each successive term is correct, the binomial expansion can be understood as a Taylor polynomial.
 
 ### Trigonometric Functions
 
@@ -81,7 +82,7 @@ $$
 $$
 
 <Info title="What about tan(x)?">
-The Taylor expansion for $\tan(x)$ involves Bernoulli numbers — a rabbit hole best left for mathematicians. To expand $\tan(x)$ in practice, just take the first few derivatives directly rather than trying to find a general expression.
+The Taylor expansion for $\tan(x)$ involves Bernoulli numbers, a rabbit hole best left for mathematicians. To expand $\tan(x)$ in practice, just take the first few derivatives directly rather than trying to find a general expression.
 
 </Info>
 ### Exponential & Logarithmic Functions
@@ -112,7 +113,7 @@ $$
 
 Power series appear throughout higher mathematics and physics, from generating functions in combinatorics to solving the Schrödinger equation for hydrogen-like atoms. One typically uses them to construct solutions to equations by plugging in the series and deducing what the coefficients must be.
 
-**Example — Simple Harmonic Motion:** Consider the SHM equation $y'' = -\omega^2 y$. Let $y = \sum_{k=0}^{\infty} a_k t^k$ be a solution. Substituting and reindexing:
+**Example: Simple Harmonic Motion:** Consider the SHM equation $y'' = -\omega^2 y$. Let $y = \sum_{k=0}^{\infty} a_k t^k$ be a solution. Substituting and reindexing:
 
 $$
 \sum_{k=0}^{\infty} a_{k+2}(k+2)(k+1)x^k = -\omega^2 \sum_{k=0}^{\infty} a_k t^k
@@ -124,7 +125,7 @@ $$
 a_{k+2} = -\frac{\omega^2}{(k+2)(k+1)} a_k
 $$
 
-Since this connects coefficients two indices apart, we get two independent families — one for even $k$ and one for odd $k$:
+Since this connects coefficients two indices apart, we get two independent families, one for even $k$ and one for odd $k$:
 
 $$
 a_{2n} = \frac{(-\omega^2)^n}{(2n)!} a_0, \qquad a_{2n+1} = \frac{(-\omega^2)^n}{(2n+1)!} a_1

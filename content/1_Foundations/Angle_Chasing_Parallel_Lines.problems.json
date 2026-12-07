@@ -45,6 +45,252 @@
       "solutionMetadata": {
         "kind": "none"
       }
+    },
+    {
+      "uniqueId": "ajhsme-1995-13",
+      "name": "Problem 13 (1995 AJHSME)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=1995_AJHSME_Problems/Problem_13",
+      "source": "AJHSME",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Angle Chasing",
+        "Right Triangles"
+      ],
+      "statement": "In the figure, $\\angle A$, $\\angle B$ and $\\angle C$ are right angles. If $\\angle AEB=40^{\\circ}$ and $\\angle BED=\\angle BDE$, then $\\angle CDE=$ [See figure in original PDF]",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$75^{\\circ}$",
+          "$80^{\\circ}$",
+          "$85^{\\circ}$",
+          "$90^{\\circ}$",
+          "$95^{\\circ}$"
+        ],
+        "correctIndex": 4
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2000-24",
+      "name": "Problem 24 (2000 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2000_AMC_8_Problems/Problem_24",
+      "source": "AMC 8",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Angle Chasing",
+        "Triangles"
+      ],
+      "statement": "If $\\angle A=20^{\\circ}$ and $\\angle AFG=\\angle AGF$, then $\\angle B+\\angle D=$ [See figure in original PDF]",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$48^{\\circ}$",
+          "$60^{\\circ}$",
+          "$72^{\\circ}$",
+          "$80^{\\circ}$",
+          "$90^{\\circ}$"
+        ],
+        "correctIndex": 3
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2024-18",
+      "name": "Problem 18 (2024 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2024_AMC_8_Problems/Problem_18",
+      "source": "AMC 8",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "Area of Sectors",
+        "Circles",
+        "Equations"
+      ],
+      "statement": "Three concentric circles centered at $O$ have radii of $1$, $2$, and $3$. Points $B$ and $C$ lie on the largest circle. The region between the two smaller circles is shaded, as is the portion of the region between the two larger circles bounded by central angle $BOC$, as shown in the figure below. Suppose the shaded and unshaded regions are equal in area. What is the measure of $\\angle BOC$ in degrees? [See figure in original PDF]",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$108^\\circ$",
+          "$120^\\circ$",
+          "$135^\\circ$",
+          "$144^\\circ$",
+          "$150^\\circ$"
+        ],
+        "correctIndex": 0
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "ajhsme-1986-13",
+      "name": "Problem 13 (1986 AJHSME)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=1986_AJHSME_Problems/Problem_13",
+      "source": "AJHSME",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Perimeter",
+        "Rectilinear Polygons"
+      ],
+      "statement": "Given that all angles shown are right angles, the perimeter of the polygon shown is [See figure in original PDF]",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$14$",
+          "$20$",
+          "$28$",
+          "$48$",
+          "cannot be determined"
+        ],
+        "correctIndex": 2
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "ajhsme-1987-4",
+      "name": "Problem 4 (1987 AJHSME)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=1987_AJHSME_Problems/Problem_4",
+      "source": "AJHSME",
+      "difficulty": "Very Easy",
+      "isStarred": false,
+      "tags": [
+        "Proportions",
+        "Angles"
+      ],
+      "statement": "Martians measure angles in clerts. There are $500$ clerts in a full circle. How many clerts are there in a right angle?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$90$",
+          "$100$",
+          "$125$",
+          "$180$",
+          "$250$"
+        ],
+        "correctIndex": 2
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2017-22",
+      "name": "Problem 22 (2017 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2017_AMC_8_Problems/Problem_22",
+      "source": "AMC 8",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Tangent Circles",
+        "Area Method",
+        "Similar Triangles"
+      ],
+      "statement": "In the right triangle $ABC$, $AC=12$, $BC=5$, and angle $C$ is a right angle. A semicircle is inscribed in the triangle as shown. What is the radius of the semicircle? [See figure in original PDF]",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$\\frac{7}{6}$",
+          "$\\frac{13}{5}$",
+          "$\\frac{59}{18}$",
+          "$\\frac{10}{3}$",
+          "$\\frac{60}{13}$"
+        ],
+        "correctIndex": 3
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "ajhsme-1989-10",
+      "name": "Problem 10 (1989 AJHSME)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=1989_AJHSME_Problems/Problem_10",
+      "source": "AJHSME",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Clocks",
+        "Angles"
+      ],
+      "statement": "What is the number of degrees in the smaller angle between the hour hand and the minute hand on a clock that reads seven o'clock?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$50^{\\circ}$",
+          "$120^{\\circ}$",
+          "$135^{\\circ}$",
+          "$150^{\\circ}$",
+          "$165^{\\circ}$"
+        ],
+        "correctIndex": 3
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2004-25",
+      "name": "Problem 25 (2004 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2004_AMC_8_Problems/Problem_25",
+      "source": "AMC 8",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "Area",
+        "Intersecting Figures",
+        "Circles"
+      ],
+      "statement": "Two $4\\times4$ squares intersect at right angles, bisecting their intersecting sides, as shown. The circle's diameter is the segment between the two points of intersection. What is the area of the shaded region created by removing the circle from the squares? [See figure in original PDF]",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$16 - 4\\pi$",
+          "$16 - 2\\pi$",
+          "$28 - 4\\pi$",
+          "$28 - 2\\pi$",
+          "$32 - 2\\pi$"
+        ],
+        "correctIndex": 3
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2003-10",
+      "name": "Problem 10 (2003 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2003_AMC_8_Problems/Problem_10",
+      "source": "AMC 8",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "Area",
+        "Ratios"
+      ],
+      "statement": "Four friends, Art, Roger, Paul and Trisha, bake cookies, and all cookies have the same thickness. The shapes of the cookies differ, as shown: Art's cookies are trapezoids, Roger's cookies are rectangles, Paul's cookies are parallelograms, and Trisha's cookies are triangles. [See figure in original PDF]\n\nEach friend uses the same amount of dough, and Art makes exactly $12$ cookies. How many cookies will be in one batch of Trisha's cookies?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$10$",
+          "$12$",
+          "$16$",
+          "$18$",
+          "$24$"
+        ],
+        "correctIndex": 4
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
     }
   ]
 }

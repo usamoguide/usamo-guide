@@ -1,4 +1,306 @@
 {
   "MODULE_ID": "recurrence-relations-for-counting",
-  "practice": []
+  "practice": [
+    {
+      "uniqueId": "mongolian-mathematical-olympiad-09et",
+      "name": "Mongolian Mathematical Olympiad #09et",
+      "url": "https://usamoguide.com/",
+      "source": "Mongolian Mathematical Olympiad",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Combinatorics",
+        "Generating functions",
+        "Graph Theory"
+      ],
+      "statement": "There were two parallel railways, on the first of which are $n$ stations and on the other are $m$ stations. A company constructed a new station between the railways and connected by railways the new station with the old ones. From an economical point of view, the company decided to close some railways between stations to have only $n + m$ railways. How many ways can it be arranged so that one could make a journey from any station to any other station?\n(proposed by B. Horoldagwa)",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nIt is equivalent to find number of spanning trees in the figure below.\n\n![](images/mongolian-mathematical-olympiad-09et_1.png)\n\nThus it is sufficient to find number of spanning trees of $G$. Denote $a_n$ number of spanning trees of $G$.\n\n![](images/mongolian-mathematical-olympiad-09et_2.png)\n\nLet $e$ be edge $A_nA_{n-1}$ of the graph $G$. Now if we remove the edge $e$ then vertices $A_n$ and $A_{n-1}$ will coincide. Denote $G \\cdot e$ remaining graph. Spanning trees of $G$ are divided into two subsets that either contain $e$ or not.\n\n![](images/mongolian-mathematical-olympiad-09et_3.png)\n\nTrees that do not contain $e$ are those trees of the graph remained after deleting $e$ from $G$. Since spanning tree of such graph contains edge $A_nC$, number of spanning trees that do not contain $e$ equals to $a_{n-1}$.\n\nOn the other hand, for those trees that contain $e$, either $A_{n-1}C$ or $A_nC$ will be removed. Therefore number of spanning trees of $G \\cdot e$ equals to number of spanning trees of $G$ that do not contain $e$. Number of spanning trees of $G \\cdot e$ equals to $a_{n-1}$ in case that removed $A_{n-1}C$ and equals to $a_{n-1}$ in case that removed $A_nC$. However, we need to note that in case that both edges $A_{n-1}C$ and $A_nC$ are removed the number of the spanning trees may be counted 2 times. Therefore we get recurrence relation $a_n = 3a_{n-1} - a_{n-2}$. It is easy to see $a_1 = 1$ and $a_2 = 3$. Solving the recurrence relation we get\n$$\na_n = \\frac{1}{\\sqrt{5}}\\left(\\left(\\frac{3+\\sqrt{5}}{2}\\right)^n - \\left(\\frac{3-\\sqrt{5}}{2}\\right)^n\\right)\n$$\nand conclude that desired number equals to\n$$\n\\frac{1}{5}\\left(\\left(\\frac{3+\\sqrt{5}}{2}\\right)^n - \\left(\\frac{3-\\sqrt{5}}{2}\\right)^n\\right)\\left(\\left(\\frac{3+\\sqrt{5}}{2}\\right)^m - \\left(\\frac{3-\\sqrt{5}}{2}\\right)^m\\right).\n$$\n\n## Solution 2\n\nII solution. (Due to MMO's 5 times winner B. Bayarjargal.)\n\n![](images/mongolian-mathematical-olympiad-09et_4.png)\n\nDenote $u_n$ number of the possibilities of removing $n$ edges from $2n-1$ edges. Let's divide stations $A_1, A_2, ..., A_n$ into $l$ parts with length $d_1, d_2, ..., d_l$ (where $d_l$ is number of stations in a part).\n\n![](images/mongolian-mathematical-olympiad-09et_5.png)\n\nSince remaining graph must be connected, there is one edge from every part to $C$ and number of such possibilities equals to $d_1 \\cdot d_2 \\cdots d_l$.\n\nTherefore $u_n$ equals to the sum of all possible summands $\\prod d_i$, where $n = \\sum d_i, d_i \\in \\mathbb{N}$.\n\nLet's consider generating function of the sequence $u_n$: $F(x) = x + 2x^2 + 3x^3 + ... + nx^n + ...$\n$$\nS(x) = \\sum_{k} (F(x))^{k} = \\sum_{k} u_{k} x^{k}.\n$$\n$$\n\\begin{align*}\n\\frac{F(x)}{x} &= \\left(\\frac{1}{1-x}\\right)' = \\frac{1}{(1-x)^2} \\Rightarrow \\\\\n\\Rightarrow F(x) &= \\frac{x}{(1-x)^2} \\Rightarrow F^k(x) = \\frac{x^k}{(1-x)^{2k}} = a_{k1}x + a_{k2}x + \\dots\n\\end{align*}\n$$\nSince $\\frac{1}{(1-x)^{2k}} = \\sum c_i x^i$ we get\n$$\n\\begin{align*}\nc_i = (-1)^i \\binom{-2k}{i} &= \\frac{-2k \\cdot (-2k-1) \\cdots (-2k-i+1)}{i!} \\cdot (-1)^i = \\\\\n&= \\binom{2k+i-1}{i} \\Rightarrow a_{k1} = \\binom{2k+i-1}{i} \\Rightarrow u_n = \\sum_{k=1}^{n} a_{k1} = \\sum_{k=1}^{n} \\binom{k+n-1}{n-k}.\n\\end{align*}\n$$\nFinally, the desired number equals to $u_n \\cdot u_m = \\left(\\sum_{k=1}^{n} \\binom{k+n-1}{n-k}\\right)\\left(\\sum_{i=1}^{m} \\binom{i+m-1}{m-i}\\right)$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "saudi-arabian-imo-booklet-0dfn",
+      "name": "Saudi Arabian IMO Booklet #0dfn",
+      "url": "https://usamoguide.com/",
+      "source": "Saudi Arabian IMO Booklet",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Combinatorics",
+        "Generating functions",
+        "Induction / smoothing",
+        "Recursion, bijection"
+      ],
+      "statement": "We consider all partitions of a positive integer $n$ into a sum of (non-negative integer) exponents of $2$ (i.e. $1, 2, 4, 8, \\dots$). A number in the sum is allowed to repeat an arbitrary number of times (e.g. $7 = 2 + 2 + 1 + 1 + 1$) and two partitions differing only in the order of summands are considered to be equal (e.g. $8 = 4 + 2 + 1 + 1$ and $8 = 1 + 2 + 1 + 4$ are regarded to be the same partition). Let $E(n)$ be the number of partitions in which an even number of exponents appear an odd number of times and $O(n)$ the number of partitions in which an odd number of exponents appear an odd number of times. For example, for $n = 5$ partitions counted in $E(n)$ are $5 = 4 + 1$ and $5 = 2 + 1 + 1 + 1$, whereas partitions counted in $O(n)$ are $5 = 2 + 2 + 1$ and $5 = 1 + 1 + 1 + 1 + 1$, hence $E(5) = O(5) = 2$. Find $E(n) - O(n)$ as a function of $n$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nLet $D(n) = E(n) - O(n)$. We trivially have $O(1) = 1$ and $E(1) = 0$, thus $D(1) = -1$, and $E(2) = O(2) = 1$ (respectively $2 = 1+1$ and $2 = 2$), hence $D(2) = 0$. We will show by total induction that $D(n) = 0$ for all $n > 2$. Assume it holds for all numbers from $2$ to $n-1$. If $n$ is odd, a partition must contain at least one $1$. Since the addition of $1$ changes the parity of the number of one's it follows that $E(n) = O(n-1)$ and $O(n) = E(n-1)$, hence since $D(n) = -D(n-1) = 0$. If $n$ is even the partition must contain an even number $2k$ of $1$s. If it contains $2k = n$ or $2k = n-2$, then we have the unique solutions\n$$\n1+1+\\cdots+1 \\text{ and } 2+1+1+\\cdots+1,\n$$\nthe first adding to $E(n)$, the second to $O(n)$. For other, smaller, values of $k$ we note that the remaining exponents are all even, and we can thus apply the inductive hypothesis to $\\frac{n-2k}{2}$. Thus, it follows that for even $n$ we will also have $D(n) = 0$. This completes the proof. $\\square$\n\n## Solution 2\n\nLet $G(x) = 1 + \\sum_{i=1}^{\\infty} D(i)x^i$ be the generating function for the sequence we desire. To count partitions with an odd number of odd-appearing exponents as negative, we will multiply those choices as negative. Thus, we have that\n$$\nG(x) = (1-x+x^2-x^3+x^4-\\dots)(1-x^2+x^4-x^6+x^8-\\dots)(1-x^4+x^8-x^{12}+x^{16}-\\dots)\\dots,\n$$\nwhere the $i$-term corresponds to choosing the number of times $2^{i-1}$ is represented in the partition. Taking the expression for each power series, one now finds\n$$\nG(x) = \\frac{1}{1+x} \\frac{1}{1+x^2} \\frac{1}{1+x^4} \\frac{1}{1+x^8} \\dots\n$$\nHowever,\n$$\n\\begin{aligned}\n\\frac{G(x)}{1-x} &= \\frac{1}{1-x} \\frac{1}{1+x} \\frac{1}{1+x^2} \\cdots = \\frac{1}{1-x^2} \\frac{1}{1+x^2} \\frac{1}{1+x^4} \\cdots \\\\\n&= \\frac{1}{1-x^4} \\frac{1}{1+x^4} \\frac{1}{1+x^8} \\cdots = \\cdots = 1.\n\\end{aligned}\n$$\nThus, $G(x) = 1-x$ from which it follows that $D(1) = -1$ and $D(n) = 0$ for all $n > 1$. $\\square$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-february-0l74",
+      "name": "HMMT February #0l74",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT February",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Combinatorics",
+        "Recursion, bijection"
+      ],
+      "statement": "Problem:\n\nCompute the number of ways to arrange 3 copies of each of the 26 lowercase letters of the English alphabet such that for any two distinct letters $x_{1}$ and $x_{2}$, the number of $x_{2}$'s between the first and second occurrences of $x_{1}$ equals the number of $x_{2}$'s between the second and third occurrences of $x_{1}$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nFirst, we prove such a string can be divided into blocks where each block consists of the same substring written three times. We prove the following lemma.\n\nLemma 1. For any letter $x_{1}$, the strings between the first and second occurrences of $x_{1}$ and between the second and third occurrences of $x_{1}$ are the same.\n\nProof. Call these two strings $s_{1}$ and $s_{2}$. We know they must be permutations of each other, and if a letter appears twice in $s_{1}$, it would also have to appear twice in $s_{2}$, for four appearances in all, which is impossible. Thus, no letter appears twice in $s_{1}$ (and likewise in $s_{2}$).\n\nAssume for sake of contradiction that for some letters $x_{2}$ and $x_{3}$ in these strings, $x_{2}$ appears before $x_{3}$ in $s_{1}$, but after $x_{3}$ in $s_{2}$. Then, between these two appearances of $x_{2}$ (which are consecutive, because no other $x_{2}$'s appear in either $s_{1}$ or $s_{2}$), there must be two $x_{3}$'s. This implies there must also be two $x_{3}$'s between the other pair of consecutive $x_{2}$'s, contradiction.\n\nWe conclude any two letters in $s_{1}$ and $s_{2}$ appear in the same order in both strings, so $s_{1} = s_{2}$. $\\square$\n\nLet the first letter of our 78-character string be $x_{1}$, and suppose the next appearance of $x_{1}$ is the $(k + 1)$-th letter. Let $x_{2}$, $x_{3}$, ..., $x_{k}$ be the letters in between. Then, $x_{2}x_{3}\\ldots x_{k}$ is the string between the first and second $x_{1}$'s, so it must also be the string between the second and third $x_{1}$'s. Thus, after the second $x_{1}$, we must have $x_{2}x_{3}\\ldots x_{k}x_{1}$.\n\nNow, between the first and second $x_{k}$'s is the string $x_{1}x_{2}x_{3}\\ldots x_{k-1}$, so this must also be between the second and third $x_{k}$'s. Thus, after the second $x_{k}$, we must have $x_{1}x_{2}x_{3}\\ldots x_{k}$.\n\nThus, the first $3k$ letters are simply $x_{1}x_{2}x_{3}\\ldots x_{k}$ repeated three times. We can remove this block of $3k$ letters and repeat to show that the whole string can be divided into such blocks.\n\nTo count the number of such strings, we first note that there are $2^{25}$ ways to divide the strings into such blocks. This is because there are 25 possible places which can divide two blocks (after the 3rd, 6th, 9th, etc. letters), and we can choose any subset of these to divide blocks.\n\nThe string is then uniquely determined by the first one-third of each block, which must consist of every letter exactly once (as the whole string is just three copies of these thirds spliced together). These thirds can consist of any ordering of the 26 letters, so there are 26! strings with any given partition of blocks.\n\nWe conclude the total number of strings is $\\boxed{2^{25}\\cdot 26!}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-november-2018-0k35",
+      "name": "HMMT November 2018 #0k35",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT November 2018",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Combinatorics",
+        "Recursion, bijection",
+        "Sequences and Series"
+      ],
+      "statement": "Problem:\n\nLet $n$ be a positive integer. Let there be $P_{n}$ ways for Pretty Penny to make exactly $n$ dollars out of quarters, dimes, nickels, and pennies. Also, let there be $B_{n}$ ways for Beautiful Bill to make exactly $n$ dollars out of one dollar bills, quarters, dimes, and nickels. As $n$ goes to infinity, the sequence of fractions $\\frac{P_{n}}{B_{n}}$ approaches a real number $c$. Find $c$.\n\nNote: Assume both Pretty Penny and Beautiful Bill each have an unlimited number of each type of coin. Pennies, nickels, dimes, quarters, and dollar bills are worth $1,5,10,25,100$ cents respectively.\n\nProposed by: James Lin",
+      "interaction": {
+        "type": "integer",
+        "correct": "20"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nLet $d_{x}$ be the number ways to make exactly $x$ cents using only dimes and nickels. It is easy to see that when $x$ is a multiple of $5$,\n$$\nd_{x} = \\left\\lfloor \\frac{x}{10} \\right\\rfloor + 1\n$$\nNow, let $c_{x}$ be the number of ways to make exactly $x$ cents using only quarters, dimes and nickels. Again, it is easy to see that when $x$ is a multiple of $5$,\n$$\nc_{x} = c_{x-25} + d_{x}\n$$\n(We can either use 1 or more quarters, which corresponds to the $c_{x-25}$ term, or we can use 0 quarters, which corresponds to the $d_{x}$ term.) Combining these two equations, we see that $c_{x}$ can be approximated by a polynomial of degree 2. (In fact, we get five different approximations of $c_{x}$, depending on the value of $x \\bmod 25$, but they all only differ by a constant, which will not affect the limit case.) We also see that\n$$\nB_{n} = c_{100 n} + c_{100(n-1)} + \\ldots + c_{0}\n$$\nand\n$$\nP_{n} = c_{100 n} + c_{100 n - 5} + \\ldots + c_{0}\n$$\nSuppose $a$ is the value such that $\\lim_{n \\rightarrow \\infty} \\frac{c_{n}}{a n^{2}} = 1$. Then\n$$\n\\lim_{n \\rightarrow \\infty} \\frac{B_{n}}{P_{n}} = \\lim_{n \\rightarrow \\infty} \\frac{\\sum_{k=0}^{\\lfloor n / 100 \\rfloor} a (100k)^{2}}{\\sum_{k=0}^{\\lfloor n / 5 \\rfloor} a (5k)^{2}} = \\lim_{n \\rightarrow \\infty} \\frac{400 \\cdot \\frac{n}{100} \\left( \\frac{n}{100} + 1 \\right) \\left( 2 \\cdot \\frac{n}{100} + 1 \\right)}{\\frac{n}{5} \\left( \\frac{n}{5} + 1 \\right) \\left( 2 \\cdot \\frac{n}{5} + 1 \\right)} = 20.\n$$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "harvard-mit-mathematics-tournament-0j6g",
+      "name": "Harvard-MIT Mathematics Tournament #0j6g",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Mathematics Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Combinatorics",
+        "Enumeration with symmetry",
+        "Recurrence relations"
+      ],
+      "statement": "Problem:\n\nIn how many ways may thirteen beads be placed on a circular necklace if each bead is either blue or yellow and no two yellow beads may be placed in adjacent positions? (Beads of the same color are considered to be identical, and two arrangements are considered to be the same if and only if each can be obtained from the other by rotation).",
+      "interaction": {
+        "type": "integer",
+        "correct": "41"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nAnswer: $41$\n\nLet $t_{n}$ be the number of arrangements of $n$ beads in a row such that bead $i$ and $i+1$ are not both yellow for $1 \\leq i < n$. Let $a_{n}$ and $b_{n}$ be the number of arrangements satisfying the additional condition that beads $n$ and $1$ are not both yellow, and that beads $n$ and $1$ are both yellow, respectively. Clearly $t_{n} = a_{n} + b_{n}$.\n\nFirst consider $t_{n}$. If bead $n$ is blue, there are $t_{n-1}$ ways to choose the remaining colors. If bead $n$ is yellow, then bead $n-1$ must be blue, and there are $t_{n-2}$ ways to choose the remaining colors. Hence\n$$\nt_{n} = t_{n-1} + t_{n-2}.\n$$\nNext consider $b_{n}$. In this case beads $1$ and $n$ are both yellow, so beads $2$ and $n-1$ must be blue; the remaining colors can be chosen in $t_{n-4}$ ways. Hence\n$$\nb_{n} = t_{n-4}\n$$\nFrom $t_{0} = 1$ and $t_{1} = 2$ we see that $t_{n} = F_{n+2}$ and $b_{n} = F_{n-2}$ and so $a_{n} = F_{n+2} - F_{n-2}$, where $F_{n}$ denotes the $n$th Fibonacci number.\n\nNext, since $13$ is prime, a circular arrangement corresponds to exactly $13$ straight-line arrangements, except for when all beads are the same color. The all-blue arrangement satisfies our condition, while the all-yellow does not. Hence our answer is\n$$\n\\frac{a_{13} - 1}{13} + 1 = \\frac{F_{15} - F_{11} + 12}{13} = \\frac{610 - 89 + 12}{13} = 41\n$$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "harvard-mit-mathematics-tournament-0j71",
+      "name": "Harvard-MIT Mathematics Tournament #0j71",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Mathematics Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Combinatorics",
+        "Recurrence relations",
+        "Recursion, bijection"
+      ],
+      "statement": "Problem:\n\nHow many ways are there to color the vertices of a $2n$-gon with three colors such that no vertex has the same color as either of its two neighbors or the vertex directly across from it?",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nAnswer: $3^{n} + (-2)^{n+1} - 1$\n\nLet the $2n$-gon have vertices $A_{1}, A_{2}, \\ldots, A_{2n}$, in that order. Consider the diagonals $d_{1} = (A_{1}, A_{n+1})$, $d_{2} = (A_{2}, A_{n+2})$, $\\cdots$, $d_{n} = (A_{n}, A_{2n})$. Suppose the three colors are red (R), green (G), and blue (B). Each diagonal can either be colored $(R, G)$, $(G, R)$, $(G, B)$, $(B, G)$, $(B, R)$, or $(R, B)$. We first choose one of the six colorings for $d_{1}$, which then constrains the possible colorings for $d_{2}$, which constrains the possible colorings for $d_{3}$, and so on. This graph shows the possible configurations; two pairs of colors are connected by an edge if they can be the colors for $d_{i}$ and $d_{i+1}$ for any $1 \\leq i \\leq n-1$.\n\n![](images/harvard-mit-mathematics-tournament-0j71_1.png)\n\nSuppose without loss of generality that $d_{1}$ is colored $(R, G)$. (At the end, we multiply our answer by 6.) Then $d_{n}$ must be either $(R, G)$, $(B, G)$, or $(R, B)$. Now, we simply need to count the number of paths of length $n-1$ within this graph from $(R, G)$ to one of these three points.\n\nSuppose we are making a random walk of $n-1$ steps, where at each move we pick one of the three possible edges with probability $\\frac{1}{3}$. We will calculate the probability that the walk ends at one of $(R, G)$, $(B, G)$, or $(R, B)$.\n\nLet $a_{i}$ and $b_{i}$ be the probability that, after $i$ steps, we are at $(R, G)$ and $(B, G)$, respectively. By symmetry, $b_{i}$ is also the probability that we are at $(R, B)$ after $i$ steps.\n\nObserve that after each move, the probability of arriving at either $(R, G)$ or $(G, R)$ will always be $\\frac{1}{3}$. Therefore, the probability of being at $(G, R)$ after $i$ steps is $\\frac{1}{3} - a_{i}$. Similarly, the probability of being at $(G, B)$ is $\\frac{1}{3} - b_{i}$ and the probability of being at $(B, R)$ is $\\frac{1}{3} - b_{i}$.\n\n![](images/harvard-mit-mathematics-tournament-0j71_2.png)\n\nNow, for $i \\geq 1$ we have the recurrences\n$$\n\\begin{aligned}\na_{i+1} & = \\frac{1}{3} \\left( \\left(\\frac{1}{3} - a_{i}\\right) + \\left(\\frac{1}{3} - b_{i}\\right) + \\left(\\frac{1}{3} - b_{i}\\right) \\right) \\\\\n& = \\frac{1}{3} - \\frac{1}{3} a_{i} - \\frac{2}{3} b_{i} \\\\\nb_{i+1} & = \\frac{1}{3} \\left( \\left(\\frac{1}{3} - a_{i}\\right) + \\left(\\frac{1}{3} - b_{i}\\right) + b_{i} \\right) \\\\\n& = \\frac{2}{9} - \\frac{1}{3} a_{i}\n\\end{aligned}\n$$\nSo then\n$$\n\\begin{aligned}\na_{i+2} & = \\frac{1}{3} - \\frac{1}{3} a_{i+1} - \\frac{2}{3} b_{i+1} \\\\\na_{i+2} & = \\frac{1}{3} - \\frac{1}{3} a_{i+1} - \\frac{2}{3} \\left( \\frac{2}{9} - \\frac{1}{3} a_{i} \\right) \\\\\na_{i+2} & = \\frac{5}{27} - \\frac{1}{3} a_{i+1} + \\frac{2}{9} a_{i} \\\\\n\\left(a_{i+2} - \\frac{1}{6}\\right) & = -\\frac{1}{3} \\left(a_{i+1} - \\frac{1}{6}\\right) + \\frac{2}{9} \\left(a_{i} - \\frac{1}{6}\\right)\n\\end{aligned}\n$$\nThis recurrence has a characteristic polynomial $x^{2} + \\frac{1}{3} x - \\frac{2}{9}$, which has roots $\\frac{1}{3}$ and $-\\frac{2}{3}$. We can write $a_{i} = \\frac{1}{6} + A \\left(\\frac{1}{3}\\right)^{i} + B \\left(-\\frac{2}{3}\\right)^{i}$ for some constants $A$ and $B$ for $i \\geq 1$. Since $a_{1} = 0$ and $a_{2} = \\frac{1}{3}$, we can solve for $A$ and $B$ and get\n$$\na_{i} = \\frac{1}{6} + \\frac{1}{6} \\left(\\frac{1}{3}\\right)^{i} + \\frac{1}{3} \\left(-\\frac{2}{3}\\right)^{i}\n$$\nThe answer to the problem is then\n$$\n\\begin{aligned}\n6 \\cdot 3^{n-1} \\left(a_{n-1} + 2b_{n-1}\\right) & = 6 \\cdot 3^{n-1} \\left(a_{n-1} + 1 - a_{n-1} - 3a_{n}\\right) \\\\\n& = 6 \\cdot 3^{n-1} \\left(1 - 3a_{n}\\right) \\\\\n& = 6 \\cdot 3^{n-1} \\left(1 - 3 \\left( \\frac{1}{6} + \\frac{1}{6} \\left(\\frac{1}{3}\\right)^{n} + \\frac{1}{3} \\left(-\\frac{2}{3}\\right)^{n} \\right) \\right) \\\\\n& = 6 \\cdot 3^{n-1} \\left( \\frac{1}{2} - \\frac{1}{2} \\left(\\frac{1}{3}\\right)^{n} - \\left(-\\frac{2}{3}\\right)^{n} \\right) \\\\\n& = 3^{n} + (-2)^{n+1} - 1\n\\end{aligned}\n$$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-february-2018-0k3n",
+      "name": "HMMT February 2018 #0k3n",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT February 2018",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Combinatorics",
+        "Enumeration with symmetry",
+        "Recursion, bijection"
+      ],
+      "statement": "Problem:\n\nHow many ways are there for Nick to travel from $(0,0)$ to $(16,16)$ in the coordinate plane by moving one unit in the positive $x$ or $y$ direction at a time, such that Nick changes direction an odd number of times?",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nThis condition is equivalent to the first and last step being in different directions, as if you switch directions an odd number of times, you must end in a different direction than you started. If the first step is in the $x$ direction and the last step is in the $y$ direction, it suffices to count the number of paths from $(1,0)$ to $(16,15)$, of which there are $\\binom{30}{15}$. Similarly, in the other case, it suffices to count the number of paths from $(0,1)$ to $(15,16)$, of which there are also $\\binom{30}{15}$. Therefore the total number of paths is $2 \\cdot \\binom{30}{15}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "harvard-mit-mathematics-tournament-0i9i",
+      "name": "Harvard-MIT Mathematics Tournament #0i9i",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Mathematics Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Combinatorics",
+        "Induction / smoothing",
+        "Recurrence relations"
+      ],
+      "statement": "Problem:\n\nA hotel consists of a $2 \\times 8$ square grid of rooms, each occupied by one guest. All the guests are uncomfortable, so each guest would like to move to one of the adjoining rooms (horizontally or vertically). Of course, they should do this simultaneously, in such a way that each room will again have one guest. In how many different ways can they collectively move?",
+      "interaction": {
+        "type": "integer",
+        "correct": "1156"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nImagine that the rooms are colored black and white, checkerboard-style. Each guest in a black room moves to an adjacent white room (and vice versa). If, for each such guest, we place a domino over the original room and the new room, we obtain a covering of the $2 \\times n$ grid by $n$ dominoes, since each black square is used once and each white square is used once. Applying a similar procedure to each guest who begins in a white room and moves to a black room, we obtain a second domino tiling. Conversely, it is readily verified that any pair of such tilings uniquely determines a movement pattern. Also, it is easy to prove by induction that the number of domino tilings of a $2 \\times n$ grid is the $(n+1)$th Fibonacci number (this holds for the base cases $n=1,2$, and for a $2 \\times n$ rectangle, the two rightmost squares either belong to one vertical domino, leaving a $2 \\times (n-1)$ rectangle to be covered arbitrarily, or to two horizontal dominoes which also occupy the adjoining squares, leaving a $2 \\times (n-2)$ rectangle to be covered freely; hence, the numbers of tilings satisfy the Fibonacci recurrence). So the number of domino tilings of a $2 \\times 8$ grid is $34$, and the number of pairs of such tilings is $34^2 = 1156$, the answer."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-february-2020-0kfr",
+      "name": "HMMT February 2020 #0kfr",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT February 2020",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Coloring schemes, extremal arguments",
+        "Combinatorics",
+        "Counting two ways",
+        "Enumeration with symmetry"
+      ],
+      "statement": "Problem:\n\nFarmer James wishes to cover a circle with circumference $10\\pi$ with six different types of colored arcs. Each type of arc has radius $5$, has length either $\\pi$ or $2\\pi$, and is colored either red, green, or blue. He has an unlimited number of each of the six arc types. He wishes to completely cover his circle without overlap, subject to the following conditions:\n- Any two adjacent arcs are of different colors.\n- Any three adjacent arcs where the middle arc has length $\\pi$ are of three different colors.\nFind the number of distinct ways Farmer James can cover his circle. Here, two coverings are equivalent if and only if they are rotations of one another. In particular, two colorings are considered distinct if they are reflections of one another, but not rotations of one another.",
+      "interaction": {
+        "type": "integer",
+        "correct": "93"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nFix an orientation of the circle, and observe that the problem is equivalent to finding the number of ways to color ten equal arcs of the circle such that each arc is one of three different colors, and any two arcs which are separated by exactly one arc are of different colors. We can consider every other arc, so we are trying to color just five arcs so that no two adjacent arcs are of the same color. This is independent from the coloring of the other five arcs.\n\nLet $a_{i}$ be the number of ways to color $i$ arcs in three colors so that no two adjacent arcs are the same color. Note that $a_{1}=3$ and $a_{2}=6$. We claim that $a_{i}+a_{i+1}=3 \\cdot 2^{i}$ for $i \\geq 2$. To prove this, observe that $a_{i}$ counts the number of ways to color $i+1$ points in a line so that no two adjacent points are the same color, and the first and $(i+1)$th points are the same color. Meanwhile, $a_{i+1}$ counts the number of ways to color $i+1$ points in a line so that no two adjacent points are the same color, and the first and $(i+1)$th points are different colors. Then $a_{i}+a_{i+1}$ is the number of ways to color $i+1$ points in a line so that no two adjacent points are the same color. There are clearly $3 \\cdot 2^{i}$ ways to do this, as we pick the colors from left to right, with $3$ choices for the first color and $2$ for the rest. We then compute $a_{3}=6$, $a_{4}=18$, $a_{5}=30$. Then we can color the whole original circle by picking one of the $30$ possible colorings for each of the two sets of $5$ alternating arcs, for $30^{2}=900$ total.\n\nNow, we must consider the rotational symmetry. If a configuration has no rotational symmetry, then we have counted it $10$ times. If a configuration has $180^{\\circ}$ rotational symmetry, then we have counted it $5$ times. This occurs exactly when we have picked the same coloring from our $30$ for both choices, and in exactly one particular orientation, so there are $30$ such cases. Having $72^{\\circ}$ or $36^{\\circ}$ rotational symmetry is impossible, as arcs with exactly one arc between them must be different colors. Then after we correct for overcounting our answer is\n\n$$\n\\frac{900-30}{10}+\\frac{30}{5}=93\n$$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-2014-0jln",
+      "name": "HMMT 2014 #0jln",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT 2014",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Combinatorics",
+        "Inclusion-exclusion",
+        "Recursion, bijection"
+      ],
+      "statement": "Problem:\n\nEli, Joy, Paul, and Sam want to form a company; the company will have 16 shares to split among the 4 people. The following constraints are imposed:\n\n- Every person must get a positive integer number of shares, and all 16 shares must be given out.\n- No one person can have more shares than the other three people combined.\n\nAssuming that shares are indistinguishable, but people are distinguishable, in how many ways can the shares be given out?",
+      "interaction": {
+        "type": "integer",
+        "correct": "315"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nAnswer: 315\n\nWe are finding the number of integer solutions to $a+b+c+d=16$ with $1 \\leq a, b, c, d \\leq 8$. We count the number of solutions to $a+b+c+d=16$ over positive integers, and subtract the number of solutions in which at least one variable is larger than $8$.\n\nIf at least one variable is larger than $8$, exactly one of the variables is larger than $8$. We have $4$ choices for this variable. The number of solutions to $a+b+c+d=16$ over positive integers, where $a>8$, is just the number of solutions to $a'+b+c+d=8$ over positive integers, since we can substitute $a' = a-8$.\n\nThus, by the stars and bars formula (the number of positive integer solutions to $x_1+\\cdots+x_m=n$ is $\\binom{n-1}{m-1}$), the answer is\n\n$$\n\\binom{16-1}{4-1} - \\binom{4}{1} \\binom{(16-8)-1}{4-1} = 35 \\cdot 13 - 4 \\cdot 35 = 315.\n$$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "harvard-mit-mathematics-tournament-0j77",
+      "name": "Harvard-MIT Mathematics Tournament #0j77",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Mathematics Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Combinatorics",
+        "Induction / smoothing",
+        "Recursion, bijection"
+      ],
+      "statement": "Problem:\n\nFind the number of sequences consisting of $100$ $R$'s and $2011$ $S$'s that satisfy the property that among the first $k$ letters, the number of $S$'s is strictly more than $20$ times the number of $R$'s for all $1 \\leq k \\leq 2111$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nAnswer: $\\frac{11}{2111}\\binom{2111}{100}$\n\nGiven positive integers $r$ and $s$ such that $s \\geq 20 r$, let $N(s, r)$ denote the number of sequences of $s$ copies of $S$ and $r$ copies of $R$ such that for all $1 \\leq k \\leq r+s-1$, among the first $k$ letters, the number of $S$'s is strictly more than $20$ times the number of $R$'s. We claim that\n$$\nN(s, r)=\\frac{s-20 r}{s+r}\\binom{s+r}{s}\n$$\nWe induct on $s+r$. For the base case, note that $N(20 r, r)=0$ for all $r$ and $N(s, 0)=1$ for all $s$.\n\nAssume the formula holds up to $r+s-1$. We now construct a path in the Cartesian plane as follows: Let $R$ represent moving one unit to the left and $S$ represent moving one unit up. This induces a bijection between sequences of $S$'s and $R$'s and lattice paths from the origin to the point $(r, s)$ that are above the line $y=20 x$. In order to reach the point $(r, s)$, we must go through either $(r-1, s)$ or $(r, s-1)$. Therefore, we have $N(r, s)=N(s, r-1)+N(s-1, r)=\\frac{s-20(r-1)}{s+r-1}\\binom{s+r-1}{s}+\\frac{s-1-20 r}{s+r-1}\\binom{s+r-1}{s}=$ $\\frac{s-20 r}{s+r}\\binom{s+r}{s}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-february-2024-guts-round-0l0t",
+      "name": "HMMT February 2024 Guts Round #0l0t",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT February 2024 Guts Round",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Combinatorics",
+        "Recurrence relations",
+        "Recursion, bijection"
+      ],
+      "statement": "Problem:\nKelvin the frog currently sits at $(0,0)$ in the coordinate plane. If Kelvin is at $(x, y)$, either he can walk to any of $(x, y+1)$, $(x+1, y)$, or $(x+1, y+1)$, or he can jump to any of $(x, y+2)$, $(x+2, y)$ or $(x+1, y+1)$. Walking and jumping from $(x, y)$ to $(x+1, y+1)$ are considered distinct actions. Compute the number of ways Kelvin can reach $(6,8)$.",
+      "interaction": {
+        "type": "integer",
+        "correct": "1831830"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nObserve there are $\\binom{14}{6} = 3003$ up-right paths from $(0,0)$ to $(6,8)$, each of which are $14$ steps long. Any two of these steps can be combined into one: $UU$, $RR$, and $RU$ as jumps, and $UR$ as walking from $(x, y)$ to $(x+1, y+1)$. The number of ways to combine steps is the number of ways to group $14$ actions into singles and consecutive pairs, which is $F_{15} = 610$. Every path Kelvin can take can be represented this way, so the answer is $610 \\cdot 3003 = 1831830$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    }
+  ]
 }

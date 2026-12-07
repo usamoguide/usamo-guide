@@ -13,6 +13,294 @@
       "solutionMetadata": {
         "kind": "none"
       }
+    },
+    {
+      "uniqueId": "amc8-2020-22",
+      "name": "Problem 22 (2020 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2020_AMC_8_Problems/Problem_22",
+      "source": "AMC 8",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "Functions",
+        "Sequences",
+        "Working Backwards"
+      ],
+      "statement": "When a positive integer $N$ is fed into a machine, the output is a number calculated according to the rule shown below.\nIf $N$ is even: $\\frac{N}{2}$\nIf $N$ is odd: $3N+1$\nFor example, starting with an input of $N=7$ the machine will output $3\\cdot7+1=22.$ Then if the output is repeatedly inserted into the machine five more times, the final output is $26$.\n$$7\\rightarrow22\\rightarrow11\\rightarrow34\\rightarrow17\\rightarrow52\\rightarrow26$$\nWhen the same $6$-step process is applied to a different starting value of $N$, the final output is $1$. What is the sum of all such integers $N$?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$73$",
+          "$74$",
+          "$75$",
+          "$82$",
+          "$83$"
+        ],
+        "correctIndex": 4
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "ajhsme-1997-16",
+      "name": "Problem 16 (1997 AJHSME)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=1997_AJHSME_Problems/Problem_16",
+      "source": "AJHSME",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Percentages",
+        "Inequality"
+      ],
+      "statement": "Penni Precisely buys $\\$100$ worth of stock in each of three companies: Alabama Almonds, Boston Beans, and California Cauliflower. After one year, AA was up $20\\%$, BB was down $25\\%$, and CC was unchanged. For the second year, AA was down $20\\%$ from the previous year, BB was up $25\\%$ from the previous year, and CC was unchanged. If $A$, $B$, and $C$ are the final values of the stock, then",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$A = B = C$",
+          "$A = B < C$",
+          "$C < B = A$",
+          "$A < B < C$",
+          "$B < A < C$"
+        ],
+        "correctIndex": 4
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "ajhsme-1995-24",
+      "name": "Problem 24 (1995 AJHSME)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=1995_AJHSME_Problems/Problem_24",
+      "source": "AJHSME",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "Area of a Parallelogram",
+        "Similar Triangles"
+      ],
+      "statement": "In parallelogram $ABCD$, $DE$ is the altitude to the base $AB$ and $DF$ is the altitude to the base $BC$. (Note: Both pictures represent the same parallelogram.) If $DC=12$, $EB=4$, and $DE=6$, then $DF=$ [See figure in original PDF]",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$6.4$",
+          "$7$",
+          "$7.2$",
+          "$8$",
+          "$10$"
+        ],
+        "correctIndex": 2
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2000-15",
+      "name": "Problem 15 (2000 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2000_AMC_8_Problems/Problem_15",
+      "source": "AMC 8",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Equilateral Triangles",
+        "Perimeter"
+      ],
+      "statement": "Triangles $ABC$, $ADE$, and $EFG$ are all equilateral. Points $D$ and $G$ are midpoints of $\\overline{AC}$ and $\\overline{AE}$, respectively. If $AB=4$, what is the perimeter of figure $ABCDEFG$? [See figure in original PDF]",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$12$",
+          "$13$",
+          "$15$",
+          "$18$",
+          "$21$"
+        ],
+        "correctIndex": 2
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "ajhsme-1996-8",
+      "name": "Problem 8 (1996 AJHSME)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=1996_AJHSME_Problems/Problem_8",
+      "source": "AJHSME",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Distances",
+        "Collinear Points"
+      ],
+      "statement": "Points $A$ and $B$ are $10$ units apart. Points $B$ and $C$ are $4$ units apart. Points $C$ and $D$ are $3$ units apart. If $A$ and $D$ are as close as possible, then the number of units between them is",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$0$",
+          "$3$",
+          "$9$",
+          "$11$",
+          "$17$"
+        ],
+        "correctIndex": 1
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2010-17",
+      "name": "Problem 17 (2010 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2010_AMC_8_Problems/Problem_17",
+      "source": "AMC 8",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Area",
+        "Coordinate Geometry",
+        "Similar Triangles"
+      ],
+      "statement": "The diagram shows an octagon consisting of $10$ unit squares. The portion below $\\overline{PQ}$ is a unit square and a triangle with base $5$. If $PQ$ bisects the area of the octagon, what is the ratio $\\frac{XQ}{QY}$? [See figure in original PDF]",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$\\frac{2}{5}$",
+          "$\\frac{1}{2}$",
+          "$\\frac{3}{5}$",
+          "$\\frac{2}{3}$",
+          "$\\frac{3}{4}$"
+        ],
+        "correctIndex": 3
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "ajhsme-1985-5",
+      "name": "Problem 5 (1985 AJHSME)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=1985_AJHSME_Problems/Problem_5",
+      "source": "AJHSME",
+      "difficulty": "Very Easy",
+      "isStarred": false,
+      "tags": [
+        "Bar Graphs",
+        "Fractions"
+      ],
+      "statement": "The bar graph shows the grades in a mathematics class for the last grading period. If $A$, $B$, $C$, and $D$ are satisfactory grades, what fraction of the grades shown in the graph are satisfactory? [See figure in original PDF]",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$\\frac{1}{2}$",
+          "$\\frac{2}{3}$",
+          "$\\frac{3}{4}$",
+          "$\\frac{4}{5}$",
+          "$\\frac{9}{10}$"
+        ],
+        "correctIndex": 2
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc10a-2021-5",
+      "name": "Problem 5 (2021 AMC 10A)",
+      "url": "https://artofproblemsolving.com/wiki/index.php/2021_AMC_10A_Problems/Problem_5",
+      "source": "AMC 10A",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Number Theory",
+        "Primes"
+      ],
+      "statement": "The quiz scores of a class with $k > 12$ students have a mean of $8$. The mean of a collection of $12$ of these quiz scores is $14$. What is the mean of the remaining quiz scores in terms of $k$?",
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "ajhsme-1987-22",
+      "name": "Problem 22 (1987 AJHSME)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=1987_AJHSME_Problems/Problem_22",
+      "source": "AJHSME",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "Area of a Circle",
+        "Area of a Rectangle",
+        "Pythagorean Theorem"
+      ],
+      "statement": "$ABCD$ is a rectangle, $D$ is the center of the circle, and $B$ is on the circle. If $AD=4$ and $CD=3$, then the area of the shaded region is between [See figure in original PDF]",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$4 \\text{ and } 5$",
+          "$5 \\text{ and } 6$",
+          "$6 \\text{ and } 7$",
+          "$7 \\text{ and } 8$",
+          "$8 \\text{ and } 9$"
+        ],
+        "correctIndex": 3
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2014-13",
+      "name": "Problem 13 (2014 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2014_AMC_8_Problems/Problem_13",
+      "source": "AMC 8",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Parity"
+      ],
+      "statement": "If $n$ and $m$ are integers and $n^{2}+m^{2}$ is even, which of the following is impossible?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$n$ and $m$ are even",
+          "$n$ and $m$ are odd",
+          "$n+m$ is even",
+          "$n+m$ is odd",
+          "none of these are impossible"
+        ],
+        "correctIndex": 3
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "ajhsme-1987-8",
+      "name": "Problem 8 (1987 AJHSME)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=1987_AJHSME_Problems/Problem_8",
+      "source": "AJHSME",
+      "difficulty": "Very Easy",
+      "isStarred": false,
+      "tags": [
+        "Addition",
+        "Digit Bounds"
+      ],
+      "statement": "If $A$ and $B$ are nonzero digits, then the number of digits (not necessarily different) in the sum of the three whole numbers $9876$, $A32$, and $B1$ is",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$4$",
+          "$5$",
+          "$6$",
+          "$9$",
+          "$\\text{depends on the values of } A \\text{ and } B$"
+        ],
+        "correctIndex": 1
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
     }
   ]
 }

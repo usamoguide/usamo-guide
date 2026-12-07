@@ -1,12 +1,11 @@
 ---
 id: integration-rules
 title: Integration Rules
+frequency: 0
 author: Pranav Ramesh
-description: A comprehensive reference for fundamental integration rules — constant, exponential, power, sum, difference, reciprocal, trigonometric, and inverse trigonometric rules, special integrals, definite integral properties, and commonly used JEE results, each illustrated with worked examples.
+description: "A comprehensive reference for fundamental integration rules: constant, exponential, power, sum, difference, reciprocal, trigonometric, and inverse trigonometric rules, special integrals, definite integral properties, and commonly used JEE results, each illustrated with worked examples."
 prerequisites: ["intuition-behind-integrals", "fundamental-theorem-of-calculus"]
 ---
-
-## Overview
 
 We will explore the fundamental integration rules used in calculus, covering essential concepts such as the constant rule, exponential rule, power rule, and trigonometric rules. Each rule is illustrated with practical examples, helping readers gain confidence in integrating various functions. This document also covers the special integral forms, definite integral properties, and commonly used JEE results that are essential for competitive mathematics.
 
@@ -194,9 +193,9 @@ $$
 
 ## 3. Definite Integral Properties
 
-A definite integral $\displaystyle\int_a^b f(x)\,dx$ gives a number — the signed area under $f(x)$ from $a$ to $b$. The following properties allow many definite integrals to be evaluated without any computation at all.
+A definite integral $\displaystyle\int_a^b f(x)\,dx$ gives a number, the signed area under $f(x)$ from $a$ to $b$. The following properties allow many definite integrals to be evaluated without any computation at all.
 
-### Property 1 — Reversing Limits
+### Property 1: Reversing Limits
 
 Swapping the limits of integration changes the sign:
 
@@ -204,7 +203,7 @@ $$
 \int_a^b f(x)\,dx = -\int_b^a f(x)\,dx
 $$
 
-### Property 2 — Zero-Width Interval
+### Property 2: Zero-Width Interval
 
 Integrating from a point to itself gives zero:
 
@@ -212,7 +211,7 @@ $$
 \int_a^a f(x)\,dx = 0
 $$
 
-### Property 3 — Additivity (Splitting the Interval)
+### Property 3: Additivity (Splitting the Interval)
 
 An integral over $[a, c]$ can be split at any intermediate point $b$:
 
@@ -222,7 +221,7 @@ $$
 
 This is especially useful when $f(x)$ is defined differently on different sub-intervals (e.g., absolute value functions).
 
-### Property 4 — Linearity
+### Property 4: Linearity
 
 Constants factor out and integrals of sums split, exactly as with indefinite integrals:
 
@@ -230,7 +229,7 @@ $$
 \int_a^b [k\,f(x) + g(x)]\,dx = k\int_a^b f(x)\,dx + \int_a^b g(x)\,dx
 $$
 
-### Property 5 — Symmetry Property
+### Property 5: Symmetry Property
 
 $$
 \int_0^a f(x)\,dx = \int_0^a f(a - x)\,dx
@@ -240,7 +239,7 @@ $$
 
 **Example:** This immediately shows $\displaystyle\int_0^{\pi/2} \sin x\,dx = \int_0^{\pi/2} \cos x\,dx$.
 
-### Property 6 — Even and Odd Functions
+### Property 6: Even and Odd Functions
 
 For symmetric limits $[-a, a]$, always check whether $f$ is even or odd before computing.
 
@@ -260,7 +259,7 @@ $$
 
 **Example:** $\displaystyle\int_{-1}^{1} x^4\,dx = 2\int_0^1 x^4\,dx = 2 \cdot \frac{1}{5} = \frac{2}{5}$
 
-### Property 7 — Periodic Functions
+### Property 7: Periodic Functions
 
 If $f(x)$ has period $T$ (i.e. $f(x + T) = f(x)$), then:
 
@@ -276,7 +275,7 @@ $$
 
 **Example:** $\displaystyle\int_0^{4\pi} |\sin x|\,dx$. Since $|\sin x|$ has period $\pi$ and $\displaystyle\int_0^{\pi} \sin x\,dx = 2$, the answer is $4 \times 2 = 8$.
 
-### Property 8 — The King Property
+### Property 8: The King Property
 
 This is the most powerful definite integral property and is a favourite in JEE problems.
 

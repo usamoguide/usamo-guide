@@ -1,6 +1,7 @@
 ---
 id: intuition-behind-integrals
 title: Intuition Behind Integrals
+frequency: 0
 author: Ong Zhi Zheng
 description: Building intuition for integrals as sums of infinitesimals, with applications in physics
 prerequisites: [differentiation-rules, chain-rule, taylor-series]
@@ -12,7 +13,7 @@ Integrals are often seen in higher physics and might look daunting at first. How
 
 ## Definition & Intuition
 
-When you first learn integration, you might have been introduced to it as a mathematical operator — something that inputs a function and spits out another. But that severely understates the ideas beneath it!
+When you first learn integration, you might have been introduced to it as a mathematical operator: something that inputs a function and spits out another. But that severely understates the ideas beneath it!
 
 Take a look at the integration symbol:
 
@@ -50,7 +51,7 @@ $$
 
 where $\Delta x = \dfrac{b-a}{n}$ and $x_k = a + k\cdot\Delta x$.
 
-The function $f(x)$ inside the integral represents the quantity we want to sum over — if $x$ denotes time and $f(x)$ denotes velocity, then we are summing velocity $\times$ time, which is displacement. As $n \to \infty$, the intervals $\Delta x$ shrink to zero, leaving no gaps, so every value is accounted for.
+The function $f(x)$ inside the integral represents the quantity we want to sum over; if $x$ denotes time and $f(x)$ denotes velocity, then we are summing velocity $\times$ time, which is displacement. As $n \to \infty$, the intervals $\Delta x$ shrink to zero, leaving no gaps, so every value is accounted for.
 
 ## Examples & Applications
 
@@ -59,7 +60,7 @@ The function $f(x)$ inside the integral represents the quantity we want to sum o
 The most common application of integrals in mathematics is finding the **area under a curve**. The Riemann sum definition makes this clear: we break the region into infinitely many thin rectangular strips, each of width $\Delta x$ and height $f(x_k)$, and sum their areas.
 
 <Info title="Signed Areas">
-Areas under the curve are **signed** — regions above the $x$-axis contribute positively, and regions below contribute negatively.
+Areas under the curve are **signed**: regions above the $x$-axis contribute positively, and regions below contribute negatively.
 
 </Info>
 A classic physics example is the **energy stored in a spring**. By Hooke's Law, the restoring force is $\vec{F} = -k\vec{x}$. The infinitesimal work done stretching the spring by $dx$ is:
@@ -74,7 +75,7 @@ $$
 U = \int_0^x kx\,dx = \boxed{\frac{1}{2}kx^2}
 $$
 
-Graphically, this is just the area of the triangle under the linear graph of $F = kx$ — a satisfying geometric confirmation of the result.
+Graphically, this is just the area of the triangle under the linear graph of $F = kx$, a satisfying geometric confirmation of the result.
 
 ### Adding Changes
 
@@ -96,7 +97,7 @@ If we know how velocity varies with time, $v(t)$, the integral tells us precisel
 
 Integrals are also essential in **superposition** problems in electromagnetism. *(Feel free to revisit this section after studying electrostatics.)*
 
-Rather than discrete point charges, real problems often involve continuous charge distributions. Consider an infinitely long line of charge with linear charge density $\lambda$ — for each infinitesimal segment $dx$ there is charge $dq = \lambda\,dx$. We want the electric potential at a point with perpendicular distance $d$ from the line.
+Rather than discrete point charges, real problems often involve continuous charge distributions. Consider an infinitely long line of charge with linear charge density $\lambda$: for each infinitesimal segment $dx$ there is charge $dq = \lambda\,dx$. We want the electric potential at a point with perpendicular distance $d$ from the line.
 
 For a single point charge $Q$ at distance $r$, the potential is $\phi = \dfrac{kQ}{r}$. By superposition, each infinitesimal segment contributes:
 
@@ -194,6 +195,6 @@ which can be evaluated using a table of integrals.
 >
 > $$\boxed{y = y_0 + \frac{\omega^2}{2g}r^2}$$
 >
-> The surface is a **paraboloid** — a result so precise that rotating liquid mirrors have been used to build real telescopes, such as the Large Zenith Telescope!
+> The surface is a **paraboloid**, a result so precise that rotating liquid mirrors have been used to build real telescopes, such as the Large Zenith Telescope!
 
 <Problems problems="practice" />

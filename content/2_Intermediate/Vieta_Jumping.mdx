@@ -1,12 +1,11 @@
 ---
 id: vieta-jumping
 title: Vieta Jumping
+frequency: 0
 author: Lalith, Shelf? (USAMO Guide Team)
 description: Vieta jumping or root flipping, application to problems, and proof
 prerequisites: ["vieta-formulas", "miscellaneous-number-theory", "olympiad-number-theory"]
 ---
-
-## Overview
 
 Vieta Jumping (also called root flipping) is an advanced technique where we perform fermats's infinite descent with the usual goal of showing there exists finite solutions to a diophantine equations however with a twist where the descent is performed on the roots of a quadriatic expression where the roots are usually the solutions to the equation. The roots are found by vieta and hence the name 'Vieta Jumping'.
 
@@ -61,11 +60,11 @@ The value $a$ is one root. Let $x$ be the other root. By Vieta's formulas:
 - **Sum:** $x + a = kb$, so $x = kb - a \in \mathbb{Z}$.
 - **Product:** $x \cdot a = b^2 - k$, so $x = \dfrac{b^2 - k}{a}$.
 
-Since $x$ is an integer satisfying the same quadratic, the pair $(x, b)$ satisfies $x^2 - kbx + (b^2 - k) = 0$, which means $x^2 + b^2 = k(xb + 1)$, i.e., $\frac{x^2 + b^2}{xb + 1} = k$ — so $(x, b)$ is also a valid solution, provided $x \geq 0$ and $xb + 1 > 0$.
+Since $x$ is an integer satisfying the same quadratic, the pair $(x, b)$ satisfies $x^2 - kbx + (b^2 - k) = 0$, which means $x^2 + b^2 = k(xb + 1)$, i.e., $\frac{x^2 + b^2}{xb + 1} = k$, so $(x, b)$ is also a valid solution, provided $x \geq 0$ and $xb + 1 > 0$.
 
 **$x \neq 0$:** If $x = 0$, then $xa = b^2 - k = 0$, so $k = b^2$, contradicting our assumption that $k$ is not a perfect square.
 
-**$x \geq 0$:** Suppose $x < 0$. Then $x^2 + b^2 = k(xb + 1)$. The left side is positive. We need $xb + 1 > 0$, i.e., $x > -1/b$ — but $x$ is a negative integer, so $x \leq -1$, giving $xb \leq -b \leq 0$, so $xb + 1 \leq 1$. Combined with $x^2 + b^2 > 0$, we need $xb + 1 > 0$, i.e., $xb \geq 0$. Since $x < 0$ and $b \geq 1$, this is impossible. So $x \geq 0$, and since $x \neq 0$, we have $x > 0$.
+**$x \geq 0$:** Suppose $x < 0$. Then $x^2 + b^2 = k(xb + 1)$. The left side is positive. We need $xb + 1 > 0$, i.e., $x > -1/b$, but $x$ is a negative integer, so $x \leq -1$, giving $xb \leq -b \leq 0$, so $xb + 1 \leq 1$. Combined with $x^2 + b^2 > 0$, we need $xb + 1 > 0$, i.e., $xb \geq 0$. Since $x < 0$ and $b \geq 1$, this is impossible. So $x \geq 0$, and since $x \neq 0$, we have $x > 0$.
 
 **$x < a$:** Since $a \geq b \geq 1$:
 
@@ -75,7 +74,7 @@ $$
 
 We need to show this is less than $a$. Note $k \geq 1$, so $b^2 - k \leq b^2 - 1 < b^2 \leq a^2$, giving $x = \frac{b^2-k}{a} < \frac{a^2}{a} = a$.
 
-But then $(x, b)$ is a valid pair achieving the same $k$, with $x < a$ — contradicting the minimality of $a$. Therefore, no non-perfect-square value of $k$ is achievable, and $k$ must be a perfect square. $\blacksquare$
+But then $(x, b)$ is a valid pair achieving the same $k$, with $x < a$: contradicting the minimality of $a$. Therefore, no non-perfect-square value of $k$ is achievable, and $k$ must be a perfect square. $\blacksquare$
 
 **Example 2.** Let $a, b$ be positive integers with $ab \mid a^2 + b^2 + 1$. Show that $\dfrac{a^2 + b^2 + 1}{ab} = 3$.
 
@@ -100,7 +99,7 @@ $$
 x = \frac{b^2 + 1}{a} < \frac{b^2 + 1}{b} = b + \frac{1}{b} \leq b + 1 \leq a
 $$
 
-So $(x, b)$ is a valid pair with $x < a$, contradicting minimality — unless no such pair with $a > b$ exists. The descent terminates when $a = b$, which forces $k = 3$ as shown above. Therefore $k = 3$ for all valid pairs. $\blacksquare$
+So $(x, b)$ is a valid pair with $x < a$, contradicting minimality: unless no such pair with $a > b$ exists. The descent terminates when $a = b$, which forces $k = 3$ as shown above. Therefore $k = 3$ for all valid pairs. $\blacksquare$
 
 ## Common Pitfalls
 

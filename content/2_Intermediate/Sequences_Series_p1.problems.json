@@ -1,0 +1,304 @@
+{
+  "MODULE_ID": "sequences-series-intermediate-p1",
+  "practice": [
+    {
+      "uniqueId": "austria-2010-00in",
+      "name": "Austria 2010 #00in",
+      "url": "https://usamoguide.com/",
+      "source": "Austria 2010",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Divisibility / Factorization",
+        "Equations and Inequalities",
+        "Factorization techniques"
+      ],
+      "statement": "A sequence $\\langle a_n \\rangle$ with $a_n = a + nd$ is called an arithmetic sequence. The sequence $\\langle b_n \\rangle$ with $b_n = \\sum_{k=0}^{n} a_k$ is called an arithmetic sequence of second degree. Let $a$ and $d$ be positive integers.\n\nWe consider all such arithmetic sequences of second degree containing the number $2010$. What is the highest possible index $n$ if $b_n = 2010$? Determine all possible arithmetic sequences $\\langle a_n \\rangle$, for which $b_n = 2010$ holds for this index.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSince $a_k = a + k d$, we have $b_n = (n+1) \\cdot a + \\frac{n(n+1)}{2} \\cdot d$. If we assume $b_n = 2010$, we therefore obtain\n$$\na = \\frac{4020 - n(n + 1)d}{2(n + 1)} = \\frac{2010}{n + 1} - \\frac{dn}{2}.\n$$\nSince both $a$ and $d$ are positive, we see from the first fraction, that $n(n + 1) < 4020$ must hold. We therefore have $n(n + 1) < 4020 < 4225 = 65^2$, and thus $n < 65$. Furthermore, $n + 1$ must divide $4020$. Since $4020 = 3 \\cdot 4 \\cdot 5 \\cdot 67$ holds, the largest divisor of $4020$ less than $65$ is $60$. The largest possible value for $n + 1$ is therefore $60$, and we have $n = 59$.\n\nSubstituting this value yields $a = \\frac{67-59d}{2}$. We see that $d$ must be odd and less than $2$, and we therefore have the unique solution $d = 1$, which yields $a = 4$.\n\nThe only possible sequence $\\langle a_n \\rangle$, for which $b_{59} = 2010$ is therefore the sequence $\\langle 4, 5, 6, \\dots \\rangle$.\n\nqed"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-november-2018-0k2g",
+      "name": "HMMT November 2018 #0k2g",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT November 2018",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Sequences and Series",
+        "Sums and products"
+      ],
+      "statement": "Problem:\nLet $a_{0}, a_{1}, \\ldots$ and $b_{0}, b_{1}, \\ldots$ be geometric sequences with common ratios $r_{a}$ and $r_{b}$, respectively, such that\n$$\n\\sum_{i=0}^{\\infty} a_{i}=\\sum_{i=0}^{\\infty} b_{i}=1 \\quad \\text{ and } \\quad\\left(\\sum_{i=0}^{\\infty} a_{i}^{2}\\right)\\left(\\sum_{i=0}^{\\infty} b_{i}^{2}\\right)=\\sum_{i=0}^{\\infty} a_{i} b_{i} .\n$$\nFind the smallest real number $c$ such that $a_{0}<c$ must be true.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nAnswer: $\\frac{4}{3}$\nLet $a_{0}=a$ and $b_{0}=b$. From $\\sum_{i=0}^{\\infty} a_{i}=\\frac{a_{0}}{1-r_{a}}=1$ we have $a_{0}=1-r_{a}$ and similarly $b_{0}=1-r_{b}$. This means $\\sum_{i=0}^{\\infty} a_{i}^{2}=\\frac{a_{0}^{2}}{1-r_{a}^{2}}=\\frac{a^{2}}{\\left(1-r_{a}\\right)\\left(1+r_{a}\\right)}=\\frac{a^{2}}{a(2-a)}=\\frac{a}{2-a}$, so $\\sum_{i=0}^{\\infty} a_{i}^{2} \\sum_{i=0}^{\\infty} b_{i}^{2}=\\sum_{i=0}^{\\infty} a_{i} b_{i}$ yields\n$$\n\\frac{a}{2-a} \\cdot \\frac{b}{2-b}=\\frac{a b}{1-(1-a)(1-b)} .\n$$\nSince the numerators are equal, the denominators must be equal, which when expanded gives $2 a b-3 a-3 b+4=0$, which is equivalent to $(2 a-3)(2 b-3)=1$. But note that $0<a, b<2$ since we need the sequences to converge (or $\\left|r_{a}\\right|,\\left|r_{b}\\right|<1$), so then $-3<2 b-3<1$, and thus $2 a-3>1$ (impossible) or $2 a-3<-\frac{1}{3}$. Hence $a<\\frac{4}{3}$, with equality when $b$ approaches $0$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-november-0ku0",
+      "name": "HMMT November #0ku0",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT November",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Sequences and Series",
+        "Sums and products"
+      ],
+      "statement": "Problem:\n\nTyler has an infinite geometric series with sum $10$. He increases the first term of his sequence by $4$ and swiftly changes the subsequent terms so that the common ratio remains the same, creating a new geometric series with sum $15$. Compute the common ratio of Tyler's series.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nLet $a$ and $r$ be the first term and common ratio of the original series, respectively. Then $\\frac{a}{1-r} = 10$ and $\\frac{a+4}{1-r} = 15$. Dividing these equations, we get that\n\n$$\n\\frac{a+4}{a} = \\frac{15}{10} \\Longrightarrow a = 8\n$$\n\nSolving for $r$ with $\\frac{a}{1-r} = \\frac{8}{1-r} = 10$ gives $r = \\frac{1}{5}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "bay-area-mathematical-olympiad-0jhh",
+      "name": "Bay Area Mathematical Olympiad #0jhh",
+      "url": "https://usamoguide.com/",
+      "source": "Bay Area Mathematical Olympiad",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Recurrence relations",
+        "Sequences and Series",
+        "Sums and products"
+      ],
+      "statement": "Problem:\nLet $F_{1}, F_{2}, F_{3} \\ldots$ be the Fibonacci sequence, the sequence of positive integers with $F_{1}=F_{2}=1$ and $F_{n+2}=F_{n+1}+F_{n}$ for all $n \\geq 1$. A Fibonacci number is by definition a number appearing in this sequence.\nLet $P_{1}, P_{2}, P_{3}, \\ldots$ be the sequence consisting of all the integers that are products of two Fibonacci numbers (not necessarily distinct), in increasing order. The first few terms are\n$$\n1,2,3,4,5,6,8,9,10,13, \\ldots\n$$\nsince, for example $3=1 \\cdot 3, 4=2 \\cdot 2$, and $10=2 \\cdot 5$.\nConsider the sequence $D_{n}$ of successive differences of the $P_{n}$ sequence, where $D_{n}=P_{n+1}-P_{n}$ for $n \\geq 1$. The first few terms of $D_{n}$ are\n$$\n1,1,1,1,1,2,1,1,3, \\ldots\n$$\nProve that every number in $D_{n}$ is a Fibonacci number.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nLet $\\Phi=\\frac{1+\\sqrt{5}}{2}$ and $\\varphi=\\frac{1-\\sqrt{5}}{2}$. Note for later use that $\\Phi \\varphi=-1, \\Phi-\\varphi=\\sqrt{5}, \\Phi=\\Phi^{2}-1$, and $\\varphi=\\varphi^{2}-1$. We use Binet's formula for the Fibonacci numbers: $F_{n}=\\frac{1}{\\sqrt{5}}\\left(\\Phi^{n}-\\varphi^{n}\\right)$. (The reader who is not familiar with this formula may prove it inductively by checking that it works for $n=1,2$ and is compatible with the Fibonacci recurrence.)\nEach $P_{n}$ may be written as $F_{j} F_{k}$ with $j \\geq k$. Binet's formula gives\n$$\n\\begin{aligned}\nF_{j} F_{k} & =\\frac{1}{5}\\left(\\Phi^{j}-\\varphi^{j}\\right)\\left(\\Phi^{k}-\\varphi^{k}\\right) \\\\\n& =\\frac{1}{5}\\left(\\Phi^{j+k}+\\varphi^{j+k}-\\Phi^{j} \\varphi^{k}-\\Phi^{k} \\varphi^{j}\\right) \\\\\n& =\\frac{1}{5}\\left(\\Phi^{j+k}+\\varphi^{j+k}-(\\Phi \\varphi)^{k}\\left(\\Phi^{j-k}+\\varphi^{j-k}\\right)\\right) \\\\\n& =\\frac{1}{5}\\left(\\Phi^{j+k}+\\varphi^{j+k}-(-1)^{k}\\left(\\Phi^{j-k}+\\varphi^{j-k}\\right)\\right) \\\\\n& =\\frac{1}{5}\\left(L_{j+k}-(-1)^{k} L_{j-k}\\right),\n\\end{aligned}\n$$\nwhere we define $L_{n}=\\Phi^{n}+\\varphi^{n}$. In what follows, we will use two properties of $L_{n}$ : it is positive for all $n \\geq 0$, and $L_{n+4}>L_{n}$ for all $n \\geq 0$. Both properties are easily proved via the observation that $L_{n}$ is, for all $n \\geq 2$, the integer closest to $\\Phi^{n}$.\nNow fix $r$ and consider the set of products $F_{j} F_{k}(j \\geq k)$ for which $j+k=r$. All of these products share a \"leading\" term of $\\frac{1}{5} L_{r}$. The remaining term can be written as $-\\frac{(-1)^{k}}{5} L_{r-2 k}$. By the two properties of $L_{n}$ noted above, we have\n$$\n-L_{r-4}<-L_{r-8}<-L_{r-12}<\\cdots<-L_{r-4\\lfloor r / 4\\rfloor}<L_{r-2-4\\lfloor(r-2) / 4\\rfloor}<\\cdots<L_{r-10}<L_{r-6}<L_{r-2}\n$$\nand thus\n$$\nF_{r-2} F_{2}<F_{r-4} F_{4}<F_{r-6} F_{6}<\\cdots<F_{r-5} F_{5}<F_{r-3} F_{3}<F_{r-1} F_{1} .\n$$\nWe note that the smallest and largest products in inequality (1) are $F_{r-2} F_{2}=F_{r-2}$ and $F_{r-1} F_{1}=F_{r-1}$, respectively. Thus the largest product $F_{j} F_{k}$ with $j+k=r$ is equal to the smallest product $F_{j} F_{k}$ with $j+k=r+1$. This implies that the sequence $P_{1}, P_{2}, P_{3}, \\ldots$ consists of chains of the form (1) strung end to end for successively increasing values of $r$. All that remains is to show that the difference between any two consecutive terms in (1) is a Fibonacci number.\nSuch differences are of the form $\\frac{1}{5}\\left(L_{n+2}-L_{n-2}\\right)$ (for some integer $n$ ), except in the middle where there is one difference of the form $\\frac{1}{5}\\left(L_{n+1}+L_{n-1}\\right)$. We now show that both of these expressions are equal to $F_{n}$ :\n$$\n\\begin{aligned}\nF_{n} & =\\frac{1}{\\sqrt{5}}\\left(\\Phi^{n}-\\varphi^{n}\\right) \\\\\n& =\\frac{\\Phi-\\varphi}{5}\\left(\\Phi^{n}-\\varphi^{n}\\right) \\\\\n& =\\frac{1}{5}\\left(\\Phi^{n+1}+\\varphi^{n+1}-\\Phi \\varphi\\left(\\Phi^{n-1}+\\varphi^{n-1}\\right)\\right) \\\\\n& =\\frac{1}{5}\\left(\\Phi^{n+1}+\\varphi^{n+1}+\\Phi^{n-1}+\\varphi^{n-1}\\right) \\quad\\left(=\\frac{1}{5}\\left(L_{n+1}+L_{n-1}\\right)\\right) \\\\\n& =\\frac{1}{5}\\left(\\Phi^{n+2}-\\Phi^{n}+\\varphi^{n+2}-\\varphi^{n}+\\Phi^{n}-\\Phi^{n-2}+\\varphi^{n}-\\varphi^{n-2}\\right) \\\\\n& =\\frac{1}{5}\\left(\\Phi^{n+2}+\\varphi^{n+2}-\\Phi^{n-2}-\\varphi^{n-2}\\right) \\quad\\left(=\\frac{1}{5}\\left(L_{n+2}-L_{n-2}\\right)\\right) .\n\\end{aligned}\n$$\nTherefore, every term of $D_{1}, D_{2}, D_{3}, \\ldots$ is a Fibonacci number."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "berkeley-math-circle-monthly-contest-8-0hns",
+      "name": "Berkeley Math Circle Monthly Contest 8 #0hns",
+      "url": "https://usamoguide.com/",
+      "source": "Berkeley Math Circle Monthly Contest 8",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Combinatorics",
+        "Number Theory",
+        "Pigeonhole principle"
+      ],
+      "statement": "Problem:\n\nThe numbers $1, 8, 4, 0$ are the first four terms of the infinite sequence. Every subsequent term of the sequence is obtained as the last digit of the sum of previous four terms. Therefore the fifth term of the sequence is $3$, because $1+8+4+0=13$; the sixth term is $5$ because $8+4+0+3=15$, and so on.\n\na. Will $2, 0, 0, 7$ ever appear as a subsequence?\n\nb. Will $1, 8, 4, 0$ appear again as a subsequence?\n\nExplain your answer!",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\na. Yes, very soon, in fact the next four terms (from $7$ to $10$th) are $2, 0, 0, 7$.\n\nb. We will prove that $1, 8, 4, 0$ will be a subsequence again. Assume the contrary. Since there are only finitely many combinations of four digits (precisely $10^4$), and the sequence is infinite, some combination of four digits (say $(a, b, c, d)$) has to reappear. Assume that $(x_n, x_{n+1}, x_{n+2}, x_{n+3}) = (a, b, c, d)$ is the first occurrence of $(a, b, c, d)$ and that $(x_m, x_{m+1}, x_{m+2}, x_{m+3}) = (a, b, c, d)$ is the second. Clearly $m > n$. However, $x_{n-1}$ and $x_{m-1}$ are uniquely determined and they have to be the same numbers. Thus $x_{n-1} = x_{m-1}$, $x_{n-2} = x_{m-2}$, and so on. This means that $x_1 = x_{m-n+1}$, $x_2 = x_{m-n+2}$, $x_3 = x_{m-n+3}$, and $x_4 = x_{m-n+4}$, which is a contradiction."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "china-national-team-selection-test-03vk",
+      "name": "China National Team Selection Test #03vk",
+      "url": "https://usamoguide.com/",
+      "source": "China National Team Selection Test",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Cauchy-Schwarz",
+        "Equations and Inequalities",
+        "Sequences and Series"
+      ],
+      "statement": "Let $m, n \\in \\mathbb{N}^*, m, n > 1, a_{ij}$ ($i = 1, 2, \\dots, n$, $j = 1, 2, \\dots, m$) be non-negative real numbers (not all zero). Find the maximum and minimum values of\n$$\nf = \\frac{n \\sum_{i=1}^{n} (\\sum_{j=1}^{m} a_{ij})^2 + m \\sum_{j=1}^{m} (\\sum_{i=1}^{n} a_{ij})^2}{(\\sum_{i=1}^{n} \\sum_{j=1}^{m} a_{ij})^2 + mn \\sum_{i=1}^{n} \\sum_{j=1}^{m} a_{ij}^2}.\n$$",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nThe maximum value of $f$ is $1$.\nFirstly, we prove that $f \\le 1$. It suffices to show that\n$$\nn \\sum_{i=1}^{n} (\\sum_{j=1}^{m} a_{ij})^2 + m \\sum_{j=1}^{m} (\\sum_{i=1}^{n} a_{ij})^2 \\le (\\sum_{i=1}^{n} \\sum_{j=1}^{m} a_{ij})^2 + mn \\sum_{i=1}^{n} \\sum_{j=1}^{m} a_{ij}^2,\n$$\n$$\n\\text{or} \\quad \\left(\\sum_{i=1}^{n} \\sum_{j=1}^{m} a_{ij}\\right)^2 + mn \\sum_{i=1}^{n} \\sum_{j=1}^{m} a_{ij}^2 - n \\sum_{i=1}^{n} \\left(\\sum_{j=1}^{m} a_{ij}\\right)^2 - m \\sum_{j=1}^{m} \\left(\\sum_{i=1}^{n} a_{ij}\\right)^2 \\ge 0,\n$$\n$$\n\\text{or} \\quad \\sum_{\\substack{1 \\le p < s \\le n \\\\ 1 \\le q < r \\le m}} (a_{pq} + a_{sr} - a_{pr} - a_{sq})^2 \\ge 0.\n$$\nSo $f \\le 1$, and when all of $a_{ij}$ are equal to $1$, $f = 1$.\n\nThe minimum value of $f$ is $\\frac{m+n}{mn + \\min\\{m, n\\}}$.\nTo prove $f \\ge \\frac{m+n}{mn + \\min\\{m, n\\}}$, without loss of generality, we assume $n \\le m$. Hence it is sufficient to prove that\n$$\nf \\ge \\frac{m+n}{mn+n} \\qquad \\textcircled{1}\n$$\nLet\n$$\nS = \\frac{n^2(m+1)}{m+n} \\sum_{i=1}^{n} r_i^2 + \\frac{mn(m+1)}{m+n} \\sum_{j=1}^{m} c_j^2\n$$\n$$\n-(\\sum_{i=1}^{n} \\sum_{j=1}^{m} a_{ij})^2 - mn \\sum_{i=1}^{n} \\sum_{j=1}^{m} a_{ij}^2,\n$$\nwhere $r_i = \\sum_{j=1}^{m} a_{ij}$, $1 \\le i \\le n$, $c_j = \\sum_{i=1}^{n} a_{ij}$, $1 \\le j \\le m$.\n\nNow $\\textcircled{1} \\Leftrightarrow S \\ge 0$. Consider Lagrange's equation.\n$$\n(\\sum_{i=1}^{n} a_i b_i)^2 = (\\sum_{i=1}^{n} a_i^2)(\\sum_{i=1}^{n} b_i^2) - \\sum_{1 \\le k < l \\le n} (a_k b_l - a_l b_k)^2\n$$\nPut $a_i = r_i$, $b_i = 1$, $1 \\le i \\le n$. Then\n$$\n-(\\sum_{i=1}^{n} \\sum_{j=1}^{m} a_{ij})^2 = -n \\sum_{i=1}^{n} r_i^2 + \\sum_{1 \\le k < l \\le n} (r_k - r_l)^2,\n$$\nand\n$$\n\\begin{aligned}\nS &= \\frac{mn(n-1)}{m+n} \\sum_{i=1}^{n} r_i^2 + \\frac{mn(m+1)}{m+n} \\sum_{j=1}^{m} c_j^2 \\\\\n&= -mn \\sum_{i=1}^{n} \\sum_{j=1}^{m} a_{ij}^2 + \\sum_{1 \\le k < l \\le n} (r_k - r_l)^2 \\\\\n&= \\frac{mn(n-1)}{m+n} \\sum_{j=1}^{m} \\sum_{i=1}^{n} a_{ij} (r_i - a_{ij})^2 \\\\\n&\\quad + \\frac{mn(m+1)}{m+n} \\sum_{i=1}^{n} \\sum_{j=1}^{m} a_{ij} (c_j - a_{ij})^2 \\\\\n&\\quad + \\sum_{1 \\le k < l \\le n} (r_k - r_l)^2.\n\\end{aligned}\n$$\nSince $a_{ij} \\ge 0$, $r_i \\ge a_{ij}$, $c_j \\ge a_{ij}$, so $S \\ge 0$.\n\nWhen $a_{11} = a_{22} = \\cdots = a_{mn} = 1$ and the other $a_{ij} = 0$, the minimum value of $f$ is $\\frac{m+n}{mn+n}$.\n\nWith the above arguments, we conclude that the maximum value of $f$ is $1$ and the minimum value of $f$ is $\\frac{m+n}{mn+\\min\\{m, n\\}}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "berkeley-math-circle-0kqm",
+      "name": "Berkeley Math Circle #0kqm",
+      "url": "https://usamoguide.com/",
+      "source": "Berkeley Math Circle",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Polynomial operations",
+        "Polynomials",
+        "Recurrence relations"
+      ],
+      "statement": "Problem:\nA sequence that starts with a positive number has the property that each of the following terms is the perimeter of the square with area equal to the preceding term. If the first three terms form an arithmetic sequence, what are the possible values for the first term of the sequence? (Having a common difference of 0 is allowed.)",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nLet the first term of the sequence be $a$. If $a$ is the area of a square, then the side length of that square must be $\\sqrt{a}$, so the second term must be $4 \\sqrt{a}$. Similarly, the third term must be $4 \\sqrt{4 \\sqrt{a}} = 8 \\sqrt[4]{a}$. If these terms form an arithmetic sequence, then they have a common difference so that\n$$\n4 \\sqrt{a} - a = 8 \\sqrt[4]{a} - 4 \\sqrt{a}\n$$\nLetting $x = \\sqrt[4]{a}$ gives\n$$\nx^{4} - 8 x^{2} + 8 x = 0,\n$$\nand since $a \\neq 0 \\Longrightarrow \\sqrt[4]{a} = x \\neq 0$, we have\n$$\nx^{3} - 8 x + 8 = 0.\n$$\nWe can observe that $2$ is a solution to this equation, so we can finish by determining the solutions to $\\frac{x^{3} - 8 x + 8}{x - 2} = x^{2} + 2 x - 4 = 0$. The only positive solution is $\\sqrt{5} - 1$, but if $\\sqrt[4]{a} = \\sqrt{5} - 1$, then $a$ would not be an integer. Hence, the only possible value for $a$ is $16$, in which case all three terms of the sequence are $16$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "15th-annual-harvard-mit-mathematics-tournament-0jaq",
+      "name": "15th Annual Harvard-MIT Mathematics Tournament #0jaq",
+      "url": "https://usamoguide.com/",
+      "source": "15th Annual Harvard-MIT Mathematics Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Sequences and Series",
+        "Sums and products"
+      ],
+      "statement": "Problem:\n\nSuppose $x$ and $y$ are real numbers such that $-1 < x < y < 1$. Let $G$ be the sum of the geometric series whose first term is $x$ and whose ratio is $y$, and let $G'$ be the sum of the geometric series whose first term is $y$ and ratio is $x$. If $G = G'$, find $x + y$.",
+      "interaction": {
+        "type": "integer",
+        "correct": "1"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nWe note that $G = \\dfrac{x}{1 - y}$ and $G' = \\dfrac{y}{1 - x}$. Setting them equal gives\n$$\n\\frac{x}{1 - y} = \\frac{y}{1 - x}\n$$\nCross-multiplying, we get\n$$\nx(1 - x) = y(1 - y)\n$$\nExpanding both sides:\n$$\nx - x^2 = y - y^2\n$$\nBringing all terms to one side:\n$$\nx - x^2 - y + y^2 = 0\n$$\n$$\n(x - y) + (y^2 - x^2) = 0\n$$\n$$\n(x - y) + (y - x)(y + x) = 0\n$$\n$$\n(x - y) - (x - y)(x + y) = 0\n$$\n$$\n(x - y)[1 - (x + y)] = 0\n$$\nSince $x < y$, $x - y \\neq 0$, so $1 - (x + y) = 0$, i.e., $x + y = 1$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-february-2019-0k8s",
+      "name": "HMMT February 2019 #0k8s",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT February 2019",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Intermediate Algebra",
+        "Quadratic functions",
+        "Recurrence relations"
+      ],
+      "statement": "Problem:\nLet $a_{1}, a_{2}, \\ldots$ be an arithmetic sequence and $b_{1}, b_{2}, \\ldots$ be a geometric sequence. Suppose that $a_{1} b_{1}=20$, $a_{2} b_{2}=19$, and $a_{3} b_{3}=14$. Find the greatest possible value of $a_{4} b_{4}$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nLet $\\{a_{n}\\}$ have common difference $d$ and $\\{b_{n}\\}$ have common ratio $r$; for brevity, let $a_{1}=a$ and $b_{1}=b$. Then we have the equations $a b=20$, $(a+d) b r=19$, and $(a+2 d) b r^{2}=14$, and we want to maximize $(a+3 d) b r^{3}$.\n\nThe equation $(a+d) b r=19$ expands as $a b r+d b r=19$, or $20 r+b d r=19$ since $a b=20$. Similarly, $(20+2 b d) r^{2}=14$, or $10 r^{2}+b d r^{2}=7$. Multiplying the first equation by $r$ and subtracting the second, we get\n$$\n10 r^{2}=19 r-7 \\Longrightarrow (5 r-7)(2 r-1)=0\n$$\nso either $r=\\frac{7}{5}$ or $r=\\frac{1}{2}$.\n\nFor each value of $r$, we have $b d=\\frac{19-20 r}{r}=\\frac{19}{r}-20$, so\n$$\n(a+3 d) b r^{3}=(20+3 b d) r^{3}=\\left(\\frac{57}{r}-40\\right) r^{3}=r^{2}(57-40 r)\n$$\nThe greater value of this expression is $\\frac{37}{4}$, achieved when $r=\\frac{1}{2}$.\n\n\nSolution 2:\nThe key is to find a (linear) recurrence relation that the sequence $c_{n}=a_{n} b_{n}$ satisfies. Some knowledge of theory helps here: $c_{n}$ is of the form $s n r^{n}+t r^{n}$ for some constants $r, s, t$, so $\\{c_{n}\\}$ satisfies a linear recurrence relation with characteristic polynomial $(x-r)^{2}=x^{2}-2 r x+r^{2}$. That is,\n$$\nc_{n}=2 r c_{n-1}-r^{2} c_{n-2}\n$$\nfor some constant $r$.\n\nTaking $n=3$, we get $14=2 r \\cdot 19-r^{2} \\cdot 20$, which factors as $(5 r-7)(2 r-1)=0$, so either $r=\\frac{7}{5}$ or $r=\\frac{1}{2}$. Then\n$$\nc_{4}=2 r c_{3}-r^{2} c_{2}=28 r-19 r^{2}\n$$\nThis expression is maximized at $r=\\frac{14}{19}$, and strictly decreases on either side. Since $\\frac{1}{2}$ is closer to $\\frac{14}{19}$ than $\\frac{7}{5}$, we should choose $r=\\frac{1}{2}$, giving the answer $c_{4}=14-\\frac{19}{4}=\\frac{37}{4}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "national-math-olympiad-2013-first-round-0e99",
+      "name": "National Math Olympiad 2013 - First Round #0e99",
+      "url": "https://usamoguide.com/",
+      "source": "National Math Olympiad 2013 - First Round",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Intermediate Algebra",
+        "Prealgebra / Basic Algebra",
+        "Quadratic functions"
+      ],
+      "statement": "Žan wrote a sequence of four positive real numbers. The first term in the sequence was the number $3$, and the last term was the number $9$. The first three terms formed a geometric sequence, and the last three terms formed an arithmetic sequence. Determine all four terms of Žan's sequence.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nDenote the second and the third term of Žan's sequence by $x$ and $y$. Then $3$, $x$, $y$ is a geometric sequence and $x^2 = 3y$. On the other hand, $x$, $y$, $9$ is an arithmetic sequence, so $2y = x + 9$. We may rewrite the second equation as $y = \\frac{x+9}{2}$. Plugging this into the first equation and rearranging we get $2x^2 - 3x - 27 = 0$, or $(2x - 9)(x + 3) = 0$. Since $x$ is positive we have $x = \\frac{9}{2}$. From here we get $y = \\frac{27}{4}$. Žan's sequence is $3$, $\\frac{9}{2}$, $\\frac{27}{4}$, $9$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "team-selection-tests-for-imo-2018-0da3",
+      "name": "Team selection tests for IMO 2018 #0da3",
+      "url": "https://usamoguide.com/",
+      "source": "Team selection tests for IMO 2018",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Algebraic properties of binomial coefficients",
+        "Combinatorics",
+        "Equations and Inequalities"
+      ],
+      "statement": "1. For integer $n \\geq 3$, suppose that $0 < a_{1} < a_{2} < \\ldots < a_{n}$ is an arithmetic sequence and $0 < b_{1} < b_{2} < \\ldots < b_{n}$ is a geometric sequence with $a_{1} = b_{1}$, $a_{n} = b_{n}$. Prove that $a_{k} > b_{k}$ for all $k = 2, 3, \\ldots, n-1$.\n\n2. Prove that for every positive integer $n \\geq 3$, there exist an integer arithmetic sequence ($a_{n}$) and an integer geometric sequence ($b_{n}$) such that\n$$\n0 < b_{1} < a_{1} < b_{2} < a_{2} < \\cdots < b_{n} < a_{n}\n$$",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\n1) Put $a_{1} = b_{1} = x$ and $a_{n} = b_{n} = y$, then $0 < x < y$. Denote $d$ as the difference and the ratio of two consecutive terms of $(a_{n})$, $(b_{n})$ respectively.\nWe have $a_{n} = a_{1} + (n-1)d$ and $a_{k} = a_{1} + (k-1)d$ for any $k \\in \\{2, 3, \\ldots, n-1\\}$. Hence,\n$$\na_{k} = \\frac{(n-k)a_{1} + (k-1)a_{n}}{n-1} = \\frac{(n-k)x + (k-1)y}{n-1}.\n$$\nSimilarly, $b_{k} = \\sqrt[n-1]{x^{n-k} y^{k-1}}$ so we need to prove that\n$$\n\\frac{(n-k)x + (k-1)y}{n-1} > \\sqrt[n-1]{x^{n-k} y^{k-1}},\n$$\nwhich is true by AM-GM inequality.\n\n2) With $2^{k} \\leq m$, consider some estimations as follow\n$$\n\\left(1 + \\frac{1}{m}\\right)^{k} = 1 + \\frac{\\binom{k}{1}}{m} + \\frac{\\binom{k}{2}}{m^{2}} + \\cdots \\geq 1 + \\frac{k}{m}\n$$\nand\n$$\n\\begin{aligned}\n\\left(1 + \\frac{1}{m}\\right)^{k} & = 1 + \\frac{\\binom{k}{1}}{m} + \\frac{\\binom{k}{2}}{m^{2}} + \\cdots \\leq 1 + \\frac{\\binom{k}{1}}{m} + \\frac{\\binom{k}{2} + \\cdots + \\binom{k}{k}}{m} \\\\\n& < 1 + \\frac{k}{m} + \\frac{2^{k}}{m^{2}} \\leq 1 + \\frac{k+1}{m}\n\\end{aligned}\n$$\nthen $1 + \\frac{k}{m} < \\left(1 + \\frac{1}{m}\\right)^{k} < 1 + \\frac{k+1}{m}$ or $m + k < m\\left(1 + \\frac{1}{m}\\right)^{k} < m + k + 1$. This is true for all $k \\leq \\log_{2} m$ so\n$$\nm\\left(1 + \\frac{1}{m}\\right) < m + 2 < m\\left(1 + \\frac{1}{m}\\right)^{2} < m + 3 < \\cdots < m + k + 1.\n$$\nTo make all these numbers are integers, we multiply them by $m^{[\\log_{2} m]}$. Finally, take $\\log_{2} m > n$, the result will follow. $\\square$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-2014-0jk9",
+      "name": "HMMT 2014 #0jk9",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT 2014",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Combinatorial optimization",
+        "Combinatorics",
+        "Counting two ways"
+      ],
+      "statement": "Problem:\nSuppose that $(a_{1}, \\ldots, a_{20})$ and $(b_{1}, \\ldots, b_{20})$ are two sequences of integers such that the sequence $(a_{1}, \\ldots, a_{20}, b_{1}, \\ldots, b_{20})$ contains each of the numbers $1, \\ldots, 40$ exactly once. What is the maximum possible value of the sum\n\n$$\n\\sum_{i=1}^{20} \\sum_{j=1}^{20} \\min (a_{i}, b_{j}) ?\n$$",
+      "interaction": {
+        "type": "integer",
+        "correct": "5530"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nLet $x_{k}$, for $1 \\leq k \\leq 40$, be the number of integers $i$ with $1 \\leq i \\leq 20$ such that $a_{i} \\geq k$. Let $y_{k}$, for $1 \\leq k \\leq 40$, be the number of integers $j$ with $1 \\leq j \\leq 20$ such that $b_{j} \\geq k$. It follows from the problem statement that $x_{k}+y_{k}$ is the number of elements of the set $\\{1, \\ldots, 40\\}$ which are greater than or equal to $k$, which is just $41-k$.\n\nNote that if $1 \\leq i, j \\leq 20$, and $1 \\leq k \\leq 40$, then $\\min (a_{i}, b_{j}) \\geq k$ if and only if $a_{i} \\geq k$ and $b_{j} \\geq k$. So for a fixed $k$ with $1 \\leq k \\leq 40$, the number of pairs $(i, j)$ with $1 \\leq i, j \\leq 20$ such that $\\min (a_{i}, b_{j}) \\geq k$ is equal to $x_{k} y_{k}$. So we can rewrite\n\n$$\n\\sum_{i=1}^{20} \\sum_{j=1}^{20} \\min (a_{i}, b_{j}) = \\sum_{k=1}^{40} x_{k} y_{k}\n$$\n\nSince $x_{k}+y_{k}=41-k$ for $1 \\leq k \\leq 40$, we have\n$$\nx_{k} y_{k} \\leq \\left\\lfloor \\frac{41-k}{2} \\right\\rfloor \\left\\lceil \\frac{41-k}{2} \\right\\rceil\n$$\nby a convexity argument. So\n$$\n\\sum_{i=1}^{20} \\sum_{j=1}^{20} \\min (a_{i}, b_{j}) \\leq \\sum_{k=1}^{40} \\left\\lfloor \\frac{41-k}{2} \\right\\rfloor \\left\\lceil \\frac{41-k}{2} \\right\\rceil = 5530.\n$$\n\nEquality holds when $(a_{1}, \\ldots, a_{20}) = (2, 4, \\ldots, 38, 40)$ and $(b_{1}, \\ldots, b_{20}) = (1, 3, \\ldots, 37, 39)$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    }
+  ]
+}

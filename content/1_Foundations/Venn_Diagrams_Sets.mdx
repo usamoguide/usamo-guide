@@ -1,6 +1,7 @@
 ---
 id: venn-diagrams-sets
 title: Venn Diagrams and Basic Sets
+frequency: 2
 author: Siddhant Arora
 description: Visually organizing overlapping data categories.
 prerequisites: []
@@ -19,7 +20,7 @@ Throughout this module, you should know a little bit of set notation. To give a 
 A **set** is a collection of distinct objects, called its **elements**, written inside curly braces like $A = \{1, 2, 3\}$. Order doesn't matter and repeats don't count.
 
 1) $x \in A$ means "$x$ is an element of $A$"; $x \notin A$ means it isn't.
-2) $|A|$ is the **cardinality** — the number of elements in $A$.
+2) $|A|$ is the **cardinality**, the number of elements in $A$.
 3) $\varnothing$ is the **empty set**, with $|\varnothing| = 0$.
 4) $A \subseteq B$ means every element of $A$ is also in $B$ ($A$ is a **subset** of $B$).
 5) $U$ is the **universal set**: everything under consideration in the problem.
@@ -65,8 +66,8 @@ Whenever a problem gives you the "neither" count (or asks for it), use this!
 ### Watch the Wording
 
 A few phrases that trip people up:
-- "$|A|$" usually means *everyone* in $A$, including those also in $B$ — not the "only $A$" region.
-- "exactly one of $A$, $B$" means $|A| + |B| - 2|A \cap B|$, since the overlap is removed from both $|A|$ and $|B|$ — that is, *twice*.
+- "$|A|$" usually means *everyone* in $A$, including those also in $B$, not the "only $A$" region.
+- "exactly one of $A$, $B$" means $|A| + |B| - 2|A \cap B|$, since the overlap is removed from both $|A|$ and $|B|$, that is, *twice*.
 - "at least two of $A$, $B$, $C$" means add the three pairwise overlaps but subtract $2|A \cap B \cap C|$, since the triple region was counted three times.
 
 ## Demonstration

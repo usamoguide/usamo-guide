@@ -1,12 +1,11 @@
 ---
 id: substitutions
 title: Substitutions
+frequency: 0
 author: Pranav Ramesh
-description: A guide to u-substitution and trigonometric substitutions — why they work, step-by-step procedure, a table of trig substitution forms, and challenging practice problems with solutions.
+description: "A guide to u-substitution and trigonometric substitutions: why they work, step-by-step procedure, a table of trig substitution forms, and challenging practice problems with solutions."
 prerequisites: ["fundamental-theorem-of-calculus", "integration-rules"]
 ---
-
-## Overview
 
 Among the multitude of mathematical tools to conquer integral computations, the **u-substitution** is one of the most fundamental, as it helps simplify otherwise ugly-looking integrals. Let's get familiar with them in this handout!
 
@@ -36,21 +35,21 @@ $$
 \int_3^5 \sin(1 + 69x)\,dx
 $$
 
-**Step 1 — Choose a simplifying transformation.** Here, notice that if we could apply the power rule, that would be wonderful. Hence we choose the substitution
+**Step 1: Choose a simplifying transformation.** Here, notice that if we could apply the power rule, that would be wonderful. Hence we choose the substitution
 
 $$
 u = 1 + 69x
 $$
 
-**Step 2 — Determine the corresponding differential.** We want to change everything from the $x$ world into the $u$ world. Computing $\dfrac{du}{dx}$ by differentiation:
+**Step 2: Determine the corresponding differential.** We want to change everything from the $x$ world into the $u$ world. Computing $\dfrac{du}{dx}$ by differentiation:
 
 $$
 \frac{du}{dx} = \frac{d}{dx}(1 + 69x) = 69 \implies du = 69\,dx
 $$
 
-**Step 3 — Change the bounds of integration.** This part only applies if you have definite integrals. For $x = 3$: $u = 1 + 69(3) = 208$. For $x = 5$: $u = 346$.
+**Step 3: Change the bounds of integration.** This part only applies if you have definite integrals. For $x = 3$: $u = 1 + 69(3) = 208$. For $x = 5$: $u = 346$.
 
-**Step 4 — Assemble the integral.** Putting all three steps together:
+**Step 4: Assemble the integral.** Putting all three steps together:
 
 $$
 \int_{x=3}^{x=5} \sin(1 + 69x)\,dx = \int_{u=208}^{u=346} \sin(u) \cdot \left(\frac{1}{69}\,du\right)
@@ -58,13 +57,13 @@ $$
 
 From here, it is straightforward to perform the integral because we know the integral of $\sin(x)$.
 
-The reason we perform all the steps above is because u-substitution is basically the same thing as changing a graph's axes — if one pictures integrals as areas under curves, then u-substitution is mapping one $x$-axis into another $u$-axis. Not only do the scales on the axes change (which implies that $dx$ changes into $du$), but also the bounds of integration.
+The reason we perform all the steps above is because u-substitution is basically the same thing as changing a graph's axes; if one pictures integrals as areas under curves, then u-substitution is mapping one $x$-axis into another $u$-axis. Not only do the scales on the axes change (which implies that $dx$ changes into $du$), but also the bounds of integration.
 
 Note that you don't always have to perform substitutions of $u$ as a function of $x$. You could also perform substitutions where $x$ is a function of $u$, as we will see below.
 
 ### 1.3 Trigonometric Substitutions
 
-As you continue on your calculus journey, you will encounter more and more substitutions. One particular family of substitutions are **trigonometric substitutions**. The reason they are so useful — and even deserve to be named "a family of substitutions" — is because of the trigonometric identities, which can help simplify an integral greatly.
+As you continue on your calculus journey, you will encounter more and more substitutions. One particular family of substitutions are **trigonometric substitutions**. The reason they are so useful, and even deserve to be named "a family of substitutions", is because of the trigonometric identities, which can help simplify an integral greatly.
 
 **Example 1:** Let's consider the integral:
 
@@ -106,7 +105,7 @@ where $(f(x))' = \dfrac{d}{dx}f(x)$ and $(\sec x)' = \sec x \tan x$.
 
 ### 1.4 A Note on Substitutions
 
-As seen above, the list of substitutions is extensive — there are many types out there, including Weierstrass substitutions, Euler substitutions, and many other tricks one will discover along their path through calculus.
+As seen above, the list of substitutions is extensive; there are many types out there, including Weierstrass substitutions, Euler substitutions, and many other tricks one will discover along their path through calculus.
 
 The key to substitutions is not memorising all of them, but rather **choosing the correct one which simplifies the problem at hand**.
 
@@ -207,7 +206,7 @@ $$
 \int_b^a f(a + b - u)(-du) = \int_a^b f(a + b - u)\,du
 $$
 
-Then notice that the integral is definite, and $u$ is a dummy variable — by renaming it $x$, we complete the proof of the King Property.
+Then notice that the integral is definite, and $u$ is a dummy variable: by renaming it $x$, we complete the proof of the King Property.
 
 **Problem 5:**
 $$
@@ -234,6 +233,6 @@ $$
 
 ## Conclusion
 
-Congratulations on making it through this handout! The problems were tough, so give yourself a pat on the back if you managed to do them all — you can now compute many different types of integrals!
+Congratulations on making it through this handout! The problems were tough, so give yourself a pat on the back if you managed to do them all; you can now compute many different types of integrals!
 
 <Problems problems="practice" />

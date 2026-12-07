@@ -1,4 +1,316 @@
 {
   "MODULE_ID": "order-of-an-element-mod-n",
-  "practice": []
+  "practice": [
+    {
+      "uniqueId": "hmmt-november-2016-0jvy",
+      "name": "HMMT November 2016 #0jvy",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT November 2016",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Chinese remainder theorem",
+        "Fermat / Euler / Wilson theorems",
+        "Modular Arithmetic"
+      ],
+      "statement": "Problem:\nLet the sequence $a_{i}$ be defined as $a_{i+1} = 2^{a_{i}}$. Find the number of integers $1 \\leq n \\leq 1000$ such that if $a_{0} = n$, then $100$ divides $a_{1000} - a_{1}$.",
+      "interaction": {
+        "type": "integer",
+        "correct": "50"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nWe claim that $a_{1000}$ is constant mod $100$.\n\n$a_{997}$ is divisible by $2$. This means that $a_{998}$ is divisible by $4$. Thus $a_{999}$ is constant mod $5$. Since it is also divisible by $4$, it is constant $\\bmod\\ 20$. Thus $a_{1000}$ is constant $\\bmod\\ 25$, since $\\phi(25) = 20$. Since $a_{1000}$ is also divisible by $4$, it is constant mod $100$.\n\nWe know that $a_{1000}$ is divisible by $4$, and let it be congruent to $k \\bmod 25$.\nThen $2^{n}$ is divisible by $4$ ($n \\geq 2$) and $2^{n} \\equiv k \\bmod 25$. We can also show that $2$ is a primitive root mod $25$, so there is one unique value of $n \\bmod 20$. It suffices to show this value isn't $1$. But $2^{2^{0 \\bmod 4}} \\equiv 2^{16 \\bmod 20}$ $\\bmod 25$, so $n \\equiv 16 \\bmod 20$. Thus there are $1000 / 20 = 50$ values of $n$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-february-0jtg",
+      "name": "HMMT February #0jtg",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT February",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Chinese remainder theorem",
+        "Fermat / Euler / Wilson theorems",
+        "Modular Arithmetic",
+        "Multiplicative order"
+      ],
+      "statement": "Problem:\n\nFor positive integers $a, b$, $a \\uparrow \\uparrow b$ is defined as follows: $a \\uparrow \\uparrow 1 = a$, and $a \\uparrow \\uparrow b = a^{a \\uparrow \\uparrow (b-1)}$ if $b > 1$.\nFind the smallest positive integer $n$ for which there exists a positive integer $a$ such that $a \\uparrow \\uparrow 6 \\not\\equiv a \\uparrow \\uparrow 7 \\pmod{n}$.",
+      "interaction": {
+        "type": "integer",
+        "correct": "283"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nWe see that the smallest such $n$ must be a prime power, because if two numbers are distinct mod $n$, they must be distinct mod at least one of the prime powers that divide $n$. For $k \\geq 2$, if $a \\uparrow \\uparrow k$ and $a \\uparrow \\uparrow (k+1)$ are distinct $\\bmod p^{r}$, then $a \\uparrow \\uparrow (k-1)$ and $a \\uparrow \\uparrow k$ must be distinct $\\bmod \\phi\\left(p^{r}\\right)$. In fact they need to be distinct $\\bmod \\frac{\\phi\\left(p^{r}\\right)}{2}$ if $p=2$ and $r \\geq 3$ because then there are no primitive roots mod $p^{r}$.\n\nUsing this, for $1 \\leq k \\leq 5$ we find the smallest prime $p$ such that there exists $a$ such that $a \\uparrow \\uparrow k$ and $a \\uparrow \\uparrow (k+1)$ are distinct $\\bmod p$. The list is: $3, 5, 11, 23, 47$. We can easily check that the next largest prime for $k=5$ is $139$, and also any prime power other than $121$ for which $a \\uparrow \\uparrow 5$ and $a \\uparrow \\uparrow 6$ are distinct is also larger than $139$.\n\nNow if $a \\uparrow \\uparrow 6$ and $a \\uparrow \\uparrow 7$ are distinct $\\bmod p$, then $p-1$ must be a multiple of $47$ or something that is either $121$ or at least $139$. It is easy to see that $283$ is the smallest prime that satisfies this.\n\nIf $n$ is a prime power less than $283$ such that $a \\uparrow \\uparrow 6$ and $a \\uparrow \\uparrow 7$ are distinct $\\bmod n$, then the prime can be at most $13$ and clearly this doesn't work because $\\phi\\left(p^{r}\\right) = p^{r-1}(p-1)$.\n\nTo show that $283$ works, choose $a$ so that $a$ is a primitive root $\\bmod 283, 47, 23, 11, 5$ and $3$. This is possible by the Chinese Remainder theorem, and it is easy to see that this $a$ works by induction."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-february-2022-0kte",
+      "name": "HMMT February 2022 #0kte",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT February 2022",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Equations and Inequalities",
+        "Multiplicative order",
+        "Number Theory",
+        "Primitive roots mod p / p^n"
+      ],
+      "statement": "Problem:\n\nPositive integers $a_{1}, a_{2}, \\ldots, a_{7}, b_{1}, b_{2}, \\ldots, b_{7}$ satisfy $2 \\leq a_{i} \\leq 166$ and $a_{i}^{b_{i}} \\equiv a_{i+1}^{2} (\\bmod 167)$ for each $1 \\leq i \\leq 7$ (where $a_{8}=a_{1}$). Compute the minimum possible value of $b_{1} b_{2} \\cdots b_{7}\\left(b_{1}+b_{2}+\\cdots+b_{7}\\right)$.\n\nProposed by: Gregory Pylypovych",
+      "interaction": {
+        "type": "integer",
+        "correct": "675"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nLet $B = b_{1} b_{2} \\cdots b_{7} - 128$. Since\n$$\na_{1}^{b_{1} b_{2} \\cdots b_{7}} \\equiv a_{2}^{2 b_{2} b_{3} \\cdots b_{7}} \\equiv a_{3}^{4 b_{3} b_{4} \\cdots b_{7}} \\equiv \\cdots \\equiv a_{1}^{128} \\quad(\\bmod 167)\n$$\nwe find that $a_{1}^{B} \\equiv 1 (\\bmod 167)$. Similarly, $a_{i}^{B} \\equiv 1 (\\bmod 167)$ for all $i$. Since 167 is a prime and $167-1=2 \\cdot 83$, we know that the order of each individual $a_{i}$ (since $a_{i} \\neq 1$) must be either 2 or a multiple of 83. If $B$ is not a multiple of 83, then it follows that all the $a_{i}$ must be $-1$, which implies that all the $b_{i}$ must be even, meaning that the minimum possible value of $b_{1} b_{2} \\cdots b_{7}\\left(b_{1}+b_{2}+\\cdots+b_{7}\\right)$ is $2^{7} \\cdot 14 > 1000$.\n\nOn the other hand, if $B$ is a multiple of 83, then the smallest possible values for $b_{1} b_{2} \\cdots b_{7}$ are 45 and 128. If $b_{1} b_{2} \\cdots b_{7}=45$, then the smallest possible value for $b_{1}+b_{2}+\\cdots+b_{7}$ is $5+3+3+1+1+1+1=15$, so the minimum possible value for $b_{1} b_{2} \\cdots b_{7}\\left(b_{1}+b_{2}+\\cdots+b_{7}\\right)$ is $45 \\cdot 15=675$. This can be achieved by letting $g$ be an element of order 83 and setting $a_{1}=g$, $a_{2}=g^{1 / 2}$, $a_{3}=g^{1 / 4}$, $a_{4}=g^{1 / 8}$, $a_{5}=g^{1 / 16}$, $a_{6}=g^{3 / 32}$, $a_{7}=g^{9 / 64}$ (all exponents are taken mod 83).\n\nIf $b_{1} b_{2} \\cdots b_{7} \\geq 128$, then by the AM-GM inequality we have\n$$\nb_{1} b_{2} \\cdots b_{7}\\left(b_{1}+b_{2}+\\cdots+b_{7}\\right) \\geq 7\\left(b_{1} b_{2} \\cdots b_{7}\\right)^{8 / 7} \\geq 7 \\cdot 2^{8} > 1000\n$$\nTherefore 675 is optimal."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-november-2018-0k2n",
+      "name": "HMMT November 2018 #0k2n",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT November 2018",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Decimals",
+        "Fermat / Euler / Wilson theorems",
+        "Modular Arithmetic"
+      ],
+      "statement": "Problem:\nWhat is the 3-digit number formed by the $9998^{\\text{th}}$ through $10000^{\\text{th}}$ digits after the decimal point in the decimal expansion of $\\frac{1}{998}$?\n\nNote: Make sure your answer has exactly three digits, so please include any leading zeroes if necessary.",
+      "interaction": {
+        "type": "integer",
+        "correct": "042"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nAnswer: 042\n\nNote that $\\frac{1}{998} + \\frac{1}{2} = \\frac{250}{499}$ repeats every 498 digits because 499 is prime, so $\\frac{1}{998}$ does as well (after the first 498 block). Now we need to find $38^{\\text{th}}$ to $40^{\\text{th}}$ digits. We expand this as a geometric series\n$$\n\\frac{1}{998} = \\frac{\\frac{1}{1000}}{1 - \\frac{2}{1000}} = .001 + .001 \\times .002 + .001 \\times .002^{2} + \\cdots\n$$\nThe contribution to the $36^{\\text{th}}$ through $39^{\\text{th}}$ digits is 4096, the $39^{\\text{th}}$ through $42^{\\text{nd}}$ digits is 8192, and $41^{\\text{st}}$ through $45^{\\text{th}}$ digits is 16384. We add these together:\n\n![](images/hmmt-november-2018-0k2n_1.png)\n\nThe remaining terms decrease too fast to have effect on the digits we are looking at, so the $38^{\\text{th}}$ to $40^{\\text{th}}$ digits are 042."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-february-2020-0kct",
+      "name": "HMMT February 2020 #0kct",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT February 2020",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Abstract Algebra",
+        "Chinese remainder theorem",
+        "Divisibility / Factorization",
+        "Factorization techniques"
+      ],
+      "statement": "Problem:\nLet $A$ be a set of integers such that for each integer $m$, there exists an integer $a \\in A$ and positive integer $n$ such that $a^{n} \\equiv m \\pmod{100}$. What is the smallest possible value of $|A|$?",
+      "interaction": {
+        "type": "integer",
+        "correct": "41"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nWork in $R = \\mathbb{Z} / 100 \\mathbb{Z} \\cong \\mathbb{Z} / 4 \\mathbb{Z} \\times \\mathbb{Z} / 25 \\mathbb{Z}$.\nCall an element $r \\in R$ type $(s, t)$ if $s = \\nu_{2}(r) \\leq 2$ and $t = \\nu_{5}(r) \\leq 2$. Also, define an element $r \\in R$ to be coprime if it is of type $(0,0)$, powerful if it is of types $(0,2)$, $(2,0)$, or $(2,2)$, and marginal otherwise.\n\nThen, note that if $r \\in R$ is marginal, then any power of $r$ is powerful. Therefore all marginal elements must be in $A$.\n\nWe claim that all powerful elements are the cube of some marginal element. To show this, take a powerful element $r$. In modulo 4 or 25, if $r$ is a unit, then since 3 is coprime to both the sizes of $(\\mathbb{Z} / 4 \\mathbb{Z})^{\\times}$ and $(\\mathbb{Z} / 25 \\mathbb{Z})^{\\times}$, it is the cube of some element. Otherwise, if $r$ is zero then it is the cube of 2 or 5, respectively (since this case happens at least once this means that the constructed cube root is marginal).\n\nWe now claim that 4 additional elements are needed to generate the coprime elements. To see this, note that $R^{\\times} \\cong \\mathbb{Z} / 2 \\mathbb{Z} \\times \\mathbb{Z} / 20 \\mathbb{Z}$ since there are primitive roots $\\bmod\\ 4$ and 25. Under this isomorphism, one can show that $(1,1)$, $(1,2)$, $(1,4)$, and $(0,1)$ generate anything, and that no element in $R^{\\times}$ has more than one of these as a multiple.\n\nTo wrap up, note that there are $100 - (20 + 1)(2 + 1) = 37$ marginal elements, so 41 elements are needed in total."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-february-2016-0jud",
+      "name": "HMMT February 2016 #0jud",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT February 2016",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Chinese remainder theorem",
+        "Fermat / Euler / Wilson theorems",
+        "Modular Arithmetic"
+      ],
+      "statement": "Problem:\nDetermine the remainder when\n$$\n\\sum_{i=0}^{2015}\\left\\lfloor\\frac{2^{i}}{25}\\right\\rfloor\n$$\nis divided by $100$, where $\\lfloor x\\rfloor$ denotes the largest integer not greater than $x$.",
+      "interaction": {
+        "type": "integer",
+        "correct": "14"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nLet $r_{i}$ denote the remainder when $2^{i}$ is divided by $25$. Note that because $2^{\\phi(25)} \\equiv 2^{20} \\equiv 1 \\pmod{25}$, $r$ is periodic with length $20$. In addition, we find that $20$ is the order of $2 \\bmod 25$. Since $2^{i}$ is never a multiple of $5$, all possible integers from $1$ to $24$ are represented by $r_{1}, r_{2}, \\ldots, r_{20}$ with the exceptions of $5, 10, 15$, and $20$. Hence,\n$$\n\\sum_{i=1}^{20} r_{i} = \\sum_{i=1}^{24} i - (5+10+15+20) = 250.\n$$\nWe also have\n$$\n\\begin{aligned}\n\\sum_{i=0}^{2015}\\left\\lfloor\\frac{2^{i}}{25}\\right\\rfloor &= \\sum_{i=0}^{2015} \\frac{2^{i} - r_{i}}{25} \\\\\n&= \\sum_{i=0}^{2015} \\frac{2^{i}}{25} - \\sum_{i=0}^{2015} \\frac{r_{i}}{25} \\\\\n&= \\frac{2^{2016} - 1}{25} - \\sum_{i=0}^{1999} \\frac{r_{i}}{25} - \\sum_{i=0}^{15} \\frac{r_{i}}{25} \\\\\n&= \\frac{2^{2016} - 1}{25} - 100\\left(\\frac{250}{25}\\right) - \\sum_{i=0}^{15} \\frac{r_{i}}{25} \\\\\n&\\equiv \\frac{2^{2016} - 1}{25} - \\sum_{i=0}^{15} \\frac{r_{i}}{25} \\pmod{100}\n\\end{aligned}\n$$\nWe can calculate $\\sum_{i=0}^{15} r_{i} = 185$, so\n$$\n\\sum_{i=0}^{2015}\\left\\lfloor\\frac{2^{i}}{25}\\right\\rfloor \\equiv \\frac{2^{2016} - 186}{25} \\pmod{100}\n$$\nNow $2^{\\phi(625)} \\equiv 2^{500} \\equiv 1 \\pmod{625}$, so $2^{2016} \\equiv 2^{16} \\equiv 536 \\pmod{625}$. Hence $2^{2016} - 186 \\equiv 350 \\pmod{625}$, and $2^{2016} - 186 \\equiv 2 \\pmod{4}$. This implies that $2^{2016} - 186 \\equiv 350 \\pmod{2500}$, and so $\\frac{2^{2016} - 186}{25} \\equiv 14 \\pmod{100}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-february-2019-0k7l",
+      "name": "HMMT February 2019 #0k7l",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT February 2019",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Chinese remainder theorem",
+        "Modular Arithmetic",
+        "Number Theory",
+        "Primitive roots mod p / p^n"
+      ],
+      "statement": "Problem:\n\nHow many positive integers $2 \\leq a \\leq 101$ have the property that there exists a positive integer $N$ for which the last two digits in the decimal representation of $a^{2^{n}}$ is the same for all $n \\geq N$ ?",
+      "interaction": {
+        "type": "integer",
+        "correct": "36"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nIt suffices to consider the remainder mod 100. We start with the four numbers that have the same last two digits when squared: $0,1,25,76$.\nWe can now go backwards, repeatedly solving equations of the form $x^{2} \\equiv n (\\bmod\\ 100)$ where $n$ is a number that already satisfies the condition.\n0 and 25 together gives all multiples of 5, for 20 numbers in total.\n1 gives $1,49,51,99$, and 49 then gives $7,43,57,93$. Similarly 76 gives $24,26,74,76$, and 24 then gives $18,32,68,82$, for 16 numbers in total.\nHence there are $20+16=36$ such numbers in total.\n\n## Solution 2\n\nSolution:\n\nAn equivalent formulation of the problem is to ask for how many elements of $\\mathbb{Z}_{100}$ the map $x \\mapsto x^{2}$ reaches a fixed point. We may separately solve this modulo 4 and modulo 25.\nModulo 4, it is easy to see that all four elements work.\nModulo 25, all multiples of 5 will work, of which there are 5. For the remaining 25 elements that are coprime to 5, we may use the existence of a primitive root to equivalently ask for how many elements of $\\mathbb{Z}_{20}$ the map $y \\mapsto 2y$ reaches a fixed point. The only fixed point is 0, so the only valid choices are the multiples of 5 again. There are $5+4=9$ solutions here.\nFinally, the number of solutions modulo 100 is $4 \\times 9=36$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "samc-0cxv",
+      "name": "SAMC #0cxv",
+      "url": "https://usamoguide.com/",
+      "source": "SAMC",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Intermediate Algebra",
+        "Logarithmic functions",
+        "Multiplicative order",
+        "Number Theory"
+      ],
+      "statement": "Consider the arithmetic sequence $8, 21, 34, 47, \\ldots$.\n\na) Prove that this sequence contains infinitely many integers written only with digit $9$.\n\nb) How many such integers less than $2010^{2010}$ are in the sequence?",
+      "interaction": {
+        "type": "integer",
+        "correct": "1106"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\n(a) We are looking for integers $m$ such that\n$$\n10^{m}-1=13 n+8 \\text{ for some positive integer } n\n$$\nThe last relation is equivalent to $10^{m}-9 \\equiv 0 \\pmod{13}$.\nWe will prove that $\\operatorname{ord}_{13}(10)=6$, that is, the smallest positive integer $s$ such that $10^{s} \\equiv 1 \\pmod{13}$ is $s=6$. Indeed, we have\n$$\n10^{6}=(13-3)^{6} \\equiv 3^{6}=(3^{3})^{2}=(26+1)^{2} \\equiv 1 \\quad (\\bmod\\ 13).\n$$\nMoreover, $10^{2} \\equiv 9 \\pmod{13}$ and $10^{3} \\equiv -1 \\pmod{13}$, hence\n$$\n\\operatorname{ord}_{13}(10)=6.\n$$\nFrom the previous property, it follows that for any integer $k \\geq 0$, we have $10^{6k} \\equiv 1 \\pmod{13}$. Therefore,\n$$\n10^{6k+2}=10^{6k} \\cdot 10^{2} \\equiv 9 \\quad (\\bmod\\ 13),\n$$\nhence the integers\n$$\n10^{6k+2}-1=\\underbrace{99\\ldots 9}_{6k+2},\\ k=0,1,\\ldots,\n$$\nbelong to the sequence, and all integers in the sequence containing only digit $9$ are of this form.\n\n(b) It is clear that we have to find the greatest integer $k$ such that $10^{6k+2}-1<2010^{2010}$, that is $10^{6k+2}-1<10^{6k+2}<2010^{2010}$. It follows $6k+2<2010 \\log 2010$, hence\n$$\n\\begin{gathered}\n3k+1<1005 \\log 201 \\cdot 10=1005+1005 \\log 201 \\\\\n=1005+2010+1005 \\log \\left(2+\\frac{1}{100}\\right) \\\\\n=3015+1005 \\log \\left(2+\\frac{1}{100}\\right)\n\\end{gathered}\n$$\nhence\n$$\nk=1004+\\left[\\frac{2}{3}+335 \\log \\left(2+\\frac{1}{100}\\right)\\right]=1105.\n$$\nThe desired number is $1106$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-february-2016-0jsz",
+      "name": "HMMT February 2016 #0jsz",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT February 2016",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Chinese remainder theorem",
+        "Modular Arithmetic",
+        "Multiplicative order",
+        "Number Theory"
+      ],
+      "statement": "Problem:\n\nFor positive integers $n$, let $c_{n}$ be the smallest positive integer for which $n^{c_{n}}-1$ is divisible by 210, if such a positive integer exists, and $c_{n}=0$ otherwise. What is $c_{1}+c_{2}+\\cdots+c_{210}$ ?",
+      "interaction": {
+        "type": "integer",
+        "correct": "329"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nIn order for $c_{n} \\neq 0$, we must have $\\operatorname{gcd}(n, 210)=1$, so we need only consider such $n$. The number $n^{c_{n}}-1$ is divisible by 210 iff it is divisible by each of $2,3,5$, and $7$, and we can consider the order of $n$ modulo each modulus separately; $c_{n}$ will simply be the LCM of these orders. We can ignore the modulus 2 because order is always 1. For the other moduli, the sets of orders are\n$$\n\\begin{array}{rr}\na \\in\\{1,2\\} & \\bmod 3 \\\\\nb \\in\\{1,2,4,4\\} & \\bmod 5 \\\\\nc \\in\\{1,2,3,3,6,6\\} & \\bmod 7\n\\end{array}\n$$\nBy the Chinese Remainder Theorem, each triplet of choices from these three multisets occurs for exactly one $n$ in the range $\\{1,2, \\ldots, 210\\}$, so the answer we seek is the sum of $\\operatorname{lcm}(a, b, c)$ over $a, b, c$ in the Cartesian product of these multisets. For $a=1$ this table of LCMs is as follows:\n\n|   | 1 | 2 | 3 | 3 | 6 | 6 |\n| :---: | :---: | :---: | :---: | :---: | :---: | :---: |\n| 1 | 1 | 2 | 3 | 3 | 6 | 6 |\n| 2 | 2 | 2 | 6 | 6 | 6 | 6 |\n| 4 | 4 | 4 | 12 | 12 | 12 | 12 |\n| 4 | 4 | 4 | 12 | 12 | 12 | 12 |\n\nwhich has a sum of $21+56+28+56=161$. The table for $a=2$ is identical except for the top row, where $1,3,3$ are replaced by $2,6,6$, and thus has a total sum of 7 more, or 168. So our answer is $161+168=\\mathbf{329}$.\n\nThis can also be computed by counting how many times each LCM occurs:\n- 12 appears 16 times when $b=4$ and $c \\in\\{3,6\\}$, for a contribution of $12 \\times 16=192$;\n- 6 appears 14 times, 8 times when $c=6$ and $b \\leq 2$ and 6 times when $c=3$ and $(a, b) \\in$ $\\{(1,2),(2,1),(2,2)\\}$, for a contribution of $6 \\times 14=84$;\n- 4 appears 8 times when $b=4$ and $a, c \\in\\{1,2\\}$, for a contribution of $4 \\times 8=32$;\n- 3 appears 2 times when $c=3$ and $a=b=1$, for a contribution of $3 \\times 2=6$;\n- 2 appears 7 times when $a, b, c \\in\\{1,2\\}$ and $(a, b, c) \\neq(1,1,1)$, for a contribution of $2 \\times 7=14$;\n- 1 appears 1 time when $a=b=c=1$, for a contribution of $1 \\times 1=1$.\nThe result is again $192+84+32+6+14+1=329$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-february-2024-0l3r",
+      "name": "HMMT February 2024 #0l3r",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT February 2024",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Divisibility / Factorization",
+        "Greatest common divisors (gcd)",
+        "Modular Arithmetic",
+        "Multiplicative order"
+      ],
+      "statement": "Problem:\nLet $P(n)=\\left(n-1^{3}\\right)\\left(n-2^{3}\\right) \\ldots\\left(n-40^{3}\\right)$ for positive integers $n$. Suppose that $d$ is the largest positive integer that divides $P(n)$ for every integer $n>2023$. If $d$ is a product of $m$ (not necessarily distinct) prime numbers, compute $m$.",
+      "interaction": {
+        "type": "integer",
+        "correct": "48"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nWe first investigate what primes divide $d$. Notice that a prime $p$ divides $P(n)$ for all $n \\geq 2024$ if and only if $\\left\\{1^{3}, 2^{3}, \\ldots, 40^{3}\\right\\}$ contains all residues in modulo $p$. Hence, $p \\leq 40$. Moreover, $x^{3} \\equiv 1$ must not have other solution in modulo $p$ than 1, so $p \\not \\equiv 1(\\bmod 3)$. Thus, the set of prime divisors of $d$ is $S=\\{2,3,5,11,17,23,29\\}$.\n\nNext, the main claim is that for all prime $p \\in S$, the minimum value of $\\nu_{p}(P(n))$ across all $n \\geq 2024$ is $\\left\\lfloor\\frac{40}{p}\\right\\rfloor$. To see why, note the following:\n\n- Lower Bound. Note that for all $n \\in \\mathbb{Z}$, one can group $n-1^{3}, n-2^{3}, \\ldots, n-40^{3}$ into $\\left\\lfloor\\frac{40}{p}\\right\\rfloor$ contiguous blocks of size $p$. Since $p \\not \\equiv 1(\\bmod 3)$, $x^{3}$ spans through all residues modulo $p$, so each block will have one number divisible by $p$. Hence, among $n-1^{3}, n-2^{3}, \\ldots, n-40^{3}$, at least $\\left\\lfloor\\frac{40}{p}\\right\\rfloor$ are divisible by $p$, implying that $\\nu_{p}(P(n)) \\geq \\left\\lfloor\\frac{40}{p}\\right\\rfloor$.\n\n- Upper Bound. We pick any $n$ such that $\\nu_{p}(n)=1$ so that only terms in the form $n-p^{3}, n-(2p)^{3}, \\ldots$ are divisible by $p$. Note that these terms are not divisible by $p^{2}$ either, so in this case, we have $\\nu_{p}(P(n))=\\left\\lfloor\\frac{40}{p}\\right\\rfloor$.\n\nHence, $\\nu_{p}(d)=\\left\\lfloor\\frac{40}{p}\\right\\rfloor$ for all prime $p \\in S$. Thus, the answer is\n\n$$\n\\sum_{p \\in S}\\left\\lfloor\\frac{40}{p}\\right\\rfloor=\\left\\lfloor\\frac{40}{2}\\right\\rfloor+\\left\\lfloor\\frac{40}{3}\\right\\rfloor+\\left\\lfloor\\frac{40}{5}\\right\\rfloor+\\left\\lfloor\\frac{40}{11}\\right\\rfloor+\\left\\lfloor\\frac{40}{17}\\right\\rfloor+\\left\\lfloor\\frac{40}{23}\\right\\rfloor+\\left\\lfloor\\frac{40}{29}\\right\\rfloor=48.\n$$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-february-0l5u",
+      "name": "HMMT February #0l5u",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT February",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Divisibility / Factorization",
+        "Greatest common divisors (gcd)",
+        "Multiplicative order"
+      ],
+      "statement": "Problem:\nCompute the number of ordered pairs $(m, n)$ of odd positive integers both less than $80$ such that\n$$\\gcd (4^{m} + 2^{m} + 1, 4^{n} + 2^{n} + 1) > 1.$$",
+      "interaction": {
+        "type": "integer",
+        "correct": "820"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nFirst, we characterize all ordered pairs of general (not necessarily odd) positive integers $(m, n)$ such that $\\gcd (4^{m} + 2^{m} + 1, 4^{n} + 2^{n} + 1) > 1$. We claim that $(m, n)$ works if and only if either\n- $m$ and $n$ are both even, or\n- $\\nu_{3}(m) = \\nu_{3}(n)$.\n\nProof of necessity. Suppose that $p$ is a prime that divides both $4^{m} + 2^{m} + 1$ and $4^{n} + 2^{n} + 1$. If $p = 3$, $m$ and $n$ must both be even. Henceforth assume that $p \\neq 3$. Let $d$ be the order of $2$ modulo $p$. Then, as $p \\mid 2^{3m} - 1$, we find that $d \\mid 3m$. Furthermore, we cannot have $p \\mid 2^{m} - 1$. Otherwise, by lifting the exponent (and $p \\neq 3$),\n$$\n\\nu_{p}(2^{3m} - 1) = \\nu_{p}(2^{m} - 1) + \\nu_{p}(3) = \\nu_{p}(2^{m} - 1) \\implies \\nu_{p}(4^{m} + 2^{m} + 1) = 0.\n$$\nThe previous two results imply $\\nu_{3}(d) = \\nu_{3}(m) + 1$. Similarly, $\\nu_{3}(d) = \\nu_{3}(n) + 1$, so $\\nu_{3}(m) = \\nu_{3}(n)$.\n\nProof of sufficiency. If $m$ and $n$ are both even, then $3$ divides both $4^{m} + 2^{m} + 1$ and $4^{n} + 2^{n} + 1$. If $\\nu_{3}(m) = \\nu_{3}(n) = k$, then we claim that $4^{3^{k}} + 2^{3^{k}} + 1$ divides both $4^{m} + 2^{m} + 1$ and $4^{n} + 2^{n} + 1$. Indeed, note that as polynomials, $x^{2} + x + 1$ divides $x^{2\\ell} + x^{\\ell} + 1$ when $3 \\nmid \\ell$. Plugging in $x = 2^{3^{k}}$ with $\\ell = m / 3^{k}$ and $\\ell = n / 3^{k}$ yields the desired result.\n\nAnswer Extraction. We count pairs of odd integers $(m,n)$ less than $80$ with $\\nu_{3}(m) = \\nu_{3}(n)$. Of all integers in the set $\\{1,3,5,\\ldots ,79\\}$, there are $27$, $9$, $3$, and $1$ of them that have $\\nu_{3}$ equal to $0$, $1$, $2$, and $3$, respectively. Hence, the answer is $27^{2} + 9^{2} + 3^{2} + 1^{2} = 820$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "samc-2015-0d5g",
+      "name": "SAMC 2015 #0d5g",
+      "url": "https://usamoguide.com/",
+      "source": "SAMC 2015",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Diophantine Equations",
+        "Multiplicative order",
+        "Number Theory",
+        "Residues and Primitive Roots"
+      ],
+      "statement": "Find all integer solutions of the equation $14^{x} - 3^{y} = 2015$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nNotice that $14^{x} \\geq 2015$ which implies that $x \\geq 3$. On the other hand $3^{y} = 14^{x} - 2015 \\geq 14^{3} - 2015 = 729 = 3^{6}$. We deduce that $y \\geq 6$.\n\nWe have $3^{y} = 14^{x} - 2015 \\equiv 1 \\pmod{7}$. But $\\operatorname{Ord}_{7} 3 = 6$. We deduce that $y = 6k$ for some positive integer $k$.\n\nWe have $0 \\equiv 2015 \\equiv 14^{x} - 3^{6k} \\equiv (-1)^{x} - (-1)^{k} \\pmod{5}$. We deduce that $x$ and $k$ have the same parity.\n\nBecause $y \\geq 6$, we have $5^{x} \\equiv 14^{x} - 3^{y} \\equiv 2015 \\equiv -1 \\pmod{9}$. This implies that $x \\equiv 3 \\pmod{6}$ and therefore both $x$ and $k$ are odd numbers.\n\nNow, assume that $x > 3$. This means that $14^{x} \\equiv 0 \\pmod{16}$ which implies that $9^{k} \\equiv 3^{6k} \\equiv 1 \\pmod{16}$. But $\\operatorname{Ord}_{16} 9 = 2$, which means that $k$ is even, which is a contradiction.\n\nWe deduce that $x = 3$ and hence $y = 6$ which gives the unique solution of the equation."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    }
+  ]
 }

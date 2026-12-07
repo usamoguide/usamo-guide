@@ -60,6 +60,197 @@
       "solutionMetadata": {
         "kind": "none"
       }
+    },
+    {
+      "uniqueId": "amc8-2016-24",
+      "name": "Problem 24 (2016 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2016_AMC_8_Problems/Problem_24",
+      "source": "AMC 8",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "Divisibility Rules",
+        "Logic"
+      ],
+      "statement": "The digits $1, 2, 3, 4$, and $5$ are each used once to write a five-digit number $PQRST$. The three-digit number $PQR$ is divisible by $4$, the three-digit number $QRS$ is divisible by $5$, and the three-digit number $RST$ is divisible by $3$. What is $P$?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$1$",
+          "$2$",
+          "$3$",
+          "$4$",
+          "$5$"
+        ],
+        "correctIndex": 0
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2009-13",
+      "name": "Problem 13 (2009 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2009_AMC_8_Problems/Problem_13",
+      "source": "AMC 8",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Divisibility Rules",
+        "Permutations"
+      ],
+      "statement": "A three-digit integer contains one of each of the digits $1$, $3$, and $5$. What is the probability that the integer is divisible by $5$?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$\\frac{1}{6}$",
+          "$\\frac{1}{3}$",
+          "$\\frac{1}{2}$",
+          "$\\frac{2}{3}$",
+          "$\\frac{5}{6}$"
+        ],
+        "correctIndex": 1
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2003-12",
+      "name": "Problem 12 (2003 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2003_AMC_8_Problems/Problem_12",
+      "source": "AMC 8",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "Probability",
+        "Divisibility",
+        "Product"
+      ],
+      "statement": "When a fair six-sided dice is tossed on a table top, the bottom face cannot be seen. What is the probability that the product of the $5$ faces that can be seen is divisible by $6$?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$\\frac{1}{3}$",
+          "$\\frac{1}{2}$",
+          "$\\frac{2}{3}$",
+          "$\\frac{5}{6}$",
+          "$1$"
+        ],
+        "correctIndex": 4
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2017-8",
+      "name": "Problem 8 (2017 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2017_AMC_8_Problems/Problem_8",
+      "source": "AMC 8",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "Logic",
+        "Number Properties",
+        "Process of Elimination"
+      ],
+      "statement": "Malcolm wants to visit Isabella after school today and knows the street where she lives but doesn't know her house number. She tells him, \"My house number has two digits, and exactly three of the following four statements about it are true: (1) It is prime. (2) It is even. (3) It is divisible by $7$. (4) One of its digits is $9$.\" This information allows Malcolm to determine Isabella's house number. What is its units digit?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$4$",
+          "$6$",
+          "$7$",
+          "$8$",
+          "$9$"
+        ],
+        "correctIndex": 3
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2005-18",
+      "name": "Problem 18 (2005 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2005_AMC_8_Problems/Problem_18",
+      "source": "AMC 8",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Divisibility",
+        "Arithmetic Progression"
+      ],
+      "statement": "How many three-digit numbers are divisible by $13$?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$7$",
+          "$67$",
+          "$69$",
+          "$76$",
+          "$77$"
+        ],
+        "correctIndex": 2
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2020-19",
+      "name": "Problem 19 (2020 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2020_AMC_8_Problems/Problem_19",
+      "source": "AMC 8",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "Divisibility Rules",
+        "Digit Restrictions"
+      ],
+      "statement": "A number is called flippy if its digits alternate between two distinct digits. For example, $2020$ and $37373$ are flippy, but $3883$ and $123123$ are not. How many five-digit flippy numbers are divisible by $15$?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$3$",
+          "$4$",
+          "$5$",
+          "$6$",
+          "$8$"
+        ],
+        "correctIndex": 1
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2018-7",
+      "name": "Problem 7 (2018 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2018_AMC_8_Problems/Problem_7",
+      "source": "AMC 8",
+      "difficulty": "Very Easy",
+      "isStarred": false,
+      "tags": [
+        "Divisibility Rules",
+        "Remainders"
+      ],
+      "statement": "The $5$-digit number $2018U$ is divisible by $9$. What is the remainder when this number is divided by $8$?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$1$",
+          "$3$",
+          "$5$",
+          "$6$",
+          "$7$"
+        ],
+        "correctIndex": 1
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
     }
   ]
 }

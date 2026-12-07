@@ -1,13 +1,14 @@
 ---
 id: shoelace-theorem-p2
 title: Shoelace Theorem II
+frequency: 2
 author: Pranav Ramesh
 description: Computing polygon areas from coordinates using the Shoelace (Surveyor's) Formula, with AMC/AIME-level applications.
 prerequisites: [coordinate-geometry-basics, line-equations]
 difficulty: AMC 10/12
 ---
 
-### Worked Example 5 — Lattice Polygon (Pick's Theorem Connection)
+### Worked Example 5: Lattice Polygon (Pick's Theorem Connection)
 
 Find the area of the polygon with vertices $(0,0)$, $(5,0)$, $(4,3)$, $(2,4)$, $(0,2)$.
 
@@ -27,7 +28,7 @@ $$
 [P] = \frac{1}{2}|(0+15+16+4+0)-(0+0+6+0+0)| = \frac{1}{2}|35-6| = \boxed{\dfrac{29}{2}}
 $$
 
-### Worked Example 6 — Area Expressed Algebraically
+### Worked Example 6: Area Expressed Algebraically
 
 A triangle has vertices $(0,0)$, $(a,b)$, $(c,d)$. Show that its area is $\frac{1}{2}|ad-bc|$.
 
@@ -75,7 +76,7 @@ For a polygon $P$ inside a larger region $R$, compute $[P] = [R] - \text{(surrou
 
 ### 8.2 Translate to Simplify
 
-If all vertices share a large common coordinate, translate so one vertex is at the origin. For example, vertices $(100,200)$, $(103,205)$, $(101,208)$ become $(0,0)$, $(3,5)$, $(1,8)$ — much easier to compute with.
+If all vertices share a large common coordinate, translate so one vertex is at the origin. For example, vertices $(100,200)$, $(103,205)$, $(101,208)$ become $(0,0)$, $(3,5)$, $(1,8)$, much easier to compute with.
 
 ### 8.3 Decompose Complex Polygons
 
@@ -87,7 +88,7 @@ When vertices lie on a curve (like $y=\ln x$ or $y=x^2$), apply Shoelace with co
 
 ### 8.5 Area Ratios via Shoelace
 
-If triangle $ABC$ has area $S$ and point $P = \alpha A + \beta B + \gamma C$ (with $\alpha+\beta+\gamma=1$) is inside it, then $[PBC] = \alpha S$, $[APC] = \beta S$, $[ABP] = \gamma S$. These are the **barycentric coordinates** of $P$ — they equal the ratio of the sub-triangle areas to the whole.
+If triangle $ABC$ has area $S$ and point $P = \alpha A + \beta B + \gamma C$ (with $\alpha+\beta+\gamma=1$) is inside it, then $[PBC] = \alpha S$, $[APC] = \beta S$, $[ABP] = \gamma S$. These are the **barycentric coordinates** of $P$, they equal the ratio of the sub-triangle areas to the whole.
 
 ## 9. Strategy Checklist
 
@@ -102,7 +103,7 @@ If triangle $ABC$ has area $S$ and point $P = \alpha A + \beta B + \gamma C$ (wi
 - Keep a table for polygons with 4+ vertices to avoid arithmetic errors.
 
 **After computing:**
-- Apply the absolute value — sign depends only on the orientation chosen.
+- Apply the absolute value; sign depends only on the orientation chosen.
 - Cross-check with a decomposition into triangles when possible.
 - For lattice polygons, verify with Pick's theorem if $I$ and $B$ are easy to count.
 
@@ -112,7 +113,7 @@ If triangle $ABC$ has area $S$ and point $P = \alpha A + \beta B + \gamma C$ (wi
 - **Forgetting the $\frac{1}{2}$.** The Shoelace sum gives **twice** the area.
 - **Forgetting to wrap around.** The last term pairs the final vertex back with the first vertex.
 - **Self-intersecting polygons.** Shoelace gives a net signed area. For a self-intersecting polygon (like a star polygon), the formula does not give the total enclosed area.
-- **Confusing CW vs. CCW.** Both work — just take the absolute value. Only matters if you need the signed area.
+- **Confusing CW vs. CCW.** Both work; just take the absolute value. Only matters if you need the signed area.
 - **Pick's theorem on non-lattice polygons.** Pick's theorem requires all vertices to be lattice points. Shoelace has no such restriction.
 
 ## Practice Problems
@@ -162,13 +163,13 @@ $$
 $$
 = \frac{1}{2}|p(q-r)(q+r)+q(r-p)(r+p)+r(p-q)(p+q)|
 $$
-Factor out $(p-q)(q-r)(r-p)$ — this is a standard symmetric function identity:
+Factor out $(p-q)(q-r)(r-p)$; this is a standard symmetric function identity:
 $$
 = \frac{1}{2}|(p-q)(q-r)(r-p)|. \quad
 $$
 
-**Problem 11:** Vertices $(n,n^2)$, $(n+1,(n+1)^2)$, $(n+2,(n+2)^2)$, $(n+3,(n+3)^3)$. By the result of Problem 10 and Shoelace on a quadrilateral, the area works out to $|(p-r)(q-s)|/2$ where indices are chosen carefully — a good exercise in applying Shoelace systematically. Setting equal to $5$ gives $n=1$.
+**Problem 11:** Vertices $(n,n^2)$, $(n+1,(n+1)^2)$, $(n+2,(n+2)^2)$, $(n+3,(n+3)^3)$. By the result of Problem 10 and Shoelace on a quadrilateral, the area works out to $|(p-r)(q-s)|/2$ where indices are chosen carefully, a good exercise in applying Shoelace systematically. Setting equal to $5$ gives $n=1$.
 
-**Problem 12:** The vertices of $|x|+|y|\leq 3$ form a regular octagon (actually a square rotated 45°) with vertices $(\pm 3,0)$, $(0,\pm 3)$, $(\pm 2,\pm 1)$, etc. Actually $|x|+|y|=3$ is a square with vertices $(\pm 3,0),(0,\pm 3)$ — a square of diagonal $6$, area $=\frac{1}{2}(6)(6)=18$. $\boxed{18}$
+**Problem 12:** The vertices of $|x|+|y|\leq 3$ form a regular octagon (actually a square rotated 45°) with vertices $(\pm 3,0)$, $(0,\pm 3)$, $(\pm 2,\pm 1)$, etc. Actually $|x|+|y|=3$ is a square with vertices $(\pm 3,0),(0,\pm 3)$, a square of diagonal $6$, area $=\frac{1}{2}(6)(6)=18$. $\boxed{18}$
 
 <Problems problems="practice" />

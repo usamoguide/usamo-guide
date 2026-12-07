@@ -1,0 +1,303 @@
+{
+  "MODULE_ID": "barycentric-coordinates-intermediate",
+  "practice": [
+    {
+      "uniqueId": "geometry-plane-geometry-quadrilaterals-cyclic-quadrilaterals-auto-0906",
+      "name": "Harvard-MIT Mathematics Tournament #0i7u",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Mathematics Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Cyclic quadrilaterals",
+        "Menelaus' theorem",
+        "Angle chasing"
+      ],
+      "statement": "Problem:\n\nConvex quadrilateral $M A T H$ is given with $H M / M T = 3 / 4$, and $\\angle A T M = \\angle M A T = \\angle A H M = 60^{\\circ}$. $N$ is the midpoint of $M A$, and $O$ is a point on $T H$ such that lines $M T$, $A H$, $N O$ are concurrent. Find the ratio $H O / O T$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "Solution:\n\n$\\triangle M A T$ is equilateral, so $H M / A T = H M / M T = 3 / 4$. Also, $\\angle A H M = \\angle A T M$, so the quadrilateral is cyclic. Now, let $P$ be the intersection of $M T$, $A H$, $N O$. Extend $M H$ and $N O$ to intersect at point $Q$. Then by Menelaus's theorem, applied to triangle $A H M$ and line $Q N P$, we have\n$$\n\\frac{H Q}{Q M} \\cdot \\frac{M N}{N A} \\cdot \\frac{A P}{P H} = 1\n$$\nwhile applying the same theorem to triangle $T H M$ and line $Q P O$ gives\n$$\n\\frac{H Q}{Q M} \\cdot \\frac{M P}{P T} \\cdot \\frac{T O}{O H} = 1\n$$\nCombining gives $H O / O T = (M P / P T) \\cdot (A N / N M) \\cdot (H P / P A) = (M P / P A) \\cdot (H P / P T)$ (because $A N / N M = 1$). But since $M A T H$ is cyclic, $\\triangle A P T \\sim \\triangle M P H$, so $M P / P A = H P / P T = H M / A T = 3 / 4$, and the answer is $(3 / 4)^2 = 9 / 16$. (See figure.)\n\n![](attached_image_1.png)"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "bulgaria-2022-03dg",
+      "name": "Bulgaria 2022 #03dg",
+      "url": "https://usamoguide.com/",
+      "source": "Bulgaria 2022",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Ceva's theorem",
+        "Concurrency and Collinearity",
+        "Plane Geometry"
+      ],
+      "statement": "An isosceles triangle $ABC$ with sides $AB = 4$, $BC = AC = 6$ is given.\nThe points $X_1, X_2, X_3, \\dots$ in that order are taken on side $AB$, such that the lengths of segments $AX_1, X_1X_2, X_2X_3, \\dots$ form an infinite geometric series with first term $3$ and common ratio $1/4$.\nThe points $Y_1, Y_2, Y_3, \\dots$ in that order are taken on side $BC$, such that the lengths of segments $CY_1, Y_1Y_2, Y_2Y_3, \\dots$ form an infinite geometric series with first term $3$ and common ratio $1/2$.\nThe points $Z_1, Z_2, Z_3, \\dots$ in that order are taken on side $BC$, such that the lengths of segments $AZ_1, Z_1Z_2, Z_2Z_3, \\dots$ form an infinite geometric series with the first term $3$ and common ratio $1/2$.\nFind all triples $(a, b, c)$ of natural numbers for which the line segments $AY_a$, $BZ_b$ and $CX_c$ are concurrent.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nFirstly we will prove the following:\n**Lemma.** Let $n > 1$ be a natural number. On the line segment $PQ$ with length $\\frac{a_1}{1 - \\frac{1}{n}}$ are taken the points $T_1, T_2, \\dots$, such that $PT_1, T_1T_2, T_2T_3, \\dots$ form an infinite geometric series with first term $a_1$ and common ratio $\\frac{1}{n}$. Then $\\frac{PT_s}{T_sQ} = n^s - 1$.\n\n$$\n\\textit{Proof.} \\text{ From } PT_s = \\frac{a_1(1 - (\\frac{1}{n})^s)}{1 - \\frac{1}{n}} \\text{ and } PQ = \\frac{a_1}{1 - \\frac{1}{n}} \\text{ we get } \\frac{\\frac{a_1(1 - (\\frac{1}{n})^s)}{1 - \\frac{1}{n}}}{T_sQ} = \\frac{a_1}{1 - \\frac{1}{n} - \\frac{a_1(1 - (\\frac{1}{n})^s)}{1 - \\frac{1}{n}}} = n^s - 1\n$$\n\nFrom the lemma above and Ceva's theorem we get\n$$\n1 = \\frac{AX_c}{X_c B} \\cdot \\frac{BY_a}{Y_a C} \\cdot \\frac{CZ_b}{Z_b A} = \\frac{4^c - 1}{(2^a - 1)(2^b - 1)}\n$$\nand therefore $4^c - 1 = (2^a - 1)(2^b - 1) \\Leftrightarrow 4^c = 2^{a+b} - 2^a - 2^b + 2$. But $a, b, c \\ge 1$ and if $a \\le b$ (without loss of generality) it follows $a = 1$. Then $4^c = 2^b$, $b = 2c$ and so $(a, b, c) = (1, 2k, k)$ or $(a, b, c) = (2k, 1, k)$ for $k \\in \\mathbb{N}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "harvard-mit-math-tournament-0i6e",
+      "name": "Harvard-MIT Math Tournament #0i6e",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Math Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Concurrency and Collinearity",
+        "Menelaus' theorem",
+        "Plane Geometry"
+      ],
+      "statement": "Problem:\n\n$ABC$ is a triangle with points $E, F$ on sides $AC, AB$, respectively. Suppose that $BE, CF$ intersect at $X$. It is given that $AF / FB = (AE / EC)^2$ and that $X$ is the midpoint of $BE$. Find the ratio $CX / XF$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nLet $x = AE / EC$. By Menelaus's theorem applied to triangle $ABE$ and line $CXF$,\n$$\n1 = \\frac{AF}{FB} \\cdot \\frac{BX}{XE} \\cdot \\frac{EC}{CA} = \\frac{x^2}{x+1}.\n$$\nThus, $x^2 = x + 1$, and $x$ must be positive, so $x = (1 + \\sqrt{5}) / 2$.\n\nNow apply Menelaus to triangle $ACF$ and line $BXE$, obtaining\n$$\n1 = \\frac{AE}{EC} \\cdot \\frac{CX}{XF} \\cdot \\frac{FB}{BA} = \\frac{CX}{XF} \\cdot \\frac{x}{x^2 + 1},\n$$\nso $CX / XF = (x^2 + 1) / x = (2x^2 - x) / x = 2x - 1 = \\sqrt{5}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-2013-0jew",
+      "name": "HMMT 2013 #0jew",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT 2013",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Analytic / Coordinate Methods",
+        "Ceva's theorem",
+        "Concurrency and Collinearity",
+        "Plane Geometry"
+      ],
+      "statement": "Problem:\n\nLet $ABCD$ be a parallelogram with $AB = 8$, $AD = 11$, and $\\angle BAD = 60^{\\circ}$. Let $X$ be on segment $CD$ with $CX / XD = 1 / 3$ and $Y$ be on segment $AD$ with $AY / YD = 1 / 2$. Let $Z$ be on segment $AB$ such that $AX$, $BY$, and $DZ$ are concurrent. Determine the area of triangle $XYZ$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nAnswer: $\\dfrac{19 \\sqrt{3}}{2}$\n\nLet $AX$ and $BD$ meet at $P$. We have $DP / PB = DX / AB = 3 / 4$. Now, applying Ceva's Theorem in triangle $ABD$, we see that\n$$\n\\frac{AZ}{ZB} = \\frac{DP}{PB} \\cdot \\frac{AY}{YD} = \\frac{3}{4} \\cdot \\frac{1}{2} = \\frac{3}{8}\n$$\nNow,\n$$\n\\frac{[AYZ]}{[ABCD]} = \\frac{[AYZ]}{2[ABD]} = \\frac{1}{2} \\cdot \\frac{1}{3} \\cdot \\frac{3}{11} = \\frac{1}{22},\n$$\nand similarly\n$$\n\\frac{[DYX]}{[ABCD]} = \\frac{1}{2} \\cdot \\frac{2}{3} \\cdot \\frac{3}{4} = \\frac{1}{4}.\n$$\nAlso,\n$$\n\\frac{[XCBZ]}{[ABCD]} = \\frac{1}{2}\\left(\\frac{1}{4} + \\frac{8}{11}\\right) = \\frac{43}{88}\n$$\nThe area of $XYZ$ is the rest of the fraction of the area of $ABCD$ not covered by the three above polygons, which by a straightforward calculation is $19 / 88$ the area of $ABCD$, so our answer is\n$$\n8 \\cdot 11 \\cdot \\sin 60^{\\circ} \\cdot \\frac{19}{88} = \\frac{19 \\sqrt{3}}{2}\n$$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "samc-0d43",
+      "name": "SAMC #0d43",
+      "url": "https://usamoguide.com/",
+      "source": "SAMC",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Analytic / Coordinate Methods",
+        "Angle chasing",
+        "Ceva's theorem",
+        "Circles"
+      ],
+      "statement": "Let $ABC$ be a triangle, $I$ its incenter, and $\\omega$ a circle of center $I$. Points $A'$, $B'$, $C'$ are on $\\omega$ such that rays $IA'$, $IB'$, $IC'$ starting from $I$ intersect perpendicularly sides $BC$, $CA$, $AB$, respectively. Prove that lines $AA'$, $BB'$, $CC'$ are concurrent.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nDefine $A''$, $B''$, $C''$ to be the intersection points of the lines $AA'$, $BB'$, $CC'$ with the sides $BC$, $CA$, $AB$, respectively, $B_a$, $C_a$ the intersection points of the tangent line to $\\omega$ at $A'$ with the lines $AB$, $AC$, respectively, $C_b$, $A_b$ the intersection points of the tangent line to $\\omega$ at $B'$ with the lines $BC$, $BA$, respectively, $A_c$, $B_c$ the intersection points of the tangent line to $\\omega$ at $C'$ with the lines $CA$, $CB$, respectively, $A_1$, $B_1$, $C_1$ the intersection points of the three tangent lines to $\\omega$ at $A'$, $B'$, $C'$, as shown in the figure, $r$ the radius of $\\omega$ and $r_0$ the inradius of triangle $ABC$.\nThe distance from $A_1$ to each line $AB$, $AC$ is equal to $|r - r_0|$. Therefore, $A_1$ is on the bisector of angle $\\angle BAC$. But $AA_bA_1A_c$ is a parallelogram. We deduce that $AA_bA_1A_c$ is a rhombus and therefore $A_1A_b = A_1A_c$. On the other hand, we have $A_1B' = A_1C'$ as tangents to $\\omega$ from $A_1$. We deduce that $A_bB' = A_cC'$. We deduce in a similar way that $B_cC' = B_aA'$ and $C_aA' = C_bB'$.\n\n![](images/samc-0d43_1.png)\n\nBecause lines $B_aC_a$ and $BC$ are parallel, we have from Thales\n$$\n\\frac{BA''}{A''C} = \\frac{B_aA'}{A'C_a}.\n$$\nWe have similarly\n$$\n\\frac{CB''}{B''A} = \\frac{C_bB'}{B'A_b},\n$$\nand\n$$\n\\frac{AC''}{C''B} = \\frac{A_cC'}{C'B_c}.\n$$\nTherefore\n$$\n\\frac{BA''}{A''C} \\cdot \\frac{CB''}{B''A} \\cdot \\frac{AC''}{C''B} = \\frac{B_aA'}{A'C_a} \\cdot \\frac{C_bB'}{B'A_b} \\cdot \\frac{A_cC'}{C'B_c} = 1,\n$$\nand by Ceva's theorem, lines $AA'$, $BB'$, $CC'$ are concurrent.\n\n## Solution 2\n\nBecause $IA'$ and $IC'$ are perpendicular to $BC$ and $AB$, respectively, at the intouch points of the incircle of $ABC$, and $IA' = IC'$, we have $\\angle CBA' = \\angle C'BA$ and $\\angle A'BA = \\angle CBC'$ as oriented angles. We have in a similar way $\\angle BAC' = \\angle B'AC$, $\\angle C'AC = \\angle BAB'$, $\\angle ACB' = \\angle A'CB$ and $\\angle B'CB = \\angle ACA'$ as oriented angles.\nBecause $AA'$, $BA'$, $CA'$ intersect in a point $A'$, we have from the trigonometric form of Ceva's theorem\n$$\n\\frac{\\sin \\angle BAA'}{\\sin \\angle A'AC} = \\frac{\\sin \\angle A'BA}{\\sin \\angle CBA'} \\cdot \\frac{\\sin \\angle A'CB}{\\sin \\angle ACA'}.\n$$\nSimilarly, we have\n$$\n\\frac{\\sin \\angle CBB'}{\\sin \\angle B'BA} = \\frac{\\sin \\angle B'CB}{\\sin \\angle ACB'} \\cdot \\frac{\\sin \\angle B'AC}{\\sin \\angle BAB'},\n$$\nand\n$$\n\\frac{\\sin \\angle ACC'}{\\sin \\angle C'CB} = \\frac{\\sin \\angle C'AC}{\\sin \\angle BAC'} \\cdot \\frac{\\sin \\angle C'BA}{\\sin \\angle CBC'}.\n$$\n![](images/samc-0d43_2.png)\n\nAfter multiplication and cancellation, we obtain\n$$\n\\frac{\\sin \\angle BAA'}{\\sin \\angle A'AC} \\cdot \\frac{\\sin \\angle CBB'}{\\sin \\angle B'BA} \\cdot \\frac{\\sin \\angle ACC'}{\\sin \\angle C'CB} = 1.\n$$\nWe deduce from the trigonometric form of Ceva's theorem that $AA'$, $BB'$, $CC'$ are concurrent."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "berkeley-math-circle-monthly-contest-3-0kmi",
+      "name": "Berkeley Math Circle: Monthly Contest 3 #0kmi",
+      "url": "https://usamoguide.com/",
+      "source": "Berkeley Math Circle: Monthly Contest 3",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Advanced Configurations",
+        "Constructions and loci",
+        "Geometric Inequalities",
+        "Isogonal/isotomic conjugates, barycentric coordinates"
+      ],
+      "statement": "Problem:\n\nLet\n- $P$ be a point inside a triangle $\\triangle ABC$,\n- $\\triangle DEF$ be the pedal triangle of $P$, i.e., let $D, E, F$ be the feet of the altitudes from $P$ to $BC, CA, AB$, respectively,\n- $I$ be the incenter of $\\triangle ABC$, and\n- $\\triangle XYZ$ be the Cevian triangle of $I$, i.e., $X, Y, Z$ be the intersections of $AI, BI, CI$ with $BC, CA, AB$, respectively.\nShow that there is a triangle with side lengths $PD, PE$, and $PF$ if and only if $P$ is inside $\\triangle XYZ$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nWhile there is a synthetic solution, we present a solution using (unnormalized) barycentric coordinates.\nLet $P = (x, y, z)$ in barycentric coordinates. We know that $PD = \\frac{2[\\triangle BCD]}{a} = 2[\\triangle ABC] \\frac{x}{a}$, so by SSS similarity if $PD, PE, PF$ forms a triangle, so do $x/a, y/b, z/c$. The equation $\\frac{x}{a} = \\frac{y}{b} + \\frac{z}{c}$ is a line. However, we already know two points on the line, $Y = (a, 0, c)$ and $Z = (a, b, 0)$. Thus, $\\frac{x}{a} < \\frac{y}{b} + \\frac{z}{c}$ is some side of line $YZ$. We know that this side does not contain $A = (1, 0, 0)$, so the region of $\\triangle ABC$ on the side of the line must be $BCYZ$. Intersecting this with the other regions ($CAZX$ and $ABXY$) gives the desired."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "samc-0d4v",
+      "name": "SAMC #0d4v",
+      "url": "https://usamoguide.com/",
+      "source": "SAMC",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Angle chasing",
+        "Circles",
+        "Concurrency and Collinearity",
+        "Homothety"
+      ],
+      "statement": "Let $ABC$ be a triangle. Circle $\\Omega$ passes through points $B$ and $C$. Circle $\\omega$ is tangent internally to $\\Omega$ and also to sides $AB$ and $AC$ at $T$, $P$, and $Q$, respectively. Let $M$ be midpoint of $\\operatorname{arc} \\overparen{BC}$ (containing $T$) of $\\Omega$. Prove that lines $PQ$, $BC$, and $MT$ are concurrent.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nLet $R$ be the intersection point of lines $PQ$ and $BC$, and $S$ the intersection point of lines $MT$ and $BC$.\n\n![](images/samc-0d4v_1.png)\n\nBecause circle $\\omega$ is tangent to both sides $AB$ and $AC$ at $P$ and $Q$, we have $AP = AQ$. Applying Menelaus' theorem to triangle $ABC$ and line $PQ$ we obtain\n$$\n\\frac{\\overline{BR}}{\\overline{RC}} = -\\frac{BP}{PA} \\cdot \\frac{AQ}{QC} = -\\frac{BP}{QC}.\n$$\nBecause $M$ is the midpoint of arc $\\widehat{BC}$ of circle $\\Omega$ containing $T$, line $MT$ is the external bisector of angle $\\angle BTC$. We deduce that\n$$\n\\frac{\\overline{BS}}{\\overline{SC}} = -\\frac{TB}{TC}\n$$\nTo prove that $S = R$, we have to prove that $\\frac{\\overline{BS}}{\\overline{SC}} = \\frac{\\overline{BR}}{\\overline{RC}}$, which is equivalent to proving that\n$$\n\\frac{BP}{QC} = \\frac{TB}{TC}.\n$$\nLet $B'$ and $C'$ be the second intersection points of lines $TB$ and $TC$ with circle $\\omega$, respectively. Because circles $\\Omega$ and $\\omega$ are tangent at $T$, segments $BC$ and $B'C'$ are parallel, and therefore\n$$\n\\frac{TB}{TC} = \\frac{BB'}{CC'}.\n$$\nBecause lines $AB$ and $AC$ are tangent to $\\omega$ at $P$ and $Q$, respectively, we have from the power of points $B$ and $C$ with respect to circle $\\omega$\n$$\n\\left(\\frac{BP}{CQ}\\right)^2 = \\frac{BT \\cdot BB'}{CT \\cdot CC'} = \\left(\\frac{BT}{CT}\\right)^2.\n$$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "samc-2015-0d5k",
+      "name": "SAMC 2015 #0d5k",
+      "url": "https://usamoguide.com/",
+      "source": "SAMC 2015",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Advanced Configurations",
+        "Concurrency and Collinearity",
+        "Isogonal/isotomic conjugates, barycentric coordinates",
+        "Plane Geometry"
+      ],
+      "statement": "Let $ABC$ be a triangle and $G$ its centroid. Let $G_{a}$, $G_{b}$ and $G_{c}$ be the orthogonal projections of $G$ on sides $BC$, $CA$, respectively $AB$. If $S_{a}$, $S_{b}$ and $S_{c}$ are the symmetrical points of $G_{a}$, $G_{b}$, respectively $G_{c}$ with respect to $G$, prove that $AS_{a}$, $BS_{b}$ and $CS_{c}$ are concurrent.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nLet $H_{a}$ be the foot of altitude from $A$, $M_{a}$ the midpoint of side $BC$, $A'$ the intersection point of line $AS_{a}$ and side $BC$ and $A''$ the intersection point of the parallel line to $BC$ passing through $S_{a}$ with $AM_{a}$.\n\n![](images/samc-2015-0d5k_1.png)\n\nBecause $GG_{a}$ and $AH_{a}$ are parallel, we have\n$$\n\\frac{H_{a}M_{a}}{G_{a}M_{a}} = \\frac{AM_{a}}{GM_{a}} = 3\n$$\nBecause $S_{a}A''$ and $BC$ are parallel, we have\n$$\n\\frac{G_{a}M_{a}}{S_{a}A''} = \\frac{G_{a}G}{S_{a}G} = 1\n$$\nWe also have\n$$\n\\frac{S_{a}A''}{A'M_{a}} = \\frac{AA''}{AM_{a}} = 1 - \\frac{M_{a}A''}{AM_{a}} = 1 - 2\\frac{M_{a}G}{AM_{a}} = \\frac{1}{3}\n$$\nMultiplying these three relations we deduce that $A'M_{a} = M_{a}H_{a}$, which means that $AS_{a}$ and $AH_{a}$ are isotomic conjugate. Similarly, $BS_{b}$ and $BH_{b}$ are isotomic conjugate and $CS_{c}$ and $CH_{c}$ are isotomic conjugate. Since the altitudes of a triangle are concurrent, so are $AS_{a}$, $BS_{b}$ and $CS_{c}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "team-selection-test-for-23-bmo-0380",
+      "name": "Team selection test for 23. BMO #0380",
+      "url": "https://usamoguide.com/",
+      "source": "Team selection test for 23. BMO",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Angle chasing",
+        "Ceva's theorem",
+        "Circles",
+        "Concurrency and Collinearity"
+      ],
+      "statement": "Problem:\n\nthe incircle $k$ of $\\triangle ABC$ is tangent to the sides $AB$, $BC$ and $CA$ at points $C_1$, $A_1$ and $B_1$, respectively. The points $C_2$, $A_2$ and $B_2$ are diametrically opposite to $C_1$, $A_1$ and $B_1$ in $k$.\n\na) Prove that the lines $AA_2$, $BB_2$ and $CC_2$ are concurrent.\n\nb) If the line $AA_2$ meets $k$ at $A_3$, find the ratio in which the tangent line to $k$ at $A_3$ divides $BC$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\na) Let $A_4 = AA_2 \\cap BC$ and let the tangent line to $k$ at $A_2$ meet $AB$ and $AC$ at points $X$ and $Y$, respectively. Since $A_2A_1$ is a diameter, we have $XY \\parallel BC$, i.e. $\\triangle AXY \\sim \\triangle ABC$.\n\nSince $k$ is an excircle of $\\triangle AXY$, it follows from above that $BA_4 = p - c$ and $CA_4 = p - b$ (we use the standard notation for $\\triangle ABC$) and therefore $\\frac{BA_4}{A_4C} = \\frac{p-c}{p-b}$. The corresponding equalities for the other two vertices and Ceva's theorem imply that the lines $AA_2$, $BB_2$ and $CC_2$ are concurrent.\n\nb) Denote by $Z$ the intersection point of the tangent line to $k$ at $A_3$ and $BC$. We have $\\angle A_1A_3A_4 = 90^\\circ$ and $ZA_3 = ZA_1$. It follows easily that $ZA_4 = ZA_1$ and therefore\n$$\nCZ = CA_1 + A_1Z = p-c + ZA_1 = BA_4 + ZA_4 = BZ\n$$\nHence the desired ratio equals $1:1$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "vmo-0ldw",
+      "name": "VMO #0ldw",
+      "url": "https://usamoguide.com/",
+      "source": "VMO",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Advanced Configurations",
+        "Analytic / Coordinate Methods",
+        "Angle chasing",
+        "Ceva's theorem"
+      ],
+      "statement": "Given an acute, scalene triangle $ABC$ with circumcircle $(O)$, orthocenter $H$ and centroid $G$. Let $H_a$, $H_b$ and $H_c$ be the feet of altitudes from $A$, $B$ and $C$ in triangle $ABC$ and $D$, $E$ and $F$ be the midpoints of $BC$, $CA$ and $AB$ in that order. Let the rays $GH_a$, $GH_b$ and $GH_c$ intersect $(O)$ at $X$, $Y$ and $Z$ respectively.\n\na) Prove that the circumcircle of triangle $XCE$ passes through the midpoint of $BH_a$.\n\nb) Let $M$, $N$ and $P$ be the midpoints of $AX$, $BY$ and $CZ$ respectively. Prove that $DM$, $EN$ and $FP$ are concurrent.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\na) Let the line passing through $A$ and parallel to $BC$ meet $(O)$ at $A_0$. We have $AA_0CB$ is an isosceles trapezoid so $A_0C = AB = 2FH_a$. We also have $\\angle FH_aB = \\angle FBH_a = \\angle A_0CB$ then $FH_a \\parallel A_0C$. But $GC = 2GC$, it follows that $G$, $A_0$ and $H_a$ are collinear.\n\n![](images/vmo-0ldw_1.png)\n\nLet $S$ be the midpoint of $A_0H_a$ then we have $SE \\parallel AA_0$ so $\\angle AES = \\angle A_0AC = \\angle A_0XC$, which implies $SECX$ is a cyclic quadrilateral.\n\nLet $T$ be the midpoint of $BH_a$ then we have $ST \\parallel BA_0$. We obtain $\\angle XST = \\angle XA_0B = \\angle XCB$ and it follows that $XCST$ is a cyclic quadrilateral.\n\nFrom the above, we have $X, C, E, S$ and $T$ lie on the same circle, thus the circumcircle of triangle $XEC$ passes through the midpoint of $BH_a$.\n\nb) Firstly, we will prove the following lemma.\n\n**Lemma.** Given triangle $ABC$ with circumcircle $(O)$ and $P, Q$ are two arbitrary points. Lines $PA, PB$ and $PC$ intersect $(O)$ at the second points $P_a, P_b$ and $P_c$. Lines $QA, QB$ and $QC$ intersect $(O)$ at the second points $Q_a, Q_b$ and $Q_c$. Lines $P_aQ_a, P_bQ_b$ and $P_cQ_c$ intersect $BC, CA$ and $AB$ at $D, E$ and $F$ respectively. Then the points $D, E$ and $F$ are collinear.\n\n*Proof.* Using the property of cyclic quadrilaterals, we have\n$$\n\\frac{DB}{DC} = \\frac{P_aB}{P_aC} \\cdot \\frac{Q_aB}{Q_aC}.\n$$\nFrom there, we obtain that\n$$\n\\begin{aligned}\n\\prod \\frac{DB}{DC} &= \\prod \\left( \\frac{P_aB}{P_aC} \\cdot \\frac{Q_aB}{Q_aC} \\right) = \\prod \\frac{P_aB}{P_aC} \\cdot \\prod \\frac{Q_aB}{Q_aC} \\\\\n&= \\prod \\frac{\\sin PAB}{\\sin PAC} \\cdot \\prod \\frac{\\sin QAB}{\\sin QAC} = 1.\n\\end{aligned}\n$$\nUsing Menelaus' theorem, we deduce that three points $D, E$ and $F$ are collinear. $\\square$\n\nBack to the problem, according to part a), $AA_0 \\parallel BC$ so $XA$ and $XA_0$ are isogonal with respect to $\\angle BXC$. Let $U$ be the intersection of $AX$ and $BC$. We have\n$$\n\\frac{UB}{UC} \\cdot \\frac{H_aB}{H_aC} = \\frac{XB^2}{XC^2}. \\qquad (1)\n$$\nIt is also well-known that\n$$\n\\frac{UB}{UC} = \\frac{BA}{CA} \\cdot \\frac{BX}{XC}.\n$$\nTherefore,\n$$\n\\frac{XB^2}{XC^2} = \\frac{UB^2}{UC^2} \\div \\frac{AB^2}{AC^2}.\n$$\nCombining with (1), we get\n$$\n\\frac{UB}{UC} = \\frac{UB^2}{UC^2} \\div \\frac{AB^2}{AC^2} \\div \\frac{H_aB}{H_aC}.\n$$\nHence,\n$$\n\\frac{UB}{UC} = \\frac{AB^2}{AC^2} \\cdot \\frac{H_aB}{H_aC}.\n$$\nLet $V$ be the intersection of $BY$ and $CA$, $W$ be the intersection of $CZ$ and $AB$ then we have similar equality. Thus,\n$$\n\\prod \\frac{UB}{UC} = \\prod \\left( \\frac{AB^2}{AC^2} \\cdot \\frac{H_aB}{H_aC} \\right) = 1.\n$$\nIt follows that $AX$, $BY$, and $CZ$ are concurrent at $I$.\n\nLet $A_1$, $B_1$ and $C_1$ be the symmetric points of $A$, $B$ and $C$, respectively, through the midpoints of $BC$, $CA$ and $AB$. By simple calculation, we observe that $A_1X \\parallel DM$ and $\\frac{GA_1}{GD} = 3$.\n\nHence the homothety with center $G$ in ratio $3$ turns the line $DM$ into a straight line $A_1X$. Similarly, we can prove that this homothety also transforms $EN$ and $FP$ to $B_1Y$ and $C_1Z$.\n\nFrom here, we just need to prove that the lines $A_1X$, $B_1Y$ and $C_1Z$ are concurrent. Consider triangle $XYZ$ and two points $I$ and $G$, we have $XI$, $YI$ and $ZI$ intersect $(XYZ)$ at $A$, $B$ and $C$; $XG$, $YG$ and $ZG$ cut $(XYZ)$ at $A_0$, $B_0$ and $C_0$. Applying the lemma, we have $YZ$, $ZX$ and $XY$ cut $AA_0$, $BB_0$ and $CC_0$ in three collinear points. Applying Desargues' theorem, we conclude that $A_1X$, $B_1Y$ and $C_1Z$ are concurrent. $\\square$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "philippines-mathematical-olympiad-0at6",
+      "name": "Philippines Mathematical Olympiad #0at6",
+      "url": "https://usamoguide.com/",
+      "source": "Philippines Mathematical Olympiad",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Advanced Configurations",
+        "Ceva's theorem",
+        "Concurrency and Collinearity",
+        "Isogonal/isotomic conjugates, barycentric coordinates"
+      ],
+      "statement": "Problem:\nLet $X$, $Y$, and $Z$ be points on the sides $BC$, $AC$, and $AB$ of $\\triangle ABC$, respectively, such that $AX$, $BY$, and $CZ$ are concurrent at point $O$. The area of $\\triangle BOC$ is $a$. If $BX : XC = 2 : 3$ and $CY : YA = 1 : 2$, what is the area of $\\triangle AOC$?",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n$3a$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "final-round-0g3u",
+      "name": "Final round #0g3u",
+      "url": "https://usamoguide.com/",
+      "source": "Final round",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Angle chasing",
+        "Ceva's theorem",
+        "Concurrency and Collinearity",
+        "Cyclic quadrilaterals"
+      ],
+      "statement": "Problem:\nLet $k$ be a circle with centre $M$ and let $A B$ be a diameter of $k$. Furthermore, let $C$ be a point on $k$ such that $A C = A M$. Let $D$ be the point on the line $A C$ such that $C D = A B$ and $C$ lies between $A$ and $D$. Let $E$ be the second intersection of the circumcircle of $B C D$ with line $A B$ and $F$ be the intersection of the lines $E D$ and $B C$. The line $A F$ cuts the segment $B D$ in $X$. Determine the ratio $B X / X D$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nLet $s = A M$. According to the conditions in the exercise we get:\n$$\ns = A M = M B = \\frac{1}{2} A B = A C = \\frac{1}{2} C D = \\frac{1}{3} A D\n$$\n\nUsing the power of the point $A$ with respect to the circle $E B D C$\n$$\nA E = \\frac{A C \\cdot A D}{A B} = \\frac{s \\cdot 3s}{2s} = \\frac{3s}{2}\n$$\n\nand therefore\n$$\nE B = A B - A E = 2s - \\frac{3s}{2} = \\frac{s}{2}\n$$\n\nSince $F$ is an inner point of the triangle $A B D$, applying Ceva's theorem gives\n$$\n1 = \\frac{B X}{X D} \\cdot \\frac{D C}{C A} \\cdot \\frac{A E}{E B} = \\frac{B X}{X D} \\cdot \\frac{2s}{s} \\cdot \\frac{3s/2}{s/2} = 6 \\cdot \\frac{B X}{X D} \\implies \\frac{B X}{X D} = \\frac{1}{6}\n$$\n\n## Solution 2\n\nSolution:\nUsing Thales' theorem over the circles $k$ and $E B C D$ gives\n$$\n90^{\\circ} = \\angle A C B = \\angle D C B = \\angle D E B\n$$\n\nTherefore, $D E$ and $B C$ are altitudes of the triangle $A B D$. Thus, $F$ is the orthocenter of $A B D$. It follows that $E B D C$, $A E X D$ and $A B X C$ are cyclic quadrilaterals (in particular $X \\in k$).\nBy power of the points $A$, $B$, $D$ with respect to the circles $E B D C$, $A E X D$, $A B X C$ (individually) we get\n$$\n\\begin{aligned}\n& A E \\cdot A B = A C \\cdot A D \\\\\n& B E \\cdot B A = B X \\cdot B D \\\\\n& D X \\cdot D B = D C \\cdot D A\n\\end{aligned}\n$$\n\nUp to this point, we have not used any of the conditions about the lengths. Like in the first solution, we define $s = A M$ and get\n$$\ns = A M = M B = \\frac{1}{2} A B = A C = \\frac{1}{2} C D = \\frac{1}{3} A D\n$$\n\nFinally\n$$\n\\frac{B X}{X D} = \\frac{B X \\cdot B D}{D X \\cdot D B} = \\frac{B E \\cdot B A}{D C \\cdot D A} = \\frac{A B^{2} - A E \\cdot A B}{D C \\cdot D A} = \\frac{A B^{2} - A C \\cdot A D}{D C \\cdot D A} = \\frac{(2s)^{2} - s \\cdot 3s}{2s \\cdot 3s} = \\frac{1}{6}\n$$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    }
+  ]
+}

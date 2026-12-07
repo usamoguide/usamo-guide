@@ -1,0 +1,299 @@
+{
+  "MODULE_ID": "trigonometric-identities-and-series-p1",
+  "practice": [
+    {
+      "uniqueId": "hmmt-february-0jov",
+      "name": "HMMT February #0jov",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT February",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Analytic / Coordinate Methods",
+        "Plane Geometry",
+        "Trigonometry"
+      ],
+      "statement": "Problem:\nLet $w$, $x$, $y$, and $z$ be positive real numbers such that\n$$\n\\begin{aligned}\n0 & \\neq \\cos w \\cos x \\cos y \\cos z \\\\\n2 \\pi & = w + x + y + z \\\\\n3 \\tan w & = k(1 + \\sec w) \\\\\n4 \\tan x & = k(1 + \\sec x) \\\\\n5 \\tan y & = k(1 + \\sec y) \\\\\n6 \\tan z & = k(1 + \\sec z)\n\\end{aligned}\n$$\n(Here $\\sec t$ denotes $\\frac{1}{\\cos t}$ when $\\cos t \\neq 0$.) Find $k$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nAnswer: $\\sqrt{19}$\n\nFrom the identity $\\tan \\frac{u}{2} = \\frac{\\sin u}{1 + \\cos u}$, the conditions work out to $3 \\tan \\frac{w}{2} = 4 \\tan \\frac{x}{2} = 5 \\tan \\frac{y}{2} = 6 \\tan \\frac{z}{2} = k$. Let $a = \\tan \\frac{w}{2}$, $b = \\tan \\frac{x}{2}$, $c = \\tan \\frac{y}{2}$, and $d = \\tan \\frac{z}{2}$. Using the identity $\\tan (M + N) = \\frac{\\tan M + \\tan N}{1 - \\tan M \\tan N}$, we obtain\n$$\n\\begin{aligned}\n\\tan \\left(\\frac{w + x}{2} + \\frac{y + z}{2}\\right) & = \\frac{\\tan \\left(\\frac{w + x}{2}\\right) + \\tan \\left(\\frac{y + z}{2}\\right)}{1 - \\tan \\left(\\frac{w + x}{2}\\right) \\tan \\left(\\frac{y + z}{2}\\right)} \\\\\n& = \\frac{\\frac{a + b}{1 - a b} + \\frac{c + d}{1 - c d}}{1 - \\left(\\frac{a + b}{1 - a b}\\right)\\left(\\frac{c + d}{1 - c d}\\right)} \\\\\n& = \\frac{a + b + c + d - a b c - a b d - b c d - a c d}{1 + a b c d - a b - a c - a d - b c - b d - c d}\n\\end{aligned}\n$$\nBecause $x + y + z + w = 2\\pi$, we get that $\\tan \\left(\\frac{x + y + z + w}{2}\\right) = 0$ and thus $a + b + c + d = a b c + a b d + b c d + a c d$. Substituting $a, b, c, d$ corresponding to the variable $k$, we obtain that $k^{3} - 19 k = 0$. Therefore, $k$ can be only $0$, $\\sqrt{19}$, $-\\sqrt{19}$. However, $k = 0$ is impossible as $w, x, y, z$ will all be $0$. Also, $k = -\\sqrt{19}$ is impossible as $w, x, y, z$ will exceed $\\pi$. Therefore, $k = \\sqrt{19}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "imo-hk-tst-06f1",
+      "name": "IMO HK TST #06f1",
+      "url": "https://usamoguide.com/",
+      "source": "IMO HK TST",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Analytic / Coordinate Methods",
+        "Cartesian coordinates",
+        "Geometric Inequalities",
+        "Optimization in geometry"
+      ],
+      "statement": "Let $A$, $B$ and $C$ be real numbers such that\n(i) $\\sin A \\cos B + |\\cos A \\sin B| = \\sin A |\\cos A| + |\\sin B \\cos B|$,\n(ii) $\\tan C$ and $\\cot C$ are defined.\nFind the minimum value of $(\\tan C - \\sin A)^2 + (\\cot C - \\cos B)^2$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nThe minimum value is $3 - 2\\sqrt{2}$.\nCondition (i) can be rewritten as\n$$\n(\\sin A - |\\sin B|)(\\cos B - |\\cos A|) = 0.\n$$\nIf $\\sin A = |\\sin B|$, then we have $\\sin^2 A = \\sin^2 B = 1 - \\cos^2 B$.\nIf $\\cos B = |\\cos A|$, then we have $\\cos^2 B = \\cos^2 A = 1 - \\sin^2 A$.\nTherefore, in any case, $(\\sin A, \\cos B)$ is a point on the unit circle on the coordinate plane. Since the steps are reversible, it can be any point on the unit circle.\n![](images/imo-hk-tst-06f1_1.png)\nNext, $(\\tan C, \\cot C)$ can be any point on the hyperbola $xy = 1$. Therefore, we are asked to find the minimum distance between a point on the unit circle and a point on the hyperbola. In view of the geometry, since the line $y = x$ is an axis of symmetry of both geometric objects, the minimum distance is attained\n\nbetween points on the line $y = x$. By symmetry, it suffices to consider $x > 0$. Clearly, $\\left(\\frac{1}{\\sqrt{2}}, \\frac{1}{\\sqrt{2}}\\right)$ is a solution to $x^2 + y^2 = 1$ and $y = x$, while $(1, 1)$ is a solution to $xy = 1$ and $y = x$. Therefore, the minimum distance is\n$$\n\\left(1 - \\frac{1}{\\sqrt{2}}\\right)^2 + \\left(1 - \\frac{1}{\\sqrt{2}}\\right)^2 = 3 - 2\\sqrt{2},\n$$\nand we are done."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc-12-b-0khf",
+      "name": "AMC 12 B #0khf",
+      "url": "https://usamoguide.com/",
+      "source": "AMC 12 B",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Precalculus",
+        "Trigonometric functions"
+      ],
+      "statement": "Let $c = \\frac{2\\pi}{11}$. What is the value of\n$$\n\\frac{\\sin 3c \\cdot \\sin 6c \\cdot \\sin 9c \\cdot \\sin 12c \\cdot \\sin 15c}{\\sin c \\cdot \\sin 2c \\cdot \\sin 3c \\cdot \\sin 4c \\cdot \\sin 5c} ?\n$$\n(A) $-1$ (B) $-\\frac{\\sqrt{11}}{5}$ (C) $\\frac{\\sqrt{11}}{5}$ (D) $\\frac{10}{11}$ (E) $1$",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nBecause the sine function has period $2\\pi$, it follows that $\\sin mc = \\sin nc$ if $m \\equiv n \\pmod{11}$. Because the sine function is also an odd function, it follows also that $\\sin mc = -\\sin nc$ if $m \\equiv -n \\pmod{11}$ and thus $\\sin 6c = -\\sin 5c$, $\\sin 9c = -\\sin 2c$, $\\sin 12c = \\sin c$, and $\\sin 15c = \\sin 4c$. After making these substitutions, the multiples of $c$ in the numerator are precisely 1, 2, 3, 4, and 5. The factor $-1$ arises twice, so the expression equals 1."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "ukrainian-mathematical-olympiad-final-round-0gv7",
+      "name": "Ukrainian Mathematical Olympiad, Final Round #0gv7",
+      "url": "https://usamoguide.com/",
+      "source": "Ukrainian Mathematical Olympiad, Final Round",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Precalculus",
+        "Trigonometric functions"
+      ],
+      "statement": "Let $\\alpha, \\beta, \\gamma \\in [0; \\frac{\\pi}{2}]$ satisfy the conditions\n$$\n\\sin \\alpha + \\sin \\beta + \\sin \\gamma = 1, \\sin \\alpha \\cos 2\\alpha + \\sin \\beta \\cos 2\\beta + \\sin \\gamma \\cos 2\\gamma = -1.\n$$\nFind all the possible values of the expression $\\sin^2 \\alpha + \\sin^2 \\beta + \\sin^2 \\gamma$.",
+      "interaction": {
+        "type": "integer",
+        "correct": "1"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nЗ умови задачі випливають рівності\n$$\n\\sin \\alpha - 2\\sin^3 \\alpha + \\sin \\beta - 2\\sin^3 \\beta + \\sin \\gamma - 2\\sin^3 \\gamma = -1, \\\\ \\sin^3 \\alpha + \\sin^3 \\beta + \\sin^3 \\gamma = 1.\n$$\nОскільки для $\\varphi \\in [0; \\frac{\\pi}{2}]$ справджуються нерівності $\\sin^3 \\varphi \\le \\sin^2 \\varphi \\le \\sin \\varphi$, то\n$$\n1 = \\sin^3 \\alpha + \\sin^3 \\beta + \\sin^3 \\gamma \\le \\sin^2 \\alpha + \\sin^2 \\beta + \\sin^2 \\gamma \\le \\sin \\alpha + \\sin \\beta + \\sin \\gamma = 1.\n$$\nЗалишається зауважити, що, наприклад, при $\\alpha = \\beta = 0$, $\\gamma = \\frac{\\pi}{2}$ маємо рівність\n$$\n\\sin^2 \\alpha + \\sin^2 \\beta + \\sin^2 \\gamma = 1.\n$$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-february-0k4i",
+      "name": "HMMT February #0k4i",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT February",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Analytic / Coordinate Methods",
+        "Complex numbers",
+        "Complex numbers in geometry",
+        "Intermediate Algebra"
+      ],
+      "statement": "Problem:\nLet $\\alpha, \\beta$, and $\\gamma$ be three real numbers. Suppose that\n$$\n\\begin{aligned}\n\\cos \\alpha+\\cos \\beta+\\cos \\gamma & =1 \\\\\n\\sin \\alpha+\\sin \\beta+\\sin \\gamma & =1\n\\end{aligned}\n$$\nFind the smallest possible value of $\\cos \\alpha$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nLet $a=\\cos \\alpha+i \\sin \\alpha$, $b=\\cos \\beta+i \\sin \\beta$, and $c=\\cos \\gamma+i \\sin \\gamma$.\nWe then have\n$$\na+b+c=1+i\n$$\nwhere $a, b, c$ are complex numbers on the unit circle. Now, to minimize $\\cos \\alpha=\\operatorname{Re}[a]$, consider a triangle with vertices $a, 1+i$, and the origin. We want $a$ as far away from $1+i$ as possible while maintaining a nonnegative imaginary part. This is achieved when $b$ and $c$ have the same argument, so $|b+c|=|1+i-a|=2$. Now $a, 0$, and $1+i$ form a $1-2-\\sqrt{2}$ triangle. The value of $\\cos \\alpha$ is now the cosine of the angle between the 1 and $\\sqrt{2}$ sides plus the $\\frac{\\pi}{4}$ angle from $1+i$. Call the first angle $\\delta$. Then\n$$\n\\begin{aligned}\n\\cos \\delta & =\\frac{1^{2}+(\\sqrt{2})^{2}-2^{2}}{2 \\cdot 1 \\cdot \\sqrt{2}} \\\\\n& =\\frac{-1}{2 \\sqrt{2}}\n\\end{aligned}\n$$\nand\n$$\n\\begin{aligned}\n\\cos \\alpha & =\\cos \\left(\\frac{\\pi}{4}+\\delta\\right) \\\\\n& =\\cos \\frac{\\pi}{4} \\cos \\delta-\\sin \\frac{\\pi}{4} \\sin \\delta \\\\\n& =\\frac{\\sqrt{2}}{2} \\cdot \\frac{-1}{2 \\sqrt{2}}-\\frac{\\sqrt{2}}{2} \\cdot \\frac{\\sqrt{7}}{2 \\sqrt{2}} \\\\\n& =\\frac{-1-\\sqrt{7}}{4}\n\\end{aligned}\n$$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "china-mathematical-olympiad-03re",
+      "name": "China Mathematical Olympiad #03re",
+      "url": "https://usamoguide.com/",
+      "source": "China Mathematical Olympiad",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Analytic / Coordinate Methods",
+        "Equations and Inequalities",
+        "Linear and quadratic inequalities",
+        "Plane Geometry"
+      ],
+      "statement": "Let $\\theta_i \\in (-\\frac{\\pi}{2}, \\frac{\\pi}{2})$, $i = 1, 2, 3, 4$. Prove that there exists $x \\in \\mathbb{R}$ such that the following two inequalities\n$$\n\\cos^2\\theta_1 \\cos^2\\theta_2 - (\\sin\\theta_1 \\sin\\theta_2 - x)^2 \\ge 0, \\quad ①\n$$\n$$\n\\cos^2\\theta_3 \\cos^2\\theta_4 - (\\sin\\theta_3 \\sin\\theta_4 - x)^2 \\ge 0, \\quad ②\n$$\nhold simultaneously if and only if\n$$\n\\sum_{i=1}^{4} \\sin^2 \\theta_i \\le 2 \\left( 1 + \\prod_{i=1}^{4} \\sin \\theta_i + \\prod_{i=1}^{4} \\cos \\theta_i \\right). \\quad ③\n$$",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\n**Proof** Clearly, ① and ② are equivalent to\n$$\n\\sin \\theta_1 \\sin \\theta_2 - \\cos \\theta_1 \\cos \\theta_2 \\le x \\le \\sin \\theta_1 \\sin \\theta_2 + \\cos \\theta_1 \\cos \\theta_2, \\quad ④\n$$\n$$\n\\sin \\theta_3 \\sin \\theta_4 - \\cos \\theta_3 \\cos \\theta_4 \\le x \\le \\sin \\theta_3 \\sin \\theta_4 + \\cos \\theta_3 \\cos \\theta_4, \\quad ⑤\n$$\nrespectively. It is easy to show that there exists $x \\in \\mathbb{R}$ such that ④ and ⑤ hold simultaneously if and only if\n$$\n\\sin \\theta_1 \\sin \\theta_2 + \\cos \\theta_1 \\cos \\theta_2 - \\sin \\theta_3 \\sin \\theta_4 + \\cos \\theta_3 \\cos \\theta_4 \\ge 0, \\quad ⑥\n$$\n$$\n\\sin \\theta_3 \\sin \\theta_4 + \\cos \\theta_3 \\cos \\theta_4 - \\sin \\theta_1 \\sin \\theta_2 + \\cos \\theta_1 \\cos \\theta_2 \\ge 0. \\quad ⑦\n$$\n\n$$\n\\cos^2\\theta_1 \\cos^2\\theta_2 + 2\\cos\\theta_1 \\cos\\theta_2 \\cos\\theta_3 \\cos\\theta_4 + \\cos^2\\theta_3 \\cos^2\\theta_4 \\\\\n- \\sin^2\\theta_1 \\sin^2\\theta_2 + 2\\sin\\theta_1 \\sin\\theta_2 \\sin\\theta_3 \\sin\\theta_4 - \\sin^2\\theta_3 \\sin^2\\theta_4 \\ge 0, \\\\\n\\text{or}\n$$\n$$\n(\\cos \\theta_1 \\cos \\theta_2 + \\cos \\theta_3 \\cos \\theta_4)^2 - (\\sin \\theta_1 \\sin \\theta_2 - \\sin \\theta_3 \\sin \\theta_4)^2 \\ge 0.\n$$\nThat is,\n$$\n(\\sin \\theta_1 \\sin \\theta_2 + \\cos \\theta_1 \\cos \\theta_2 - \\sin \\theta_3 \\sin \\theta_4 + \\cos \\theta_3 \\cos \\theta_4) \\cdot\n$$\n$$\n(\\sin \\theta_3 \\sin \\theta_4 + \\cos \\theta_3 \\cos \\theta_4 - \\sin \\theta_1 \\sin \\theta_2 + \\cos \\theta_1 \\cos \\theta_2) \\ge 0. \\quad ⑧\n$$\nIf there exists $x \\in \\mathbb{R}$ such that ④ and ⑤ hold simultaneously, then from ⑥ and ⑦ we can get ⑧ immediately. It follows that ③ holds.\n\nConversely, if ③ holds, or equivalently ⑧ holds, but ⑥ and ⑦ do not hold, then we have\n$$\n\\sin \\theta_1 \\sin \\theta_2 + \\cos \\theta_1 \\cos \\theta_2 - \\sin \\theta_3 \\sin \\theta_4 + \\cos \\theta_3 \\cos \\theta_4 < 0, \\text{ and}\n$$\n$$\n\\sin \\theta_3 \\sin \\theta_4 + \\cos \\theta_3 \\cos \\theta_4 - \\sin \\theta_1 \\sin \\theta_2 + \\cos \\theta_1 \\cos \\theta_2 < 0.\n$$\nAdding the last two equations, we obtain\n$$\n2(\\cos \\theta_1 \\cos \\theta_2 + \\cos \\theta_3 \\cos \\theta_4) < 0,\n$$\nwhich contradicts to the fact $\\theta_i \\in (-\\frac{\\pi}{2}, \\frac{\\pi}{2})$, $i = 1, 2, 3, 4$. So ⑥ and ⑦ hold simultaneously. Hence there exists $x \\in \\mathbb{R}$ such that ④ and ⑤ hold simultaneously."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-february-0kvv",
+      "name": "HMMT February #0kvv",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT February",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Functions",
+        "Precalculus",
+        "Trigonometric functions"
+      ],
+      "statement": "Problem:\nSuppose $x$ is a real number such that $\\sin \\left(1+\\cos^{2} x+\\sin^{4} x\\right)=\\frac{13}{14}$. Compute $\\cos \\left(1+\\sin^{2} x+\\cos^{4} x\\right)$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nWe first claim that $\\alpha := 1+\\cos^{2} x+\\sin^{4} x = 1+\\sin^{2} x+\\cos^{4} x$. Indeed, note that\n$$\n\\sin^{4} x - \\cos^{4} x = (\\sin^{2} x + \\cos^{2} x)(\\sin^{2} x - \\cos^{2} x) = \\sin^{2} x - \\cos^{2} x\n$$\nwhich is the desired after adding $1+\\cos^{2} x+\\cos^{4} x$ to both sides.\n\nHence, since $\\sin \\alpha = \\frac{13}{14}$, we have $\\cos \\alpha = \\pm \\frac{3 \\sqrt{3}}{14}$. It remains to determine the sign. Note that $\\alpha = t^{2} - t + 2$ where $t = \\sin^{2} x$. We have that $t$ is between $0$ and $1$. In this interval, the quantity $t^{2} - t + 2$ is maximized at $t \\in \\{0,1\\}$ and minimized at $t = 1/2$, so $\\alpha$ is between $7/4$ and $2$. In particular, $\\alpha \\in (\\pi/2, 3\\pi/2)$, so $\\cos \\alpha$ is negative. It follows that our final answer is $-\\frac{3 \\sqrt{3}}{14}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-february-2018-0k1p",
+      "name": "HMMT February 2018 #0k1p",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT February 2018",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Analytic / Coordinate Methods",
+        "Circles",
+        "Plane Geometry",
+        "Tangents"
+      ],
+      "statement": "Problem:\nCompute the value of\n$$\n\\frac{\\cos 30.5^{\\circ}+\\cos 31.5^{\\circ}+\\ldots+\\cos 44.5^{\\circ}}{\\sin 30.5^{\\circ}+\\sin 31.5^{\\circ}+\\ldots+\\sin 44.5^{\\circ}}\n$$",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nConsider a 360-sided regular polygon with side length $1$, rotated so that its sides are at half-degree inclinations (that is, its sides all have inclinations of $0.5^{\\circ}, 1.5^{\\circ}, 2.5^{\\circ}$, and so on). Go to the bottom point on this polygon and then move clockwise, numbering the sides $1,2,3, \\ldots, 360$ as you go. Then, take the section of $15$ sides from side $31$ to side $45$. These sides have inclinations of $30.5^{\\circ}, 31.5^{\\circ}, 32.5^{\\circ}$, and so on, up to $44.5^{\\circ}$. Therefore, over this section, the horizontal and vertical displacements are, respectively:\n$$\n\\begin{aligned}\n& H=\\cos 30.5^{\\circ}+\\cos 31.5^{\\circ}+\\ldots+\\cos 44.5^{\\circ} \\\\\n& V=\\sin 30.5^{\\circ}+\\sin 31.5^{\\circ}+\\ldots+\\sin 44.5^{\\circ}\n\\end{aligned}\n$$\nHowever, we can also see that, letting $R$ be the circumradius of this polygon:\n$$\n\\begin{gathered}\nH=R\\left(\\sin 45^{\\circ}-\\sin 30^{\\circ}\\right) \\\\\nV=R\\left[\\left(1-\\cos 45^{\\circ}\\right)-\\left(1-\\cos 30^{\\circ}\\right)\\right]\n\\end{gathered}\n$$\nFrom these, we can easily compute that our desired answer is $\\frac{H}{V}=(\\sqrt{2}-1)(\\sqrt{3}+\\sqrt{2})=2-\\sqrt{2}-\\sqrt{3}+\\sqrt{6}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "12th-annual-harvard-mit-mathematics-tournament-0iuz",
+      "name": "12th Annual Harvard-MIT Mathematics Tournament #0iuz",
+      "url": "https://usamoguide.com/",
+      "source": "12th Annual Harvard-MIT Mathematics Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Analytic / Coordinate Methods",
+        "Plane Geometry",
+        "Trigonometry"
+      ],
+      "statement": "Problem:\n\nGiven that $\\sin A + \\sin B = 1$ and $\\cos A + \\cos B = 3/2$, what is the value of $\\cos (A - B)$?",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nSquaring both equations and adding them together, one obtains\n$$\n(\\sin A + \\sin B)^2 + (\\cos A + \\cos B)^2 = 1^2 + (3/2)^2 = 1 + 9/4 = 13/4.\n$$\nBut\n$$\n(\\sin A + \\sin B)^2 + (\\cos A + \\cos B)^2 = (\\sin^2 A + 2 \\sin A \\sin B + \\sin^2 B) + (\\cos^2 A + 2 \\cos A \\cos B + \\cos^2 B)\n$$\n$$\n= (\\sin^2 A + \\cos^2 A) + (\\sin^2 B + \\cos^2 B) + 2(\\sin A \\sin B + \\cos A \\cos B)\n$$\n$$\n= 1 + 1 + 2(\\sin A \\sin B + \\cos A \\cos B) = 2 + 2 \\cos(A - B).\n$$\nSo,\n$$\n2 + 2 \\cos(A - B) = \\frac{13}{4}\n$$\n$$\n2 \\cos(A - B) = \\frac{13}{4} - 2 = \\frac{13 - 8}{4} = \\frac{5}{4}\n$$\n$$\n\\cos(A - B) = \\frac{5}{8}.\n$$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "mongolian-mathematical-olympiad-09nd",
+      "name": "Mongolian Mathematical Olympiad #09nd",
+      "url": "https://usamoguide.com/",
+      "source": "Mongolian Mathematical Olympiad",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Analytic / Coordinate Methods",
+        "Geometric Inequalities",
+        "Plane Geometry",
+        "Triangle inequalities"
+      ],
+      "statement": "Let $\\alpha$, $\\beta$, and $\\gamma$ be three angles of a triangle. Prove that\n$$\n\\cos(\\alpha) \\cos(3\\alpha) + \\cos(\\beta) \\cos(3\\beta) + \\cos(\\gamma) \\cos(3\\gamma) + \\frac{7}{4} \\ge 2 \\cos(\\alpha) \\cos(\\beta) \\cos(\\gamma).\n$$\n(Otgonbayar Uuye)",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nFirst recall that $2 \\prod \\cos \\alpha = 1 - \\sum \\cos^2 \\alpha$. Now using the identity $\\cos(3x) = 4 \\cos^3(x) - 3 \\cos(x)$, we see that\n$$\n\\begin{aligned}\n4 \\sum \\cos(\\alpha) \\cos(3\\alpha) - 8 \\prod \\cos(\\alpha) + 7 &= 16 \\sum \\cos^4(\\alpha) - 8 \\sum \\cos^2(\\alpha) + 3 \\\\\n&= \\sum (4 \\cos^2(\\alpha) - 1)^2 \\geq 0.\n\\end{aligned}\n$$\nThe condition for equality is $\\alpha = \\beta = \\gamma = \\pi/3$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-november-2012-0j9m",
+      "name": "HMMT November 2012 #0j9m",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT November 2012",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Analytic / Coordinate Methods",
+        "Geometric Inequalities",
+        "Optimization in geometry",
+        "Plane Geometry"
+      ],
+      "statement": "Problem:\nLet $\\alpha$ and $\\beta$ be reals. Find the least possible value of\n$$\n(2 \\cos \\alpha + 5 \\sin \\beta - 8)^2 + (2 \\sin \\alpha + 5 \\cos \\beta - 15)^2.\n$$",
+      "interaction": {
+        "type": "integer",
+        "correct": "100"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nLet the vector $\\vec{v} = (2 \\cos \\alpha, 2 \\sin \\alpha)$ and $\\vec{w} = (5 \\sin \\beta, 5 \\cos \\beta)$. The locus of ends of vectors expressible in the form $\\vec{v} + \\vec{w}$ are the points which are five units away from a point on the circle of radius two about the origin. The expression that we desire to minimize is the square of the distance from this point to $X = (8, 15)$. Thus, the closest distance from such a point to $X$ is when the point is 7 units away from the origin along the segment from the origin to $X$. Thus, since $X$ is 17 units away from the origin, the minimum is $10^2 = 100$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "philippine-mathematical-olympiad-national-orals-0b1h",
+      "name": "Philippine Mathematical Olympiad, National Orals #0b1h",
+      "url": "https://usamoguide.com/",
+      "source": "Philippine Mathematical Olympiad, National Orals",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Analytic / Coordinate Methods",
+        "Plane Geometry",
+        "Trigonometry"
+      ],
+      "statement": "Problem:\n\nEvaluate: $\\sin 37^{\\circ} \\cos^{2} 34^{\\circ} + 2 \\sin 34^{\\circ} \\cos 37^{\\circ} \\cos 34^{\\circ} - \\sin 37^{\\circ} \\sin^{2} 34^{\\circ}$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nNote the following:\n$$\n\\begin{aligned}\n\\sin 37^{\\circ} \\cos^{2} 34^{\\circ} + \\sin 34^{\\circ} \\cos 37^{\\circ} \\cos 34^{\\circ} &= \\cos 34^{\\circ} (\\sin 37^{\\circ} \\cos 34^{\\circ} + \\sin 34^{\\circ} \\cos 37^{\\circ}) \\\\\n&= \\cos 34^{\\circ} \\sin (37^{\\circ} + 34^{\\circ}) \\\\\n&= \\cos 34^{\\circ} \\sin 71^{\\circ}\n\\end{aligned}\n$$\n$$\n\\begin{aligned}\n\\sin 34^{\\circ} \\cos 37^{\\circ} \\cos 34^{\\circ} - \\sin 37^{\\circ} \\sin^{2} 34^{\\circ} &= \\sin 34^{\\circ} (\\cos 37^{\\circ} \\cos 34^{\\circ} - \\sin 37^{\\circ} \\sin 34^{\\circ}) \\\\\n&= \\sin 34^{\\circ} \\cos (37^{\\circ} + 34^{\\circ}) \\\\\n&= \\sin 34^{\\circ} \\cos 71^{\\circ}\n\\end{aligned}\n$$\nThus, the required sum is $\\cos 34^{\\circ} \\sin 71^{\\circ} + \\sin 34^{\\circ} \\cos 71^{\\circ} = \\sin 105^{\\circ} = \\sin 75^{\\circ} = \\frac{\\sqrt{6} + \\sqrt{2}}{4}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    }
+  ]
+}

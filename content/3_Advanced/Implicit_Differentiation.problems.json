@@ -16,6 +16,132 @@
       "solutionMetadata": {
         "kind": "none"
       }
+    },
+    {
+      "uniqueId": "harvard-mit-mathematics-tournament-0inc",
+      "name": "Harvard-MIT Mathematics Tournament #0inc",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Mathematics Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Applications",
+        "Calculus",
+        "Derivatives",
+        "Differential Calculus"
+      ],
+      "statement": "Problem:\nFind the real number $\\alpha$ such that the curve $f(x)=e^{x}$ is tangent to the curve $g(x)=\\alpha x^{2}$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n$\\boxed{e^{2}/4}$. Suppose tangency occurs at $x=x_{0}$. Then $e^{x_{0}}=\\alpha x_{0}^{2}$ and $f'(x_{0})=2 \\alpha x_{0}$. On the other hand, $f'(x)=f(x)$, so $\\alpha x_{0}^{2}=2 \\alpha x_{0}$. Clearly, $\\alpha=0$ and $x_{0}=0$ are impossible, so it must be that $x_{0}=2$. Then $\\alpha=e^{x_{0}}/(x_{0}^{2})=e^{2}/4$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "harvard-mit-mathematics-tournament-0iq7",
+      "name": "Harvard-MIT Mathematics Tournament #0iq7",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Mathematics Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Applications",
+        "Calculus",
+        "Derivatives",
+        "Differential Calculus"
+      ],
+      "statement": "Problem:\n\nLet $\\ell$ be the line through $(0,0)$ and tangent to the curve $y = x^{3} + x + 16$. Find the slope of $\\ell$.",
+      "interaction": {
+        "type": "integer",
+        "correct": "13"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nLet the point of tangency be $(t, t^{3} + t + 16)$, then the slope of $\\ell$ is $\\dfrac{t^{3} + t + 16}{t}$. On the other hand, since $\\dfrac{dy}{dx} = 3t^{2} + 1$, the slope of $\\ell$ is $3t^{2} + 1$. Therefore,\n$$\n\\frac{t^{3} + t + 16}{t} = 3t^{2} + 1\n$$\nSimplifying, we get $t^{3} = 8$, so $t = 2$. It follows that the slope is $3(2)^{2} + 1 = 13$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "harvard-mit-mathematics-tournament-0i8u",
+      "name": "Harvard-MIT Mathematics Tournament #0i8u",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Mathematics Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Applications",
+        "Calculus",
+        "Integral Calculus",
+        "Single-variable"
+      ],
+      "statement": "Problem:\nWhat is the area of the region bounded by the curves $y = x^{2003}$ and $y = x^{1 / 2003}$ and lying above the $x$-axis?",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nThe two curves intersect at $(0, 0)$ and $(1, 1)$, so the desired area is\n\n$$\n\\int_{0}^{1} \\left( x^{1 / 2003} - x^{2003} \\right) dx = \\left[ \\frac{x^{2004 / 2003}}{2004 / 2003} - \\frac{x^{2004}}{2004} \\right]_{0}^{1} = \\frac{1001}{1002}\n$$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "china-mathematical-competition-03ux",
+      "name": "China Mathematical Competition #03ux",
+      "url": "https://usamoguide.com/",
+      "source": "China Mathematical Competition",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Applications",
+        "Calculus",
+        "Derivatives",
+        "Differential Calculus"
+      ],
+      "statement": "It is known that the curve $f(x) = |\\sin x|$ intercepts the line $y = kx$ ($k > 0$) at exactly three points, the maximum $x$ coordinate of these points being $\\alpha$. Prove that\n$$\n\\frac{\\cos \\alpha}{\\sin \\alpha + \\sin 3\\alpha} = \\frac{1 + \\alpha^2}{4\\alpha}.\n$$",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nThe image of the three intercepting points of $f(x)$ and $y = kx$ is shown in the figure. It is easy to see that the curve and the line are tangent to each other at point $A(\\alpha, -\\sin \\alpha)$, and $\\alpha \\in (\\pi, \\frac{3\\pi}{2})$.\n![](images/china-mathematical-competition-03ux_1.png)\n\nAs $f'(x) = -\\cos x$ for $x \\in (\\pi, \\frac{3\\pi}{2})$, we have $-\\cos \\alpha = -\\frac{\\sin \\alpha}{\\alpha}$, i.e. $\\alpha = \\tan \\alpha$. Then\n$$\n\\begin{align*}\n\\frac{\\cos \\alpha}{\\sin \\alpha + \\sin 3\\alpha} &= \\frac{\\cos \\alpha}{2\\sin 2\\alpha \\cos \\alpha} = \\frac{1}{4\\sin \\alpha \\cos \\alpha} \\\\\n&= \\frac{\\cos^2 \\alpha + \\sin^2 \\alpha}{4\\sin \\alpha \\cos \\alpha} = \\frac{1 + \\tan^2 \\alpha}{4\\tan \\alpha} \\\\\n&= \\frac{1 + \\alpha^2}{4\\alpha}.\n\\end{align*}\n$$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "75th-romanian-mathematical-olympiad-0ckp",
+      "name": "75th Romanian Mathematical Olympiad #0ckp",
+      "url": "https://usamoguide.com/",
+      "source": "75th Romanian Mathematical Olympiad",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Applications",
+        "Calculus",
+        "Derivatives",
+        "Differential Calculus"
+      ],
+      "statement": "Prove that, for a function $f : \\mathbb{R} \\to \\mathbb{R}$, the following affirmations are equivalent:\n(i) $f$ is differentiable on $\\mathbb{R}$ with continuous derivative;\n(ii) for any $a \\in \\mathbb{R}$ and two sequences $(x_n)_{n \\ge 1}$ and $(y_n)_{n \\ge 1}$, with limit $a$, such that $x_n \\neq y_n$, for all $n \\in \\mathbb{N}^*$, the sequence $\\left( \\frac{f(x_n) - f(y_n)}{x_n - y_n} \\right)_{n \\ge 1}$ is convergent.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\n(i) $\\Rightarrow$ (ii)\n\nSuppose $f: \\mathbb{R} \\to \\mathbb{R}$ is continuously differentiable on $\\mathbb{R}$.\nLet $a \\in \\mathbb{R}$, and two sequences $(x_n)_{n \\ge 1}$ and $(y_n)_{n \\ge 1}$, convergent to $a$, such that $x_n \\ne y_n$, for $n \\in \\mathbb{N}^*$. By Lagrange theorem, there are points $a_n \\in (\\min\\{x_n, y_n\\}, \\max\\{x_n, y_n\\})$ such that\n$$\n\\frac{f(x_n)-f(y_n)}{x_n-y_n} = f'(a_n).\n$$\nWe deduce that the sequence $(a_n)_{n \\ge 1}$ converges also to $a$. By the continuity of $f'$, we obtain\n$$\n\\lim_{n \\to \\infty} \\frac{f(x_n)-f(y_n)}{x_n-y_n} = \\lim_{n \\to \\infty} f'(a_n) = f'(a),\n$$\nimplying that the sequence $\\left(\\frac{f(x_n)-f(y_n)}{x_n-y_n}\\right)_{n \\ge 1}$ is convergent.\n\n(ii) $\\Rightarrow$ (i)\n\nLet $f: \\mathbb{R} \\to \\mathbb{R}$ be a function having property (ii). For $a \\in \\mathbb{R}$, there exists $\\ell_a = \\lim_{n \\to \\infty} \\frac{f(a+1/n)-f(a)}{1/n} \\in \\mathbb{R}$.\n\nConsider two sequences $(x_n)_{n \\ge 1}$ and $(y_n)_{n \\ge 1}$ with limit $a$, such that $x_n \\ne y_n$, for any $n \\in \\mathbb{N}^*$. Define sequences $(z_n)_{n \\ge 1}$ and $(t_n)_{n \\ge 1}$ by $z_{2n-1} = x_n$, $z_{2n} = a+1/n$, $t_{2n-1} = y_n$ and $t_{2n} = a$, for $n \\in \\mathbb{N}^*$. We have $\\lim_{n \\to \\infty} z_n = \\lim_{n \\to \\infty} t_n = a$ and $z_n \\ne t_n$, for any $n \\in \\mathbb{N}^*$. By hypothesis $\\left(\\frac{f(z_n)-f(t_n)}{z_n-t_n}\\right)_{n \\ge 1}$ is convergent. We get\n$$\n\\lim_{n \\to \\infty} \\frac{f(x_n)-f(y_n)}{x_n-y_n} = \\lim_{n \\to \\infty} \\frac{f(a+1/n)-f(a)}{1/n} = \\ell_a.\n$$\nIn particular, for any sequence $(x_n)_{n \\ge 1}$ satisfying $\\lim_{n \\to \\infty} x_n = a$ and $x_n \\ne a$, $\\forall n \\in \\mathbb{N}^*$, we have\n$$\n\\lim_{n \\to \\infty} \\frac{f(x_n)-f(a)}{x_n-a} = \\ell_a.\n$$\nSo, $\\lim_{x \\to a} \\frac{f(x)-f(a)}{x-a} = \\ell_a$. As a conclusion $f$ is differentiable on $\\mathbb{R}$, and $f'(a) = \\ell_a$, $\\forall a \\in \\mathbb{R}$.\n\nSuppose, by contraposition, that $f'$ is discontinuous at a point $a \\in \\mathbb{R}$. Then, there exists $\\varepsilon > 0$ and a sequence $(a_n)_{n \\ge 1}$ with limit $a$, and $a_n \\ne a$, for all $n \\in \\mathbb{N}^*$, such that $|f'(a) - f'(a_n)| > \\varepsilon$, $\\forall n \\in \\mathbb{N}^*$. As $f$ is differentiable at $a_n$, we can choose $x_n \\in (a_n, a_n + 1/n)$ such that\n$$\n|f'(a_n) - \\frac{f(x_n)-f(a_n)}{x_n-a_n}| < \\frac{\\varepsilon}{2}.\n$$\nThe sequence $(x_n)_{n \\ge 1}$ converges to $a$, $x_n \\ne a_n$, for $n \\in \\mathbb{N}^*$, but\n$$\n|f'(a) - \\frac{f(x_n)-f(a_n)}{x_n-a_n}| \\ge |f'(a) - f'(a_n)| - |f'(a_n) - \\frac{f(x_n)-f(a_n)}{x_n-a_n}| > \\frac{\\varepsilon}{2},\n$$\nfor all $n \\in \\mathbb{N}^*$, in contradiction with $\\lim_{n \\to \\infty} \\frac{f(x_n)-f(a_n)}{x_n-a_n} = f'(a)$. In conclusion, $f'$ is continuous on $\\mathbb{R}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -16,6 +16,152 @@
       "solutionMetadata": {
         "kind": "none"
       }
+    },
+    {
+      "uniqueId": "harvard-mit-mathematics-tournament-0it8",
+      "name": "Harvard-MIT Mathematics Tournament #0it8",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Mathematics Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Calculus",
+        "Differential Calculus",
+        "Limits",
+        "Precalculus"
+      ],
+      "statement": "Problem:\nFind $p$ so that $\\lim_{x \\rightarrow \\infty} x^{p}(\\sqrt[3]{x+1}+\\sqrt[3]{x-1}-2 \\sqrt[3]{x})$ is some non-zero real number.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nAnswer: $\\frac{5}{3}$\n\nMake the substitution $t=\\frac{1}{x}$. Then the limit equals to\n$$\n\\lim_{t \\rightarrow 0} t^{-p}\\left(\\sqrt[3]{\\frac{1}{t}+1}+\\sqrt[3]{\\frac{1}{t}-1}-2 \\sqrt[3]{\\frac{1}{t}}\\right)=\\lim_{t \\rightarrow 0} t^{-p-\\frac{1}{3}}(\\sqrt[3]{1+t}+\\sqrt[3]{1-t}-2)\n$$\nWe need the degree of the first nonzero term in the Maclaurin expansion of $\\sqrt[3]{1+t}+\\sqrt[3]{1-t}-2$. We have\n$$\n\\sqrt[3]{1+t}=1+\\frac{1}{3} t-\\frac{1}{9} t^{2}+o\\left(t^{2}\\right), \\quad \\sqrt[3]{1-t}=1-\\frac{1}{3} t-\\frac{1}{9} t^{2}+o\\left(t^{2}\\right)\n$$\nIt follows that $\\sqrt[3]{1+t}+\\sqrt[3]{1-t}-2=-\\frac{2}{9} t^{2}+o\\left(t^{2}\\right)$. By considering the degree of the leading term, it follows that $-p-\\frac{1}{3}=-2$. So $p=\\frac{5}{3}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "harvard-mit-mathematics-tournament-0is4",
+      "name": "Harvard-MIT Mathematics Tournament #0is4",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Mathematics Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Applications",
+        "Calculus",
+        "Derivatives",
+        "Differential Calculus"
+      ],
+      "statement": "Problem:\n\nLet $a$, $b$ be constants such that\n$$\n\\lim_{x \\rightarrow 1} \\frac{(\\ln (2-x))^{2}}{x^{2}+a x+b}=1.\n$$\nDetermine the pair $(a, b)$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nAnswer: $(-2,1)$\n\nWhen $x=1$, the numerator is $0$, so the denominator must be zero as well, so $1+a+b=0$.\n\nUsing l'Hôpital's rule, we must have\n$$\n1=\\lim_{x \\rightarrow 1} \\frac{(\\ln (2-x))^{2}}{x^{2}+a x+b}=\\lim_{x \\rightarrow 1} \\frac{2 \\ln (2-x)}{(x-2)(2 x+a)}\n$$\nand by the same argument we find that $2+a=0$. Thus, $a=-2$ and $b=1$. This is indeed a solution, as can be seen by finishing the computation."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "harvard-mit-math-tournament-0i1l",
+      "name": "Harvard-MIT Math Tournament #0i1l",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Math Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Limits",
+        "Precalculus"
+      ],
+      "statement": "Problem:\nA sequence of ants walk from $(0,0)$ to $(1,0)$ in the plane. The $n$th ant walks along $n$ semicircles of radius $\\frac{1}{n}$ with diameters lying along the line from $(0,0)$ to $(1,0)$. Let $L_{n}$ be the length of the path walked by the $n$th ant. Compute $\\lim_{n \\rightarrow \\infty} L_{n}$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nA semicircle of radius $\\frac{1}{n}$ has length $\\frac{1}{2} \\pi \\left(\\frac{2}{n}\\right) = \\frac{\\pi}{n}$, so $n$ such semicircles have total length $\\pi$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "75th-romanian-mathematical-olympiad-0cks",
+      "name": "75th Romanian Mathematical Olympiad #0cks",
+      "url": "https://usamoguide.com/",
+      "source": "75th Romanian Mathematical Olympiad",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Functions",
+        "Limits",
+        "Precalculus"
+      ],
+      "statement": "Let $f : [0, \\infty) \\to [0, \\infty)$ be a continuous bijective function, such that\n$$\n\\lim_{x \\to \\infty} \\frac{f^{-1}(f(x)/x)}{x} = 1.\n$$\n\na) Show that $\\lim_{x \\to \\infty} \\frac{f(x)}{x} = \\infty$ and $\\lim_{x \\to \\infty} \\frac{f^{-1}(ax)}{f^{-1}(x)} = 1$, for any $a > 0$.\n\nb) Give an example of a function $f$ that satisfies the conditions from the statement.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\na) Since $f$ is continuous and bijective, we deduce that $f(0) = 0$ and $f$ is increasing, with $\\lim_{x \\to \\infty} f(x) = \\infty$. Then $f^{-1} : [0, \\infty) \\to [0, \\infty)$ is also increasing, with $f^{-1}(0) = 0$ and $\\lim_{x \\to \\infty} f^{-1}(x) = \\infty$. The limit from the hypothesis ensures the existence of a number $u > 0$ such that $\\frac{f^{-1}(f(x)/x)}{x} > \\frac{1}{2}$, for any $x > u$. Therefore, $\\frac{f(x)}{x} > f(\\frac{x}{2})$, for any $x > u$. Since $\\lim_{x \\to \\infty} f(\\frac{x}{2}) = \\infty$, we obtain $\\lim_{x \\to \\infty} \\frac{f(x)}{x} = \\infty$. Let $a > 0$ be an arbitrary fixed number.\n\nThe case $a \\in (0, 1)$. There is $t > 0$ such that $f^{-1}(x) > \\frac{1}{a}$, for any $x > t$. Hence\n$$\nf^{-1}(x) > f^{-1}(ax) = f^{-1}(af(f^{-1}(x))) > f^{-1}\\left(\\frac{f(f^{-1}(x))}{f^{-1}(x)}\\right), \\text{ for any } x > t.\n$$\nWe obtain\n$$\n\\frac{f^{-1}(f(f^{-1}(x))/f^{-1}(x))}{f^{-1}(x)} < \\frac{f^{-1}(ax)}{f^{-1}(x)} < 1, \\text{ for any } x > t.\n$$\nFrom the assumption and the condition $\\lim_{x \\to \\infty} f^{-1}(x) = \\infty$, we get\n$$\n\\lim_{x \\to \\infty} \\frac{f^{-1}(f(f^{-1}(x))/f^{-1}(x))}{f^{-1}(x)} \\underset{y=f^{-1}(x)}{=} \\lim_{y \\to \\infty} \\frac{f^{-1}(f(y)/y)}{y} = 1.\n$$\nThe case $a = 1$ is clear.\n\nThe sandwich theorem ensures $\\lim_{x \\to \\infty} \\frac{f^{-1}(ax)}{f^{-1}(x)} = 1$.\n\nThe case $a \\in (1, \\infty)$. Then $b = 1/a \\in (0, 1)$. From the previous case, we have\n$$\n\\lim_{x \\to \\infty} \\frac{f^{-1}(ax)}{f^{-1}(x)} = \\lim_{x \\to \\infty} \\left( \\frac{f^{-1}(x)}{f^{-1}(ax)} \\right)^{-1} = \\lim_{x \\to \\infty} \\left( \\frac{f^{-1}(b(ax))}{f^{-1}(ax)} \\right)^{-1} = 1^{-1} = 1.\n$$\nIn conclusion, $\\lim_{x \\to \\infty} \\frac{f^{-1}(ax)}{f^{-1}(x)} = 1$, for any $a > 0$.\n\nb) Example. The bijective function $f : [0, \\infty) \\to [0, \\infty)$, $f(x) = e^x - 1$, with the inverse $f^{-1} : [0, \\infty) \\to [0, \\infty)$, $f^{-1}(x) = \\ln(x + 1)$, satisfies the conditions from the statement."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "74th-romanian-mathematical-olympiad-0chm",
+      "name": "74th Romanian Mathematical Olympiad #0chm",
+      "url": "https://usamoguide.com/",
+      "source": "74th Romanian Mathematical Olympiad",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Functions",
+        "Limits",
+        "Precalculus"
+      ],
+      "statement": "Let us consider the functions $f, g : \\mathbb{R} \\to \\mathbb{R}$, where $f$ is continuous. Assume that, for all real numbers $a < b < c$, there is a sequence $(x_n)_{n \\ge 1}$ which converges to $b$ such that the limit $\\lim_{n \\to \\infty} g(x_n)$ exists and we have\n$$\nf(a) < \\lim_{n \\to \\infty} g(x_n) < f(c).\n$$\na) Give an example of such functions, for which $g$ is discontinuous at any real point.\n\nb) Prove that, if $g$ is a monotone function, then $f = g$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\na) Let us consider the functions $f(x) = x$, for all $x \\in \\mathbb{R}$, and\n$$\ng(x) = \\begin{cases} x, & x \\in \\mathbb{Q} \\\\ x+1, & x \\in \\mathbb{R} \\setminus \\mathbb{Q} \\end{cases}.\n$$\nThe function $g$ is discontinuous at any real point. Let $a < b < c$ be three arbitrary real numbers. For any sequence $(x_n)_{n \\ge 1}$ of rational numbers converging to $b$, we have $\\lim_{n \\to \\infty} g(x_n) = \\lim_{n \\to \\infty} x_n = b \\in (a, c) = (f(a), f(c))$.\n\nb) Consider $b \\in \\mathbb{R}$ a continuity point of $g$. We will prove $g(b) = f(b)$ by contradiction. If $g(b) < f(b)$ then, based on the continuity of $f$ at the point $b$, there is $a < b$ such that $f(a) > g(b)$. Then, for any sequence $(x_n)_{n \\ge 1}$ converging to $b$, we have $\\lim_{n \\to \\infty} g(x_n) = g(b) < f(a)$, contrary to the hypothesis. If $g(b) > f(b)$ then, by using again the continuity of $f$ at $b$, we can find $c > b$ such that $f(c) < g(b)$. For any sequence $(x_n)_{n \\ge 1}$ converging to $b$, we have $\\lim_{n \\to \\infty} g(x_n) = g(b) > f(c)$, contrary to the hypothesis. So $g(b) = f(b)$. We conclude that $g(x) = f(x)$ at any continuity point $x$ of $g$.\n\nLet $x$ be an arbitrary real number. The monotone function $g$ has lateral limits at $x$. The set of discontinuity points of $g$ is at most countable. So, for any $n \\in \\mathbb{N}^*$, there are two continuity points of $g$: $u_n \\in (x - 1/n, x)$ and $v_n \\in (x, x + 1/n)$. Then $\\lim_{t \\searrow x} g(t) = \\lim_{n \\to \\infty} g(u_n) = \\lim_{n \\to \\infty} f(u_n) = f(x)$ and $\\lim_{t \\nearrow x} g(t) = \\lim_{n \\to \\infty} g(v_n) = \\lim_{n \\to \\infty} f(v_n) = f(x)$. Thus, $\\lim_{t \\searrow x} g(t) = \\lim_{t \\nearrow x} g(t) = f(x)$. From the monotony of $g$, we get $g(x) = f(x)$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "the-73rd-romanian-mathematical-olympiad-final-round-0cdf",
+      "name": "THE 73rd ROMANIAN MATHEMATICAL OLYMPIAD - FINAL ROUND #0cdf",
+      "url": "https://usamoguide.com/",
+      "source": "THE 73rd ROMANIAN MATHEMATICAL OLYMPIAD - FINAL ROUND",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Calculus",
+        "Derivatives",
+        "Differential Calculus",
+        "Functions"
+      ],
+      "statement": "Let $f: \\mathbb{R} \\to \\mathbb{R}$ be a function with the property that there are a differentiable function $g: \\mathbb{R} \\to \\mathbb{R}$ and a sequence $(a_n)_{n \\ge 1}$ with strictly positive terms and $\\lim_{n \\to \\infty} a_n = 0$, such that\n$$\ng'(x) = \\lim_{n \\to \\infty} \\frac{f(x + a_n) - f(x)}{a_n},\n$$\nfor all $x \\in \\mathbb{R}$.\na) Give an example of such a function $f$ that is not differentiable at any point $x \\in \\mathbb{R}$.\nb) Assume that $f$ is continuous on $\\mathbb{R}$. Show that $f$ is differentiable on $\\mathbb{R}$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\na) Take the function $f : \\mathbb{R} \\to \\mathbb{R}$ defined by\n$$\nf(x) = \\begin{cases} 1, & x \\in \\mathbb{Q}, \\\\ 0, & x \\in \\mathbb{R} \\setminus \\mathbb{Q}, \\end{cases}\n$$\nand let $(a_n)_{n \\ge 1}$ be the sequence with the terms $a_n = 1/n, \\forall n \\in \\mathbb{N}^*$. For $n \\in \\mathbb{N}^*$, we have $x + a_n \\in \\mathbb{Q}, \\forall x \\in \\mathbb{Q}$ and $x + a_n \\in \\mathbb{R} \\setminus \\mathbb{Q}, \\forall x \\in \\mathbb{R} \\setminus \\mathbb{Q}$. Thus, $f(x + a_n) = f(x), \\forall x \\in \\mathbb{R}, \\forall n \\in \\mathbb{N}^*$. It turns out that\n$$\n\\lim_{n \\to \\infty} \\frac{f(x+a_n)-f(x)}{a_n} = 0 = g'(x), \\forall x \\in \\mathbb{R},\n$$\nwhere $g$ is a constant function. The function $f$ is discontinuous at any point $x \\in \\mathbb{R}$, therefore not differentiable at any point $x \\in \\mathbb{R}$.\n\nb) Let us define the function $h : \\mathbb{R} \\to \\mathbb{R}$, $h = f - g$. Clearly, the function $h$ is continuous. $\\lim_{n \\to \\infty} \\frac{h(x+a_n)-h(x)}{a_n} = \\lim_{n \\to \\infty} \\frac{f(x+a_n)-f(x)}{a_n} - g'(x) = 0$, for all $x \\in \\mathbb{R}$. Let $x$ and $y$ be two real numbers, with $x < y$. For $c > 0$, we define the set\n$$\nA(c) = \\{z \\in [x, y] \\mid |h(z) - h(x)| \\le c(z - x)\\}.\n$$\nSince $x \\in A(c) \\subset [x, y]$, there is $s = \\sup A(c) \\in [x, y]$. From the continuity of $h$, we get $s \\in A(c)$. Assume $s < y$. Then, there is $n_1 \\in \\mathbb{N}^*$ such that $s+a_n < y, \\forall n \\ge n_1$. From the limit $\\lim_{n \\to \\infty} \\frac{h(s+a_n)-h(s)}{a_n} = 0$, we deduce that there is $n_2 \\ge n_1$ such that\n$$\n\\left| \\frac{h(s+a_{n_2})-h(s)}{a_{n_2}} \\right| < c.\n$$\nThen $s < s+a_{n_2} < y$ and the following inequalities hold:\n$$\n|h(s+a_{n_2}) - h(x)| \\le |h(s) - h(x)| + |h(s+a_{n_2}) - h(s)| < c(s-x) + ca_{n_2} = c[(s+a_{n_2}) - x].\n$$\nWe obtain $s + a_{n_2} \\in A(c)$, in contradiction with $s = \\sup A(c)$. Therefore $y = s \\in A(c)$, so $|h(y) - h(x)| \\le c(y - x)$. But $c > 0$ is an arbitrary positive constant. Thus, we obtain $h(x) = h(y)$. Hence $h$ is a constant function. Then $f = g + h$ is differentiable on $\\mathbb{R}$, with $f' = g'$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -1,0 +1,306 @@
+{
+  "MODULE_ID": "lifting-the-exponent-lemma-p2",
+  "practice": [
+    {
+      "uniqueId": "51st-imo-shortlisted-problems-06rc",
+      "name": "51st IMO Shortlisted Problems #06rc",
+      "url": "https://usamoguide.com/",
+      "source": "51st IMO Shortlisted Problems",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Coloring schemes, extremal arguments",
+        "Combinatorics",
+        "Divisibility / Factorization"
+      ],
+      "statement": "The rows and columns of a $2^{n} \\times 2^{n}$ table are numbered from $0$ to $2^{n}-1$. The cells of the table have been colored with the following property being satisfied: for each $0 \\leq i, j \\leq 2^{n}-1$, the $j$th cell in the $i$th row and the $(i+j)$th cell in the $j$th row have the same color. (The indices of the cells in a row are considered modulo $2^{n}$.)\n\nProve that the maximal possible number of colors is $2^{n}$.\n\n(Iran)",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nThroughout the solution we denote the cells of the table by coordinate pairs; $(i, j)$ refers to the $j$th cell in the $i$th row.\n\nConsider the directed graph, whose vertices are the cells of the board, and the edges are the arrows $(i, j) \\rightarrow (j, i+j)$ for all $0 \\leq i, j \\leq 2^{n}-1$. From each vertex $(i, j)$, exactly one edge passes (to $(j, i+j \\bmod 2^{n})$); conversely, to each cell $(j, k)$ exactly one edge is directed (from the cell $(k-j \\bmod 2^{n}, j)$). Hence, the graph splits into cycles.\n\nNow, in any coloring considered, the vertices of each cycle should have the same color by the problem condition. On the other hand, if each cycle has its own color, the obtained coloring obviously satisfies the problem conditions. Thus, the maximal possible number of colors is the same as the number of cycles, and we have to prove that this number is $2^{n}$.\n\nNext, consider any cycle $(i_{1}, j_{1}), (i_{2}, j_{2}), \\ldots$; we will describe it in other terms. Define a sequence $(a_{0}, a_{1}, \\ldots)$ by the relations $a_{0}=i_{1}, a_{1}=j_{1}, a_{n+1}=a_{n}+a_{n-1}$ for all $n \\geq 1$ (we say that such a sequence is a Fibonacci-type sequence). Then an obvious induction shows that $i_{k} \\equiv a_{k-1} \\pmod{2^{n}}, j_{k} \\equiv a_{k} \\pmod{2^{n}}$. Hence we need to investigate the behavior of Fibonacci-type sequences modulo $2^{n}$.\n\nDenote by $F_{0}, F_{1}, \\ldots$ the Fibonacci numbers defined by $F_{0}=0, F_{1}=1$, and $F_{n+2}=F_{n+1}+F_{n}$ for $n \\geq 0$. We also set $F_{-1}=1$ according to the recurrence relation.\n\nFor every positive integer $m$, denote by $\\nu(m)$ the exponent of $2$ in the prime factorization of $m$, i.e. for which $2^{\\nu(m)} \\mid m$ but $2^{\\nu(m)+1} \\nmid m$.\n\n**Lemma 1.** For every Fibonacci-type sequence $a_{0}, a_{1}, a_{2}, \\ldots$, and every $k \\geq 0$, we have $a_{k}=F_{k-1} a_{0}+F_{k} a_{1}$.\n\n*Proof.* Apply induction on $k$. The base cases $k=0,1$ are trivial. For the step, from the induction hypothesis we get\n$$\na_{k+1}=a_{k}+a_{k-1}=(F_{k-1} a_{0}+F_{k} a_{1})+(F_{k-2} a_{0}+F_{k-1} a_{1})=F_{k} a_{0}+F_{k+1} a_{1}.\n$$\n\n**Lemma 2.** For every $m \\geq 3$,\n(a) we have $\\nu(F_{3 \\cdot 2^{m-2}})=m$;\n(b) $d=3 \\cdot 2^{m-2}$ is the least positive index for which $2^{m} \\mid F_{d}$;\n(c) $F_{3 \\cdot 2^{m-2}+1} \\equiv 1+2^{m-1} \\pmod{2^{m}}$.\n\n*Proof.* Apply induction on $m$. In the base case $m=3$ we have $\\nu(F_{3 \\cdot 2^{m-2}})=F_{6}=8$, so $\\nu(F_{3 \\cdot 2^{m-2}})=\\nu(8)=3$, the preceding Fibonacci-numbers are not divisible by $8$, and indeed $F_{3 \\cdot 2^{m-2}+1}=F_{7}=13 \\equiv 1+4 \\pmod{8}$.\n\nNow suppose that $m>3$ and let $k=3 \\cdot 2^{m-3}$. By applying Lemma 1 to the Fibonacci-type sequence $F_{k}, F_{k+1}, \\ldots$ we get\n$$\n\\begin{gathered}\nF_{2k}=F_{k-1} F_{k}+F_{k} F_{k+1}=(F_{k+1}-F_{k}) F_{k}+F_{k+1} F_{k}=2 F_{k+1} F_{k}-F_{k}^{2} \\\\\nF_{2k+1}=F_{k}^2+F_{k+1}^2\n\\end{gathered}\n$$\nBy the induction hypothesis, $\\nu(F_{k})=m-1$, and $F_{k+1}$ is odd. Therefore we get $\\nu(F_{k}^{2})=2(m-1)>(m-1)+1=\\nu(2 F_{k} F_{k+1})$, which implies $\\nu(F_{2k})=m$, establishing statement (a).\n\nMoreover, since $F_{k+1}=1+2^{m-2}+a 2^{m-1}$ for some integer $a$, we get\n$$\nF_{2k+1}=F_{k}^{2}+F_{k+1}^{2} \\equiv 0+(1+2^{m-2}+a 2^{m-1})^{2} \\equiv 1+2^{m-1} \\pmod{2^{m}}\n$$\nas desired in statement (c).\n\nWe are left to prove that $2^{m} \\nmid F_{\\ell}$ for $\\ell<2k$. Assume the contrary. Since $2^{m-1} \\mid F_{\\ell}$, from the induction hypothesis it follows that $\\ell>k$. But then we have $F_{\\ell}=F_{k-1} F_{\\ell-k}+F_{k} F_{\\ell-k+1}$, where the second summand is divisible by $2^{m-1}$ but the first one is not (since $F_{k-1}$ is odd and $\\ell-k<k$). Hence the sum is not divisible even by $2^{m-1}$. A contradiction.\n\nNow, for every pair of integers $(a, b) \\neq (0,0)$, let $\\mu(a, b)=\\min\\{\\nu(a), \\nu(b)\\}$. By an obvious induction, for every Fibonacci-type sequence $A=(a_{0}, a_{1}, \\ldots)$ we have $\\mu(a_{0}, a_{1})=\\mu(a_{1}, a_{2})=\\ldots$; denote this common value by $\\mu(A)$. Also denote by $p_{n}(A)$ the period of this sequence modulo $2^{n}$, that is, the least $p>0$ such that $a_{k+p} \\equiv a_{k} \\pmod{2^{n}}$ for all $k \\geq 0$.\n\n**Lemma 3.** Let $A=(a_{0}, a_{1}, \\ldots)$ be a Fibonacci-type sequence such that $\\mu(A)=k<n$. Then $p_{n}(A)=3 \\cdot 2^{n-1-k}$.\n\n*Proof.* First, we note that the sequence $(a_{0}, a_{1}, \\ldots)$ has period $p$ modulo $2^{n}$ if and only if the sequence $(a_{0}/2^{k}, a_{1}/2^{k}, \\ldots)$ has period $p$ modulo $2^{n-k}$. Hence, passing to this sequence we can assume that $k=0$.\n\nWe prove the statement by induction on $n$. It is easy to see that for $n=1,2$ the claim is true; actually, each Fibonacci-type sequence $A$ with $\\mu(A)=0$ behaves as $0,1,1,0,1,1, \\ldots$ modulo $2$, and as $0,1,1,2,3,1,0,1,1,2,3,1, \\ldots$ modulo $4$ (all pairs of residues from which at least one is odd appear as a pair of consecutive terms in this sequence).\n\nNow suppose that $n \\geq 3$ and consider an arbitrary Fibonacci-type sequence $A=(a_{0}, a_{1}, \\ldots)$ with $\\mu(A)=0$. Obviously we should have $p_{n-1}(A) \\mid p_{n}(A)$, or, using the induction hypothesis, $s=3 \\cdot 2^{n-2} \\mid p_{n}(A)$. Next, we may suppose that $a_{0}$ is even; hence $a_{1}$ is odd, and $a_{0}=2 b_{0}$, $a_{1}=2 b_{1}+1$ for some integers $b_{0}, b_{1}$.\n\nConsider the Fibonacci-type sequence $B=(b_{0}, b_{1}, \\ldots)$ starting with $(b_{0}, b_{1})$. Since $a_{0}=2 b_{0}+F_{0}, a_{1}=2 b_{1}+F_{1}$, by an easy induction we get $a_{k}=2 b_{k}+F_{k}$ for all $k \\geq 0$. By the induction hypothesis, we have $p_{n-1}(B) \\mid s$, hence the sequence $(2 b_{0}, 2 b_{1}, \\ldots)$ is $s$-periodic modulo $2^{n}$. On the other hand, by Lemma 2 we have $F_{s+1} \\equiv 1+2^{n-1} \\pmod{2^{n}}, F_{2s} \\equiv 0 \\pmod{2^{n}}, F_{2s+1} \\equiv 1 \\pmod{2^{n}}$, hence\n$$\n\\begin{gathered}\na_{s+1}=2 b_{s+1}+F_{s+1} \\equiv 2 b_{1}+1+2^{n-1} \\not\\equiv 2 b_{1}+1=a_{1} \\pmod{2^{n}} \\\\\na_{2s}=2 b_{2s}+F_{2s} \\equiv 2 b_{0}+0=a_{0} \\pmod{2^{n}} \\\\\na_{2s+1}=2 b_{2s+1}+F_{2s+1} \\equiv 2 b_{1}+1=a_{1} \\pmod{2^{n}}\n\\end{gathered}\n$$\nThe first line means that $A$ is not $s$-periodic, while the other two provide that $a_{2s} \\equiv a_{0}$, $a_{2s+1} \\equiv a_{1}$ and hence $a_{2s+t} \\equiv a_{t}$ for all $t \\geq 0$. Hence $s \\mid p_{n}(A) \\mid 2s$ and $p_{n}(A) \\neq s$, which means that $p_{n}(A)=2s$, as desired.\n\nFinally, Lemma 3 provides a straightforward method of counting the number of cycles. Actually, take any number $0 \\leq k \\leq n-1$ and consider all the cells $(i, j)$ with $\\mu(i, j)=k$. The total number of such cells is $2^{2(n-k)}-2^{2(n-k-1)}=3 \\cdot 2^{2n-2k-2}$. On the other hand, they are split into cycles, and by Lemma 3 the length of each cycle is $3 \\cdot 2^{n-1-k}$. Hence the number of cycles consisting of these cells is exactly $\\frac{3 \\cdot 2^{2n-2k-2}}{3 \\cdot 2^{n-1-k}}=2^{n-k-1}$. Finally, there is only one cell $(0,0)$ which is not mentioned in the previous computation, and it forms a separate cycle. So the total number of cycles is\n$$\n1+\\sum_{k=0}^{n-1} 2^{n-1-k}=1+(1+2+4+\\cdots+2^{n-1})=2^{n}\n$$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "2011-china-western-mathematical-olympiad-03zp",
+      "name": "2011 China Western Mathematical Olympiad #03zp",
+      "url": "https://usamoguide.com/",
+      "source": "2011 China Western Mathematical Olympiad",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Divisibility / Factorization",
+        "Factorization techniques",
+        "Fermat / Euler / Wilson theorems",
+        "Modular Arithmetic"
+      ],
+      "statement": "Determine, with proof, all pairs $(a,b)$ of integers, such that for any positive integer $n$, one has $n \\mid (a^n + b^{n-1})$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nThe solution pairs consist of $(0,0)$ and $(-1,-1)$.\n\nIf one of $a$ and $b$ is $0$, it is obvious that the other is also $0$.\n\nNow we assume that $ab \\neq 0$, select a large prime $p$ such that $p > |a + b^2|$, it follows from Fermat's little theorem that\n$$\na^p + b^{p+1} \\equiv a + b^2 \\pmod p,\n$$\nAs $p \\mid (a^p + b^{p+1})$ and $p > |a + b^2|$, we have $a + b^2 = 0$.\n\nThen we select another prime $q$ such that $q > |b+1|$ and $(q, b) = 1$.\nLet $n = 2q$, then we have\n$$\na^n + b^{n+1} = (-b^2)^{2q} + b^{2q+1} = b^{4q} + b^{2q+1} = b^{2q+1}(b^{2q-1} + 1).\n$$\nIt follows from\n$$\nn \\mid (a^n + b^{n+1}) \\quad \\text{and} \\quad (q, b) = 1, \\text{ that } \\quad q \\mid (b^{2q-1} + 1).\n$$\nAs $b^{2q-1} + 1 \\equiv (b^{q-1})^2 \\cdot b + 1 \\equiv b + 1 \\pmod q$, and $q > |b+1|$, it follows that $b+1 = 0$, i.e. $b = -1$, and so $a = -b^2 = -1$.\n\nIn conclusion, there are only two solution pairs $(0,0)$ and $(-1,-1)$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "imo-0ig0",
+      "name": "IMO #0ig0",
+      "url": "https://usamoguide.com/",
+      "source": "IMO",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Divisibility / Factorization",
+        "Fermat / Euler / Wilson theorems",
+        "Modular Arithmetic",
+        "Number Theory"
+      ],
+      "statement": "Consider the sequence $a_1, a_2, \\dots$ defined by\n$$\na_n = 2^n + 3^n + 6^n - 1.\n$$\nfor all positive integers $n$. Determine all positive integers that are relatively prime to every term of the sequence.",
+      "interaction": {
+        "type": "integer",
+        "correct": "1"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nThe answer is that $1$ is the only such number. It suffices to show that every prime $p$ divides $a_n$ for some positive integer $n$. Note that both $p=2$ and $p=3$ divide $a_2 = 2^2 + 3^2 + 6^2 - 1 = 48$.\n\nNow we assume that $p \\ge 5$. By **Fermat's Little Theorem**, we have $2^{p-1} \\equiv 3^{p-1} \\equiv 6^{p-1} \\equiv 1 \\pmod{p}$. Then\n$$\n3 \\cdot 2^{p-1} + 2 \\cdot 3^{p-1} + 6^{p-1} \\equiv 3 + 2 + 1 \\equiv 6 \\pmod{p},\n$$\nor, $6(2^{p-2} + 3^{p-2} + 6^{p-2} - 1) \\equiv 0 \\pmod{p}$; that is, $6a_{p-2}$ is divisible by $p$. Because $p$ is relatively prime to $6$, $a_{p-2}$ is divisible by $p$, as desired."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "baltic-way-01c3",
+      "name": "Baltic Way #01c3",
+      "url": "https://usamoguide.com/",
+      "source": "Baltic Way",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Divisibility / Factorization",
+        "Inverses mod n",
+        "Modular Arithmetic",
+        "Number Theory"
+      ],
+      "statement": "Let $p^n$ be a prime power. Find the number of quadruples $(a_1, a_2, a_3, a_4)$ with $a_i \\in \\{0, 1, \\dots, p^n - 1\\}$ for $i = 1, 2, 3, 4$, such that\n$$\np^n \\mid (a_1a_2 + a_3a_4 + 1).\n$$",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\n$$\np^{3n} - p^{3n-2}.\n$$\nWe have $p^n - p^{n-1}$ choices for $a_1$ such that $p \\nmid a_1$. In this case, for any of the $p^n \\cdot p^n$ choices of $a_3$ and $a_4$, there is a unique choice of $a_2$. Namely\n$$\na_2 \\equiv a_1^{-1}(-1 - a_3a_4) \\mod p^n.\n$$\nThis gives $p^{2n}(p^n - p^{n-1})$ quadruples.\n\nIf $p \\mid a_1$ then obviously we have $p \\nmid a_3$, since otherwise the condition\n$$\np^n \\mid (a_1a_2 + a_3a_4 + 1)\n$$\nis violated. Now if $p \\mid a_1$, $p \\nmid a_3$, for any choice of $a_2$ there is a unique choice of $a_4$, namely\n$$\na_4 \\equiv a_3^{-1}(-1 - a_1a_2) \\mod p^n.\n$$\nThus for these $p^{n-1}$ choices of $a_1$ and $p^n - p^{n-1}$ choices of $a_3$, we have for each of the $p^n$ choices of $a_2$ a unique $a_4$. That is $p^{n-1}(p^n - p^{n-1})p^n$ quadruples in this case.\n\nAll in all the total number of quadruples is\n$$\np^{2n}(p^n - p^{n-1}) + p^{n-1}(p^n - p^{n-1})p^n = p^{3n} - p^{3n-2}.\n$$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "5th-benelux-mathematical-olympiad-0208",
+      "name": "5th Benelux Mathematical Olympiad #0208",
+      "url": "https://usamoguide.com/",
+      "source": "5th Benelux Mathematical Olympiad",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Divisibility / Factorization",
+        "Factorization techniques",
+        "Fermat / Euler / Wilson theorems",
+        "Modular Arithmetic"
+      ],
+      "statement": "Problem:\n\na) Find all positive integers $g$ with the following property: for each odd prime number $p$ there exists a positive integer $n$ such that $p$ divides the two integers\n$$\ng^{n}-n \\quad \\text{ and } \\quad g^{n+1}-(n+1)\n$$\n\nb) Find all positive integers $g$ with the following property: for each odd prime number $p$ there exists a positive integer $n$ such that $p$ divides the two integers\n$$\ng^{n}-n^{2} \\quad \\text{ and } \\quad g^{n+1}-(n+1)^{2}\n$$",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\na.\nLet $g$ be a positive integer with the given property. So for each odd prime number $p$ there exists a positive integer $n$ such that $p \\mid g^{n}-n$ and $p \\mid g^{n+1}-(n+1)$.\nIf $g$ has an odd prime factor $p$, then from $p \\mid g^{n}-n$ it follows that $p \\mid n$, while from $p \\mid g^{n+1}-(n+1)$ we deduce that $p \\mid n+1$. But $p$ cannot divide both $n$ and $n+1$; contradiction. So $g$ is a power of $2$: $g=2^{k}$ for some $k \\geqslant 0$.\nIf $g=2^{0}=1$, then $p \\mid 1-n$ and $p \\mid 1-(n+1)$, which is again a contradiction.\nSuppose $k \\geqslant 2$. Then $g-1$ has an odd prime factor $p$, therefore $g \\equiv 1\\pmod{p}$ so $0 \\equiv g^{n}-n \\equiv 1-n\\pmod{p}$ and $0 \\equiv g^{n+1}-(n+1) \\equiv 1-(n+1)\\pmod{p}$, which is again a contradiction.\nNow we prove that $g=2^{1}=2$ does satisfy the condition. Let a prime $p>2$ be given. Choose $n=(p-1)^{2}$, then we have $n \\equiv(-1)^{2}=1\\pmod{p}$. By Fermat's little theorem (using $\\gcd(2, p)=1$) we know that $2^{p-1} \\equiv 1\\pmod{p}$, so\n$$\n2^{n}=2^{(p-1)^{2}}=\\left(2^{p-1}\\right)^{p-1} \\equiv 1 \\equiv n \\quad(p) \n$$\nMultiplying both sides by $2$, we see that also\n$$\n2^{n+1} \\equiv 2 n=n+n \\equiv n+1 \\quad(p)\n$$\nWe conclude that only $g=2$ has the given property.\n\nb.\nLet $g$ be a positive integer with the given property. So for each odd prime number $p$ there exists a positive integer $n$ such that $p \\mid g^{n}-n^{2}$ and $p \\mid g^{n+1}-(n+1)^{2}$.\nIf $g$ has an odd prime factor $p$, then from $p \\mid g^{n}-n^{2}$ it follows that $p \\mid n^{2}$, so also $p \\mid n$, while from $p \\mid g^{n+1}-(n+1)^{2}$ we deduce that $p \\mid(n+1)^{2}$, so also $p \\mid n+1$.\nBut $p$ cannot divide both $n$ and $n+1$; contradiction. So $g$ is a power of $2$: $g=2^{k}$ for some $k \\geqslant 0$.\nIf $g=2^{0}=1$, then for any odd prime $p$ we have $p \\mid 1-n^{2}=(1-n)(1+n)$ and $p \\mid 1-(n+1)^{2}=(1-(n+1))(1+(n+1))$. Now take $p=5$. The first statement says that $n \\equiv 1$ or $n \\equiv-1 \\equiv 4\\pmod{5}$, and the second that $n \\equiv 0$ or $n \\equiv-2 \\equiv 3$ $\\pmod{5}$. But this yields a contradiction.\nIf $g=2^{1}=2$, then for any odd prime $p$ we have $p \\mid 2^{n}-n^{2}$ and $p \\mid 2^{n+1}-(n+1)^{2}$. Now take $p=3$. As $3 \\nmid 2^{n}$ and $3 \\nmid 2^{n+1}$, we know that $3 \\nmid n^{2}$ and $3 \\nmid(n+1)^{2}$. So these two squares must be $1$ modulo $3$ (as $2$ can never be a square modulo $3$). Therefore also $2^{n}$ and $2^{n+1}$ must be $1$ modulo $3$, which gives $2 \\cdot 1 \\equiv 2 \\cdot 2^{n}=2^{n+1} \\equiv 1\\pmod{3}$; contradiction.\nNow suppose $k \\geqslant 2$. Then $g-1$ has an odd prime factor $p$, therefore $g \\equiv 1\\pmod{p}$ so $0 \\equiv g^{n}-n^{2} \\equiv 1-n^{2}=(1-n)(1+n)\\pmod{p}$ and $0 \\equiv g^{n+1}-(n+1)^{2} \\equiv 1-(n+1)^{2}=(1-(n+1))(1+(n+1))\\pmod{p}$. Suppose $p \\geqslant 5$. The first statement says that $n \\equiv 1$ or $n \\equiv-1\\pmod{p}$, and the second that $n \\equiv 0$ or $n \\equiv-2\\pmod{p}$. But $n$ can only be congruent to at most one of the numbers $-2,-1,0$ and $1$, since $p \\geqslant 5$; contradiction. We conclude that $p=3$, so $g-1$ contains only prime factors $3$. Hence $2^{k}-1=3^{\\ell}$ for some $\\ell>0$. We see that $2^{k}-1 \\equiv(-1)^{k}-1\\pmod{3}$, while $3^{\\ell} \\equiv 0\\pmod{3}$. So $k$ has to be even, say $k=2 m$, and our equation becomes $2^{2 m}-1=3^{\\ell}$, or equivalently $\\left(2^{m}-1\\right)\\left(2^{m}+1\\right)=3^{\\ell}$. Not both factors on the left-hand side can be divisible by $3$, so $2^{m}-1=1$ and $2^{m}+1=3^{\\ell}$, so $m=1$. Hence $g=2^{2}=4$.\nNow we show that $g=4$ does have the given property. For this we use that $g=2$ is a solution to part (a): for any odd prime $p$ there exists a positive integer $n$ such that\n$$\nn \\equiv 2^{n} \\quad\\pmod{p} \\quad \\text{ and } \\quad n+1 \\equiv 2^{n+1} \\quad\\pmod{p} .\n$$\nTaking the square of both congruences, we obtain\n$$\nn^{2} \\equiv\\left(2^{n}\\right)^{2}=\\left(2^{2}\\right)^{n}=4^{n} \\quad\\pmod{p}\n$$\nand\n$$\n(n+1)^{2} \\equiv\\left(2^{n+1}\\right)^{2}=\\left(2^{2}\\right)^{n+1}=4^{n+1} \\quad\\pmod{p}\n$$\nas desired.\nWe conclude that only $g=4$ has the given property."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hong-kong-team-selection-test-1-06n7",
+      "name": "Hong Kong Team Selection Test 1 #06n7",
+      "url": "https://usamoguide.com/",
+      "source": "Hong Kong Team Selection Test 1",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Divisibility / Factorization",
+        "Greatest common divisors (gcd)",
+        "Number Theory"
+      ],
+      "statement": "Let $n$ be a positive integer larger than $1$, and let $a_0, a_1, \\dots, a_{n-1}$ be integers. It is known that the equation\n$$\nx^n + a_{n-1}x^{n-1} + a_{n-2}x^{n-2} + \\dots + a_1x + a_0 = 0\n$$\nhas $n$ pairwise relatively prime integer roots. Prove that $a_0$ and $a_1$ are relatively prime.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nLet $b_1, b_2, \\dots, b_n$ be the integer roots. By Vieta's theorem, we have\n$$\nb_1 b_2 \\cdots b_n = (-1)^n a_0, \\quad (1)\n$$\n$$\nb_1 b_2 \\cdots b_{n-1} + b_1 b_2 \\cdots b_{n-2} b_n + \\cdots + b_2 b_3 \\cdots b_n = (-1)^{n-1} a_1. \\quad (2)\n$$\nSuppose on the contrary that $a_0$ and $a_1$ share a common prime factor $p$. By equation (1), we have $p \\mid b_1 b_2 \\cdots b_n$. WLOG assume $p \\mid b_1$. Then in equation (2), $p$ divides each of the first $n-1$ terms on the left and divides the term on the right. Therefore, we must have $p \\mid b_2 b_3 \\cdots b_n$. This implies one of $b_2, b_3, \\dots, b_n$ is divisible by $p$, contradicting the fact that each of them is relatively prime to $b_1$. Therefore, $a_0$ and $a_1$ must be relatively prime."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "the-26th-hong-kong-china-mathematical-olympiad-06o4",
+      "name": "The 26th Hong Kong (China) Mathematical Olympiad #06o4",
+      "url": "https://usamoguide.com/",
+      "source": "The 26th Hong Kong (China) Mathematical Olympiad",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Diophantine Equations",
+        "Divisibility / Factorization",
+        "Factorization techniques",
+        "Number Theory"
+      ],
+      "statement": "Find all positive integer(s) $n$ such that $(2^n - 1)(5^n - 1)$ is a perfect square.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\n$n = 1$.\nWhen $n = 1$, $(2^1 - 1)(5^1 - 1) = 4$ is a perfect square. Suppose $n > 1$.\n\n* If $n \\equiv 3 \\pmod{4}$, we have $(2^n - 1)(5^n - 1) \\equiv (2)(-1) \\equiv 3 \\pmod{5}$, which is not true for a square.\n\n* If $n \\equiv 1 \\pmod{4}$, we rewrite\n$$\n(2^n - 1)(5^n - 1) = (2^n - 1) \\cdot 4(5^{n-1} + 5^{n-2} + \\dots + 1).\n$$\nIf this is a square, so is $(2^n - 1)(5^{n-1} + 5^{n-2} + \\dots + 1)$. However,\n$$\n(2^n - 1)(5^{n-1} + 5^{n-2} + \\dots + 1) \\equiv (-1)(1 + 1 + \\dots + 1) = -n \\equiv 3 \\pmod{4},\n$$\nwhich is not true for a square.\n\n* If $n = 2m$ is even, suppose $(2^n - 1)(5^n - 1)$ is a perfect square. Let $2^n - 1 = ds^2$ and $5^n - 1 = dt^2$ where $d$ is squarefree. We first show that $d > 1$. Indeed, if $d = 1$, then $5^{2m} - t^2 = 1$. This gives $(5^m - t)(5^m + t) = 1$, which is impossible as $t > 0$. Now, it is known that the solutions to Pell's equation $x^2 - dy^2 = 1$ are generated by $(x_1 + y_1\\sqrt{d})^n = x_n + y_n\\sqrt{d}$, where $(x_1, y_1)$ is the fundamental solution.\nClaim. Let $(x_k, y_k)$ be a solution to $x^2 - dy^2 = 1$.\n(i) If $k \\equiv 0 \\pmod{2}$, then $x_k \\equiv 1 \\pmod{2}$ and $y_k \\equiv 0 \\pmod{2}$.\n(ii) If $k \\equiv 1 \\pmod{2}$, then $x_k \\equiv x_1 \\pmod{2}$ and $y_k \\equiv y_1 \\pmod{2}$.\n\nProof.\n(i) Let $k = 2l$. Then we have\n$$\n\\begin{aligned}\nx_k + y_k \\sqrt{d} &= (x_1 + y_1 \\sqrt{d})^{2l} \\\\\n&= (x_l + y_l \\sqrt{d})^2 \\\\\n&= x_l^2 + dy_l^2 + 2x_l y_l \\sqrt{d} \\\\\n&= 2x_l^2 - 1 + 2x_l y_l \\sqrt{d}.\n\\end{aligned}\n$$\nSo $x_k = 2x_l^2 - 1 \\equiv 1 \\pmod{2}$ and $y_k = 2x_l y_l \\equiv 0 \\pmod{2}$.\n\n$$\nx_{2l+1} = x_{2l}x_1 + y_{2l}y_1 d \\equiv x_1 \\pmod{2},\n$$\n$$\ny_{2l+1} = x_{2l}y_1 + x_1 y_{2l} \\equiv y_1 \\pmod{2}.\n$$\n$\\Box$\nNow, since $2^{2m} - 1 = ds^2$, $(x, y) = (2^m, s)$ is a solution to $x^2 - dy^2 = 1$. By the claim, we must have $x_1 \\equiv 0 \\pmod{2}$. Similarly, since $5^{2m} - 1 = dt^2$, $(x_k, y_k) = (5^m, t)$ is another solution. By the claim, as $5^m \\not\\equiv x_1 \\pmod{2}$, we must have $k \\equiv 0 \\pmod{2}$. Let $k = 2l$. Then we have $5^m = x_{2l} = 2x_l^2 - 1$. This implies $2x_l^2 - 1 \\equiv 0 \\pmod{5}$, and hence $x_l^2 \\equiv 3 \\pmod{5}$. This is impossible.\nTherefore, the only solution is $n = 1$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "baltic-way-shl-0166",
+      "name": "Baltic Way SHL #0166",
+      "url": "https://usamoguide.com/",
+      "source": "Baltic Way SHL",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Divisibility / Factorization",
+        "Factorization techniques",
+        "Number Theory",
+        "Prime numbers"
+      ],
+      "statement": "Determine all positive integers $n$, for which $2^{n+1} - n^2$ is a prime number.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nThis occurs exactly if $n = 1$ or $n = 3$.\n\nTo see this, first note that if $n$ is even, then $2^{n+1} - n^2$ is a multiple of $4$ and hence in particular composite. Now let $n$ be odd. Writing $n = 2m - 1$ for some positive integer $m$, we find\n$$\n2^{n+1} - n^2 = (2^m)^2 - (2m-1)^2 = [2^m + (2m-1)] \\cdot [2^m - (2m-1)].\n$$\nNote that if $m \\ge 3$, then, e.g. by Bernoulli's inequality, we have $2^{m-1} > m$ and hence $2^m - (2m-1) > 1$, wherefore the above factorization indicates that $2^{n+1} - n^2$ is again composite. It remains to observe that if $n \\in \\{1, 3\\}$, then $2^{n+1} - n^2$ is indeed a prime number."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "international-mathematical-olympiad-06uo",
+      "name": "International Mathematical Olympiad #06uo",
+      "url": "https://usamoguide.com/",
+      "source": "International Mathematical Olympiad",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Chinese remainder theorem",
+        "Combinatorics",
+        "Divisibility / Factorization"
+      ],
+      "statement": "Say that an ordered pair $(x, y)$ of integers is an irreducible lattice point if $x$ and $y$ are relatively prime. For any finite set $S$ of irreducible lattice points, show that there is a homogenous polynomial in two variables, $f(x, y)$, with integer coefficients, of degree at least 1, such that $f(x, y)=1$ for each $(x, y)$ in the set $S$.\n\nNote: A homogenous polynomial of degree $n$ is any nonzero polynomial of the form\n$$\nf(x, y)=a_{0} x^{n}+a_{1} x^{n-1} y+a_{2} x^{n-2} y^{2}+\\cdots+a_{n-1} x y^{n-1}+a_{n} y^{n} .\n$$",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nFirst of all, we note that finding a homogenous polynomial $f(x, y)$ such that $f(x, y)= \\pm 1$ is enough, because we then have $f^{2}(x, y)=1$. Label the irreducible lattice points $(x_{1}, y_{1})$ through $(x_{n}, y_{n})$. If any two of these lattice points $(x_{i}, y_{i})$ and $(x_{j}, y_{j})$ lie on the same line through the origin, then $(x_{j}, y_{j})=(-x_{i},-y_{i})$ because both of the points are irreducible. We then have $f(x_{j}, y_{j})= \\pm f(x_{i}, y_{i})$ whenever $f$ is homogenous, so we can assume that no two of the lattice points are collinear with the origin by ignoring the extra lattice points.\n\nConsider the homogenous polynomials $\\ell_{i}(x, y)=y_{i} x-x_{i} y$ and define\n$$\ng_{i}(x, y)=\\prod_{j \\neq i} \\ell_{j}(x, y) .\n$$\nThen $\\ell_{i}(x_{j}, y_{j})=0$ if and only if $j=i$, because there is only one lattice point on each line through the origin. Thus, $g_{i}(x_{j}, y_{j})=0$ for all $j \\neq i$. Define $a_{i}=g_{i}(x_{i}, y_{i})$, and note that $a_{i} \\neq 0$.\n\nNote that $g_{i}(x, y)$ is a degree $n-1$ polynomial with the following two properties:\n1. $g_{i}(x_{j}, y_{j})=0$ if $j \\neq i$.\n2. $g_{i}(x_{i}, y_{i})=a_{i}$.\n\nFor any $N \\geqslant n-1$, there also exists a polynomial of degree $N$ with the same two properties. Specifically, let $I_{i}(x, y)$ be a degree 1 homogenous polynomial such that $I_{i}(x_{i}, y_{i})=1$, which exists since $(x_{i}, y_{i})$ is irreducible. Then $I_{i}(x, y)^{N-(n-1)} g_{i}(x, y)$ satisfies both of the above properties and has degree $N$.\n\nWe may now reduce the problem to the following claim:\n**Claim:** For each positive integer $a$, there is a homogenous polynomial $f_{a}(x, y)$, with integer coefficients, of degree at least 1, such that $f_{a}(x, y) \\equiv 1\\pmod{a}$ for all relatively prime $(x, y)$.\n\nTo see that this claim solves the problem, take $a$ to be the least common multiple of the numbers $a_{i}$ ($1 \\leqslant i \\leqslant n$). Take $f_{a}$ given by the claim, choose some power $f_{a}(x, y)^{k}$ that has degree at least $n-1$, and subtract appropriate multiples of the $g_{i}$ constructed above to obtain the desired polynomial.\n\nWe prove the claim by factoring $a$. First, if $a$ is a power of a prime ($a=p^{k}$), then we may choose either:\n- $f_{a}(x, y)=(x^{p-1}+y^{p-1})^{\\phi(a)}$ if $p$ is odd;\n- $f_{a}(x, y)=(x^{2}+x y+y^{2})^{\\phi(a)}$ if $p=2$.\n\nNow suppose $a$ is any positive integer, and let $a=q_{1} q_{2} \\cdots q_{k}$, where the $q_{i}$ are prime powers, pairwise relatively prime. Let $f_{q_{i}}$ be the polynomials just constructed, and let $F_{q_{i}}$ be powers of these that all have the same degree. Note that\n$$\n\\frac{a}{q_{i}} F_{q_{i}}(x, y) \\equiv \\frac{a}{q_{i}}\\pmod{a}\n$$\nfor any relatively prime $x, y$. By Bézout's lemma, there is an integer linear combination of the $\\frac{a}{q_{i}}$ that equals 1. Thus, there is a linear combination of the $F_{q_{i}}$ such that $F_{q_{i}}(x, y) \\equiv 1 \\pmod{a}$ for any relatively prime $(x, y)$; and this polynomial is homogenous because all the $F_{q_{i}}$ have the same degree.\n\n## Solution 2\n\nAs in the previous solution, label the irreducible lattice points $(x_{1}, y_{1}), \\ldots,(x_{n}, y_{n})$ and assume without loss of generality that no two of the points are collinear with the origin. We induct on $n$ to construct a homogenous polynomial $f(x, y)$ such that $f(x_{i}, y_{i})=1$ for all $1 \\leqslant i \\leqslant n$.\n\nIf $n=1$ : Since $x_{1}$ and $y_{1}$ are relatively prime, there exist some integers $c, d$ such that $c x_{1}+d y_{1}=1$. Then $f(x, y)=c x+d y$ is suitable.\n\nIf $n \\geqslant 2$ : By the induction hypothesis we already have a homogeneous polynomial $g(x, y)$ with $g(x_{1}, y_{1})=\\ldots=g(x_{n-1}, y_{n-1})=1$. Let $j=\\deg g$,\n$$\ng_{n}(x, y)=\\prod_{k=1}^{n-1}(y_{k} x-x_{k} y)\n$$\nand $a_{n}=g_{n}(x_{n}, y_{n})$. By assumption, $a_{n} \\neq 0$. Take some integers $c, d$ such that $c x_{n}+d y_{n}=1$. We will construct $f(x, y)$ in the form\n$$\nf(x, y)=g(x, y)^{K}-C \\cdot g_{n}(x, y) \\cdot(c x+d y)^{L}\n$$\nwhere $K$ and $L$ are some positive integers and $C$ is some integer. We assume that $L=K j-n+1$ so that $f$ is homogenous.\n\nDue to $g(x_{1}, y_{1})=\\ldots=g(x_{n-1}, y_{n-1})=1$ and $g_{n}(x_{1}, y_{1})=\\ldots=g_{n}(x_{n-1}, y_{n-1})=0$, the property $f(x_{1}, y_{1})=\\ldots=f(x_{n-1}, y_{n-1})=1$ is automatically satisfied with any choice of $K, L$, and $C$.\n\nFurthermore,\n$$\nf(x_{n}, y_{n})=g(x_{n}, y_{n})^{K}-C \\cdot g_{n}(x_{n}, y_{n}) \\cdot(c x_{n}+d y_{n})^{L}=g(x_{n}, y_{n})^{K}-C a_{n} .\n$$\nIf we have an exponent $K$ such that $g(x_{n}, y_{n})^{K} \\equiv 1\\pmod{a_{n}}$, then we may choose $C$ such that $f(x_{n}, y_{n})=1$. We now choose such a $K$.\n\nConsider an arbitrary prime divisor $p$ of $a_{n}$. By\n$$\np \\mid a_{n}=g_{n}(x_{n}, y_{n})=\\prod_{k=1}^{n-1}(y_{k} x_{n}-x_{k} y_{n})\n$$\nthere is some $1 \\leqslant k<n$ such that $x_{k} y_{n} \\equiv x_{n} y_{k}\\pmod{p}$. We first show that $x_{k} x_{n}$ or $y_{k} y_{n}$ is relatively prime with $p$. This is trivial in the case $x_{k} y_{n} \\equiv x_{n} y_{k} \\not \\equiv 0\\pmod{p}$. In the other case, we have $x_{k} y_{n} \\equiv x_{n} y_{k} \\equiv 0\\pmod{p}$. If, say $p \\mid x_{k}$, then $p \\nmid y_{k}$ because $(x_{k}, y_{k})$ is irreducible, so $p \\mid x_{n}$; then $p \\nmid y_{n}$ because $(x_{n}, y_{n})$ is irreducible. In summary, $p \\mid x_{k}$ implies $p \\nmid y_{k} y_{n}$. Similarly, $p \\mid y_{n}$ implies $p \\nmid x_{k} x_{n}$.\n\nBy the homogeneity of $g$ we have the congruences\n$$\nx_{k}^{d} \\cdot g(x_{n}, y_{n})=g(x_{k} x_{n}, x_{k} y_{n}) \\equiv g(x_{k} x_{n}, y_{k} x_{n})=x_{n}^{d} \\cdot g(x_{k}, y_{k})=x_{n}^{d}\\pmod{p}\n$$\nand\n$$\ny_{k}^{d} \\cdot g(x_{n}, y_{n})=g(y_{k} x_{n}, y_{k} y_{n}) \\equiv g(x_{k} y_{n}, y_{k} y_{n})=y_{n}^{d} \\cdot g(x_{k}, y_{k})=y_{n}^{d} \\pmod{p} .\n$$\nIf $p \\nmid x_{k} x_{n}$, then take the $(p-1)^{st}$ power of the first congruence; otherwise take the $(p-1)^{st}$ power of the second; by Fermat's theorem, in both cases we get\n$$\ng(x_{n}, y_{n})^{p-1} \\equiv 1 \\pmod{p}\n$$\nIf $p^{\\alpha} \\mid m$, then we have\n$$\ng(x_{n}, y_{n})^{p^{\\alpha-1}(p-1)} \\equiv 1 \\pmod{p^{\\alpha}}\n$$\nwhich implies that the exponent $K=n \\cdot \\varphi(a_{n})$, which is a multiple of all $p^{\\alpha-1}(p-1)$, is a suitable choice. (The factor $n$ is added only so that $K \\geqslant n$ and so $L>0$.)"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "estonian-mathematical-olympiad-056e",
+      "name": "Estonian Mathematical Olympiad #056e",
+      "url": "https://usamoguide.com/",
+      "source": "Estonian Mathematical Olympiad",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Combinatorial optimization",
+        "Divisibility / Factorization",
+        "Equations and Inequalities",
+        "Factorization techniques"
+      ],
+      "statement": "Mari writes 8 prime numbers (not necessarily different) to her notebook, all smaller than 200. She then adds 1 to the first number, 2 to the second number and so on until adding 8 to the eighth number. She then finds the product of the eight sums. Find the largest power of two which can divide the product found.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nTo have the product divisible by as great power of 2 as possible, each of the factors has to be divisible by the greatest power of 2 possible. By adding an even number to a prime number, the sum is divisible by 2 only if the original prime is even. As the only even prime number is 2, it has to be chosen to all even positions. Their respective sums are 4, 6, 8, and 10, and the respective maximal powers of 2 which they are divisible with are $2^2$, $2^1$, $2^3$, and $2^1$. Let's investigate the odd positions one by one.\nAs 127 is a prime and $127+1$ is the maximal power of 2 less than $200+1$, the first position is 127. As $125 = 5^3$, the maximal power of 2 dividing the third sum cannot be $2^7$. However, 61 is a prime and $61 + 3 = 2^6$, hence 61 is suitable for the third position. As $123 = 3 \\cdot 41$, the maximal power of 2 dividing the fifth sum cannot be $2^7$. However, $59$ is a prime and $59 + 5 = 2^6$, hence $59$ is suitable for the fifth position. As $121 = 11^2$, the maximal power of 2 dividing the seventh sum cannot be $2^7$. The natural numbers smaller than 200 which are divisible by $2^6$ are 64 and 192. The respective numbers which would result in these numbers are $57 = 3 \\cdot 19$ and $185 = 5 \\cdot 37$, neither of which is a prime. However, 89 is a prime and $89 + 7 = 3 \\cdot 2^5$, hence 89 is suitable for the seventh position. In summary, the maximal power of 2 which divides the product of the eight numbers is $2^{7+2+6+1+6+3+5+1} = 2^{31}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "china-western-mathematical-olympiad-03wq",
+      "name": "China Western Mathematical Olympiad #03wq",
+      "url": "https://usamoguide.com/",
+      "source": "China Western Mathematical Olympiad",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Divisibility / Factorization",
+        "Fermat / Euler / Wilson theorems",
+        "Modular Arithmetic",
+        "Number Theory"
+      ],
+      "statement": "Prove that for any given positive integer $k$, there exist infinitely many positive integers $n$, such that the numbers\n$$\n2^n + 3^n - 1, 2^n + 3^n - 2, \\dots, 2^n + 3^n - k\n$$\nare all composite.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nFor any given positive integer $k$, choose positive integer $m$ sufficiently large such that $2^m + 3^m - k > 1$. Consider the following $k$ integers:\n$$\n2^m + 3^m - 1, 2^m + 3^m - 2, \\dots, 2^m + 3^m - k,\n$$\nall of which are larger than $1$. From each of these integers, pick a prime factor: $p_1, p_2, \\dots, p_k$, and let\n$$\nn_t = m + t(p_1 - 1)(p_2 - 1)\\cdots(p_k - 1),\n$$\nwhere $t$ is an arbitrary positive integer. For any fixed integer $i$ ($1 \\le i \\le k$), one has $2^{n_t} \\equiv 2^m \\pmod{p_i}$. In fact, if $p_i = 2$, then the result is obvious. Assuming that $p_i \\ne 2$, it follows from Fermat's little theorem that\n$$\n2^{n_t} = 2^m \\cdot 2^{t(p_1-1)(p_2-1)\\cdots(p_k-1)} \\equiv 2^m \\cdot 1 = 2^m \\pmod{p_i}.\n$$\nSimilarly, one has $3^{n_t} \\equiv 3^m \\pmod{p_i}$. Observe that\n$$\n2^{n_t} + 3^{n_t} - i \\equiv 2^m + 3^m - i \\equiv 0 \\pmod{p_i},\n$$\n$$\n2^{n_t} + 3^{n_t} - i > 2^m + 3^m - i.\n$$\nHence, $2^{n_t} + 3^{n_t} - i$ is a composite number.\nTherefore, $n_t$ is one of the positive integers $n$ such that\n$$\n2^n + 3^n - 1, 2^n + 3^n - 2, \\dots, 2^n + 3^n - k\n$$\nare all composite. As $t$ is arbitrarily chosen, there are infinitely many such positive integers satisfying the conditions above."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "baltic-way-014i",
+      "name": "Baltic Way #014i",
+      "url": "https://usamoguide.com/",
+      "source": "Baltic Way",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Divisibility / Factorization",
+        "Fermat / Euler / Wilson theorems",
+        "Greatest common divisors (gcd)",
+        "Modular Arithmetic"
+      ],
+      "statement": "Problem:\n\nDetermine all positive integers $n$ such that $3^{n}+1$ is divisible by $n^{2}$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nFirst observe that if $n^{2} \\mid 3^{n}+1$, then $n$ must be odd, because if $n$ is even, then $3^{n}$ is a square of an odd integer, hence $3^{n}+1 \\equiv 1+1=2\\pmod{4}$, so $3^{n}+1$ cannot be divisible by $n^{2}$ which is a multiple of $4$.\n\nAssume that for some $n>1$ we have $n^{2} \\mid 3^{n}+1$. Let $p$ be the smallest prime divisor of $n$. We have shown that $p>2$. It is also clear that $p \\neq 3$, since $3^{n}+1$ is never divisible by $3$. Therefore $p \\geq 5$. We have $p \\mid 3^{n}+1$, so also $p \\mid 3^{2 n}-1$. Let $k$ be the smallest positive integer such that $p \\mid 3^{k}-1$. Then we have $k \\mid 2 n$, but also $k \\mid p-1$ by Fermat's theorem. The numbers $3^{1}-1, 3^{2}-1$ do not have prime divisors other than $2$, so $p \\geq 5$ implies $k \\geq 3$. This means that $\\gcd(2 n, p-1) \\geq k \\geq 3$, and therefore $\\gcd(n, p-1)>1$, which contradicts the fact that $p$ is the smallest prime divisor of $n$. This completes the proof."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,71 +1,98 @@
 {
   "MODULE_ID": "sfft-factoring",
-  "practice": 
-  [
-  {
-    "uniqueId": "2015-amc10a-23",
-    "name": "Problem 23 (2015 AMC 10A)",
-    "url": "https://artofproblemsolving.com/wiki/index.php?title=2015_AMC_10A_Problems/Problem_23",
-    "source": "AMC 10A",
-    "difficulty": "Easy",
-    "isStarred": false,
-    "tags": [],
-    "statement": "The zeroes of the function $f(x)=x^2-ax+2a$ are integers. What is the sum of the possible values of $a?$",
-    "solutionMetadata": {
-      "kind": "none"
+  "practice": [
+    {
+      "uniqueId": "2015-amc10a-23",
+      "name": "Problem 23 (2015 AMC 10A)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2015_AMC_10A_Problems/Problem_23",
+      "source": "AMC 10A",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [],
+      "statement": "The zeroes of the function $f(x)=x^2-ax+2a$ are integers. What is the sum of the possible values of $a?$",
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "2021-amc10b-11",
+      "name": "Problem 11 (2021 AMC 10B)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2021_AMC_10B_Problems/Problem_11",
+      "source": "AMC 10B",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [],
+      "statement": "Grandma has just finished baking a large rectangular pan of brownies. She is planning to make rectangular pieces of equal size and shape, with straight cuts parallel to the sides of the pan. Each cut must be made entirely across the pan. Grandma wants to make the same number of interior pieces as pieces along the perimeter of the pan. What is the greatest possible number of brownies she can produce?",
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "2000-amc12-6",
+      "name": "Problem 6 (2000 AMC 12)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2000_AMC_12_Problems/Problem_6",
+      "source": "AMC 12",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [],
+      "statement": "Two different prime numbers between $4$ and $18$ are chosen. When their sum is subtracted from their product, which of the following numbers could be obtained?",
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "2008-amc12b-16",
+      "name": "Problem 16 (2008 AMC 12B)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2008_AMC_12B_Problems/Problem_16",
+      "source": "AMC 12B",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [],
+      "statement": "A rectangular floor measures $a$ by $b$ feet, where $a$ and $b$ are positive integers with $b > a$. An artist paints a rectangle on the floor with the sides of the rectangle parallel to the sides of the floor. The unpainted part of the floor forms a border of width $1$ foot around the painted rectangle and occupies half of the area of the entire floor. How many possibilities are there for the ordered pair $(a,b)$?",
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "1987-aime-5",
+      "name": "Problem 5 (1987 AIME)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=1987_AIME_Problems/Problem_5",
+      "source": "AIME",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [],
+      "statement": "Find $3x^2 y^2$ if $x$ and $y$ are integers such that $y^2 + 3x^2 y^2 = 30x^2 + 517$.",
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2009-24",
+      "name": "Problem 24 (2009 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2009_AMC_8_Problems/Problem_24",
+      "source": "AMC 8",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Cryptarithm",
+        "Digits",
+        "Algebra"
+      ],
+      "statement": "The letters $A$, $B$, $C$ and $D$ represent digits. If $AB + CA = DA$ and $AB - CA = A$, what digit does $D$ represent?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$5$",
+          "$6$",
+          "$7$",
+          "$8$",
+          "$9$"
+        ],
+        "correctIndex": 4
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
     }
-  },
-  {
-    "uniqueId": "2021-amc10b-11",
-    "name": "Problem 11 (2021 AMC 10B)",
-    "url": "https://artofproblemsolving.com/wiki/index.php?title=2021_AMC_10B_Problems/Problem_11",
-    "source": "AMC 10B",
-    "difficulty": "Easy",
-    "isStarred": false,
-    "tags": [],
-    "statement": "Grandma has just finished baking a large rectangular pan of brownies. She is planning to make rectangular pieces of equal size and shape, with straight cuts parallel to the sides of the pan. Each cut must be made entirely across the pan. Grandma wants to make the same number of interior pieces as pieces along the perimeter of the pan. What is the greatest possible number of brownies she can produce?",
-    "solutionMetadata": {
-      "kind": "none"
-    }
-  },
-  {
-    "uniqueId": "2000-amc12-6",
-    "name": "Problem 6 (2000 AMC 12)",
-    "url": "https://artofproblemsolving.com/wiki/index.php?title=2000_AMC_12_Problems/Problem_6",
-    "source": "AMC 12",
-    "difficulty": "Easy",
-    "isStarred": false,
-    "tags": [],
-    "statement": "Two different prime numbers between $4$ and $18$ are chosen. When their sum is subtracted from their product, which of the following numbers could be obtained?",
-    "solutionMetadata": {
-      "kind": "none"
-    }
-  },
-  {
-    "uniqueId": "2008-amc12b-16",
-    "name": "Problem 16 (2008 AMC 12B)",
-    "url": "https://artofproblemsolving.com/wiki/index.php?title=2008_AMC_12B_Problems/Problem_16",
-    "source": "AMC 12B",
-    "difficulty": "Easy",
-    "isStarred": false,
-    "tags": [],
-    "statement": "A rectangular floor measures $a$ by $b$ feet, where $a$ and $b$ are positive integers with $b > a$. An artist paints a rectangle on the floor with the sides of the rectangle parallel to the sides of the floor. The unpainted part of the floor forms a border of width $1$ foot around the painted rectangle and occupies half of the area of the entire floor. How many possibilities are there for the ordered pair $(a,b)$?",
-    "solutionMetadata": {
-      "kind": "none"
-    }
-  },
-  {
-    "uniqueId": "1987-aime-5",
-    "name": "Problem 5 (1987 AIME)",
-    "url": "https://artofproblemsolving.com/wiki/index.php?title=1987_AIME_Problems/Problem_5",
-    "source": "AIME",
-    "difficulty": "Easy",
-    "isStarred": false,
-    "tags": [],
-    "statement": "Find $3x^2 y^2$ if $x$ and $y$ are integers such that $y^2 + 3x^2 y^2 = 30x^2 + 517$.",
-    "solutionMetadata": {
-      "kind": "none"
-    }
-  }
-]
+  ]
 }

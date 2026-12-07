@@ -72,54 +72,6 @@
       }
     },
     {
-      "uniqueId": "discrete-mathematics-combinatorics-generating-functions-auto-0715",
-      "name": "USA IMO #0i2j",
-      "url": "https://usamoguide.com/",
-      "source": "USA IMO",
-      "difficulty": "Hard",
-      "isStarred": false,
-      "tags": [
-        "Counting two ways",
-        "Pigeonhole principle",
-        "Generating functions",
-        "Modular Arithmetic"
-      ],
-      "statement": "Let $n$ be an odd integer greater than $1$ and let $c_1, c_2, \\dots, c_n$ be integers. For each permutation $a = (a_1, a_2, \\dots, a_n)$ of $\\{1, 2, \\dots, n\\}$, define $S(a) = \\sum_{i=1}^n c_i a_i$. Prove that there exist permutations $b$ and $c$, $b \\neq c$, such that $n!$ divides $S(b) - S(c)$.",
-      "interaction": {
-        "type": "none"
-      },
-      "solutionReveal": {
-        "mode": "inline",
-        "markdown": "**First Solution.** Let $\\sum_a$ denote the sum over all $n!$ permutations $a = (a_1, a_2, \\dots, a_n)$. We compute $\\sum_a S(a) \\mod n!$ in two ways, one of which assuming that the desired conclusion is false, and reach a contradiction.\n\nSuppose, for the sake of contradiction, that the claim is false. Then each $S(a)$ must have a different remainder $\\mod n!$. Since there are exactly $n!$ such permutations $a$, there exists exactly one permutation $a$ such that $S(a) \\equiv s \\pmod{n!}$ for each $s = 1, 2, \\dots, n!$. Since $n > 1$, $n!$ is even and $n! + 1$ is odd. Hence,\n$$\n\\sum_a S(a) \\equiv \\sum_{s=1}^{n!} s \\equiv \\frac{n!}{2} \\cdot (n! + 1) \\pmod{n!},\n$$\nor\n$$\n\\sum_a S(a) \\equiv \\frac{n!}{2} \\pmod{n!}. \\qquad (1)\n$$\nOn the other hand, for $i, k \\in \\{1, \\dots, n\\}$, we have $a_i = k$ in exactly $(n-1)!$ permutations $a$. Thus, for $1 \\le i \\le n$,\n$$\n\\sum_a a_i = (n-1)!(1+2+\\dots+n) = n! \\cdot \\frac{n+1}{2}.\n$$\nHence,\n$$\n\\sum_a S(a) = \\sum_a \\sum_{i=1}^n c_i a_i = \\sum_a \\sum_{i=1}^n c_i a_i = \\sum_{i=1}^n \\left( c_i \\sum_a a_i \\right).\n$$\nBecause $n+1$ is even, $n!$ divides $\\sum_a a_i = n! \\cdot \\frac{n+1}{2}$ for each $i$. It follows that $n!$ divides $\\sum_a S(a)$, contradicting (1). Therefore, the initial assumption was false, and there do exist distinct permutations $b$ and $c$ such that $n!$ is a divisor of $S(b) - S(c)$.\n\n\n**Second Solution.** (by Liang Xiao, China) Let $n = 2m + 1$, and let $r$ be the number of indices $i$ such that $c_i$ is odd. For a permutation $a = (a_1, a_2, \\dots, a_n)$ of $\\{1, 2, \\dots, n\\}$, let\n$$\nT(a) = \\sum_{i=1}^{n} i c_{a_i} = c_{a_1} + 2c_{a_2} + \\dots + nc_{a_n},\n$$\nand let $\\lambda_a$ be the number of indices $i$ such that both $i$ and $c_{a_i}$ are odd. Note that $T(a)$ is equal $S(a)$ in a different order.\nFor any given positive integer $\\lambda$, $0 \\le \\lambda \\le r$, we count the number of permutations $a$ of $\\{1, 2, \\dots, n\\}$ with $\\lambda_a = \\lambda$. There are $\\binom{m+1}{\\lambda}$ ways to choose $\\lambda$ numbers $i_1, i_2, \\dots, i_\\lambda$ from the set $\\{1, 3, \\dots, 2m+1\\}$ and $\\binom{m}{r-\\lambda}$ ways to choose $r-\\lambda$ numbers $j_1, j_2, \\dots, j_{r-\\lambda}$ from the set $\\{2, 4, \\dots, 2m\\}$. Once the numbers $i_1, \\dots, i_\\lambda, j_1, \\dots, j_{r-\\lambda}$ have been chosen, there are $r!(n-r)!$ permutations $a = (a_1, a_2, \\dots, a_n)$ of $\\{1, 2, \\dots, n\\}$ such that $c_{a_{i_1}}, \\dots, c_{a_{i_\\lambda}}$ and $c_{a_{j_1}}, \\dots, c_{a_{j_{r-\\lambda}}}$ are all odd. Thus, there are\n$$\nr!(n-r)! \\binom{m+1}{\\lambda} \\binom{m}{r-\\lambda}\n$$\npermutations $a$ of $\\{1, 2, \\dots, n\\}$ such that $\\lambda_a = \\lambda$.\n\nLet $E$ and $O$ be the number of permutations $a$ of $\\{1, 2, \\dots, n\\}$ such that $S(a)$ is even and odd, respectively. Then\n$$E = r!(n-r)! \\sum_{2|\\lambda} \\binom{m+1}{\\lambda} \\binom{m}{r-\\lambda},$$\n$$O = r!(n-r)! \\sum_{2|\\lambda} \\binom{m+1}{\\lambda} \\binom{m}{r-\\lambda},$$\nand\n$$\nE - O = r!(n-r)! \\sum_{\\lambda=0}^{r} (-1)^{\\lambda} \\binom{m+1}{\\lambda} \\binom{m}{r-\\lambda}.\n$$\nDenote by $[x^k]h(x)$ the coefficient of $x^k$ in a power series $h(x)$. Let $g_1(x) = (1-x)^{m+1}$, $g_2(x) = (1+x)^m$, and $f(x) = g_1(x)g_2(x)$. Then\n$$[x^r]f(x) = \\sum_{\\lambda=0}^{r} ([x^\\lambda]g_1(x)) ([x^{r-\\lambda}]g_2(x))$$\n$$= \\sum_{\\lambda=0}^{r} (-1)^\\lambda \\binom{m+1}{\\lambda} \\binom{m}{r-\\lambda}.$$\nOn the other hand,\n$$f(x) = (1 - x^2)^m (1 - x) = \\sum_{i=0}^{m} \\binom{m}{i} (-1)^i x^{2i} (1 - x)$$\n$$= \\sum_{i=0}^{m} \\binom{m}{i} ((-1)^i x^{2i} + (-1)^{i+1} x^{2i+1}).$$\nTherefore,\n$$\n[x^r]f(x) = \\left\\lfloor \\frac{m}{\\frac{r+1}{2}} \\right\\rfloor \\cdot (-1)^{\\left\\lfloor \\frac{r+1}{2} \\right\\rfloor} \\neq 0,\n$$\nimplying that $E - O \\neq 0$.\nIn order for the desired result to be false, for each number $i$ from $1$ to $n!$, there must be exactly one permutation $a$ of $1, 2, \\dots, n$ such that $S(a) \\equiv i \\pmod{n!}$. As $n!$ is even, this implies that $E = O$, contradicting that fact $E - O \\neq 0$. Thus, we have proven the desired conclusion."
-      },
-      "solutionMetadata": {
-        "kind": "none"
-      }
-    },
-    {
-      "uniqueId": "discrete-mathematics-combinatorics-generating-functions-auto-0747",
-      "name": "Harvard-MIT Math Tournament #0i3f",
-      "url": "https://usamoguide.com/",
-      "source": "Harvard-MIT Math Tournament",
-      "difficulty": "Hard",
-      "isStarred": false,
-      "tags": [
-        "Generating functions",
-        "Sums and products"
-      ],
-      "statement": "Problem:\nFind the coefficient of $x^{12}$ in the Maclaurin series (i.e. Taylor series around $x=0$) for $\\frac{1}{1-3x+2x^{2}}$.",
-      "interaction": {
-        "type": "none"
-      },
-      "solutionReveal": {
-        "mode": "inline",
-        "markdown": "Solution:\nIf you know formal power series, then this is not such a hard question, but since this is a calculus test... Use partial fractions to get\n$$\n\\frac{1}{1-3x+2x^{2}} = \\frac{1/2}{1-2x} - \\frac{1}{1-x}.\n$$\nNow each of these can be expanded as a geometric series (or take derivatives and get the same result) to get\n$$\n\\frac{1}{2}\\left(1 + 2x + 4x^{2} + 8x^{3} + \\cdots\\right) - \\left(1 + x + x^{2} + x^{3} + \\cdots\\right),\n$$\nso the coefficient of $x^{n}$ is $2^{n-1} - 1$. When $n=12$, that's $2047$."
-      },
-      "solutionMetadata": {
-        "kind": "none"
-      }
-    },
-    {
       "uniqueId": "discrete-mathematics-combinatorics-generating-functions-auto-1024",
       "name": "Harvard-MIT Mathematics Tournament #0ib4",
       "url": "https://usamoguide.com/",
@@ -215,75 +167,6 @@
       }
     },
     {
-      "uniqueId": "discrete-mathematics-combinatorics-generating-functions-auto-1338",
-      "name": "Harvard-MIT Mathematics Tournament #0iju",
-      "url": "https://usamoguide.com/",
-      "source": "Harvard-MIT Mathematics Tournament",
-      "difficulty": "Hard",
-      "isStarred": false,
-      "tags": [
-        "Recurrence relations",
-        "Sums and products",
-        "Generating functions"
-      ],
-      "statement": "Problem:\nLet $a_{1}, a_{2}, \\ldots$ be a sequence defined by $a_{1}=a_{2}=1$ and $a_{n+2}=a_{n+1}+a_{n}$ for $n \\geq 1$. Find\n$$\n\\sum_{n=1}^{\\infty} \\frac{a_{n}}{4^{n+1}}\n$$",
-      "interaction": {
-        "type": "none"
-      },
-      "solutionReveal": {
-        "mode": "inline",
-        "markdown": "Solution:\nLet $X$ denote the desired sum. Note that\n$$\n\\begin{array}{rl}\nX & =  \\frac{1}{4^{2}}+\\frac{1}{4^{3}}+\\frac{2}{4^{4}}+\\frac{3}{4^{5}}+\\frac{5}{4^{6}}+\\ldots \\\\\n4 X & =\\quad \\frac{1}{4^{1}}+\\frac{1}{4^{2}}+\\frac{2}{4^{3}}+\\frac{3}{4^{4}}+\\frac{5}{4^{5}}+\\frac{8}{4^{6}}+\\ldots \\\\\n16 X &=\\frac{1}{4^{0}}+\\frac{1}{4^{1}}+\\frac{2}{4^{2}}+\\frac{3}{4^{3}}+\\frac{5}{4^{4}}+\\frac{8}{4^{5}}+\\frac{13}{4^{6}}+\\ldots\n\\end{array}\n$$\nso that $X+4 X=16 X-1$, and $X=1 / 11$."
-      },
-      "solutionMetadata": {
-        "kind": "none"
-      }
-    },
-    {
-      "uniqueId": "discrete-mathematics-combinatorics-generating-functions-auto-1430",
-      "name": "Harvard-MIT Mathematics Tournament #0ime",
-      "url": "https://usamoguide.com/",
-      "source": "Harvard-MIT Mathematics Tournament",
-      "difficulty": "Hard",
-      "isStarred": false,
-      "tags": [
-        "Generating functions"
-      ],
-      "statement": "Problem:\n\nBob the bomb-defuser has stumbled upon an active bomb. He opens it up, and finds the red and green wires conveniently located for him to cut. Being a seasoned member of the bomb-squad, Bob quickly determines that it is the green wire that he should cut, and puts his wirecutters on the green wire. But just before he starts to cut, the bomb starts to count down, ticking every second. Each time the bomb ticks, starting at time $t=15$ seconds, Bob panics and has a certain chance to move his wirecutters to the other wire. However, he is a rational man even when panicking, and has a $\\frac{1}{2 t^{2}}$ chance of switching wires at time $t$, regardless of which wire he is about to cut. When the bomb ticks at $t=1$, Bob cuts whatever wire his wirecutters are on, without switching wires. What is the probability that Bob cuts the green wire?",
-      "interaction": {
-        "type": "none"
-      },
-      "solutionReveal": {
-        "mode": "inline",
-        "markdown": "Solution:\n\nAnswer: $\\frac{23}{30}$. Suppose Bob makes $n$ independent decisions, with probabilities of switching $p_{1}, p_{2}, \\ldots, p_{n}$. Then in the expansion of the product\n$$\nP(x)=\\left(p_{1}+\\left(1-p_{1}\\right) x\\right)\\left(p_{2}+\\left(1-p_{2}\\right) x\\right) \\cdots\\left(p_{n}+\\left(1-p_{n}\\right) x\\right)\n$$\nthe sum of the coefficients of even powers of $x$ gives the probability that Bob makes his original decision. This is just $(P(1)+P(-1)) / 2$, so the probability is just\n$$\n\\frac{1+\\left(1-\\frac{1}{15^{2}}\\right)\\left(1-\\frac{1}{14^{2}}\\right) \\cdots\\left(1-\\frac{1}{2^{2}}\\right)}{2}=\\frac{1+\\frac{14}{15}\\frac{13}{14}\\cdots\\frac{3}{4}}{2}=\\frac{1+\\frac{8}{15}}{2}=\\frac{23}{30}.\n$$"
-      },
-      "solutionMetadata": {
-        "kind": "none"
-      }
-    },
-    {
-      "uniqueId": "discrete-mathematics-combinatorics-generating-functions-auto-1513",
-      "name": "10th Annual Harvard-MIT Mathematics Tournament #0iop",
-      "url": "https://usamoguide.com/",
-      "source": "10th Annual Harvard-MIT Mathematics Tournament",
-      "difficulty": "Hard",
-      "isStarred": false,
-      "tags": [
-        "Counting two ways",
-        "Generating functions"
-      ],
-      "statement": "Problem:\nLet $S$ denote the set of all triples $(i, j, k)$ of positive integers where $i + j + k = 17$. Compute\n$$\n\\sum_{(i, j, k) \\in S} i j k.\n$$",
-      "interaction": {
-        "type": "none"
-      },
-      "solutionReveal": {
-        "mode": "inline",
-        "markdown": "Solution:\nAnswer: $11628 = \\binom{19}{5}$. We view choosing five objects from a row of $19$ objects in an unusual way. First, remove two of the chosen objects, the second and fourth, which are not adjacent nor at either end, forming three nonempty groups of consecutive objects. We then have $i, j$, and $k$ choices for the first, third, and fifth objects. Because this is a reversible process taking a triple $(i, j, k)$ to $i j k$ choices, the answer is $\\binom{19}{5} = 11628$.\n\nA simple generating functions argument is also possible. Let $s_n = \\sum_{i + j + k = n} i j k$. Then\n$$\n\\sum_{n \\geq 0} s_n x^n = \\left(\\sum_{n \\geq 0} n x^n\\right)^3 = \\left(\\frac{x}{(1-x)^2}\\right)^3 = \\frac{x^3}{(1-x)^6}\n$$\nand so $s_n = \\binom{n+2}{5}$, yielding $s_{17} = \\binom{19}{5}$."
-      },
-      "solutionMetadata": {
-        "kind": "none"
-      }
-    },
-    {
       "uniqueId": "discrete-mathematics-combinatorics-generating-functions-auto-1534",
       "name": "11th Annual Harvard-MIT Mathematics Tournament #0ipa",
       "url": "https://usamoguide.com/",
@@ -300,52 +183,6 @@
       "solutionReveal": {
         "mode": "inline",
         "markdown": "Answer: 1540 Same as Combinatorics Test problem 10."
-      },
-      "solutionMetadata": {
-        "kind": "none"
-      }
-    },
-    {
-      "uniqueId": "discrete-mathematics-combinatorics-generating-functions-auto-1535",
-      "name": "11th Annual Harvard-MIT Mathematics Tournament #0ipb",
-      "url": "https://usamoguide.com/",
-      "source": "11th Annual Harvard-MIT Mathematics Tournament",
-      "difficulty": "Hard",
-      "isStarred": false,
-      "tags": [
-        "Generating functions",
-        "Sums and products",
-        "Catalan numbers, partitions"
-      ],
-      "statement": "Problem:\nEvaluate the infinite sum\n$$\n\\sum_{n=0}^{\\infty} \\binom{2 n}{n} \\frac{1}{5^{n}}\n$$",
-      "interaction": {
-        "type": "none"
-      },
-      "solutionReveal": {
-        "mode": "inline",
-        "markdown": "Solution:\nAnswer: $\\sqrt{5}$\n\nFirst Solution: Note that\n$$\n\\begin{aligned}\n\\binom{2 n}{n} & =\\frac{(2 n)!}{n!\\cdot n!}=\\frac{(2 n)(2 n-2)(2 n-4) \\cdots(2)}{n!} \\cdot \\frac{(2 n-1)(2 n-3)(2 n-5) \\cdots(1)}{n!} \\\\\n& =2^{n} \\cdot \\frac{(-2)^{n}}{n!}\\left(-\\frac{1}{2}\\right)\\left(-\\frac{1}{2}-1\\right)\\left(-\\frac{1}{2}-2\\right) \\cdots\\left(-\\frac{1}{2}-n+1\\right) \\\\\n& =(-4)^{n}\\binom{-\\frac{1}{2}}{n}\n\\end{aligned}\n$$\nThen, by the binomial theorem, for any real $x$ with $|x|<\\frac{1}{4}$, we have\n$$\n(1-4 x)^{-1 / 2}=\\sum_{n=0}^{\\infty}\\binom{-\\frac{1}{2}}{n}(-4 x)^{n}=\\sum_{n=0}^{\\infty}\\binom{2 n}{n} x^{n} .\n$$\nTherefore,\n$$\n\\sum_{n=0}^{\\infty}\\binom{2 n}{n}\\left(\\frac{1}{5}\\right)^{n}=\\frac{1}{\\sqrt{1-\\frac{4}{5}}}=\\sqrt{5}\n$$\n\n\nSecond Solution: Consider the generating function\n$$\nf(x)=\\sum_{n=0}^{\\infty}\\binom{2 n}{n} x^{n}\n$$\nIt has formal integral given by\n$$\ng(x)=I(f(x))=\\sum_{n=0}^{\\infty} \\frac{1}{n+1}\\binom{2 n}{n} x^{n+1}=\\sum_{n=0}^{\\infty} C_{n} x^{n+1}=x \\sum_{n=0}^{\\infty} C_{n} x^{n}\n$$\nwhere $C_{n}=\\frac{1}{n+1}\\binom{2 n}{n}$ is the $n$th Catalan number. Let $h(x)=\\sum_{n=0}^{\\infty} C_{n} x^{n}$; it suffices to compute this generating function. Note that\n$$\n1+x h(x)^{2}=1+x \\sum_{i, j \\geq 0} C_{i} C_{j} x^{i+j}=1+x \\sum_{k \\geq 0}\\left(\\sum_{i=0}^{k} C_{i} C_{k-i}\\right) x^{k}=1+\\sum_{k \\geq 0} C_{k+1} x^{k+1}=h(x)\n$$\nwhere we've used the recurrence relation for the Catalan numbers. We now solve for $h(x)$ with the quadratic equation to obtain\n$$\nh(x)=\\frac{1 / x \\pm \\sqrt{1 / x^{2}-4 / x}}{2}=\\frac{1 \\pm \\sqrt{1-4 x}}{2 x}\n$$\nNote that we must choose the - sign in the $\\pm$, since the + would lead to a leading term of $\\frac{1}{x}$ for $h$ (by expanding $\\sqrt{1-4 x}$ into a power series). Therefore, we see that\n$$\nf(x)=D(g(x))=D(x h(x))=D\\left(\\frac{1-\\sqrt{1-4 x}}{2}\\right)=\\frac{1}{\\sqrt{1-4 x}}\n$$\nand our answer is hence $f(1 / 5)=\\sqrt{5}$."
-      },
-      "solutionMetadata": {
-        "kind": "none"
-      }
-    },
-    {
-      "uniqueId": "discrete-mathematics-combinatorics-generating-functions-auto-1691",
-      "name": "Harvard-MIT Mathematics Tournament #0itn",
-      "url": "https://usamoguide.com/",
-      "source": "Harvard-MIT Mathematics Tournament",
-      "difficulty": "Hard",
-      "isStarred": false,
-      "tags": [
-        "Generating functions"
-      ],
-      "statement": "Problem:\n\nOn an infinite chessboard (whose squares are labeled by $(x, y)$, where $x$ and $y$ range over all integers), a king is placed at $(0,0)$. On each turn, it has probability of $0.1$ of moving to each of the four edge-neighboring squares, and a probability of $0.05$ of moving to each of the four diagonally-neighboring squares, and a probability of $0.4$ of not moving. After $2008$ turns, determine the probability that the king is on a square with both coordinates even. An exact answer is required.",
-      "interaction": {
-        "type": "none"
-      },
-      "solutionReveal": {
-        "mode": "inline",
-        "markdown": "Solution:\n\nSince only the parity of the coordinates are relevant, it is equivalent to consider a situation where the king moves $(1,0)$ with probability $0.2$, moves $(0,1)$ with probability $0.2$, moves $(1,1)$ with probability $0.2$, and stays put with probability $0.4$. This can be analyzed using the generating function\n$$\nf(x, y) = (0.4 + 2 \\times 0.1 x + 2 \\times 0.1 y + 4 \\times 0.05 x y)^{2008} = \\frac{(2 + x + y + x y)^{2008}}{5^{2008}}.\n$$\nWe wish to find the sum of the coefficients of the terms $x^{a} y^{b}$, where both $a$ and $b$ are even. This is simply equal to $\\frac{1}{4}(f(1,1) + f(1,-1) + f(-1,1) + f(-1,-1))$. We have $f(1,1) = 1$ and $f(1,-1) = f(-1,1) = f(-1,-1) = 1 / 5^{2008}$. Therefore, the answer is\n$$\n\\frac{1}{4}(f(1,1) + f(1,-1) + f(-1,1) + f(-1,-1)) = \\frac{1}{4}\\left(1 + \\frac{3}{5^{2008}}\\right) = \\frac{1}{4} + \\frac{3}{4 \\cdot 5^{2008}}\n$$"
       },
       "solutionMetadata": {
         "kind": "none"
@@ -370,55 +207,6 @@
       "solutionReveal": {
         "mode": "inline",
         "markdown": "Solution:\n\nWrite $F(x)=\\sum_{n=0}^{\\infty} F_{n} x^{n}$. Then the Fibonacci recursion tells us that $F(x)-x F(x)-x^{2} F(x)=x$, so $F(x)=x /\\left(1-x-x^{2}\\right)$. Plugging in $x=1 / 10$ gives the answer."
-      },
-      "solutionMetadata": {
-        "kind": "none"
-      }
-    },
-    {
-      "uniqueId": "discrete-mathematics-combinatorics-generating-functions-auto-2039",
-      "name": "Team Selection Test 2010 #0j3b",
-      "url": "https://usamoguide.com/",
-      "source": "Team Selection Test 2010",
-      "difficulty": "Hard",
-      "isStarred": false,
-      "tags": [
-        "Counting two ways",
-        "Inclusion-exclusion",
-        "Generating functions",
-        "Induction / smoothing"
-      ],
-      "statement": "Let $m$, $n$ be positive integers with $m \\ge n$, and let $S$ be the set of all ordered $n$-tuples $(a_1, a_2, \\dots, a_n)$ of positive integers such that $a_1 + a_2 + \\dots + a_n = m$. Show that\n$$\n\\sum_{S} 1^{a_1} 2^{a_2} \\cdots n^{a_n} = \\binom{n}{n} n^m - \\binom{n}{n-1} (n-1)^m + \\cdots + (-1)^{n-2} \\binom{n}{2} 2^m + \\cdots + (-1)^{n-1} \\binom{n}{1}.\n$$",
-      "interaction": {
-        "type": "none"
-      },
-      "solutionReveal": {
-        "mode": "inline",
-        "markdown": "Let $m = k + n$, and let $T$ be the set of all $n$-term sequences of nonnegative integers $(b_1, b_2, \\dots, b_n)$ such that $b_1 + b_2 + \\dots + b_n = k$. It suffices for us to show that\n$$\nn! \\sum_{T} 1^{b_1} 2^{b_2} \\cdots n^{b_n} = \\binom{n}{n} n^{k+n} - \\binom{n}{n-1} (n-1)^{k+n} + \\cdots + (-1)^{n-2} \\binom{n}{2} 2^{k+n} + \\cdots + (-1)^{n-1} \\binom{n}{1}.\n$$\nWe claim that both sides of the desired equation count the number of ways to color $k+n$ objects with $n$ colors such that each color is used at least once. For $1 \\le t \\le n$, the number of ways to color $k+n$ objects with $t$ colors is $t^{k+n}$, so the principle of inclusion-exclusion shows exactly that the right hand side counts these colorings.\nIt suffices to show that the left hand side also counts these colorings. Label the objects $1$, $2$, $\\dots$, $k+n$ in some order, and, for $1 \\le i \\le n$, let $c_i$ be the smallest object of color $i$. Take $b_i = c_{i+1} - c_i$, where we let $c_{n+1} = n+k+1$. Then, notice that any such coloring is specified uniquely by the following data: (a) the order in which the colors first appear, (b) the number of objects between $c_i$ and $c_{i+1}$ for each $i$, where we take $c_{n+1} = n+k+1$, and (c) the colors of the objects between $c_i$ and $c_{i+1}$. We now count how many ways these data can be chosen. There are $n!$ choices for datum (a), and it is independent of (b) and (c). Datum (b) is specified uniquely by a choice of $(b_1, b_2, \\dots, b_n)$ such that $b_1 + b_2 + \\dots + b_n = k$, that is, an element of $T$. Given such a choice of $(b_1, b_2, \\dots, b_n)$, there are $1^{b_1} 2^{b_2} \\dots n^{b_n}$ ways to color the intermediate objects, as each of the $b_i$ between $c_i$ and $c_{i+1}$ admits $i$ choices of color since only $i$ colors appear before $c_{i+1}$. Summing over all choices of (a), (b), and (c), we see that the number of colorings of this type is\n$$\nn! \\sum_{T} 1^{b_1} 2^{b_2} \\dots n^{b_n},\n$$\nwhich matches the left hand side of the desired equation, completing the proof.\n\nDenote by $S_m$ the set of all $n$-term sequences of positive integers $(a_1, a_2, \\dots, a_n)$ such that $a_1 + a_2 + \\dots + a_n = m$. Let $x_m = \\sum_{S_m} 1^{a_1} 2^{a_2} \\dots n^{a_n}$, with $x_m = 0$ if $m < n$, and consider the corresponding generating function\n$$\nF_n(t) = x_0 + x_1 t + x_2 t^2 + \\dots\n$$\nComputing, we find that\n$$\n\\begin{aligned}\nF_n(t) &= (t + t^2 + \\dots)(2t + 4t^2 + \\dots) \\dots (nt + n^2 t^2 + \\dots) \\\\\n&= \\frac{t}{1-t} \\cdot \\frac{2t}{1-2t} \\dots \\frac{nt}{1-nt} \\\\\n&= \\frac{n! \\cdot t^n}{(1-t)(1-2t)\\dots(1-nt)}.\n\\end{aligned}\n$$\nConsider now the two-variable generating function $G_n(t, y)$ defined recursively by\n$$\nG_0(t, y) = \\sum_{k=0}^{\\infty} y^k t^k = \\frac{1}{1 - yt}\n$$\nand\n$$\nG_n(t, y) = G_{n-1}(t, y+1) - G_{n-1}(t, y) \\text{ for } n > 0.\n$$\nWe may identify the coefficient of $t^m$ in $G_n(t, 0)$ as the $n^{\\text{th}}$ forward finite difference of the function $f(y) = y^m$. Therefore, it is given by\n$$\n\\binom{n}{n} n^m - \\binom{n}{n-1} (n-1)^m + \\dots + (-1)^{n-2} \\binom{n}{2} 2^m + (-1)^{n-1} \\binom{n}{1}.\n$$\n(If the reader is not familiar with the theory of finite differences, the claim also follows from a straightforward induction.)\nWe have just shown that the two sides of the desired equality are the coefficients of $t^m$ in the generating functions $F_n(t)$ and $G_n(t, 0)$. Hence, it now suffices to show that $F_n(t) = G_n(t, 0)$. For this, we will show that\n$$\nG_n(t, y) = \\frac{n! \\cdot t^n}{\\prod_{i=0}^{n} (1 - (i + y)t)}\n$$\nwhich would complete the proof, as this expression easily reduces to $F_n(t)$ upon taking $y = 0$.\n\nWe proceed by induction on $n$. The base case $n = 0$ is evident. Now, suppose the claim holds for some $n$; by the definition of $G_n(t, y)$, we may compute\n$$\n\\begin{align*}\nG_{n+1}(t, y) &= G_n(t, y+1) - G_n(t, y) \\\\\n&= \\frac{n! \\cdot t^n}{\\prod_{i=0}^{n} (1 - (i+y+1)t)} - \\frac{n! \\cdot t^n}{\\prod_{i=0}^{n} (1 - (i+y)t)} \\\\\n&= \\frac{n! \\cdot t^n}{\\prod_{i=1}^{n} (1 - (i+y)t)} \\left[ \\frac{1}{1 - (y+n+1)t} - \\frac{1}{1-yt} \\right] \\\\\n&= \\frac{n! \\cdot t^n (n+1)t}{\\prod_{i=0}^{n+1} (1 - (i+y)t)} \\\\\n&= \\frac{(n+1)! \\cdot t^{n+1}}{\\prod_{i=0}^{n+1} (1 - (i+y)t)},\n\\end{align*}\n$$\nwhich completes the induction."
-      },
-      "solutionMetadata": {
-        "kind": "none"
-      }
-    },
-    {
-      "uniqueId": "discrete-mathematics-combinatorics-generating-functions-auto-2127",
-      "name": "Harvard-MIT Mathematics Tournament #0j5r",
-      "url": "https://usamoguide.com/",
-      "source": "Harvard-MIT Mathematics Tournament",
-      "difficulty": "Hard",
-      "isStarred": false,
-      "tags": [
-        "Generating functions",
-        "Algebraic properties of binomial coefficients",
-        "Sequences and Series"
-      ],
-      "statement": "Problem:\nLet\n$$\nF(x) = \\frac{1}{\\left(2 - x - x^{5}\\right)^{2011}},\n$$\nand note that $F$ may be expanded as a power series so that $F(x) = \\sum_{n=0}^{\\infty} a_n x^n$. Find an ordered pair of positive real numbers $(c, d)$ such that\n$$\n\\lim_{n \\rightarrow \\infty} \\frac{a_n}{n^d} = c.\n$$",
-      "interaction": {
-        "type": "none"
-      },
-      "solutionReveal": {
-        "mode": "inline",
-        "markdown": "Solution:\nAnswer: $\\left(\\frac{1}{6^{2011} 2010!},\\ 2010\\right)$\n\nFirst notice that all the roots of $2 - x - x^{5}$ that are not $1$ lie strictly outside the unit circle. As such, we may write\n$$\n2 - x - x^{5} = 2(1 - x)(1 - r_1 x)(1 - r_2 x)(1 - r_3 x)(1 - r_4 x)\n$$\nwhere $|r_i| < 1$, and let\n$$\n\\frac{1}{2 - x - x^{5}} = \\frac{b_0}{1 - x} + \\frac{b_1}{1 - r_1 x} + \\ldots + \\frac{b_4}{1 - r_4 x}.\n$$\nWe calculate $b_0$ as\n$$\nb_0 = \\lim_{x \\rightarrow 1} \\frac{1 - x}{2 - x - x^{5}} = \\lim_{x \\rightarrow 1} \\frac{-1}{-1 - 5 x^{4}} = \\frac{1}{6}.\n$$\nNow raise the equation above to the $2011$th power:\n$$\n\\frac{1}{\\left(2 - x - x^{5}\\right)^{2011}} = \\left(\\frac{1/6}{1 - x} + \\frac{b_1}{1 - r_1 x} + \\ldots + \\frac{b_4}{1 - r_4 x}\\right)^{2011}\n$$\nExpand the right hand side using multinomial expansion and then apply partial fractions. The result will be a sum of the terms $(1 - x)^{-k}$ and $(1 - r_i x)^{-k}$, where $k \\leq 2011$.\n\nSince $|r_i| < 1$, the power series of $(1 - r_i x)^{-k}$ will have exponentially decaying coefficients, so we only need to consider the $(1 - x)^{-k}$ terms. The coefficient of $x^n$ in the power series of $(1 - x)^{-k}$ is $\\binom{n + k - 1}{k - 1}$, which is a $(k - 1)$th degree polynomial in $n$. So when we sum up all coefficients, only the power series of $(1 - x)^{-2011}$ will have impact on the leading term $n^{2010}$.\n\nThe coefficient of the $(1 - x)^{-2011}$ term in the multinomial expansion is $\\left(\\frac{1}{6}\\right)^{2011}$. The coefficient of the $x^n$ term in the power series of $(1 - x)^{-2011}$ is $\\binom{n + 2010}{2010} = \\frac{1}{2010!} n^{2010} + \\ldots$. Therefore,\n$$(c, d) = \\left(\\frac{1}{6^{2011} 2010!},\\ 2010\\right).$$"
       },
       "solutionMetadata": {
         "kind": "none"
@@ -475,103 +263,6 @@
       }
     },
     {
-      "uniqueId": "discrete-mathematics-combinatorics-generating-functions-auto-2434",
-      "name": "USAMO #0jea",
-      "url": "https://usamoguide.com/",
-      "source": "USAMO",
-      "difficulty": "Hard",
-      "isStarred": false,
-      "tags": [
-        "Recursion, bijection",
-        "Generating functions",
-        "Induction / smoothing",
-        "Algebraic properties of binomial coefficients"
-      ],
-      "statement": "For a positive integer $n \\ge 3$ plot $n$ equally spaced points around a circle. Label one of them $A$, and place a marker at $A$. One may move the marker forward in a clockwise direction to either the next point or the point after that. Hence there are a total of $2n$ distinct moves available; two from each point. Let $a_n$ count the number of ways to advance around the circle exactly twice, beginning and ending at $A$, without repeating a move. Prove that $a_{n-1} + a_n = 2^n$ for all $n \\ge 4$.\n(This problem was suggested by Sam Vandervelde.)",
-      "interaction": {
-        "type": "none"
-      },
-      "solutionReveal": {
-        "mode": "inline",
-        "markdown": "**Solution 1** (By Sam Vandervelde). We will show that $a_n = \\frac{1}{3}(2^{n+1} + (-1)^n)$. This would be sufficient, since then we would have\n$$\na_{n-1} + a_n = \\frac{1}{3}(2^n + (-1)^{n-1}) + \\frac{1}{3}(2^{n+1} + (-1)^n) = \\frac{1}{3}(2^n + 2 \\cdot 2^n) = 2^n.\n$$\n\n**Lemma 1.** For all positive integers $n$, we have\n$$\n\\sum_{k=0}^{\\lfloor n/2 \\rfloor} \\binom{n-k}{k} 2^k = \\frac{1}{3}(2^{n+1} + (-1)^n).\n$$\n*Proof.* We argue by strong induction. To begin, the cases $n = 1$ and $n = 2$ are quickly verified. Now suppose that $n \\ge 3$ is odd, say $n = 2m + 1$. We find that\n$$\n\\begin{aligned}\n\\sum_{k=0}^{m} \\binom{2m+1-k}{k} 2^k &= 1 + \\sum_{k=1}^{m} \\binom{2m-k}{k} 2^k + \\sum_{k=1}^{m} \\binom{2m-k}{k-1} 2^k \\\\\n&= \\sum_{k=0}^{m} \\binom{2m-k}{k} 2^k + 2 \\sum_{k=0}^{m-1} \\binom{2m-1-k}{k} 2^k \\\\\n&= \\frac{1}{3}(2^{2m+1} + 1) + \\frac{2}{3}(2^{2m} - 1) \\\\\n&= \\frac{1}{3}(2^{2m+2} - 1),\n\\end{aligned}\n$$\n\nWe now determine the number of ways to advance around the circle twice, organizing our count according to the points visited both times around the circle. It is straight-forward to check that no two such points may be adjacent, and that there are exactly two sequences of moves leading from any such point to the next. (These sequences involve only moves of length two except possibly at the endpoints.) Hence given $k \\ge 1$ points around the circle, no two adjacent and not including point $A$, there would appear to be $2^k$ ways to traverse the circle twice without repeating a move. However, half of these options lead to repeating the same route twice, giving $2^{k-1}$ ways in actuality. There are $\\binom{n-k}{k}$ ways to select $k$ nonadjacent points on the circle not including $A$ (add an extra point behind each of $k$ chosen points), for a total contribution of\n$$\n\\sum_{k=1}^{\\lfloor n/2 \\rfloor} \\binom{n-k}{k} 2^{k-1} = \\frac{1}{2} \\left[ -1 + \\sum_{k=0}^{\\lfloor n/2 \\rfloor} \\binom{n-k}{k} 2^k \\right] = \\frac{1}{6} (2^{n+1} + (-1)^n) - \\frac{1}{2},\n$$\nwhere we used Lemma 1 in the last step.\nOn the other hand, if the $k \\ge 1$ nonadjacent points do include point $A$ then there are $\\binom{n-k-1}{k-1}$ ways to choose them around the circle. (Select $A$ but not the next point, then add an extra point after each of $k-1$ selected points.) But now there are actually $2^k$ ways to circle twice, since we can choose either move at $A$ and the subsequent points, then select the other options the second time around. Hence the contribution in this case is\n$$\n\\sum_{k=1}^{\\lfloor n/2 \\rfloor} \\binom{n-k-1}{k-1} 2^k = 2^{\\lfloor (n-2)/2 \\rfloor} \\sum_{k=0}^{\\lfloor (n-2)/2 \\rfloor} \\binom{n-2-k}{k} 2^k = \\frac{2}{3}(2^{n-1} + (-1)^n),\n$$\nwhere we again used Lemma 1.\nFinally, if $n$ is odd then there is one additional way to circle in which no point is visited twice by using only steps of length two, giving a contribution of $\\frac{1}{2}(1 - (-1)^n)$. Therefore the total number of paths is\n$$\n\\frac{1}{6}(2^{n+1} + (-1)^n) - \\frac{1}{2} + \\frac{2}{3}(2^{n-1} + (-1)^n) + \\frac{1}{2}(1 - (-1)^n),\n$$\nwhich simplifies to $\\frac{1}{3}(2^{n+1} + (-1)^n)$, as desired.\n\n**Solution 2** (By Kiran Kedlaya). We give a bijective proof of the identity\n$$\na_n = a_{n-1} + 2a_{n-2},\n$$\nwhich immediately implies that $a_n + a_{n-1} = 2(a_{n-1} + a_{n-2})$. Since trivially $a_0 = a_1 = 1$ (or alternatively $a_1 = 1, a_2 = 3$), the desired identity will then follow by induction on $n$.\n\nTo construct the bijection, it is convenient to introduce some alternate representations for the sequences we are counting. Label the points $P_0, \\dots, P_{n-1}$ in order, and define $P_{i+n} = P_i$. One can then represent the sequences to be counted by listing the sequence of vertices $P_{i_0}, P_{i_1}, \\dots, P_{i_m}$ visited by the marker, with the conventions that $i_0 = 0, i_m = 2n$, and $i_{j+1} - i_j \\in \\{1, 2\\}$ for $j = 0, \\dots, m-1$. One can represent such sequences of vertices in turn by $2 \\times (n+1)$ matrices $A$ by setting\n$$\nA_{ij} = \\begin{cases} 1 & P_{ni+j} \\text{ is visited} \\\\ 0 & P_{ni+j} \\text{ is not visited} \\end{cases} \\quad \\text{for } i=0,1; j=0, \\dots, n.\n$$\nSuch a matrix $A$ corresponds to a valid sequence if and only if $A_{00} = A_{1n} = 1$ (so the sequence of steps starts and ends at $P_0$), $A_{0n} = A_{n0}$ (so the sequence of steps is well-defined at $P_n$), and there are no submatrices of any of the forms\n$$\n(0 \\ 0), \\quad \\begin{pmatrix} 0 \\\\ 0 \\end{pmatrix}, \\quad \\text{or} \\quad \\begin{pmatrix} 1 & 1 \\\\ 1 & 1 \\end{pmatrix}\n$$\nto exclude steps of length greater than 2, duplication of a length 2 step, and duplication of a length 1 step. For example, the valid sequences for $n = 3$ are represented by the matrices\n$$\n\\begin{pmatrix} 1 & 0 & 1 & 0 \\\\ 0 & 1 & 0 & 1 \\end{pmatrix}, \\begin{pmatrix} 1 & 0 & 1 & 0 \\\\ 0 & 1 & 1 & 1 \\end{pmatrix}, \\begin{pmatrix} 1 & 1 & 0 & 1 \\\\ 1 & 0 & 1 & 1 \\end{pmatrix}, \\begin{pmatrix} 1 & 1 & 1 & 0 \\\\ 0 & 1 & 0 & 1 \\end{pmatrix}, \\begin{pmatrix} 1 & 0 & 1 & 1 \\\\ 1 & 1 & 0 & 1 \\end{pmatrix}.\n$$\nLet $S_n$ be the set of valid $2 \\times (n+1)$ matrices. The correspondence $S_{n-2} \\sqcup S_{n-1} \\sqcup S_{n-2} \\sqcup S_{n-1} \\cong S_n$ can then be described by replacing the right end of the matrix in the following fashion, where $\\cdots$ represents any row of length $n-2$.\n$$\n\\begin{align*}\n\\begin{pmatrix} \\cdots & 1 \\\\ \\cdots & 1 \\end{pmatrix} &\\mapsto \\begin{pmatrix} \\cdots & 1 & 1 & 1 \\\\ \\cdots & 1 & 0 & 1 \\end{pmatrix}, \\begin{pmatrix} \\cdots & 1 & 0 & 1 \\\\ \\cdots & 1 & 1 & 1 \\end{pmatrix} \\\\\n\\begin{pmatrix} \\cdots & 0 \\\\ \\cdots & 1 \\end{pmatrix} &\\mapsto \\begin{pmatrix} \\cdots & 0 & 1 & 0 \\\\ \\cdots & 1 & 0 & 1 \\end{pmatrix}, \\begin{pmatrix} \\cdots & 0 & 1 & 0 \\\\ \\cdots & 1 & 1 & 1 \\end{pmatrix} \\\\\n\\begin{pmatrix} \\cdots & 0 & 1 \\\\ \\cdots & 1 & 1 \\end{pmatrix} &\\mapsto \\begin{pmatrix} \\cdots & 0 & 1 & 1 \\\\ \\cdots & 1 & 0 & 1 \\end{pmatrix} \\\\\n\\begin{pmatrix} \\cdots & 1 & 1 \\\\ \\cdots & 0 & 1 \\end{pmatrix} &\\mapsto \\begin{pmatrix} \\cdots & 1 & 0 & 1 \\\\ \\cdots & 0 & 1 & 1 \\end{pmatrix} \\\\\n\\begin{pmatrix} \\cdots & 1 & 0 \\\\ \\cdots & 1 & 1 \\end{pmatrix} &\\mapsto \\begin{pmatrix} \\cdots & 1 & 1 & 0 \\\\ \\cdots & 1 & 0 & 1 \\end{pmatrix} \\\\\n\\begin{pmatrix} \\cdots & 1 & 0 \\\\ \\cdots & 0 & 1 \\end{pmatrix} &\\mapsto \\begin{pmatrix} \\cdots & 1 & 1 & 0 \\\\ \\cdots & 0 & 1 & 1 \\end{pmatrix}\n\\end{align*}\n$$\nFrom this description, it is easy to see that passing from one side to the other preserves the boundary condition and the excluded submatrix conditions (because every submatrix whose entries are not all shown remains unchanged). We thus have the claimed bijection.\n\n**Solution 3** (By Kiran Kedlaya). We maintain the notation used in the second solution.\nWe first solve a related but simpler counting problem. Let $S_n$ be the set of sequences of steps of lengths 1 or 2 of total length $n$. For each sequence $s \\in S_n$, let $b(s)$ be the number of steps of length 2 in $s$ and define $f_n = \\sum_{s \\in S_n} 2^{b(s)}$. It is clear that $f_0 = f_1 = 1$. For $n \\ge 2$, we also have\n$$\nf_n = f_{n-1} + 2f_{n-2}\n$$\nby counting sequences of length $n$ according to whether they end in a step of length 1 or 2. Thus\n$$\nf_n + f_{n-1} = 2(f_{n-1} + f_{n-2}),\n$$\nfrom which it follows by induction on $n$ that $f_n + f_{n-1} = 2^n$ for $n \\ge 1$. Again by induction on $n$, we find that\n$$\nf_n = \\frac{2^n + (-1)^n}{3}.\n$$\nWe now write $a_n$ in terms of $f_n$. Label the points of the circle as in the previous solution. We may separate sequences of moves into three types.\n\n1. Sequences that visit $P_n$ but not $P_{n-1}$. Such a sequence starts with some $s \\in S_{n-2}$ followed by a step of length 2. The number of complements for $s$ (i.e., the number of ways to complete it to a full sequence) can be seen to be $2^{b(s)}$ as follows. If we decide in order whether to skip each of $P_{n+1}, \\dots, P_{2n}$, then the choice for $P_{n+i}$ is uniquely forced if $A_{0(i-1)} = 1$ and unrestricted if $A_{0(i-1)} = 0$. In the notation of the previous solution, we may see this by noting that\n$$\n\\begin{pmatrix} A_{0(i-1)} & A_{0i} \\\\ A_{1(i-1)} & A_{1i} \\end{pmatrix} \\in \\left\\{ \\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix}, \\begin{pmatrix} 1 & 1 \\\\ 1 & 0 \\end{pmatrix}, \\begin{pmatrix} 1 & 0 \\\\ 0 & 1 \\end{pmatrix}, \\begin{pmatrix} 1 & 0 \\\\ 1 & 1 \\end{pmatrix}, \\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix}, \\begin{pmatrix} 0 & 1 \\\\ 1 & 1 \\end{pmatrix} \\right\\}.\n$$\n(This logic does not apply to $P_{2n}$: we have $A_{0(n-1)} = 0$ but must take $A_{1(2n)} = 1$.) We thus get $f_{n-2}$ sequences of this type.\n2. Sequences that visit $P_{n-1}$ but not $P_n$. Such a sequence starts with some $s \\in S_{n-1}$ followed by a step of length 2. There are $f_{n-1}$ sequences of this type.\n3. Sequences that visit both $P_{n-1}$ and $P_n$. Such a sequence starts with some $s \\in S_{n-1}$ followed by a step of length 1. Here the count is complicated by the constraint that we must skip $P_{2n-1}$, so the final step of length 2 does not create an option. Therefore, $s$ contributes $2^{b(s)-1}$ complements if $b(s) > 0$. The only case where $b(s) = 0$ is when $s$ consists of only steps of length 1, in which case we get 1 complement if $n$ is even and 0 complements if $n$ is odd.\nPutting this together, we get\n$$\n\\begin{align*}\na_n &= f_{n-2} + f_{n-1} + \\frac{1}{2}(f_{n-1} + (-1)^n) \\\\\n&= \\frac{2^{n-2} + (-1)^{n-2}}{3} + \\frac{2^{n-1} + (-1)^{n-1}}{3} + \\frac{2^{n-1} + (-1)^{n-1}}{6} + \\frac{(-1)^n}{2} \\\\\n&= \\frac{2^n + (-1)^n}{3},\n\\end{align*}\n$$\nand so $a_{n-1} + a_n = 2^n$ as desired.\n\n**Solution 4 (By Ricky Liu).** We again show that $a_n = \\frac{1}{3}(2^{n+1} + (-1)^n)$. First, we claim that for two paths to travel between points $k$ apart ($k > 1$) such that no point in between the endpoints is in both paths and no move is used twice, one path must hit the odd intermediate points and the other must hit the even ones. Indeed, neither path can skip two consecutive points, hence neither can contain two consecutive points which are not endpoints, yielding the desired classification. Therefore, given an interval of length $k > 1$ with both endpoints hit both times around, but no point in between them hit both times around, there are exactly 2 ways to choose the sections of the path between the two endpoints (by choosing whether the odd or even points are hit first). We conclude that the generating function for choices of paths between points $k$ apart which are hit both times around is\n$$\nf(x) = 2x^2 + 2x^3 + \\dots = \\frac{2x^2}{1-x}\n$$\nAny pair of paths that start and end at the same point such that no move is used more than once are a concatenation of some number of the paths above, hence the generating function for choices of such paths is\n$$\ng(x) = f(x) + f(x)^2 + f(x)^3 + \\dots = \\frac{f(x)}{1-f(x)} = \\frac{2x^2}{1-x-2x^2}.\n$$\nNote that the coefficient of $x^n$ in $g(x)$ counts the number of solution paths that stop at $A$ the first time around.\n\nNow, any solution path that does not stop at A the first time around either (A) does not stop at any point twice or (B) has a first point $P$ and a last point $Q$ where it stops twice (where possibly $P = Q$). Case (A) is only possible if all moves have length 2 and $n$ is odd, so it has generating function $h(x) = \\frac{x}{1-x^2}$. For Case (B), a similar argument to the first shows that the part of the path outside of the interval $[P, Q]$ is uniquely determined. The generating function for the number of such paths is\n$$\nr(x) = \\left(\\frac{x}{1-x}\\right)^2 \\cdot (1 + f(x) + f(x)^2 + \\dots) = \\left(\\frac{x}{1-x}\\right)^2 \\frac{1-x}{1-x-2x^2} = \\frac{x^2}{(1-x)(1-x-2x^2)},\n$$\nwhere the first term comes from the part before $P$ and the part after $Q$ and the second term from the interval between $P$ and $Q$.\nAdding up our generating functions in each case, we find that the generating function for paths of the desired form is\n$$\ng(x) + h(x) + r(x) = \\frac{2x^2}{1-x-2x^2} + \\frac{x}{1-x^2} + \\frac{x^2}{(1-x)(1-x-2x^2)} = \\frac{4}{3}\\frac{x}{1-2x} - \\frac{1}{3}\\frac{x}{1+x}.\n$$\nThen $a_n$ is the coefficient of $x^n$ in this expression, which is given by\n$$\na_n = \\frac{4}{3}2^{n-1} - \\frac{1}{3}(-1)^{n-1} = \\frac{1}{3}(2^{n+1} + (-1)^n).\n$$"
-      },
-      "solutionMetadata": {
-        "kind": "none"
-      }
-    },
-    {
-      "uniqueId": "discrete-mathematics-combinatorics-generating-functions-auto-2495",
-      "name": "HMMT 2013 #0jfz",
-      "url": "https://usamoguide.com/",
-      "source": "HMMT 2013",
-      "difficulty": "Hard",
-      "isStarred": false,
-      "tags": [
-        "Generating functions",
-        "Enumeration with symmetry"
-      ],
-      "statement": "Problem:\n\nFor how many unordered sets $\\{a, b, c, d\\}$ of positive integers, none of which exceed $168$, do there exist integers $w, x, y, z$ such that $(-1)^{w} a + (-1)^{x} b + (-1)^{y} c + (-1)^{z} d = 168$? If your answer is $A$ and the correct answer is $C$, then your score on this problem will be $\\left\\lfloor 25 e^{-3 \\frac{|C-A|}{C}}\\right\\rfloor$.",
-      "interaction": {
-        "type": "none"
-      },
-      "solutionReveal": {
-        "mode": "inline",
-        "markdown": "Solution:\n\nAnswer: 761474\n\nAs an approximation, we assume $a, b, c, d$ are ordered to begin with (so we have to divide by $24$ later) and add to $168$ with a unique choice of signs; then, it suffices to count $e + f + g + h = 168$ with each $e, f, g, h$ in $[-168, 168]$ and then divide by $24$ (we drop the condition that none of them can be zero because it shouldn't affect the answer that much).\n\nOne way to do this is generating functions. We want the coefficient of $t^{168}$ in the generating function $\\left(t^{-168} + t^{-167} + \\ldots + t^{167} + t^{168}\\right)^{4} = \\left(t^{169} - t^{-168}\\right)^{4} / (t-1)^{4}$.\n\nClearing the negative powers, it suffices to find the coefficient of $t^{840}$ in\n$$\n\\frac{\\left(t^{337} - 1\\right)^{4}}{(t-1)^{4}} = \\left(1 - 4 t^{337} + 6 t^{674} - \\ldots\\right) \\frac{1}{(t-1)^{4}}.\n$$\nTo do this we expand the bottom as a power series in $t$:\n$$\n\\frac{1}{(t-1)^{4}} = \\sum_{n \\geq 0} \\binom{n+3}{3} t^{n}\n$$\nIt remains to calculate $\\binom{840+3}{3} - 4 \\cdot \\binom{840-337+3}{3} + 6 \\cdot \\binom{840-674+3}{3}$. This is almost exactly equal to $\\frac{1}{6}\\left(843^{3} - 4 \\cdot 506^{3} + 6 \\cdot 169^{3}\\right) \\approx 1.83 \\times 10^{7}$.\n\nDividing by $24$, we arrive at an estimation $762500$. Even if we use a bad approximation $\\frac{1}{6 \\cdot 24}\\left(850^{3} - 4 \\cdot 500^{3} + 6 \\cdot 150^{3}\\right)$ we get approximately $933000$, which is fairly close to the answer."
-      },
-      "solutionMetadata": {
-        "kind": "none"
-      }
-    },
-    {
-      "uniqueId": "discrete-mathematics-combinatorics-generating-functions-auto-2556",
-      "name": "HMMT #0jho",
-      "url": "https://usamoguide.com/",
-      "source": "HMMT",
-      "difficulty": "Hard",
-      "isStarred": false,
-      "tags": [
-        "Sums and products",
-        "Generating functions"
-      ],
-      "statement": "Problem:\nCompute\n$$\n\\sum_{a_{1}=0}^{\\infty} \\sum_{a_{2}=0}^{\\infty} \\cdots \\sum_{a_{7}=0}^{\\infty} \\frac{a_{1}+a_{2}+\\cdots+a_{7}}{3^{a_{1}+a_{2}+\\cdots+a_{7}}}\n$$",
-      "interaction": {
-        "type": "none"
-      },
-      "solutionReveal": {
-        "mode": "inline",
-        "markdown": "Solution:\nAnswer: $\\frac{15309}{256}$\n\nNote that, since this is symmetric in $a_{1}$ through $a_{7}$,\n$$\n\\begin{aligned}\n\\sum_{a_{1}=0}^{\\infty} \\sum_{a_{2}=0}^{\\infty} \\cdots \\sum_{a_{7}=0}^{\\infty} \\frac{a_{1}+a_{2}+\\cdots+a_{7}}{3^{a_{1}+a_{2}+\\cdots+a_{7}}} & = 7 \\sum_{a_{1}=0}^{\\infty} \\sum_{a_{2}=0}^{\\infty} \\cdots \\sum_{a_{7}=0}^{\\infty} \\frac{a_{1}}{3^{a_{1}+a_{2}+\\cdots+a_{7}}} \\\\\n& = 7 \\left( \\sum_{a_{1}=0}^{\\infty} \\frac{a_{1}}{3^{a_{1}}} \\right) \\left( \\sum_{a=0}^{\\infty} \\frac{1}{3^{a}} \\right)^{6}\n\\end{aligned}\n$$\nIf $S = \\sum \\frac{a}{3^{a}}$, then $3S - S = \\sum \\frac{1}{3^{a}} = \\frac{3}{2}$, so $S = \\frac{3}{4}$. It follows that the answer equals $7 \\cdot \\frac{3}{4} \\cdot \\left(\\frac{3}{2}\\right)^{6} = \\frac{15309}{256}$.\n\nAlternatively, let $f(z) = \\sum_{a_{1}=0}^{\\infty} \\sum_{a_{2}=0}^{\\infty} \\cdots \\sum_{a_{7}=0}^{\\infty} z^{a_{1}+a_{2}+\\cdots+a_{7}}$. Note that we can rewrite $f(z) = \\left( \\sum_{a=0}^{\\infty} z^{a} \\right)^{7} = \\frac{1}{(1-z)^{7}}$. Furthermore, note that $z f'(z) = \\sum_{a_{1}=0}^{\\infty} \\sum_{a_{2}=0}^{\\infty} \\cdots \\sum_{a_{7}=0}^{\\infty} (a_{1}+a_{2}+\\cdots+a_{7}) z^{a_{1}+a_{2}+\\cdots+a_{7}}$, so the sum in question is simply $\\frac{f'(1/3)}{3}$. Since $f'(z) = \\frac{7}{(1-z)^{8}}$, it follows that the sum is equal to $\\frac{7 \\cdot 3^{7}}{2^{8}} = \\frac{15309}{256}$."
-      },
-      "solutionMetadata": {
-        "kind": "none"
-      }
-    },
-    {
-      "uniqueId": "discrete-mathematics-combinatorics-generating-functions-auto-2601",
-      "name": "HMMT 2014 #0jix",
-      "url": "https://usamoguide.com/",
-      "source": "HMMT 2014",
-      "difficulty": "Hard",
-      "isStarred": false,
-      "tags": [
-        "Recurrence relations",
-        "Generating functions",
-        "Roots of unity",
-        "φ (Euler's totient)",
-        "Complex numbers"
-      ],
-      "statement": "Problem:\n\nFor an integer $n$, let $f_{9}(n)$ denote the number of positive integers $d \\leq 9$ dividing $n$. Suppose that $m$ is a positive integer and $b_{1}, b_{2}, \\ldots, b_{m}$ are real numbers such that $f_{9}(n)=\\sum_{j=1}^{m} b_{j} f_{9}(n-j)$ for all $n>m$. Find the smallest possible value of $m$.",
-      "interaction": {
-        "type": "none"
-      },
-      "solutionReveal": {
-        "mode": "inline",
-        "markdown": "Solution:\n\nAnswer: $28$\n\nLet $M=9$. Consider the generating function\n$$\nF(x)=\\sum_{n \\geq 1} f_{M}(n) x^{n}=\\sum_{d=1}^{M} \\sum_{k \\geq 1} x^{d k}=\\sum_{d=1}^{M} \\frac{x^{d}}{1-x^{d}}\n$$\nObserve that $f_{M}(n)=f_{M}(n+M!)$ for all $n \\geq 1$ (in fact, all $n \\leq 0$ as well). Thus $f_{M}(n)$ satisfies a degree $m$ linear recurrence if and only if it eventually satisfies a degree $m$ linear recurrence. But the latter occurs if and only if $P(x) F(x)$ is a polynomial for some degree $m$ polynomial $P(x)$. (Why?)\n\nSuppose $P(x) F(x)=Q(x)$ is a polynomial for some polynomial $P$ of degree $m$. We show that $x^{s}-1 \\mid P(x)$ for $s=1,2, \\ldots, M$, or equivalently that $P(\\omega)=0$ for all primitive $s$th roots of unity $1 \\leq s \\leq M$. Fix a primitive $s$th root of unity $\\omega$, and define a function\n$$\nF_{\\omega}(z)=\\left(1-\\omega^{-1} z\\right) \\sum_{s \\nmid d \\leq M} \\frac{z^{d}}{1-z^{d}}+\\sum_{s \\mid d \\leq M} \\frac{z^{d}}{1+\\left(\\omega^{-1} z\\right)+\\cdots+\\left(\\omega^{-1} z\\right)^{d-1}}\n$$\nfor all $z$ where all denominators are nonzero (in particular, this includes $z=\\omega$).\n\nYet $F_{\\omega}(z)-F(z)\\left(1-\\omega^{-1} z\\right)=0$ for all complex $z$ such that $z^{1}, z^{2}, \\ldots, z^{M} \\neq 1$, so $P(z) F_{\\omega}(z)-Q(z)(1-\\omega^{-1} z)=0$ holds for all such $z$ as well. In particular, the rational function $P(x) F_{\\omega}(x)-Q(x)\\left(1-\\omega^{-1} x\\right)$ has infinitely many roots, so must be identically zero once we clear denominators. But no denominator vanishes at $x=\\omega$, so we may plug in $x=\\omega$ to the polynomial identity and then divide out by the original (nonzero) denominators to get $0=P(\\omega) F_{\\omega}(\\omega)-Q(\\omega)\\left(1-\\omega^{-1} \\omega\\right)=P(\\omega) F_{\\omega}(\\omega)$. However,\n$$\nF_{\\omega}(\\omega)=\\sum_{s \\mid d \\leq M} \\frac{\\omega^{d}}{1+\\left(\\omega^{-1} \\omega\\right)+\\cdots+\\left(\\omega^{-1} \\omega\\right)^{d-1}}=\\sum_{s \\mid d \\leq M} \\frac{1}{d}\n$$\nis a positive integer multiple of $1/d$, and therefore nonzero. Thus $P(\\omega)=0$, as desired.\n\nConversely, if $x^{s}-1 \\mid P(x)$ for $s=1,2, \\ldots, M$, then $P(x)$ will clearly suffice. So we just want the degree of the least common multiple of the $x^{s}-1$ for $s=1,2, \\ldots, M$, or just the number of roots of unity of order at most $M$, which is $\\sum_{s=1}^{M} \\phi(s)=1+1+2+2+4+2+6+4+6=28$."
-      },
-      "solutionMetadata": {
-        "kind": "none"
-      }
-    },
-    {
       "uniqueId": "discrete-mathematics-combinatorics-generating-functions-auto-3047",
       "name": "HMMT February 2016 #0jvb",
       "url": "https://usamoguide.com/",
@@ -614,29 +305,6 @@
       "solutionReveal": {
         "mode": "inline",
         "markdown": "Solution:\n\nFirst we compute probability that the mouse returns to $0$ before being eaten. Then probability that it is at $0$ in $2n$ minutes without being eaten is given by $\\frac{1}{3^{2n}} \\binom{2n}{n}$. Therefore, the overall expectation is given by\n$$\n\\begin{aligned}\n& \\sum_{n \\geq 1} \\binom{2n}{n} 9^{-n} = -1 + \\sum_{n \\geq 0} \\binom{2n}{n} 9^{-n} \\\\\n= & -1 + \\frac{1}{\\sqrt{1-4/9}} = -1 + \\frac{3}{\\sqrt{5}} = \\frac{3\\sqrt{5}-5}{5}\n\\end{aligned}\n$$\nwhere we use the well known fact that\n$$\n\\sum_{n \\geq 0} \\binom{2n}{n} x^n = \\frac{1}{\\sqrt{1-4x}}\n$$\nfor $x=\\frac{1}{9}$."
-      },
-      "solutionMetadata": {
-        "kind": "none"
-      }
-    },
-    {
-      "uniqueId": "discrete-mathematics-combinatorics-generating-functions-auto-3220",
-      "name": "February 2017 #0k04",
-      "url": "https://usamoguide.com/",
-      "source": "February 2017",
-      "difficulty": "Hard",
-      "isStarred": false,
-      "tags": [
-        "Generating functions",
-        "Roots of unity"
-      ],
-      "statement": "Problem:\n\nKelvin and 15 other frogs are in a meeting, for a total of 16 frogs. During the meeting, each pair of distinct frogs becomes friends with probability $\\frac{1}{2}$. Kelvin thinks the situation after the meeting is cool if for each of the 16 frogs, the number of friends they made during the meeting is a multiple of 4. Say that the probability of the situation being cool can be expressed in the form $\\frac{a}{b}$, where $a$ and $b$ are relatively prime. Find $a$.",
-      "interaction": {
-        "type": "none"
-      },
-      "solutionReveal": {
-        "mode": "inline",
-        "markdown": "Solution:\n\nConsider the multivariate polynomial\n$$\n\\prod_{1 \\leq i<j \\leq 16}\\left(1+x_{i} x_{j}\\right)\n$$\nWe're going to filter this by summing over all $4^{16}$ 16-tuples $\\left(x_{1}, x_{2}, \\ldots, x_{16}\\right)$ such that $x_{j}= \\pm 1, \\pm i$. Most of these evaluate to 0 because $i^{2}=(-i)^{2}=-1$, and $1 \\cdot-1=-1$. If you do this filtering, you get the following 4 cases:\n\nCase 1: Neither of $i$ or $-i$ appears. Then the only cases we get are when all the $x_{j}$ are 1, or they're all -1. Total is $2^{120}$. $\\left(120=\\binom{16}{2}.\\right)$\n\nCase 2: $i$ appears, but $-i$ does not. Then all the remaining $x_{j}$ must be all 1 or all -1. This contributes a sum of $(1+i)^{15} \\cdot 2^{105}+(1-i)^{15} \\cdot 2^{105}=2^{113}$. $i$ can be at any position, so we get $16 \\cdot 2^{113}$.\n\nCase 3: $-i$ appears, but $i$ does not. Same contribution as above. $16 \\cdot 2^{113}$.\n\nCase 4: Both $i$ and $-i$ appear. Then all the rest of the $x_{j}$ must be all 1 or all -1. This contributes a sum of $2 \\cdot(1+i(-i)) \\cdot(1+i)^{14} \\cdot(1-i)^{14} \\cdot 2^{91}=2^{107} \\cdot i$ and $-i$ can appear in $16 \\cdot 15$ places, so we get $240 \\cdot 2^{107}$.\n\nSo the final answer is this divided a factor for our filter. $\\left(4^{16}=2^{32}\\right.$.) So our final answer is $\\frac{2^{89}+16 \\cdot 2^{82}+240 \\cdot 2^{75}}{2^{120}}=\\frac{1167}{2^{41}}$.\n\nTherefore, the answer is 1167 ."
       },
       "solutionMetadata": {
         "kind": "none"
@@ -862,30 +530,6 @@
       "solutionReveal": {
         "mode": "inline",
         "markdown": ""
-      },
-      "solutionMetadata": {
-        "kind": "none"
-      }
-    },
-    {
-      "uniqueId": "discrete-mathematics-combinatorics-generating-functions-auto-4181",
-      "name": "HMIC #0kqt",
-      "url": "https://usamoguide.com/",
-      "source": "HMIC",
-      "difficulty": "Hard",
-      "isStarred": false,
-      "tags": [
-        "Generating functions",
-        "Induction / smoothing",
-        "Sums and products"
-      ],
-      "statement": "Problem:\n\nFor a nonnegative integer $n$, let $s(n)$ be the sum of digits of the binary representation of $n$. Prove that\n$$\n\\sum_{n=0}^{2^{2022}-1} \\frac{(-1)^{s(n)}}{2022+n}>0\n$$",
-      "interaction": {
-        "type": "none"
-      },
-      "solutionReveal": {
-        "mode": "inline",
-        "markdown": "Solution:\n\nDefine\n$$\nf_k(x)=\\sum_{n=0}^{2^k-1} \\frac{(-1)^{s(n)}}{x+n}\n$$\nWe want to show that $f_{2022}(2022)>0$. We will in fact show something stronger.\n\nI claim that for all $x>0$, for all $k \\geq 0$, we have $f_k^{(i)}(x)>0$ for even $i$ and $f_k^{(i)}(x)<0$ for odd $i$, where $f^{(i)}$ denotes the $i$th derivative of $f$. We will prove this claim with induction on $k$.\n\nThe base case of $k=0$ is easy to see because $f_0(x)=\\frac{1}{x}$, so $f_0^{(2j)}(x)=\\frac{(2j)!}{x^{2j+1}}>0$ and $f_0^{(2j-1)}(x)=-\\frac{(2j-1)!}{x^{2j}}<0$ for all $x>0$.\n\nNow, assume the claim is true for $k=N$. Then, note that\n$$\n\\begin{gathered}\nf_{N+1}(x)=\\sum_{n=0}^{2^{N+1}-1} \\frac{(-1)^{s(n)}}{x+n}=\\sum_{n=0}^{2^N-1} \\frac{(-1)^{s(n)}}{x+n}+\\sum_{n=0}^{2^N-1} \\frac{(-1)^{s\\left(n+2^N\\right)}}{x+n+2^N}= \\\\\n\\sum_{n=0}^{2^N-1} \\frac{(-1)^{s(n)}}{x+n}-\\sum_{n=0}^{2^N-1} \\frac{(-1)^{s(n)}}{x+n+2^N}=f_N(x)-f_N\\left(x+2^N\\right)\n\\end{gathered}\n$$\nThus,\n$$\nf_{N+1}^{(2j)}(x)=f_N^{(2j)}(x)-f_N^{(2j)}\\left(x+2^N\\right)>0\n$$\nsince $\\left(f_N^{(2j)}(x)\\right)'=f_N^{(2j+1)}(x)<0$. Similarly, we can show that $f_{N+1}^{2j+1}(x)<0$, which completes the induction, so we are done.\n\nSolution:\n\nDefine the function\n$$\nf(t)=t^{2021}(1-t)\\left(1-t^{2}\\right)\\left(1-t^{4}\\right)\\left(1-t^{8}\\right) \\cdots\\left(1-t^{2^{2021}}\\right)=\\sum_{n=0}^{2^{2022}-1}(-1)^{s(n)} t^{2021+n}\n$$\nNote that we have $f(t)>0$ for all $t \\in(0,1)$, so we have\n$$\n0<\\int_{0}^{1} f(t) d t=\\sum_{n=0}^{2^{2022}-1}(-1)^{s(n)} \\frac{1}{2022+n}\n$$\nso we are done."
       },
       "solutionMetadata": {
         "kind": "none"

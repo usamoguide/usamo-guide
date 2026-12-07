@@ -34,22 +34,6 @@
       }
     },
     {
-      "uniqueId": "amc10-2005a-17",
-      "name": "Problem 17 (2005 AMC 10A)",
-      "url": "https://artofproblemsolving.com/wiki/index.php/2005_AMC_10A_Problems/Problem_17",
-      "source": "AMC 10",
-      "difficulty": "Medium",
-      "isStarred": false,
-      "tags": [
-        "Arithmetic Sequence",
-        "Geometry"
-      ],
-      "statement": "In the five-sided star shown, the letters $A, B, C, D,$ and $E$ are replaced by the numbers $3, 5, 6, 7,$ and $9$, although not necessarily in this order. The sums of the numbers at the ends of the line segments $AB, BC, CD, DE,$ and $EA$ form an arithmetic sequence, although not necessarily in this order. What is the middle term of the sequence?",
-      "solutionMetadata": {
-        "kind": "none"
-      }
-    },
-    {
       "uniqueId": "amc10-2023b-23",
       "name": "Problem 23 (2023 AMC 10B)",
       "url": "https://artofproblemsolving.com/wiki/index.php/2023_AMC_10B_Problems/Problem_23",
@@ -82,33 +66,6 @@
       }
     },
     {
-      "uniqueId": "ajhsme-1985-2",
-      "name": "Problem 2 (1985 AJHSME)",
-      "url": "https://artofproblemsolving.com/wiki/index.php?title=1985_AJHSME_Problems/Problem_2",
-      "source": "AJHSME",
-      "difficulty": "Very Easy",
-      "isStarred": false,
-      "tags": [
-        "Sum of Consecutive Integers",
-        "Addition"
-      ],
-      "statement": "$90 + 91 + 92 + 93 + 94 + 95 + 96 + 97 + 98 + 99 =$",
-      "interaction": {
-        "type": "mcq",
-        "choices": [
-          "$845$",
-          "$945$",
-          "$1005$",
-          "$1025$",
-          "$1045$"
-        ],
-        "correctIndex": 1
-      },
-      "solutionMetadata": {
-        "kind": "none"
-      }
-    },
-    {
       "uniqueId": "ajhsme-1987-3",
       "name": "Problem 3 (1987 AJHSME)",
       "url": "https://artofproblemsolving.com/wiki/index.php?title=1987_AJHSME_Problems/Problem_3",
@@ -130,33 +87,6 @@
           "$1800$"
         ],
         "correctIndex": 4
-      },
-      "solutionMetadata": {
-        "kind": "none"
-      }
-    },
-    {
-      "uniqueId": "ajhsme-1988-19",
-      "name": "Problem 19 (1988 AJHSME)",
-      "url": "https://artofproblemsolving.com/wiki/index.php?title=1988_AJHSME_Problems/Problem_19",
-      "source": "AJHSME",
-      "difficulty": "Easy",
-      "isStarred": false,
-      "tags": [
-        "Nth Term",
-        "Arithmetic Progressions"
-      ],
-      "statement": "What is the $100^{\\text{th}}$ number in the arithmetic sequence: $1, 5, 9, 13, 17, 21, 25, \\dots$",
-      "interaction": {
-        "type": "mcq",
-        "choices": [
-          "$397$",
-          "$399$",
-          "$401$",
-          "$403$",
-          "$405$"
-        ],
-        "correctIndex": 0
       },
       "solutionMetadata": {
         "kind": "none"
@@ -267,34 +197,6 @@
           "$362,142$"
         ],
         "correctIndex": 0
-      },
-      "solutionMetadata": {
-        "kind": "none"
-      }
-    },
-    {
-      "uniqueId": "ajhsme-1993-24",
-      "name": "Problem 24 (1993 AJHSME)",
-      "url": "https://artofproblemsolving.com/wiki/index.php?title=1993_AJHSME_Problems/Problem_24",
-      "source": "AJHSME",
-      "difficulty": "Normal",
-      "isStarred": false,
-      "tags": [
-        "Patterns",
-        "Perfect Squares",
-        "Triangular Numbers"
-      ],
-      "statement": "What number is directly above $142$ in this array of numbers? [See figure in original PDF]",
-      "interaction": {
-        "type": "mcq",
-        "choices": [
-          "$99$",
-          "$119$",
-          "$120$",
-          "$121$",
-          "$122$"
-        ],
-        "correctIndex": 2
       },
       "solutionMetadata": {
         "kind": "none"
@@ -602,32 +504,6 @@
       }
     },
     {
-      "uniqueId": "amc8-2015-9",
-      "name": "Problem 9 (2015 AMC 8)",
-      "url": "https://artofproblemsolving.com/wiki/index.php?title=2015_AMC_8_Problems/Problem_9",
-      "source": "AMC 8",
-      "difficulty": "Very Easy",
-      "isStarred": false,
-      "tags": [
-        "Sum of Odds"
-      ],
-      "statement": "On her first day of work, Janabel sold $1$ widget. On day $2$, she sold $3$ widgets. On day $3$, she sold $5$ widgets, and on each succeeding day, she sold $2$ more widgets than she had sold on the previous day. How many widgets in total had Janabel sold after working $20$ days?",
-      "interaction": {
-        "type": "mcq",
-        "choices": [
-          "39",
-          "40",
-          "210",
-          "400",
-          "401"
-        ],
-        "correctIndex": 3
-      },
-      "solutionMetadata": {
-        "kind": "none"
-      }
-    },
-    {
       "uniqueId": "amc8-2016-8",
       "name": "Problem 8 (2016 AMC 8)",
       "url": "https://artofproblemsolving.com/wiki/index.php?title=2016_AMC_8_Problems/Problem_8",
@@ -674,33 +550,6 @@
           "$412$",
           "$416$",
           "$424$"
-        ],
-        "correctIndex": 4
-      },
-      "solutionMetadata": {
-        "kind": "none"
-      }
-    },
-    {
-      "uniqueId": "amc8-2018-5",
-      "name": "Problem 5 (2018 AMC 8)",
-      "url": "https://artofproblemsolving.com/wiki/index.php?title=2018_AMC_8_Problems/Problem_5",
-      "source": "AMC 8",
-      "difficulty": "Very Easy",
-      "isStarred": false,
-      "tags": [
-        "Pairing",
-        "Arithmetic Series"
-      ],
-      "statement": "What is the value of $1+3+5+\\dots+2017+2019-2-4-6-\\dots-2016-2018$?",
-      "interaction": {
-        "type": "mcq",
-        "choices": [
-          "$-1010$",
-          "$-1009$",
-          "$1008$",
-          "$1009$",
-          "$1010$"
         ],
         "correctIndex": 4
       },
@@ -757,33 +606,6 @@
           "$8$"
         ],
         "correctIndex": 2
-      },
-      "solutionMetadata": {
-        "kind": "none"
-      }
-    },
-    {
-      "uniqueId": "amc8-2023-25",
-      "name": "Problem 25 (2023 AMC 8)",
-      "url": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_25",
-      "source": "AMC 8",
-      "difficulty": "Hard",
-      "isStarred": false,
-      "tags": [
-        "Inequalities",
-        "Digits"
-      ],
-      "statement": "Fifteen integers $a_{1}, a_{2}, a_{3}, \\dots, a_{15}$ are arranged in order on a number line. The integers are equally spaced and have the property that $1 \\leq a_{1} \\leq 10$, $13 \\leq a_{2} \\leq 20$, and $241 \\leq a_{15} \\leq 250$. What is the sum of digits of $a_{14}$?",
-      "interaction": {
-        "type": "mcq",
-        "choices": [
-          "$8$",
-          "$9$",
-          "$10$",
-          "$11$",
-          "$12$"
-        ],
-        "correctIndex": 0
       },
       "solutionMetadata": {
         "kind": "none"

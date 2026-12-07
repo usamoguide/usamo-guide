@@ -1,6 +1,7 @@
 ---
 id: minima-maxima-optimization
 title: Minima, Maxima, and Optimization
+frequency: 1
 author: Pranav Ramesh
 description: Finding and classifying extrema of functions, and applying these techniques to real-world optimization problems
 prerequisites: [differentiation-rules, chain-rule]
@@ -8,7 +9,7 @@ prerequisites: [differentiation-rules, chain-rule]
 
 ## Introduction
 
-Whether it is finding the highest point of a projectile or calculating the quickest path light can take through two different mediums, knowing how to find the extrema of a function is crucial in physics. Beyond pure mathematics, these tools are the backbone of **optimization** — the process of finding the best solution to a problem given certain constraints.
+Whether it is finding the highest point of a projectile or calculating the quickest path light can take through two different mediums, knowing how to find the extrema of a function is crucial in physics. Beyond pure mathematics, these tools are the backbone of **optimization**, the process of finding the best solution to a problem given certain constraints.
 
 In this module we will cover how to find and classify local and global extrema, then apply those techniques to solve real-world optimization problems.
 
@@ -18,11 +19,11 @@ Suppose we want to find the maximum or minimum value of $f(x)$ on a certain inte
 
 - Points where $f'(x) = 0$
 - Points where $f'(x)$ is undefined
-- At $x = a$ or $x = b$ — that is, the endpoints of the interval
+- At $x = a$ or $x = b$, that is, the endpoints of the interval
 Intuitively, this should make sense: at a maximum the function must go up and down a "hill," so there must be some point where the slope of the tangent line is zero (condition 1). Sometimes we have a sharp corner at the top of the hill, and the derivative is undefined (condition 2). Also, the function can just be constantly increasing, in which case the maximum is just an endpoint (condition 3).
 
 <Info title="Important">
-These conditions are **necessary but not sufficient**. Just because an $x$ value satisfies one of these conditions does not mean it is a minimum or maximum — it is simply a *candidate*.
+These conditions are **necessary but not sufficient**. Just because an $x$ value satisfies one of these conditions does not mean it is a minimum or maximum; it is simply a *candidate*.
 
 </Info>
 > **Example 1:** Find the critical points of $f(x) = x^2 - 6x + 1$ on the interval $[2, 5]$.

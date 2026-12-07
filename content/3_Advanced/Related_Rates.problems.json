@@ -16,6 +16,106 @@
       "solutionMetadata": {
         "kind": "none"
       }
+    },
+    {
+      "uniqueId": "harvard-mit-math-tournament-0i3y",
+      "name": "Harvard-MIT Math Tournament #0i3y",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Math Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Applications",
+        "Calculus",
+        "Differential Calculus",
+        "Differential Equations"
+      ],
+      "statement": "Problem:\n\nOn the planet Lemniscate, the people use the elliptic table of elements, a far more advanced version of our periodic table. They're not very good at calculus, though, so they've asked for your help. They know that Kr is somewhat radioactive and deteriorates into Pl, a very unstable element that deteriorates to form the stable element As. They started with a block of Kr of size 10 and nothing else. (Their units don't translate into English, sorry.) At time $t$, they let $x(t)$ be the amount of Kr, $y(t)$ the amount of Pl, and $z(t)$ the amount of As. They know that $x'(t) = -x$, and that, in the absence of Kr, $y'(t) = -2y$. Your job is to find at what time $t$ the quantity of Pl will be largest. You should assume that the entire amount of Kr that deteriorates has turned into Pl.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nThis problem is long-winded since it's giving an autonomous linear system of differential equations without using any such language (and it includes a number of subtle references). The system we have is $x' = -x$, $y' = x - 2y$. It's not hard to see that $x = 10 e^{-t}$ satisfies the first equation and the initial condition. Plugging this into the second equation and using the integrating factor $e^{2t}$ (or using eigenvalues and eigenvectors to solve the system directly, though I don't want to begin to explain what that means) lets us solve for $y$. More precisely, we want to solve $y' + 2y = 10 e^{-t}$. Multiply by $e^{2t}$ and simplify the left hand side to get $(y e^{2t})' = 10 e^{t}$. Integrating both sides with respect to $t$ then yields $y e^{2t} = 10 e^{t} + C$, or $y = 10 e^{-t} + C e^{-2t}$. Since $y(0) = 0$, we find $C = -10$. Now to maximize $y$, we solve $y'(t) = 0$, or $-10 e^{-t} + 20 e^{-2t} = 0$, or $t = \\ln 2$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-0hxt",
+      "name": "HMMT #0hxt",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Calculus",
+        "Differential Calculus",
+        "Related Rates"
+      ],
+      "statement": "Problem:\nA cube with sides $1$ m in length is filled with water, and has a tiny hole through which the water drains into a cylinder of radius $1$ m. If the water level in the cube is falling at a rate of $1~\\mathrm{cm}/\\mathrm{s}$, at what rate is the water level in the cylinder rising?",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nThe magnitude of the change in volume per unit time of the two solids is the same. The change in volume per unit time of the cube is $1~\\mathrm{cm} \\cdot \\mathrm{m}^2 / \\mathrm{s}$. The change in volume per unit time of the cylinder is $\\pi \\cdot \\frac{d h}{d t} \\cdot m^2$, where $\\frac{d h}{d t}$ is the rate at which the water level in the cylinder is rising.\n\nSolving the equation $\\pi \\cdot \\frac{d h}{d t} \\cdot m^2 = 1~\\mathrm{cm} \\cdot m^2 / \\mathrm{s}$ yields $\\frac{1}{\\pi}~\\mathrm{cm}/\\mathrm{s}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "harvard-mit-mathematics-tournament-0ie4",
+      "name": "Harvard-MIT Mathematics Tournament #0ie4",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Mathematics Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Applications",
+        "Calculus",
+        "Derivatives",
+        "Differential Calculus"
+      ],
+      "statement": "Problem:\nLet $f(x) = x^{3} + a x + b$, with $a \\neq b$, and suppose the tangent lines to the graph of $f$ at $x = a$ and $x = b$ are parallel. Find $f(1)$.",
+      "interaction": {
+        "type": "integer",
+        "correct": "1"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nSince $f'(x) = 3x^{2} + a$, we must have $3a^{2} + a = 3b^{2} + a$. Then $a^{2} = b^{2}$, and since $a \\neq b$, $a = -b$. Thus $f(1) = 1 + a + b = 1$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "64th-romanian-mathematical-olympiad-final-round-0bew",
+      "name": "64th Romanian Mathematical Olympiad - Final Round #0bew",
+      "url": "https://usamoguide.com/",
+      "source": "64th Romanian Mathematical Olympiad - Final Round",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Applications",
+        "Calculus",
+        "Derivatives",
+        "Differential Calculus"
+      ],
+      "statement": "a) Consider $f: [0, \\infty) \\to [0, \\infty)$ a differentiable and convex function such that $f(x) \\le x$, for $x \\ge 0$. Then $f'(x) \\le 1$, for all $x \\ge 0$.\n\nb) Determine all differentiable and convex functions $f: [0, \\infty) \\to [0, \\infty)$ with the properties $f(0) = 0$ and $f'(x) \\cdot f(f(x)) = x$, for all $x \\ge 0$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\na) Suppose the contrary, that is, there exists $a \\ge 0$ such that $f'(a) > 1$. Because $\\lim_{x \\to a} \\frac{f(x) - f(a)}{x - a} > 1$, there is $b > a$ such that $\\frac{f(b) - f(a)}{b - a} > 1$. For any $x > b$, by the convexity of $f$ we get $\\frac{f(x) - f(b)}{x - b} \\ge \\frac{f(b) - f(a)}{b - a} = m > 1$. Then $f(x) \\ge mx - mb + f(b)$, so $f(x) > x$ for sufficiently large $x$, a contradiction.\n\nb) We shall prove that $f(x) = x$, for any $x \\ge 0$. As $f'(x) = \\frac{x}{f(f(x))} > 0$, for $x > 0$, we deduce that $f$ is increasing. The function $f$ is convex and differentiable, that is $f'$ is non-decreasing.\n\nSuppose by contradiction that $f(a) < a$. Then $f(f(a)) < f(a) < a$, so $f'(a) > 1$. By a) there is $b > a$ such that $f(b) = b$. Then $f(f(b)) = b$ which gives $f'(b) = 1 < f'(a)$, in contradiction with $f'$ being monotonic.\n\nIt remains that $f(x) \\ge x$, for $x \\ge 0$. Then $f(f(x)) \\ge f(x) \\ge x$, so $f'(x) \\le 1$, for $x \\ge 0$. By Lagrange theorem $f(x) - f(0) = x f'(c_x) \\le x$, for $x > 0$, giving $f(x) = x$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
     }
   ]
 }

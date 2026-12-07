@@ -1,4 +1,32 @@
 {
   "MODULE_ID": "polynomial-factoring-and-identities",
-  "practice": []
+  "practice": [
+    {
+      "uniqueId": "amc8-2022-2",
+      "name": "Problem 2 (2022 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_2",
+      "source": "AMC 8",
+      "difficulty": "Very Easy",
+      "isStarred": false,
+      "tags": [
+        "Custom Operations",
+        "Order of Operations"
+      ],
+      "statement": "Consider these two operations:\n$$a \\bullet b = a^2 - b^2$$\n$$a * b = (a - b)^2$$\nWhat is the value of $(5 + 3) * 6$?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$-20$",
+          "$4$",
+          "$16$",
+          "$100$",
+          "$220$"
+        ],
+        "correctIndex": 3
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
     }
+  ]
+}

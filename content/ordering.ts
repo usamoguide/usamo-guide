@@ -32,7 +32,7 @@ const MODULE_ORDERING: { [key in SectionID]: Chapter[] } = {
     {
       name: 'Resources and Community',
       description: 'Books, handouts, the Discord, and how to contribute.',
-      items: ['other-resources', 'contributing'],
+      items: ['contributing'],
     },
   ],
   foundations: [

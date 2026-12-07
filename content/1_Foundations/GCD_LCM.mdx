@@ -1,6 +1,7 @@
 ---
 id: gcd-and-lcm
 title: GCD and LCM
+frequency: 3
 author: Siddhant Arora
 description: The fundamental number theory operations
 prerequisites: [divisibility-primes]
@@ -134,11 +135,11 @@ The LCM takes the max of corresponding exponents; the GCD takes the min. Multipl
 
 **Prime $2$:** $\max(3, a) = \min(8, a)$.
 
-If $a \leq 3$, the left side is $3$ and the right side is $a$, forcing $a = 3$. If $a \geq 4$, the left side is $a$ and the right side is $\min(8, a)$, which holds for $4 \leq a \leq 8$. So $a \in \{3, 4, 5, 6, 7, 8\}$ — **6 choices**.
+If $a \leq 3$, the left side is $3$ and the right side is $a$, forcing $a = 3$. If $a \geq 4$, the left side is $a$ and the right side is $\min(8, a)$, which holds for $4 \leq a \leq 8$. So $a \in \{3, 4, 5, 6, 7, 8\}$, **6 choices**.
 
 **Prime $3$:** $\max(1, b) = \min(4, b)$.
 
-By the same logic, $b \in \{1, 2, 3, 4\}$ — **4 choices**.
+By the same logic, $b \in \{1, 2, 3, 4\}$: **4 choices**.
 
 **Prime $5$:** $\max(1, c) = 1 + \min(2, c)$.
 
@@ -146,7 +147,7 @@ If $c = 1$: left is $1$, right is $1 + 1 = 2$. ✗
 If $c = 2$: left is $2$, right is $1 + 2 = 3$. ✗
 If $c \geq 3$: left is $c$, right is $1 + 2 = 3$, forcing $c = 3$. ✓
 
-So $c = 3$ is the unique solution — **1 choice**. (Note this also satisfies $c \geq 1$ automatically.)
+So $c = 3$ is the unique solution: **1 choice**. (Note this also satisfies $c \geq 1$ automatically.)
 
 **Prime $7$:** $\max(0, d) = \min(1, d)$.
 
@@ -154,7 +155,7 @@ If $d = 0$: both sides are $0$. ✓
 If $d = 1$: left is $1$, right is $1$. ✓
 If $d \geq 2$: left is $d \geq 2$, right is $1$. ✗
 
-So $d \in \{0, 1\}$ — **2 choices**.
+So $d \in \{0, 1\}$: **2 choices**.
 
 Each prime's exponent is chosen independently, so the total number of valid $n$ is:
 

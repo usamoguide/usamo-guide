@@ -1,4 +1,333 @@
 {
   "MODULE_ID": "estimation-bounding",
-  "practice": []
+  "practice": [
+    {
+      "uniqueId": "amc8-2012-2",
+      "name": "Problem 2 (2012 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2012_AMC_8_Problems/Problem_2",
+      "source": "AMC 8",
+      "difficulty": "Very Easy",
+      "isStarred": false,
+      "tags": [
+        "Rates",
+        "Estimation"
+      ],
+      "statement": "In the country of East Westmore, statisticians estimate there is a baby born every $8$ hours and a death every day. To the nearest hundred, how many people are added to the population of East Westmore each year?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$600$",
+          "$700$",
+          "$800$",
+          "$900$",
+          "$1000$"
+        ],
+        "correctIndex": 1
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "ajhsme-1989-4",
+      "name": "Problem 4 (1989 AJHSME)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=1989_AJHSME_Problems/Problem_4",
+      "source": "AJHSME",
+      "difficulty": "Very Easy",
+      "isStarred": false,
+      "tags": [
+        "Estimation",
+        "Fractions"
+      ],
+      "statement": "Estimate to determine which of the following numbers is closest to $\\frac{401}{205}.$",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$.2$",
+          "$2$",
+          "$20$",
+          "$200$",
+          "$2000$"
+        ],
+        "correctIndex": 4
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2024-10",
+      "name": "Problem 10 (2024 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2024_AMC_8_Problems/Problem_10",
+      "source": "AMC 8",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Linear Growth",
+        "Rounding"
+      ],
+      "statement": "In January $1980$ the Moana Loa Observation recorded carbon dioxide levels of $338$ ppm (parts per million). Over the years the average carbon dioxide reading has increased by about $1.515$ ppm each year. What is the expected carbon dioxide level in ppm in January $2030$? Round your answer to the nearest integer.",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$399$",
+          "$414$",
+          "$420$",
+          "$444$",
+          "$459$"
+        ],
+        "correctIndex": 1
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "ajhsme-1992-24",
+      "name": "Problem 24 (1992 AJHSME)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=1992_AJHSME_Problems/Problem_24",
+      "source": "AJHSME",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "Area",
+        "Circles",
+        "Squares"
+      ],
+      "statement": "Four circles of radius $3$ are arranged as shown. Their centers are the vertices of a square. The area of the shaded region is closest to: [See figure in original PDF]",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$7.7$",
+          "$12.1$",
+          "$17.2$",
+          "$18$",
+          "$27$"
+        ],
+        "correctIndex": 0
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "ajhsme-1985-6",
+      "name": "Problem 6 (1985 AJHSME)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=1985_AJHSME_Problems/Problem_6",
+      "source": "AJHSME",
+      "difficulty": "Very Easy",
+      "isStarred": false,
+      "tags": [
+        "Proportions",
+        "Ratios"
+      ],
+      "statement": "A ream of paper containing $500$ sheets is $5\\text{ cm}$ thick. Approximately how many sheets of this type of paper would there be in a stack $7.5\\text{ cm}$ high?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$250$",
+          "$550$",
+          "$667$",
+          "$750$",
+          "$1250$"
+        ],
+        "correctIndex": 3
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2002-13",
+      "name": "Problem 13 (2002 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2002_AMC_8_Problems/Problem_13",
+      "source": "AMC 8",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Volume scaling",
+        "3D Geometry"
+      ],
+      "statement": "For his birthday, Bert gets a box that holds $125$ jellybeans when filled to capacity. A few weeks later, Carrie gets a larger box full of jellybeans. Her box is twice as high, twice as wide and twice as long as Bert's. Approximately, how many jellybeans did Carrie get?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$250$",
+          "$500$",
+          "$625$",
+          "$750$",
+          "$1000$"
+        ],
+        "correctIndex": 4
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "ajhsme-1995-11",
+      "name": "Problem 11 (1995 AJHSME)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=1995_AJHSME_Problems/Problem_11",
+      "source": "AJHSME",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Rates",
+        "Distance and Time"
+      ],
+      "statement": "Jane can walk any distance in half the time it takes Hector to walk the same distance. They set off in opposite directions around the outside of the $18$-block area as shown. When they meet for the first time, they will be closest to [See figure in original PDF]",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$A$",
+          "$B$",
+          "$C$",
+          "$D$",
+          "$E$"
+        ],
+        "correctIndex": 3
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "ajhsme-1997-18",
+      "name": "Problem 18 (1997 AJHSME)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=1997_AJHSME_Problems/Problem_18",
+      "source": "AJHSME",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "Percent Decrease",
+        "Proportions"
+      ],
+      "statement": "At the grocery store last week, small boxes of facial tissue were priced at $4$ boxes for $\\$5$. This week they are on sale at $5$ boxes for $\\$4$. The percent decrease in the price per box during the sale was closest to",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$30\\%$",
+          "$35\\%$",
+          "$40\\%$",
+          "$45\\%$",
+          "$65\\%$"
+        ],
+        "correctIndex": 1
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2008-25",
+      "name": "Problem 25 (2008 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2008_AMC_8_Problems/Problem_25",
+      "source": "AMC 8",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "Area of Circles",
+        "Percentages",
+        "Estimation"
+      ],
+      "statement": "Margie's winning art design is shown. The smallest circle has radius $2$ inches, with each successive circle's radius increasing by $2$ inches. Approximately what percent of the design is black? [See figure in original PDF]",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$42$",
+          "$44$",
+          "$45$",
+          "$46$",
+          "$48$"
+        ],
+        "correctIndex": 0
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "ajhsme-1997-13",
+      "name": "Problem 13 (1997 AJHSME)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=1997_AJHSME_Problems/Problem_13",
+      "source": "AJHSME",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Percentages",
+        "Weighted Average",
+        "Mixtures"
+      ],
+      "statement": "Three bags of jelly beans contain $26$, $28$, and $30$ beans. The ratios of yellow beans to all beans in each of these bags are $50\\%$, $25\\%$, and $20\\%$, respectively. All three bags of candy are dumped into one bowl. Which of the following is closest to the ratio of yellow jelly beans to all beans in the bowl?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$31\\%$",
+          "$32\\%$",
+          "$33\\%$",
+          "$35\\%$",
+          "$95\\%$"
+        ],
+        "correctIndex": 0
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "ajhsme-1988-13",
+      "name": "Problem 13 (1988 AJHSME)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=1988_AJHSME_Problems/Problem_13",
+      "source": "AJHSME",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Circumference",
+        "Circles",
+        "Estimation"
+      ],
+      "statement": "If rose bushes are spaced about $1$ foot apart, approximately how many bushes are needed to surround a circular patio whose radius is $12$ feet?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$12$",
+          "$38$",
+          "$48$",
+          "$75$",
+          "$450$"
+        ],
+        "correctIndex": 3
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2022-7",
+      "name": "Problem 7 (2022 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_7",
+      "source": "AMC 8",
+      "difficulty": "Very Easy",
+      "isStarred": false,
+      "tags": [
+        "Rates",
+        "Unit Conversion"
+      ],
+      "statement": "When the World Wide Web first became popular in the $1990$s, download speeds reached a maximum of about $56$ kilobits per second. Approximately how many minutes would the download of a $4.2$-megabyte song have taken at that speed? (Note that there are $8000$ kilobits in a megabyte.)",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$0.6$",
+          "$10$",
+          "$1800$",
+          "$7200$",
+          "$36000$"
+        ],
+        "correctIndex": 1
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    }
+  ]
 }

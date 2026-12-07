@@ -1,15 +1,14 @@
 ---
 id: shoelace-theorem-p1
 title: Shoelace Theorem I
+frequency: 2
 author: Pranav Ramesh
 description: Computing polygon areas from coordinates using the Shoelace (Surveyor's) Formula, with AMC/AIME-level applications.
 prerequisites: [coordinate-geometry-basics, line-equations]
 difficulty: AMC 10/12
 ---
 
-## Overview
-
-The **Shoelace Theorem** (also called the **Surveyor's Formula** or **Gauss's Area Formula**) gives the exact area of any polygon whose vertices are known as coordinate pairs. Unlike decomposition into triangles or the use of bounding rectangles, the Shoelace Theorem works directly and mechanically — making it one of the most powerful tools in coordinate geometry competitions.
+The **Shoelace Theorem** (also called the **Surveyor's Formula** or **Gauss's Area Formula**) gives the exact area of any polygon whose vertices are known as coordinate pairs. Unlike decomposition into triangles or the use of bounding rectangles, the Shoelace Theorem works directly and mechanically: making it one of the most powerful tools in coordinate geometry competitions.
 
 A single formula handles triangles, quadrilaterals, pentagons, and any simple (non-self-intersecting) polygon, no matter how irregular.
 
@@ -21,7 +20,7 @@ $$
 A_1 = (x_1, y_1),\quad A_2 = (x_2, y_2),\quad \ldots,\quad A_n = (x_n, y_n)
 $$
 
-listed in **clockwise** order (counterclockwise also works — just take the absolute value). Then:
+listed in **clockwise** order (counterclockwise also works; just take the absolute value). Then:
 
 $$
 [P] = \frac{1}{2} \left| \sum_{i=1}^{n} (x_i y_{i+1} - x_{i+1} y_i) \right|
@@ -59,7 +58,7 @@ $$
 [P] = \frac{1}{2}\left|\left(\sum \searrow\right) - \left(\sum \swarrow\right)\right|
 $$
 
-When you draw the crossing arrows connecting each pair of entries, the diagram looks like **laced-up shoes** — hence the name.
+When you draw the crossing arrows connecting each pair of entries, the diagram looks like **laced-up shoes**: hence the name.
 
 ### Visual for a Triangle
 
@@ -97,7 +96,7 @@ If $[ABC] = 0$, the three points are **collinear**.
 
 ### 4.1 Order Independence (up to sign)
 
-You may list vertices in any consistent rotational order (all CW or all CCW). Reversing the order negates the signed area but does not change $|[P]|$. Mixing orders (some CW, some CCW) gives wrong answers — always traverse the boundary **consistently**.
+You may list vertices in any consistent rotational order (all CW or all CCW). Reversing the order negates the signed area but does not change $|[P]|$. Mixing orders (some CW, some CCW) gives wrong answers; always traverse the boundary **consistently**.
 
 ### 4.2 Translation Invariance
 
@@ -129,7 +128,7 @@ The full Shoelace sum is therefore the signed area of the polygon as seen from t
 
 ## 6. Worked Examples
 
-### Worked Example 1 — Triangle
+### Worked Example 1: Triangle
 
 Find the area of $\triangle ABC$ with $A(1,2)$, $B(4,-6)$, $C(3,5)$.
 
@@ -146,7 +145,7 @@ $$
 
 $\boxed{\dfrac{25}{2}}$
 
-### Worked Example 2 — Quadrilateral
+### Worked Example 2: Quadrilateral
 
 Find the area of the quadrilateral with vertices $A(0,0)$, $B(4,0)$, $C(5,3)$, $D(1,4)$ in that order.
 
@@ -166,7 +165,7 @@ $$
 
 $\boxed{\dfrac{29}{2}}$
 
-### Worked Example 3 — Medians and Centroid (AMC Style)
+### Worked Example 3: Medians and Centroid (AMC Style)
 
 In right triangle $ABC$, we have $\angle ACB = 90°$, $AC = 2$, $BC = 3$. Medians $AD$ and $BE$ are drawn to sides $BC$ and $AC$ respectively. $AD$ and $BE$ intersect at point $F$. Find the area of $\triangle ABF$.
 
@@ -197,7 +196,7 @@ $\boxed{1}$
 
 > **Key Insight:** The centroid divides any triangle into 6 triangles of equal area. The triangle formed by two vertices and the centroid always has area $= \frac{1}{3}[ABC]$.
 
-### Worked Example 4 — AMC 2004 #16 (Logarithmic Quadrilateral)
+### Worked Example 4: AMC 2004 #16 (Logarithmic Quadrilateral)
 
 The vertices of a quadrilateral lie on the graph of $y = \ln x$, and the $x$-coordinates of these vertices are consecutive positive integers. The area of the quadrilateral is $\ln\frac{91}{90}$. What is the $x$-coordinate of the leftmost vertex?
 
@@ -254,7 +253,11 @@ Since $91 = 7 \times 13$, the numerator $(n+1)(n+2)$ must contain a factor of $1
 
 The answer is $\boxed{12}$.
 
-> **Technique Spotlight:** This problem demonstrates that Shoelace can handle points on a curve — you just treat the coordinates algebraically and simplify using logarithm rules. The key was recognizing that all the messy $\ln$ terms collapse beautifully.
+> **Technique Spotlight:** This problem demonstrates that Shoelace can handle points on a curve; you just treat the coordinates algebraically and simplify using logarithm rules. The key was recognizing that all the messy $\ln$ terms collapse beautifully.
 
 ## Part 2
 Due to Size constraints, this module has been split in two. Check out Part 2 for the rest of the content.
+
+## Practice Problems
+
+<Problems problems="practice" />

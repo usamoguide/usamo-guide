@@ -1,0 +1,307 @@
+{
+  "MODULE_ID": "intro-to-vectors",
+  "practice": [
+    {
+      "uniqueId": "china-mathematical-competition-0450",
+      "name": "China Mathematical Competition #0450",
+      "url": "https://usamoguide.com/",
+      "source": "China Mathematical Competition",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Analytic / Coordinate Methods",
+        "Plane Geometry",
+        "Trigonometry",
+        "Vectors"
+      ],
+      "statement": "Suppose the included angle between non-zero vectors $\\vec{a}$ and $\\vec{b}$ in the plane is $\\frac{\\pi}{3}$. If $|\\vec{a}|, |\\vec{b}|, |\\vec{a} + \\vec{b}|$ form arithmetic sequence in order, find the value of $|\\vec{a}| : |\\vec{b}| : |\\vec{a} + \\vec{b}|$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nDenote $s = |\\vec{a}|$, $t = |\\vec{b}|$, and then $s, t > 0$. Note that the included angle between $\\vec{a}$ and $\\vec{b}$ is $\\frac{\\pi}{3}$, and we have\n$$\n\\begin{aligned}\n|\\vec{a} + \\vec{b}|^2 &= \\vec{a}^2 + (\\vec{b})^2 + 2\\vec{a} \\cdot \\vec{b} \\\\\n&= s^2 + t^2 + 2st \\cos \\frac{\\pi}{3} \\\\\n&= s^2 + t^2 + st.\n\\end{aligned}\n$$\nBy the condition, we know that $s, t, \\sqrt{s^2 + t^2 + st}$ form arithmetic sequence in order. Then there is $\\sqrt{s^2 + t^2 + st} = 2t - s$. Squaring and arranging the above equation gives $5st - 3t^2 = 0$. And since $t \\neq 0$, it follows that $5s = 3t$, i.e., $s : t = 3 : 5$.\n\nTherefore, $|\\vec{a}| : |\\vec{b}| : |\\vec{a} + \\vec{b}| = 3 : 5 : 7$.\n\n$\\boxed{}$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "china-mathematical-competition-0432",
+      "name": "China Mathematical Competition #0432",
+      "url": "https://usamoguide.com/",
+      "source": "China Mathematical Competition",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Analytic / Coordinate Methods",
+        "Distance chasing",
+        "Plane Geometry",
+        "Vectors"
+      ],
+      "statement": "In convex quadrilateral $ABCD$, $\\vec{BC} = 2\\vec{AD}$. Point $P$ is on the plane of quadrilateral $ABCD$, satisfying $\\vec{PA} + 2020\\vec{PB} + 2020\\vec{PC} = 2020\\vec{PD} = \\vec{0}$. Let $s$ and $t$ be the areas of quadrilateral $ABCD$ and $\\triangle PAB$, respectively. Then the value of $\\frac{t}{s}$ is ______.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\n$$\n\\overrightarrow{PA} + \\overrightarrow{PC} = 2\\overrightarrow{PY}, \\quad \\overrightarrow{PB} + \\overrightarrow{PD} = 2\\overrightarrow{PX},\n$$\ncombining the given conditions, we know that $\\overrightarrow{PY} + 2020\\overrightarrow{PX} = \\overrightarrow{0}$. Hence, point $P$ lies on segment $XY$, and $PX = \\frac{1}{2021}$. Let the distance from $A$ to $MN$ be $h$. By the area formula, we can get\n$$\n\\begin{aligned} \\frac{t}{s} &= \\frac{S_{\\triangle PAB}}{S_{ABCD}} = \\frac{PM \\cdot h}{MN \\cdot 2h} = \\frac{PM}{2MN} \\\\ &= \\frac{1 + \\frac{1}{2021}}{2 \\times 3} = \\frac{337}{2021}. \\end{aligned} \\quad \\square"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "12th-annual-harvard-mit-mathematics-tournament-0iuu",
+      "name": "12th Annual Harvard-MIT Mathematics Tournament #0iuu",
+      "url": "https://usamoguide.com/",
+      "source": "12th Annual Harvard-MIT Mathematics Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Combinatorics",
+        "Counting two ways",
+        "Divisibility / Factorization",
+        "Greatest common divisors (gcd)"
+      ],
+      "statement": "Problem:\n\nShelly writes down a vector $v=(a, b, c, d)$, where $0<a<b<c<d$ are integers. Let $\\sigma(v)$ denote the set of 24 vectors whose coordinates are $a, b, c$, and $d$ in some order. For instance, $\\sigma(v)$ contains $(b, c, d, a)$. Shelly notes that there are 3 vectors in $\\sigma(v)$ whose sum is of the form $(s, s, s, s)$ for some $s$. What is the smallest possible value of $d$ ?",
+      "interaction": {
+        "type": "integer",
+        "correct": "6"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nIf $k = a + b + c + d$, first you notice $4 \\mid 3k$, and $k \\geq 10$. So we try $k = 12$, which works with $a, b, c, d = 1, 2, 3, 6$ and not $1, 2, 4, 5$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "china-mathematical-competition-043t",
+      "name": "China Mathematical Competition #043t",
+      "url": "https://usamoguide.com/",
+      "source": "China Mathematical Competition",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Equations and Inequalities",
+        "Linear Algebra",
+        "Linear and quadratic inequalities",
+        "Vectors"
+      ],
+      "statement": "Given vectors $\\vec{a} = (1 + 2^m, 1 - 2^m)$, $\\vec{b} = (4^m - 3, 4^m + 5)$, suppose $m$ is real. Then the minimum of the dot product of $\\vec{a} \\cdot \\vec{b}$ is ______.",
+      "interaction": {
+        "type": "integer",
+        "correct": "-6"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nLet $t = 2^m$, and then $\\vec{a} = (1 + t, 1 - t)$, $\\vec{b} = (t^2 - 3, t^2 + 5)$. Thus,\n$$\n\\begin{aligned}\n\\vec{a} \\cdot \\vec{b} &= (1 + t)(t^2 - 3) + (1 - t)(t^2 + 5) \\\\\n&= 2(t - 2)^2 - 6 \\geq -6.\n\\end{aligned}\n$$\nWhen $t = 2$, namely, $m = 1$, $\\vec{a} \\cdot \\vec{b}$ takes the minimum $-6$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-february-2018-0k2c",
+      "name": "HMMT February 2018 #0k2c",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT February 2018",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Analytic / Coordinate Methods",
+        "Geometric Inequalities",
+        "Optimization in geometry"
+      ],
+      "statement": "Problem:\n\nKevin starts with the vectors $(1,0)$ and $(0,1)$ and at each time step, he replaces one of the vectors with their sum. Find the cotangent of the minimum possible angle between the vectors after 8 time steps.",
+      "interaction": {
+        "type": "integer",
+        "correct": "987"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nSay that the vectors Kevin has at some step are $(a, b)$ and $(c, d)$. Notice that regardless of which vector he replaces with $(a+c, b+d)$, the area of the triangle with vertices $(0,0)$, $(a, b)$, and $(c, d)$ is preserved with the new coordinates. We can see this geometrically: the parallelogram with vertices $(0,0)$, $(a, b)$, $(c, d)$, and $(a+c, b+d)$ can be cut in half by looking at the triangle formed by any 3 of the vertices, which include the original triangle, and both possible triangles that might arise in the next step.\n\nBecause the area is preserved, the minimum possible angle then arises when the two vectors, our sides, are as long as possible. This occurs when we alternate which vector is getting replaced for the sum. Given two vectors $(a, b)$ and $(c, d)$, with $\\sqrt{a^{2}+b^{2}} > \\sqrt{c^{2}+d^{2}}$, we would rather replace $(c, d)$ than $(a, b)$, and $(a+c, b+d)$ has a larger norm than $(a, b)$. Then at the $n$th step, Kevin has the vectors $\\left(F_{n}, F_{n-1}\\right)$ and $\\left(F_{n+1}, F_{n}\\right)$, where $F_{0}=0$ and $F_{1}=1$. The tangent of the angle between them is the tangent of the difference of the angles they make with the x-axis, which is just their slope. We can then compute the cotangent as\n$$\n\\left|\\frac{1+\\frac{F_{n-1}}{F_{n}} \\cdot \\frac{F_{n}}{F_{n+1}}}{\\frac{F_{n}}{F_{n+1}}-\\frac{F_{n-1}}{F_{n}}}\\right|=\\left|\\frac{F_{n}\\left(F_{n+1}+F_{n-1}\\right)}{F_{n}^{2}-F_{n-1} F_{n+1}}\\right| .\n$$\nWe can show (by induction) that $F_{n}\\left(F_{n+1}+F_{n-1}\\right)=F_{2 n}$ and $F_{n}^{2}-F_{n-1} F_{n+1}=(-1)^{n+1}$. Thus at the 8th step, the cotangent of the angle is $F_{16}=987$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "china-mathematical-competition-03uh",
+      "name": "China Mathematical Competition #03uh",
+      "url": "https://usamoguide.com/",
+      "source": "China Mathematical Competition",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Analytic / Coordinate Methods",
+        "Plane Geometry",
+        "Triangle trigonometry",
+        "Triangles"
+      ],
+      "statement": "Given $\\triangle ABC$ and $\\triangle AEF$ such that $B$ is the midpoint of $EF$. Also, $AB = EF = 1$, $BC = 6$, $CA = \\sqrt{33}$, and $\\overrightarrow{AB} \\cdot \\overrightarrow{AE} + \\overrightarrow{AC} \\cdot \\overrightarrow{AF} = 2$. The cosine of the angle between $\\overrightarrow{EF}$ and $\\overrightarrow{BC}$ is ______.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nWe have\n$$\n\\begin{aligned}\n2 &= \\overrightarrow{AB} \\cdot \\overrightarrow{AE} + \\overrightarrow{AC} \\cdot \\overrightarrow{AF} \\\\\n&= \\overrightarrow{AB} \\cdot (\\overrightarrow{AB} + \\overrightarrow{BE}) + \\overrightarrow{AC} \\cdot (\\overrightarrow{AB} + \\overrightarrow{BF}),\n\\end{aligned}\n$$\ni.e.\n$$\n\\overrightarrow{AB}^2 + \\overrightarrow{AB} \\cdot \\overrightarrow{BE} + \\overrightarrow{AC} \\cdot \\overrightarrow{AB} + \\overrightarrow{AC} \\cdot \\overrightarrow{BF} = 2.\n$$\nAs $\\overrightarrow{AB}^2 = 1$,\n$$\n\\overrightarrow{AC} \\cdot \\overrightarrow{AB} = \\sqrt{33} \\times 1 \\times \\frac{33+1-36}{2 \\times \\sqrt{33} \\times 1} = -1\n$$\nand $\\overrightarrow{BE} = -\\overrightarrow{BF}$, we get\n$$\n1 + \\overrightarrow{BF} \\cdot (\\overrightarrow{AC} - \\overrightarrow{AB}) - 1 = 2,\n$$\ni.e. $\\overrightarrow{BF} \\cdot \\overrightarrow{BC} = 2$. Defining $\\theta$ as the angle between $\\overrightarrow{EF}$ and $\\overrightarrow{BC}$, we get $|\\overrightarrow{BF}| \\cdot |\\overrightarrow{BC}| \\cdot \\cos \\theta = 2$ or $3\\cos \\theta = 2$. So $\\cos \\theta = \\frac{2}{3}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "55rd-ukrainian-national-mathematical-olympiad-fourth-round-0h5t",
+      "name": "55rd Ukrainian National Mathematical Olympiad - Fourth Round #0h5t",
+      "url": "https://usamoguide.com/",
+      "source": "55rd Ukrainian National Mathematical Olympiad - Fourth Round",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Analytic / Coordinate Methods",
+        "Plane Geometry",
+        "Triangles",
+        "Vectors"
+      ],
+      "statement": "Inside an equilateral triangle $ABC$ point $M$ is chosen. Let points $M_1$, $M_2$, $M_3$ be symmetric corresponding to sides $BC$, $AC$, $AB$ of the triangle. Prove that $\\overrightarrow{MM_1} + \\overrightarrow{MM_2} + \\overrightarrow{MM_3}$ is equal to $\\overrightarrow{MA} + \\overrightarrow{MB} + \\overrightarrow{MC}$.\n(Tereshin Dmitro)",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nLet us draw through point $M$ lines that are parallel to sides $ABC$. Let them intersect $AB$, $BC$, $AC$ at $C_1$, $C_2$; $A_1$, $A_2$; $B_1$, $B_2$ (Fig. 30).\n\n![](images/55rd-ukrainian-national-mathematical-olympiad-fourth-round-0h5t_1.png)\n\nHence, $C_1A_2 \\parallel AC$, $A_1B_2 \\parallel BA$, $B_1C_2 \\parallel BC$, so $C_1A_2$, $A_1B_2$ and $B_1C_2$ intersect at $M$. Consider $\\triangle A_1MA_2$. Obviously, this triangle is equilateral. Line $M_1M$ contains its altitude, because it is perpendicular to $BC$. So $M_1M$ is doubled median,\n\nhence $\\overrightarrow{MA_1} + \\overrightarrow{MA_2} = \\overrightarrow{MM_1}$, similarly $\\overrightarrow{MB_1} + \\overrightarrow{MB_2} = \\overrightarrow{MM_2}$ and $\\overrightarrow{MC_1} + \\overrightarrow{MC_2} = \\overrightarrow{MM_3}$. On the other hand $MC_1AB_2$ is a parallelogram, so $\\overrightarrow{MA} = \\overrightarrow{MC_1} + \\overrightarrow{MB_2}$. Similarly $\\overrightarrow{MB} = \\overrightarrow{MC_2} + \\overrightarrow{MA_1}$ and $\\overrightarrow{MC} = \\overrightarrow{MA_2} + \\overrightarrow{MB_1}$. Hence:\n\n$$\n\\overrightarrow{MM_1} + \\overrightarrow{MM_2} + \\overrightarrow{MM_3} = \\overrightarrow{MA_1} + \\overrightarrow{MA_2} + \\overrightarrow{MB_1} + \\overrightarrow{MB_2} + \\overrightarrow{MC_1} + \\overrightarrow{MC_2} = \\overrightarrow{MA} + \\overrightarrow{MB} + \\overrightarrow{MC}.\n$$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "74th-romanian-mathematical-olympiad-0cgg",
+      "name": "74th Romanian Mathematical Olympiad #0cgg",
+      "url": "https://usamoguide.com/",
+      "source": "74th Romanian Mathematical Olympiad",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Analytic / Coordinate Methods",
+        "Plane Geometry",
+        "Quadrilaterals",
+        "Vectors"
+      ],
+      "statement": "Let $ABCD$ be a convex quadrilateral in which the diagonals intersect at $O$. Given that $\\overrightarrow{AB} + \\overrightarrow{AD} + \\overrightarrow{AO} = \\overrightarrow{BC} + \\overrightarrow{DC} + \\overrightarrow{OC}$, prove that $ABCD$ is a parallelogram.\n\nMarius Dolcan",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nWe obtain that the points $M$, $N$ and $O$ are collinear, so $M = N = O$. Thus point $O$ is the midpoint of each of the diagonals, therefore $ABCD$ is a parallelogram."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "china-national-team-selection-test-040s",
+      "name": "China National Team Selection Test #040s",
+      "url": "https://usamoguide.com/",
+      "source": "China National Team Selection Test",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Analytic / Coordinate Methods",
+        "Cartesian coordinates",
+        "Geometric Inequalities",
+        "Optimization in geometry"
+      ],
+      "statement": "Suppose there are beetles on a chessboard consisting of $2012 \\times 2012$ unit squares. Each unit square can accommodate at most one beetle. At a moment, all beetles fly and land on the chessboard again. For a beetle, we call the vector from its flying unit to its landing unit the beetle's \"displacement vector\". We call the sum of all beetle's \"displacement vectors\" the \"total displacement vectors\".\nFind the maximum length of \"total displacement vector\" considering the number of beetles and all possible positions of flying and landing. (posed by Qu Zhenhua)",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSet up a coordinate system with origin at the center of chessboard $O$ and the grid line as the coordinate line. Denote the set of the centers of squares by $S$, and the set where the beetles initially stand on by $M_1 \\subseteq S$, and the set that the beetles land on by $M_2 \\subseteq S$. Let $f: M_1 \\to M_2$ be the one-to-one mapping defined by a beetle's position $v$ at the beginning to the position $u = f(v)$ of first landing. Thus, the total displacement vector is given by\n$$\nV = \\sum_{v \\in M_1} (f(v) - v) = \\sum_{u \\in M_2} u - \\sum_{v \\in M_1} v. \\qquad \\textcircled{1}\n$$\nNote that the right-hand side of ① is independent of $f$. We need only to find the maximum of $|V| = |\\sum_{u \\in M_2} u - \\sum_{v \\in M_1} v|$ for all $M_1, M_2 \\subseteq S$, $|M_1| = |M_2|$. We may suppose that $M_1 \\cap M_2 = \\emptyset$, since element of $M_1 \\cap M_2$ does not change $|V|$. Suppose that $|V|$ attains its maximum at $(M_1, M_2)$, obviously $V \\neq 0$. Let line $l \\perp V$ be at point $O$.\n\n**Lemma 1.** Line $l$ does not pass any point of $S$. $M_1$ is the set of $S$ on one side of $l$, and $M_2$ is the set of $S$ on the other side of $l$.\n\n**Proof of Lemma 1.** First, $M_1 \\cup M_2 = S$. Otherwise, since $|S|$ is even, there are at least two points $a$ and $b$ which are not in $M_1 \\cup M_2$. Suppose that the angle between $a-b$ and $V$ does not exceed $90^\\circ$, then $|V + (a-b)| > |V|$. So add $a$ into $M_2$, add $b$ into $M_1$, then $|V|$ will increase, which is a contradiction.\n\nSecond, $M_2 = -M_1$. Otherwise, there exist $a, b \\in S$, such that $a, -a \\in M_1$ and $b, -b \\in M_2$. Suppose that the angle between $a-b$ and $V$ does not exceed $90^\\circ$. Put $a$ into $M_2$, and $b$ into $M_1$, $V$ changes to $V+2(a-b)$, and $|V+2(a-b)| > |V|$, which is a contradiction.\n\nThird, $l$ does not pass any point of $S$. Otherwise, let $l$ pass $a, a \\in M_1, -a \\in M_2$, then change $a$ into $M_2, -a$ into $M_1$, $V$ changes to $V+4a$. Notice that $a \\perp V$, so $|V+4a| > |V|$, which is a contradiction.\n\nFourth, we show that $M_2$ is the set of $S$ on one side of $l$ (the side that $V$ is pointing to), and $M_1$ is the set of $S$ on the other side of $l$. Otherwise, there is $a \\in M_1$ at the side that $V$ is pointing to. And there is a $b \\in M_2$ on the other side. Then the angle between $a-b$ and $V$ is less than $90^\\circ$. Change $a$ into $M_2$ and $b$ into $M_1$, then $V$ changes into $V+2(a-b)$, the length of which is greater, which is a contradiction. Lemma 1 is now proved.\n\n**Lemma 2.** Let $S_k = \\{(x, y) \\in S \\mid |x| = k - \\frac{1}{2} \\text{ or } |y| = k - \\frac{1}{2}\\}, k = 1, 2, \\dots, 1006, l$ be a line passing $O$ and does not pass points of $S_k$. Denote all points of $S_k$ on one side of $l$ by $A_k$, all points of $S_k$ on the other side by $B_k$. Denote $V_k = \\sum_{u \\in A_k} u - \\sum_{v \\in B_k} v$, then the maximum of $|V_k|$ is obtained when $l$ is horizontal (or vertical), and $V_k$ is vertical (or horizontal).\n\n**Proof of Lemma 2.** $S_k$ is located at the boundary of a square with $2k$ points on each side. Let the four vertices of the square be $A(k - \\frac{1}{2}, k - \\frac{1}{2})$, $B(-k + \\frac{1}{2}, k - \\frac{1}{2})$, $C(-k + \\frac{1}{2}, -k + \\frac{1}{2})$ and $D(k - \\frac{1}{2}, -k + \\frac{1}{2})$. By\n![](images/china-national-team-selection-test-040s_1.png)\nFig. 6.1\nsymmetricity, we may suppose that $l$ intersects $AD$ at point $P$ with non-negative slope. Let $P$ be located between the $t$ ($1 \\le t \\le k$)th (from top to bottom) of $S_k$ on $AD$ and the $(t+1)$th of $S_k$ on $AD$ (see Fig. 6.1, in case of $k = 6, t = 3$). Thus,\n$$\n\\begin{aligned}\nV_k &= (2k-2)(2k-1)\\vec{j} + (2k-t)(-(2k-1)\\vec{i} + t\\vec{j}) + \\\\\n&\\quad t((2k-1)\\vec{i} + (2k-t)\\vec{j}) \\\\\n&= -2(2k-1)(k-t)\\vec{i} + 2(-(k-t)^2 + 3k^2 - 3k + 1)\\vec{j},\n\\end{aligned}\n$$\nwhere $\\vec{i}$ and $\\vec{j}$ are horizontal and vertical unit vectors, respectively. Denote $(k-t)^2 = u$, $0 \\le u \\le (k-1)^2$, then\n$$\n\\begin{aligned}\n\\frac{1}{4} |V_k|^2 &= (2k-1)^2 u + u^2 - 2(3k^2 - 3k + 1)u + (3k^2 - 3k + 1)^2 \\\\\n&= u^2 - (2k^2 - 2k + 1)u + (3k^2 - 3k + 1)^2.\n\\end{aligned}\n$$\nAs a quadratic function of $u$, $u = k^2 - k + \\frac{1}{2}$ is the symmetric axis. It is easy to know that $|V_k|^2$ takes its maximum at $u = 0$. So $t = k$, that is, $l$ is horizontal, so $V_k$ is vertical. Lemma 2 is proved.\n\nTurn to the original problem. By symmetricity, we need to only consider that the slope of $l$ is non-negative and less than 1. Let $M_1, M_2$ be located on two sides of $l$. Denote $M_2 \\cap S_k = A_k, M_1 \\cap S_k = B_k, V_k = \\sum_{u \\in A_k} u - \\sum_{v \\in B_k} v$, then\n$$\n|V| = \\left| \\sum_{k=1}^{1006} V_k \\right| \\le \\sum_{k=1}^{1006} |V_k|. \\qquad \\textcircled{2}\n$$\nSo, $|V|_{\\max} \\le \\sum_{k=1}^{1006} |V_k|_{\\max}$. If $l$ is horizontal, $M_2$ is all the points of $S$ on the upper half-plane, $M_1$ is all points of $S$ on the lower half-plane; each $|V_k|$ takes its maximum, and all $V_k$ point upward. And the equality of ② holds. So $|V|$ indeed takes the maximum $|V|_{\\max} = 2 \\times 1006^3$.\n\n$\\boxed{2 \\times 1006^3}$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "26th-hellenic-mathematical-olympiad-065f",
+      "name": "26th Hellenic Mathematical Olympiad #065f",
+      "url": "https://usamoguide.com/",
+      "source": "26th Hellenic Mathematical Olympiad",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Analytic / Coordinate Methods",
+        "Homothety",
+        "Plane Geometry",
+        "Transformations"
+      ],
+      "statement": "A triangle $AB\\Gamma$ is given and let $O$ its circumcenter and $A_1, B_1, \\Gamma_1$ the middles of its sides $B\\Gamma, A\\Gamma$ and $AB$, respectively. We consider the points $A_2, B_2, \\Gamma_2$ such that $\\overrightarrow{OA_2} = \\lambda \\cdot \\overrightarrow{OA_1}$, $\\overrightarrow{OB_2} = \\lambda \\cdot \\overrightarrow{OB_1}$ and $\\overrightarrow{\\Gamma_2} = \\lambda \\cdot \\overrightarrow{\\Gamma_1}$, with $\\lambda > 0$. Prove that the lines $AA_2, BB_2, \\Gamma\\Gamma_2$ are concurrent.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nLet $H$ be the orthocenter of the triangle $AB\\Gamma$. Then $\\overrightarrow{AH} = 2 \\cdot \\overrightarrow{OA_1}$ and from $\\overrightarrow{OA_2} = \\lambda \\cdot \\overrightarrow{OA_1}$, we find: $\\overrightarrow{AH} = \\frac{2}{\\lambda} \\cdot \\overrightarrow{OA_2}$.\nIf $AA_2$ meets $OH$ at $C$ (from the similarity of the triangles $CHA$ and $COA_2$), we have: $\\overrightarrow{HC} = \\frac{2}{\\lambda} \\cdot \\overrightarrow{CO}$. It means that $AA_2$ passes through $C$ which divides $OH$ in ratio $\\frac{2}{\\lambda}$.\n\nSimilarly, we have $\\overrightarrow{BH} = 2 \\cdot \\overrightarrow{OB_1}$ and $\\overrightarrow{BH} = \\frac{2}{\\lambda} \\cdot \\overrightarrow{OB_2}$.\nLet now $C'$ be the point of intersection of the lines $BB_2$ and $OH$. Then we have $\\overrightarrow{HC'} = \\frac{2}{\\lambda} \\cdot \\overrightarrow{C'O}$, which means that $BB_2$ passes through $C'$ which divides $OH$ in ratio $\\frac{2}{\\lambda}$.\n\nSimilarly, if $C''$ is the point of intersection of the lines $\\Gamma\\Gamma_2$ and $OH$, then we have that $\\Gamma\\Gamma_2$ passes through $C''$ which divides $OH$ in ratio $\\frac{2}{\\lambda}$.\n\n![](images/26th-hellenic-mathematical-olympiad-065f_1.png)\n\nSince the points $C$, $C'$, $C''$ coincide, the lines $AA_2, BB_2, \\Gamma\\Gamma_2$ are concurrent."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc-12-a-0l3k",
+      "name": "AMC 12 A #0l3k",
+      "url": "https://usamoguide.com/",
+      "source": "AMC 12 A",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Analytic / Coordinate Methods",
+        "Plane Geometry",
+        "Triangles",
+        "Vectors"
+      ],
+      "statement": "In $\\triangle ABC$, $\\angle ABC = 90^\\circ$ and $BA = BC = \\sqrt{2}$. Points $P_1, P_2, \\dots, P_{2024}$ lie on hypotenuse $\\overline{AC}$ so that $AP_1 = P_1P_2 = P_2P_3 = \\dots = P_{2023}P_{2024} = P_{2024}C$. What is the length of the vector sum\n$$\n\\overrightarrow{BP_1} + \\overrightarrow{BP_2} + \\overrightarrow{BP_3} + \\dots + \\overrightarrow{BP_{2024}}?\n$$",
+      "interaction": {
+        "type": "integer",
+        "correct": "2024"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\n**Answer (D):** For $1 \\le i \\le 2024$, the vector sum $\\overrightarrow{BP_i} + \\overrightarrow{BP_{2025-i}}$ is the vector pointing from the apex of isosceles right triangle $\\triangle ABC$ to the reflection of the apex across the hypotenuse, as seen in the figure below.\n![](images/amc-12-a-0l3k_1.png)\nIts length is 2 times the height of the triangle, namely $2 \\cdot 1 = 2$. Each pair contributes a vector of length 2, all pointing in the same direction, to the total sum. With 1012 such pairs, the length of the resultant vector is $2 \\cdot 1012 = 2024$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "asu-0f3d",
+      "name": "ASU #0f3d",
+      "url": "https://usamoguide.com/",
+      "source": "ASU",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Linear Algebra",
+        "Vectors"
+      ],
+      "statement": "Problem:\n\nGiven $1980$ vectors in the plane. The sum of every $1979$ vectors is a multiple of the other vector. Not all the vectors are multiples of each other. Show that the sum of all the vectors is zero.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nLet the vectors be $\\mathbf{x}_i$ and their sum $\\mathbf{s}$. Then we have $\\mathbf{s} - \\mathbf{x}_i = n_i \\mathbf{x}_i$ for some scalar $n_i$. Hence $(n_i + 1) \\mathbf{x}_i = \\mathbf{s}$. If $\\mathbf{s}$ is nonzero, then it follows that every vector is a multiple of $\\mathbf{s}$ and hence all the vectors are multiples of each other. But we are told that is not true. Hence $\\mathbf{s}$ is zero."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    }
+  ]
+}

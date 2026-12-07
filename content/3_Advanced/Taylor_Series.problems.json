@@ -16,6 +16,154 @@
       "solutionMetadata": {
         "kind": "none"
       }
+    },
+    {
+      "uniqueId": "65th-romanian-mathematical-olympiad-0bj0",
+      "name": "65th Romanian Mathematical Olympiad #0bj0",
+      "url": "https://usamoguide.com/",
+      "source": "65th Romanian Mathematical Olympiad",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Applications",
+        "Calculus",
+        "Differential Calculus",
+        "Integral Calculus"
+      ],
+      "statement": "Let $f : [0, 1] \\to \\mathbb{R}$ be a derivable function, with continuous derivative, and let $s_n = \\sum_{k=1}^{n} f\\left(\\frac{k}{n}\\right)$.\nProve that the sequence $(s_{n+1} - s_n)_{n \\in \\mathbb{N}^*}$ converges to $\\int_0^1 f(x) dx$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nUsing the mean value theorem, we obtain\n$$\n\\begin{align*}\ns_{n+1} - s_n &= \\sum_{k=1}^{n+1} f\\left(\\frac{k}{n+1}\\right) - \\sum_{k=1}^{n} f\\left(\\frac{k}{n}\\right) \\\\\n&= f(1) - \\sum_{k=1}^{n} \\left( f\\left(\\frac{k}{n}\\right) - f\\left(\\frac{k}{n+1}\\right) \\right) \\\\\n&= f(1) - \\frac{1}{n(n+1)} \\sum_{k=1}^{n} k f'(x_k),\n\\end{align*}\n$$\nfor some $x_k$, $\\frac{k}{n+1} < x_k < \\frac{k}{n}$, $k = 1, 2, \\dots, n$.\nIf $f' \\ge 0$, then $\\frac{x_k f'(x_k)}{n+1} \\le \\frac{k f'(x_k)}{n(n+1)} \\le \\frac{x_k f'(x_k)}{n}$, $k = 1, 2, \\dots, n$, hence\n$$\n\\frac{1}{n+1} \\sum_{k=1}^{n} x_k f'(x_k) \\le \\frac{1}{n(n+1)} \\sum_{k=1}^{n} k f'(x_k) \\le \\frac{1}{n} \\sum_{k=1}^{n} x_k f'(x_k).\n$$\nBecause $0 \\le x_1 \\le 1/n \\le x_2 \\le \\dots \\le x_n \\le n/n$ is a tagged partition of the interval $[0, 1]$, it follows that\n$$\n\\lim_{n \\to \\infty} \\frac{1}{n(n+1)} \\sum_{k=1}^{n} k f'(x_k) = \\int_{0}^{1} x f'(x) dx = x f(x) \\Big|_{0}^{1} - \\int_{0}^{1} f(x) dx,\n$$\nhence the conclusion.\nIf $f'$ takes negative values, replace $f$ with $g : x \\mapsto f(x) + Mx$, where $M = \\sup |f'|$. As above, for\n$$\nt_n = \\sum_{k=1}^{n} g\\left(\\frac{k}{n}\\right)\n$$\nwe have\n$$\n(t_{n+1} - t_n)_n \\rightarrow \\int_0^1 g(x)dx = \\int_0^1 f(x)dx + \\frac{M}{2}\n$$\nand\n$$\nt_{n+1} - t_n = s_{n+1} - s_n + \\frac{M}{2},\n$$\ntherefore the conclusion holds in this case as well."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "romanian-mathematical-olympiad-0b8x",
+      "name": "Romanian Mathematical Olympiad #0b8x",
+      "url": "https://usamoguide.com/",
+      "source": "Romanian Mathematical Olympiad",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Applications",
+        "Calculus",
+        "Derivatives",
+        "Differential Calculus"
+      ],
+      "statement": "Let $f : [0, 1] \\to \\mathbb{R}$ be a differentiable function with $f(0) = f(1)$, $\\int_{0}^{1} f(x) dx = 0$ and $f'(x) \\neq 1$, for every $x \\in [0, 1]$.\n\na) Prove that the function $g : [0, 1] \\to \\mathbb{R}$ given by $g(x) = f(x) - x$ is decreasing.\n\nb) Prove that for any integer $n \\ge 1$ the following inequality holds\n$$\n\\left| \\sum_{k=0}^{n-1} f \\left( \\frac{k}{n} \\right) \\right| < \\frac{1}{2}.\n$$",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\na) Since $f'$ has the intermediate value property, it follows that $f'(x) < 1$, for every $x \\in [0, 1]$, or $f'(x) > 1$, for every $x \\in [0, 1]$. But, in the second case $f$ would be strictly increasing, which contradicts $f(0) = f(1)$. So $f'(x) < 1$, for every $x \\in [0, 1]$, whence $g : [0, 1] \\to \\mathbb{R}$, $g(x) = f(x) - x$ has $g'(x) = f'(x) - 1 < 0$, for all $x \\in [0, 1]$, that is $g$ is strictly decreasing.\n\nb) Notice that\n$$\ns_{\\Delta}(g) < \\int_{0}^{1} g(x) \\, dx < S_{\\Delta}(g),\n$$\nwhere $s_{\\Delta}(g)$ and $S_{\\Delta}(g)$ are the inferior, respectively superior Darboux sums of $g$ for the partition $\\Delta = \\{0, \\frac{1}{n}, \\dots, \\frac{n-1}{n}, 1\\}$. Then\n$$\n\\frac{1}{n} \\sum_{k=0}^{n-1} \\left( f\\left(\\frac{k+1}{n}\\right) - \\frac{k+1}{n} \\right) < \\int_{0}^{1} (f(x) - x) \\, dx < \\frac{1}{n} \\sum_{k=0}^{n-1} \\left( f\\left(\\frac{k}{n}\\right) - \\frac{k}{n} \\right).\n$$\nSince $f(0) = f(1)$ and $\\int_{0}^{1} f(x) \\, dx = 0$, this yields\n$$\n\\sum_{k=0}^{n-1} f\\left(\\frac{k}{n}\\right) - \\frac{n+1}{2} < -\\frac{n}{2} < \\sum_{k=0}^{n-1} f\\left(\\frac{k}{n}\\right) - \\frac{n-1}{2},\n$$\nwhence the required inequality.\n\n\nAlternative Solution (b):\nLet $G : [0, 1] \\to \\mathbb{R}$, $G(x) = F(x) - \\frac{1}{2}x^2$, where $F$ is a primitive of $f$. The function $G'(x) = f(x) - x$ is strictly decreasing, because $G''(x) = f'(x) - 1 < 0$, for every $x \\in [0, 1]$.\nNow, Lagrange's mean value theorem, used for the function $G$ on the intervals $[\\frac{k}{n}, \\frac{k+1}{n}]$, $k = 0, \\dots, n-1$, yields\n$$\nf\\left(\\frac{k+1}{n}\\right) - \\frac{k+1}{n} < n\\left(F\\left(\\frac{k+1}{n}\\right) - F\\left(\\frac{k}{n}\\right) - \\frac{2k+1}{2n^2}\\right) < f\\left(\\frac{k}{n}\\right) - \\frac{k}{n}.\n$$\nThese inequalities add up to\n$$\n\\sum_{k=0}^{n-1} f\\left(\\frac{k+1}{n}\\right) - \\frac{n+1}{2} < n\\left(F(1) - F(0) - \\frac{1}{2}\\right) < \\sum_{k=0}^{n-1} f\\left(\\frac{k}{n}\\right) - \\frac{n-1}{2}.\n$$\nSince $F(1) - F(0) = \\int_{0}^{1} f(x) \\, dx = 0$ and $f(0) = f(1)$, the required inequality follows immediately."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "harvard-mit-math-tournament-0i4q",
+      "name": "Harvard-MIT Math Tournament #0i4q",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Math Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Calculus",
+        "Derivatives",
+        "Differential Calculus"
+      ],
+      "statement": "Problem:\nFind $\\lim_{h \\rightarrow 0} \\frac{x^{2}-(x+h)^{2}}{h}$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nThis equals $\\lim_{h \\rightarrow 0} \\frac{x^{2}-x^{2}-h^{2}-2 h x}{h} = \\lim_{h \\rightarrow 0} -h - 2x = -2x$.\n\nAlternate Solution: This is the definition of the derivative of $-x^{2}$ with respect to $x$, which is $-2x$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "shortlisted-problems-for-the-romanian-nmo-0b6f",
+      "name": "Shortlisted Problems for the Romanian NMO #0b6f",
+      "url": "https://usamoguide.com/",
+      "source": "Shortlisted Problems for the Romanian NMO",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Calculus",
+        "Derivatives",
+        "Differential Calculus",
+        "Integral Calculus"
+      ],
+      "statement": "Let $f : [0, 1] \\to \\mathbb{R}$ be an integrable function. If $f(1) = 0$ and $f$ is differentiable in $1$, prove that\n$$\n\\lim_{n \\to \\infty} n^2 \\int_0^1 x^n f(x) dx = -f'(1).\n$$",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nLet us make the substitution $x = 1 - \\frac{t}{n}$, so that as $x$ goes from $0$ to $1$, $t$ goes from $n(1-0) = n$ to $n(1-1) = 0$ (i.e., $t$ goes from $n$ to $0$). The differential $dx = -\\frac{dt}{n}$.\n\nSo,\n$$\n\\int_0^1 x^n f(x) dx = \\int_{x=0}^{x=1} x^n f(x) dx = \\int_{t=n}^{t=0} \\left(1 - \\frac{t}{n}\\right)^n f\\left(1 - \\frac{t}{n}\\right) \\left(-\\frac{dt}{n}\\right)\n$$\nwhich is\n$$\n= \\int_{t=0}^{t=n} \\left(1 - \\frac{t}{n}\\right)^n f\\left(1 - \\frac{t}{n}\\right) \\frac{dt}{n}\n$$\nNow,\n$$\n\\left(1 - \\frac{t}{n}\\right)^n = e^{n \\ln(1 - t/n)} \\approx e^{-t}\n$$\nas $n \\to \\infty$, by the standard limit $\\lim_{n \\to \\infty} \\left(1 - \\frac{t}{n}\\right)^n = e^{-t}$.\n\nAlso, $f\\left(1 - \\frac{t}{n}\\right) \\to f(1)$ as $n \\to \\infty$, but since $f(1) = 0$, we need a more precise expansion. Since $f$ is differentiable at $1$ and $f(1) = 0$,\n$$\nf\\left(1 - \\frac{t}{n}\\right) = f(1) - f'(1) \\frac{t}{n} + o\\left(\\frac{t}{n}\\right) = -f'(1) \\frac{t}{n} + o\\left(\\frac{t}{n}\\right)\n$$\nSo,\n$$\nn^2 \\int_0^1 x^n f(x) dx \\approx n^2 \\int_{t=0}^{t=n} e^{-t} \\left(-f'(1) \\frac{t}{n}\\right) \\frac{dt}{n}\n$$\n$$\n= n^2 \\cdot \\left(-f'(1)\\right) \\int_{t=0}^{t=n} e^{-t} \\frac{t}{n} \\frac{dt}{n}\n$$\n$$\n= -f'(1) n^2 \\int_{t=0}^{t=n} e^{-t} \\frac{t}{n^2} dt\n$$\n$$\n= -f'(1) \\int_{t=0}^{t=n} t e^{-t} dt\n$$\nAs $n \\to \\infty$, $\\int_{0}^{n} t e^{-t} dt \\to \\int_{0}^{\\infty} t e^{-t} dt = 1$ (since $\\int_{0}^{\\infty} t e^{-t} dt = 1$).\n\nTherefore,\n$$\n\\lim_{n \\to \\infty} n^2 \\int_0^1 x^n f(x) dx = -f'(1).\n$$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "estonija-2010-04ys",
+      "name": "Estonija 2010 #04ys",
+      "url": "https://usamoguide.com/",
+      "source": "Estonija 2010",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Applications",
+        "Calculus",
+        "Derivatives",
+        "Differential Calculus"
+      ],
+      "statement": "Find the minimal distance between two points, one of which is on the graph of function $y = e^x$ and the other on the graph of function $y = \\ln x$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nThe graphs of functions $y = e^x$ and $y = \\ln x$ are symmetrical with respect to the line $y = x$ (see Fig. 18).\n\nHence, the distance between points on these graphs is minimal if and only if both points are at minimal distance from the line $y = x$.\n\nThe distance between the graph of the function $y = e^x$ and the graph of the function $y = x$ is minimal at the point where the tangent is parallel to $y = x$. Then, $y' = 1$ for the function $y = e^x$, whence $e^x = 1$, giving $x = 0$ and $y = 1$.\n\nThe minimal distance is therefore between points $(0, 1)$ and $(1, 0)$ and it is $\\sqrt{2}$.\n\n![](images/estonija-2010-04ys_1.png)\nFig. 18"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "64th-romanian-mathematical-olympiad-district-round-0beu",
+      "name": "64th Romanian Mathematical Olympiad - District Round #0beu",
+      "url": "https://usamoguide.com/",
+      "source": "64th Romanian Mathematical Olympiad - District Round",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Functions",
+        "Limits",
+        "Precalculus"
+      ],
+      "statement": "Suppose $f: \\mathbb{R} \\to \\mathbb{R}$ is a monotonic function.\n\na. Prove that $f$ has one-sided limits at any point $x_0 \\in \\mathbb{R}$.\n\nb. Define the function $g: \\mathbb{R} \\to \\mathbb{R}$, $g(x) = \\lim_{t \\to x} f(t)$, i.e. $g(x)$ is the left-sided limit at $x$ of the function $f$. Prove that $g$ is a continuous function, then $f$ is also continuous.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSuppose, without any loss, that $f$ is an increasing function.\n\na. Let $x_0 \\in \\mathbb{R}$. The set $\\{f(x) \\mid x < x_0\\}$ is upper bounded by $f(x_0)$, because $f$ is increasing. Set $L = \\sup\\{f(x) \\mid x < x_0\\}$. We claim that $L = f(x_0 - 0)$.\nTo this end, let $\\varepsilon > 0$ and notice that there exists $a < x_0$ such that $f(a) > L - \\varepsilon$. Since $f$ is increasing, we have $|f(x) - L| = L - f(x) < \\varepsilon$ for any $x \\in (a, x_0)$, hence $L = f(x_0 - 0)$.\nSimilarly, $f(x_0 + 0) = \\inf\\{f(x) \\mid x > x_0\\}$.\n\nb. Let $x_0 \\in \\mathbb{R}$ and $t, s, a, b \\in \\mathbb{R}$ such that $t < a < x_0 < s < b$. Then $f(t) \\le f(a) \\le f(x_0) \\le f(s) \\le f(b)$ and furthermore $g(a) = \\lim_{t \\searrow a} f(t) \\le f(x_0)$ and $g(b) = \\lim_{s \\nearrow b} f(s) \\ge f(x_0)$, that is $g(a) \\le f(x_0) \\le g(b)$.\nRecall that $g$ is continuous to get $g(x_0) = \\lim_{a \\searrow x_0} g(a) = \\lim_{b \\nearrow x_0} g(b)$, hence $g(x_0) \\ge f(x_0) \\ge g(x_0)$ or $g(x_0) = f(x_0)$. Consequently $f = g$ and the claim follows."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
     }
   ]
 }

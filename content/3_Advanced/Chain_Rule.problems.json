@@ -16,6 +16,132 @@
       "solutionMetadata": {
         "kind": "none"
       }
+    },
+    {
+      "uniqueId": "harvard-mit-math-tournament-0i59",
+      "name": "Harvard-MIT Math Tournament #0i59",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Math Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Calculus",
+        "Derivatives",
+        "Differential Calculus"
+      ],
+      "statement": "Problem:\nWe are given the values of the differentiable real functions $f$, $g$, $h$, as well as the derivatives of their pairwise products, at $x=0$:\n$$\nf(0)=1 ; \\quad g(0)=2 ; \\quad h(0)=3 ; \\quad (g h)'(0)=4 ; \\quad (h f)'(0)=5 ; \\quad (f g)'(0)=6 .\n$$\nFind the value of $(f g h)'(0)$.",
+      "interaction": {
+        "type": "integer",
+        "correct": "16"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n16\n\nBy the product rule,\n$$(f g h)' = f' g h + f g' h + f g h' = \\left( (f g)' h + (g h)' f + (h f)' g \\right) / 2.$$\nEvaluated at $0$, this gives $16$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "harvard-mit-math-tournament-0i7a",
+      "name": "Harvard-MIT Math Tournament #0i7a",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Math Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Calculus",
+        "Derivatives",
+        "Differential Calculus",
+        "Differential Equations"
+      ],
+      "statement": "Problem:\n\nSuppose $f$ is a differentiable real function such that $f(x) + f'(x) \\leq 1$ for all $x$, and $f(0) = 0$. What is the largest possible value of $f(1)$? (Hint: consider the function $e^{x} f(x)$.)",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\n$1 - 1/e$\n\nLet $g(x) = e^{x} f(x)$; then $g'(x) = e^{x} (f(x) + f'(x)) \\leq e^{x}$. Integrating from $0$ to $1$, we have\n$$\ng(1) - g(0) = \\int_{0}^{1} g'(x) \\, dx \\leq \\int_{0}^{1} e^{x} \\, dx = e - 1.\n$$\nBut $g(1) - g(0) = e \\cdot f(1)$, so we get $f(1) \\leq (e - 1)/e$.\n\nThis maximum is attained if we actually have $g'(x) = e^{x}$ everywhere; this entails the requirement $f(x) + f'(x) = 1$, which is met by $f(x) = 1 - e^{-x}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "harvard-mit-math-tournament-0hzi",
+      "name": "Harvard-MIT Math Tournament #0hzi",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Math Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Calculus",
+        "Derivatives",
+        "Differential Calculus",
+        "Functions"
+      ],
+      "statement": "Problem:\nLet $f(x) = x + \\frac{1}{2x + \\frac{1}{2x + \\frac{1}{2x + \\cdots}}}$ for $x > 0$. Find $f(99) f'(99)$.",
+      "interaction": {
+        "type": "integer",
+        "correct": "99"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nAssume that the continued fraction converges (it does) so that $f(x)$ is well defined. Notice that\n$$\nf(x) - x = \\frac{1}{x + f(x)}\n$$\nso\n$$\nf(x)^2 - x^2 = 1,\n$$\nor\n$$\nf(x) = \\sqrt{1 + x^2}\n$$\n(we need the positive square root since $x > 0$).\n\nThus\n$$\nf'(x) = \\frac{x}{\\sqrt{1 + x^2}},\n$$\nso\n$$\nf(x) f'(x) = x.\n$$\nIn particular,\n$$\nf(99) f'(99) = 99.\n$$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "the-73rd-romanian-mathematical-olympiad-final-round-0cb6",
+      "name": "THE 73rd ROMANIAN MATHEMATICAL OLYMPIAD - FINAL ROUND #0cb6",
+      "url": "https://usamoguide.com/",
+      "source": "THE 73rd ROMANIAN MATHEMATICAL OLYMPIAD - FINAL ROUND",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Applications",
+        "Calculus",
+        "Derivatives",
+        "Differential Calculus"
+      ],
+      "statement": "Determine the twice differentiable functions $f: \\mathbb{R} \\to \\mathbb{R}$ that verify the relation $(f'(x))^2 + f''(x) \\le 0$, for all $x \\in \\mathbb{R}$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nLet $f: \\mathbb{R} \\to \\mathbb{R}$ be a function that verifies the conditions of the statement. Let us define the twice differentiable function $g: \\mathbb{R} \\to \\mathbb{R}$ by $g(x) = e^{f(x)}$, $x \\in \\mathbb{R}$. We have $g''(x) = e^{f(x)} \\left( (f'(x))^2 + f''(x) \\right) \\le 0$, for all $x \\in \\mathbb{R}$. Then $g'$ is a nonincreasing function. Hence there are the limits $\\ell_1 = \\lim_{x \\to -\\infty} g'(x)$ and $\\ell_2 = \\lim_{x \\to \\infty} g'(x)$, with $\\ell_1, \\ell_2 \\in \\mathbb{R}$. By applying l'Hôpital's rule, we obtain $\\lim_{x \\to -\\infty} \\frac{g(x)}{x} = \\lim_{x \\to -\\infty} g'(x) = \\ell_1$ and $\\lim_{x \\to \\infty} \\frac{g(x)}{x} = \\lim_{x \\to \\infty} g'(x) = \\ell_2$. From the inequality $g(x) > 0$, $\\forall x \\in \\mathbb{R}$, we find $\\ell_1 \\le 0$ and $\\ell_2 \\ge 0$. Since $g'$ is a nonincreasing function, $\\ell_1 \\le 0$ and $\\ell_2 \\ge 0$, we conclude $g'(x) = 0$, $\\forall x \\in \\mathbb{R}$. Therefore $g$ is a constant positive function. So $f = \\ln(g)$ is a constant function. Reciprocally, any constant function $f$ verifies the conditions of the statement.\n\nAlternative solution:\n\nLet $f: \\mathbb{R} \\to \\mathbb{R}$ be a function that verifies the conditions of the statement and define the positive twice differentiable function $g: \\mathbb{R} \\to \\mathbb{R}$ by $g(x) = e^{f(x)}$, $x \\in \\mathbb{R}$. From the inequality $g''(x) = e^{f(x)}((f'(x))^2 + f''(x)) \\le 0$, for all $x \\in \\mathbb{R}$, it results that $g$ is concave. So we have\n$$\n\\frac{g(y) - g(x)}{y - x} \\ge \\frac{g(z) - g(y)}{z - y}, \\text{ for all } x, y, z \\in \\mathbb{R}, \\text{ with } x < y < z.\n$$\nAssume that $g$ is a nonconstant function. Let $a, b \\in \\mathbb{R}$, with $a < b$, two points such that $g(a) \\ne g(b)$. If $g(a) < g(b)$, then the inequality $\\frac{g(a)-g(x)}{a-x} \\ge \\frac{g(b)-g(a)}{b-a}$, for all $x < a$, implies $g(x) \\le \\frac{g(b)-g(a)}{b-a}(x-a) + g(a)$, for $x \\in (-\\infty, a)$. We obtain $\\lim_{x \\to -\\infty} g(x) = -\\infty$. Contradiction.\nIf $g(a) > g(b)$, then the inequality $g(x) \\le \\frac{g(b)-g(a)}{b-a}(x-b) + g(b)$, for all $x \\in (b, \\infty)$ implies $\\lim_{x \\to \\infty} g(x) = -\\infty$. Contradiction. Hence $g$ is a constant function. So $f = \\ln(g)$ is also a constant function. Reciprocally, any constant function $f$ verifies the conditions of the statement."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "65th-romanian-mathematical-olympiad-0bj3",
+      "name": "65th Romanian Mathematical Olympiad #0bj3",
+      "url": "https://usamoguide.com/",
+      "source": "65th Romanian Mathematical Olympiad",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Calculus",
+        "Derivatives",
+        "Differential Calculus",
+        "Differential Equations"
+      ],
+      "statement": "Let $I$, $J$ be intervals and consider $\\varphi : J \\to \\mathbb{R}$ a continuous function which is nonzero on $J$. Let $f$, $g : I \\to J$ be two differentiable functions such that $f' = \\varphi \\circ f$ and $g' = \\varphi \\circ g$. Prove that if there exists $x_0 \\in I$ such that $f(x_0) = g(x_0)$, then $f$ and $g$ coincide.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nAs $\\varphi$ is non-zero and is continuous, the function $1/\\varphi$ is correctly defined and continuous. Consider an anti-derivative $F : J \\to \\mathbb{R}$. The given relation for $f$ can be then written $(F \\circ f)'(x) = 1$, for all $x \\in I$. Thus there exists $a \\in \\mathbb{R}$ such that $F(f(x)) = x + a$, for all $x \\in I$. In the same manner, there exists $b \\in \\mathbb{R}$ such that $F(g(x)) = x + b$, for all $x \\in I$. We deduce $x_0 + a = F(f(x_0)) = F(g(x_0)) = x_0 + b$, that is $a = b$. So $F(f(x)) = F(g(x))$, for all $x \\in J$. (*)\n\nOn the other side, from $F'(x) \\neq 0$, for all $x \\in J$, $F'$ has a constant sign on $J$, so $F$ is injective. So, (*) implies $f = g$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
     }
   ]
 }

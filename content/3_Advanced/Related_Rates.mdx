@@ -1,6 +1,7 @@
 ---
 id: related-rates
 title: Related Rates
+frequency: 0
 author: Pranav Ramesh
 description: Using derivatives to analyze how interdependent quantities change with respect to time
 prerequisites: [differentiation-rules, chain-rule, implicit-differentiation]
@@ -10,7 +11,7 @@ prerequisites: [differentiation-rules, chain-rule, implicit-differentiation]
 
 Related rates is a fascinating branch of calculus that deals with how different quantities change in relation to each other. It is used to solve real-world problems where multiple variables are interdependent and changing with respect to time. By examining the rate of change of one quantity, we can determine how other related quantities change simultaneously.
 
-The process involves identifying the relevant equations, differentiating them with respect to time using the chain rule, and solving for the desired rate of change. Drawing a diagram and labeling all variables before starting is strongly encouraged — it makes the relationships between quantities much clearer.
+The process involves identifying the relevant equations, differentiating them with respect to time using the chain rule, and solving for the desired rate of change. Drawing a diagram and labeling all variables before starting is strongly encouraged; it makes the relationships between quantities much clearer.
 
 ### Key Steps
 
@@ -30,25 +31,25 @@ The process involves identifying the relevant equations, differentiating them wi
 >
 > **Solution:**
 >
-> **Step 1 — Identify variables:**
+> **Step 1: Identify variables:**
 > - $h = 1.8$ m (person's height, constant)
 > - $x$ = distance from person to pole (changing)
 > - $s$ = length of shadow (changing)
 > - $\dfrac{dx}{dt} = 1.5$ m/s (walking away from pole)
 >
-> **Step 2 — Establish an equation:** By similar triangles:
+> **Step 2: Establish an equation:** By similar triangles:
 >
 > $$\frac{s}{x} = \frac{h}{10} \implies \frac{s}{x} = \frac{1.8}{10}$$
 >
-> **Step 3 — Differentiate with respect to $t$:**
+> **Step 3: Differentiate with respect to $t$:**
 >
 > $$\frac{d}{dt}\!\left(\frac{s}{x}\right) = 0 \implies \frac{1}{x}\frac{ds}{dt} - \frac{s}{x^2}\frac{dx}{dt} = 0$$
 >
-> **Step 4 — Plug in known values** ($x = 10$, $s = 6$, $\dfrac{dx}{dt} = 1.5$):
+> **Step 4: Plug in known values** ($x = 10$, $s = 6$, $\dfrac{dx}{dt} = 1.5$):
 >
 > $$\frac{1}{10}\frac{ds}{dt} - \frac{6}{100}(1.5) = 0$$
 >
-> **Step 5 — Solve:**
+> **Step 5: Solve:**
 >
 > $$\frac{ds}{dt} = \frac{6}{10} \times 1.5 = \boxed{0.9 \text{ m/s}}$$
 >
@@ -58,24 +59,24 @@ The process involves identifying the relevant equations, differentiating them wi
 >
 > **Solution:**
 >
-> **Step 1 — Identify variables:**
+> **Step 1: Identify variables:**
 > - $r$ = radius of fireball (changing), $r = 160$ m at the moment of interest
 > - $V$ = volume of fireball, $\dfrac{dV}{dt} = 330{,}000$ m³/s
 > - $A$ = surface area of fireball (the quantity we want)
 >
-> **Step 2 — Establish equations** (sphere formulas):
+> **Step 2: Establish equations** (sphere formulas):
 >
 > $$V = \frac{4}{3}\pi r^3, \qquad A = 4\pi r^2$$
 >
-> **Step 3 — Differentiate both with respect to $t$:**
+> **Step 3: Differentiate both with respect to $t$:**
 >
 > $$\frac{dV}{dt} = 4\pi r^2 \frac{dr}{dt}, \qquad \frac{dA}{dt} = 8\pi r \frac{dr}{dt}$$
 >
-> **Step 4 — Solve for $\dfrac{dr}{dt}$** using the volume equation:
+> **Step 4: Solve for $\dfrac{dr}{dt}$** using the volume equation:
 >
 > $$\frac{dr}{dt} = \frac{330{,}000}{4\pi (160)^2} \approx 1.026 \text{ m/s}$$
 >
-> **Step 5 — Solve for $\dfrac{dA}{dt}$:**
+> **Step 5: Solve for $\dfrac{dA}{dt}$:**
 >
 > $$\frac{dA}{dt} = 8\pi (160)(1.026) \approx \boxed{1.03 \times 10^4 \text{ m}^2/\text{s}}$$
 >
