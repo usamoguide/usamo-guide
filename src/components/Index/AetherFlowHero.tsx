@@ -35,6 +35,7 @@ const heroNavLinks = [
   { label: 'Problems', href: '/problems' },
   { label: 'Contests', href: 'https://contests.usamoguide.com/' },
   { label: 'Philosophy', href: '/philosophy' },
+  { label: 'Sponsors', href: '/sponsors' },
   { label: 'Contact Us', href: '/contact-us' },
 ];
 
@@ -153,7 +154,7 @@ export function HeroNavbar(): JSX.Element {
           </span>
         </Link>
 
-        <div className="hidden items-center gap-6 lg:flex">
+        <div className="hidden items-center gap-4 whitespace-nowrap xl:flex 2xl:gap-6">
           {Object.entries(heroNavDropdowns).map(([label, items]) => (
             <div
               key={label}
@@ -257,7 +258,7 @@ export function HeroNavbar(): JSX.Element {
 
         <button
           type="button"
-          className="hero-menu-button flex h-10 w-10 flex-col items-center justify-center gap-[5px] border-0 bg-transparent lg:hidden"
+          className="hero-menu-button flex h-10 w-10 flex-col items-center justify-center gap-[5px] border-0 bg-transparent xl:hidden"
           aria-label={isOpen ? 'Close menu' : 'Main menu'}
           aria-expanded={isOpen}
           aria-controls="hero-mobile-navigation"
@@ -283,7 +284,7 @@ export function HeroNavbar(): JSX.Element {
       {isMounted && (
         <div
           id="hero-mobile-navigation"
-          className={`hero-mobile-overlay fixed inset-0 z-[1090] overflow-y-auto bg-[#1D171D]/[0.98] text-[#F4EDEA] backdrop-blur-[14px] lg:hidden ${
+          className={`hero-mobile-overlay fixed inset-0 z-[1090] overflow-y-auto bg-[#1D171D]/[0.98] text-[#F4EDEA] backdrop-blur-[14px] xl:hidden ${
             isOpen
               ? 'visible translate-y-0 opacity-100'
               : 'pointer-events-none invisible -translate-y-[14px] opacity-0'
