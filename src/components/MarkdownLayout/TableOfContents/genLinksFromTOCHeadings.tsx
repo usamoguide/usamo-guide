@@ -44,10 +44,12 @@ export default function genLinksFromTOCHeadings(
       >
         {kind && (
           <span
-            className="kind-dot"
+            className="kind-mark kind-mark-toc"
             style={kindStyle(kind)}
             title={SECTION_KINDS[kind].label}
-          />
+          >
+            {SECTION_KINDS[kind].mark}
+          </span>
         )}
         <span dangerouslySetInnerHTML={{ __html: heading.value }} />
       </a>

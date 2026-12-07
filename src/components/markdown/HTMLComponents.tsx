@@ -3,9 +3,8 @@ import { useDarkMode } from '../../context/DarkModeContext';
 import {
   classifyHeading,
   classifyLabel,
-  KindIcon,
+  KindMark,
   kindStyle,
-  SECTION_KINDS,
   textOf,
 } from '../../utils/sectionKinds';
 import CodeBlock from './CodeBlock/CodeBlock';
@@ -82,8 +81,8 @@ const h1 = ({ id, children, ...props }): JSX.Element => (
     {children}
   </h1>
 );
-// Section headings carry their kind (src/utils/sectionKinds.tsx): an icon
-// tile in the kind's hue, and a data-kind for the hairline beneath.
+// Section headings carry their kind (src/utils/sectionKinds.tsx): its margin
+// mark in the kind's hue, and a data-kind for the hairline beneath.
 const h2 = ({ id, children, ...props }): JSX.Element => {
   const kind = classifyHeading(textOf(children));
   return (
@@ -94,11 +93,7 @@ const h2 = ({ id, children, ...props }): JSX.Element => {
       {...props}
     >
       <OffsetAnchor id={id} />
-      {kind && (
-        <span className="kind-tile" title={SECTION_KINDS[kind].label}>
-          <KindIcon kind={kind} />
-        </span>
-      )}
+      {kind && <KindMark kind={kind} className="kind-mark-h2" />}
       <span className="min-w-0">
         <HeadingLink id={id}>{children}</HeadingLink>
       </span>
@@ -115,7 +110,7 @@ const h3 = ({ id, children, ...props }): JSX.Element => {
       style={kind ? kindStyle(kind) : undefined}
     >
       <OffsetAnchor id={id} />
-      {kind && <span className="kind-dot" aria-hidden="true" />}
+      {kind && <KindMark kind={kind} className="kind-mark-h3" />}
       <HeadingLink id={id}>{children}</HeadingLink>
     </h3>
   );

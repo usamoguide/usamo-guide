@@ -563,7 +563,7 @@ html.transitioning-color-scheme * {
   margin-bottom: 2rem;
   padding: 1rem 1.25rem;
   border: 1px solid var(--border);
-  border-radius: 0.875rem;
+  border-radius: 0;
 }
 
 .lesson-toc-title {
@@ -588,8 +588,9 @@ html.transitioning-color-scheme * {
 }
 
 /* ---------- Section kinds (src/utils/sectionKinds.tsx) ----------
-   Each kind has one hue (--kind) and one icon, used for the section tile,
-   the TOC dot, labelled blocks and the module anatomy row. */
+   Each kind has one hue (--kind) and one margin mark (§ ∀ ∴ ⇒ ⊥ □ ■ †),
+   set in KaTeX's serif: beside section headings, in the contents, before
+   labelled blocks and in the module anatomy row. */
 
 .markdown .md-h2 {
   position: relative;
@@ -609,40 +610,57 @@ html.transitioning-color-scheme * {
     1;
 }
 
-.kind-tile {
-  display: inline-flex;
-  width: 2.25rem;
-  height: 2.25rem;
+/* The mark itself: a maths glyph, no box. KaTeX_AMS carries ∴ ⊥ □ ■. */
+.kind-mark {
+  display: inline-block;
   flex: none;
-  align-items: center;
-  justify-content: center;
-  border-radius: 0.625rem;
-  background: color-mix(in srgb, var(--kind), transparent 86%);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--kind), transparent 72%);
+  font-family: KaTeX_Main, KaTeX_AMS, 'STIX Two Math', 'Cambria Math', serif;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: 0;
+  text-align: center;
   color: var(--kind);
 }
 
-.kind-tile svg {
-  width: 1.125rem;
-  height: 1.125rem;
+/* Section headings: the mark hangs in the margin on wide pages, as in a
+   printed text, and sits before the words on narrow ones. */
+.kind-mark-h2 {
+  align-self: flex-start;
+  width: 1.1em;
+  margin-top: 0.12em;
+  margin-right: -0.25rem;
+  font-size: 0.95em;
+  transform: translateY(0.02em);
 }
 
-.kind-dot {
-  display: inline-block;
-  width: 0.5rem;
-  height: 0.5rem;
-  flex: none;
-  border-radius: 999px;
-  background: var(--kind);
+@media (min-width: 1280px) {
+  .kind-mark-h2 {
+    position: absolute;
+    left: -2.75rem;
+    width: 2rem;
+    margin: 0;
+  }
+}
+
+.markdown .md-h2:hover .kind-mark-h2 {
+  transform: translateY(0.02em) rotate(-6deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kind-mark-h2 {
+    transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+}
+
+.kind-mark-h3 {
+  width: 1.1em;
+  margin-right: 0.375rem;
+  font-size: 0.9em;
 }
 
 .markdown .md-h3 {
   position: relative;
-}
-
-.markdown .md-h3 > .kind-dot {
-  margin-right: 0.625rem;
-  vertical-align: 0.2em;
 }
 
 .lesson-toc-link {
@@ -651,16 +669,27 @@ html.transitioning-color-scheme * {
   gap: 0.5rem;
 }
 
-.lesson-toc-link > .kind-dot {
-  width: 0.4375rem;
-  height: 0.4375rem;
-  transform: translateY(-0.0625rem);
+.lesson-toc-link > .kind-mark-toc {
+  width: 1em;
+  font-size: 0.9375rem;
+  opacity: 0.85;
+}
+
+.lesson-toc-link:hover > .kind-mark-toc {
+  opacity: 1;
 }
 
 /* Labelled blocks: "**Solution:** ...", "**Example 2.** ..." */
 .markdown .kind-block {
   padding-left: 1rem;
   border-left: 2px solid color-mix(in srgb, var(--kind), transparent 40%);
+}
+
+.markdown .kind-block > strong:first-child::before {
+  content: var(--kind-mark);
+  margin-right: 0.375em;
+  font-family: KaTeX_Main, KaTeX_AMS, 'STIX Two Math', serif;
+  font-weight: 400;
 }
 
 .markdown .kind-block > strong:first-child {
@@ -700,10 +729,9 @@ html.transitioning-color-scheme * {
   color: var(--text-primary);
 }
 
-.module-anatomy svg {
-  width: 0.9375rem;
-  height: 0.9375rem;
-  color: var(--kind);
+.module-anatomy .kind-mark {
+  min-width: 0.9em;
+  font-size: 1rem;
 }
 
 /* ---------- Heading links (HeadingLink in HTMLComponents.tsx) ---------- */

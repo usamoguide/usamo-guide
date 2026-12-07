@@ -10,7 +10,7 @@ import { getProblemURL } from '../../../models/problem';
 import { useProblemsProgressInfo } from '../../../utils/getProgressInfo';
 import {
   classifyHeading,
-  KindIcon,
+  KindMark,
   kindStyle,
   SECTION_KINDS,
   SectionKind,
@@ -66,7 +66,7 @@ function ModuleAnatomy({
               : meta.label;
         return (
           <li key={kind} style={kindStyle(kind)}>
-            <KindIcon kind={kind} />
+            <KindMark kind={kind} />
             {text}
           </li>
         );

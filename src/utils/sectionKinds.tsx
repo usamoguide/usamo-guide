@@ -1,14 +1,3 @@
-import {
-  BookOpen,
-  CircleCheck,
-  Compass,
-  Lightbulb,
-  LucideIcon,
-  PencilLine,
-  Shapes,
-  Target,
-  TriangleAlert,
-} from 'lucide-react';
 import * as React from 'react';
 
 /*
@@ -19,6 +8,11 @@ import * as React from 'react';
   of contents and the module header's anatomy row. Nothing is written into
   the MDX: authors keep writing "## Common Pitfalls" or "**Solution:**".
   Styles: .kind-* in src/styles/generalStyles.css (--kind is the hue).
+
+  The marks are the margin marks of a maths text, in KaTeX's serif:
+  § a section, ∀ a general truth, ∴ therefore, ⇒ a move that gets somewhere,
+  ⊥ a contradiction, □ a box left open for you, ■ the box that ends a proof,
+  † a footnote.
 */
 
 export type SectionKind =
@@ -33,54 +27,54 @@ export type SectionKind =
 
 export const SECTION_KINDS: Record<
   SectionKind,
-  { label: string; plural: string; icon: LucideIcon; hue: string }
+  { label: string; plural: string; mark: string; hue: string }
 > = {
   overview: {
     label: 'Overview',
     plural: 'Overview',
-    icon: Compass,
+    mark: '§',
     hue: '#e9dfd9',
   },
   concept: {
     label: 'Concept',
     plural: 'Concepts',
-    icon: Lightbulb,
+    mark: '∀',
     hue: '#8fb5ff',
   },
   example: {
     label: 'Example',
     plural: 'Examples',
-    icon: Shapes,
+    mark: '∴',
     hue: '#7fd3a7',
   },
   strategy: {
     label: 'Strategy',
     plural: 'Strategy',
-    icon: Target,
+    mark: '⇒',
     hue: '#f2c46d',
   },
   pitfall: {
     label: 'Pitfall',
     plural: 'Pitfalls',
-    icon: TriangleAlert,
+    mark: '⊥',
     hue: '#ff9a6b',
   },
   practice: {
     label: 'Practice',
     plural: 'Practice',
-    icon: PencilLine,
+    mark: '□',
     hue: '#ff3764',
   },
   solution: {
     label: 'Solution',
     plural: 'Solutions',
-    icon: CircleCheck,
+    mark: '■',
     hue: '#b9b0ab',
   },
   notes: {
     label: 'Notes',
     plural: 'Notes',
-    icon: BookOpen,
+    mark: '†',
     hue: '#b9b0ab',
   },
 };
@@ -156,16 +150,27 @@ export function textOf(node: React.ReactNode): string {
   return '';
 }
 
-export function KindIcon({
+/** The kind's margin mark. Decorative: the heading or label names the kind. */
+export function KindMark({
   kind,
-  className,
+  className = '',
 }: {
   kind: SectionKind;
   className?: string;
 }): JSX.Element {
-  const Icon = SECTION_KINDS[kind].icon;
-  return <Icon className={className} strokeWidth={2} aria-hidden="true" />;
+  return (
+    <span
+      className={`kind-mark ${className}`.trim()}
+      data-mark={kind}
+      aria-hidden="true"
+    >
+      {SECTION_KINDS[kind].mark}
+    </span>
+  );
 }
 
 export const kindStyle = (kind: SectionKind): React.CSSProperties =>
-  ({ '--kind': SECTION_KINDS[kind].hue }) as React.CSSProperties;
+  ({
+    '--kind': SECTION_KINDS[kind].hue,
+    '--kind-mark': JSON.stringify(SECTION_KINDS[kind].mark),
+  }) as React.CSSProperties;
