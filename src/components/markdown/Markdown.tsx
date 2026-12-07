@@ -122,7 +122,7 @@ function insertPromptIntoChildren(children: React.ReactNode): React.ReactNode {
   ];
 }
 
-const Markdown = (props: { body: string }) => {
+const Markdown = (props: { body: string; showSignInWarning: boolean }) => {
   const mdxComponent = new Function(props.body)({
     Fragment,
     jsx,
@@ -145,7 +145,7 @@ const Markdown = (props: { body: string }) => {
 
   return (
     <div className="markdown">
-      <NotSignedInWarning key="not-signed-in-warning" />
+      {props.showSignInWarning && <NotSignedInWarning />}
       {renderedContent}
     </div>
   );
