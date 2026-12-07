@@ -93,8 +93,8 @@ function SEO({
   const navItems = [
     { name: 'Foundations', url: `${siteUrl}/foundations` },
     { name: 'Problem Sets', url: `${siteUrl}/problems` },
-    { name: 'Contests', url: 'https://contests.usamoguide.com/' },
-    { name: 'Resources', url: `${siteUrl}/general/other-resources` },
+    { name: 'Contests', url: 'https://www.olympiad4everyone.com/' },
+    { name: 'Resources', url: `${siteUrl}/resources` },
     { name: 'Philosophy', url: `${siteUrl}/philosophy` },
   ];
   const structuredDataEntries: JsonLdEntry[] = [

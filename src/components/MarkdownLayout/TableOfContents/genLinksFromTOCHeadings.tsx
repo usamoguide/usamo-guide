@@ -1,16 +1,12 @@
 import * as React from 'react';
 import { TOCHeading } from '../../../models/module';
-import {
-  classifyHeading,
-  kindStyle,
-  SECTION_KINDS,
-} from '../../../utils/sectionKinds';
+import { classifyHeading } from '../../../utils/sectionKinds';
 
 export default function genLinksFromTOCHeadings(
   headings: TOCHeading[],
   getClasses: (heading: TOCHeading) => string
 ) {
-  const indentationLevels = ['0', '0.875rem', '1.75rem', '2.625rem'];
+  const indentationLevels = ['0', '1.375rem', '2.75rem', '4.125rem'];
   const links: React.ReactNode[] = [];
   let curDepth = -1;
   let indentIdx = 0;
@@ -42,15 +38,6 @@ export default function genLinksFromTOCHeadings(
         }}
         data-kind={kind ?? undefined}
       >
-        {kind && (
-          <span
-            className="kind-mark kind-mark-toc"
-            style={kindStyle(kind)}
-            title={SECTION_KINDS[kind].label}
-          >
-            {SECTION_KINDS[kind].mark}
-          </span>
-        )}
         <span dangerouslySetInnerHTML={{ __html: heading.value }} />
       </a>
     );

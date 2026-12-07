@@ -17,12 +17,12 @@ export type ActiveItem = {
 };
 
 const statusClasses: { [key in ActiveItemStatus]: string } = {
-  Skipped: 'bg-[#2A2547] text-[#D2D4C8]',
-  Ignored: 'bg-[#3D3564] text-[#D2D4C8]',
+  Skipped: 'bg-[rgba(244,237,234,0.06)] text-[rgba(244,237,234,0.6)]',
+  Ignored: 'bg-[rgba(244,237,234,0.06)] text-[rgba(244,237,234,0.5)]',
   Reading: 'bg-[var(--accent-soft-strong)] text-[var(--accent)]',
   Practicing: 'bg-[var(--accent-soft)] text-[var(--accent)]',
   Solving: 'bg-[var(--accent-soft-strong)] text-[var(--accent)]',
-  Reviewing: 'bg-[#FF7CC833] text-[#FFB3D9]',
+  Reviewing: 'bg-[var(--accent-soft)] text-[var(--accent)]',
 };
 
 export default function ActiveItems({

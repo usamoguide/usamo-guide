@@ -211,3 +211,49 @@
     }
   }
 }
+
+/* Dark theme: the progress dots and the current lesson use the site's status
+   palette (--status-* in theme.css); the current lesson reads in cream. */
+.dark .link-with-progress-container--reading {
+  --dot-and-line-color: var(--status-reading);
+  --active-text-color: var(--status-reading);
+}
+
+.dark .link-with-progress-container--practicing {
+  --dot-and-line-color: var(--status-practicing);
+  --active-text-color: var(--status-practicing);
+}
+
+.dark .link-with-progress-container--complete {
+  --dot-and-line-color: var(--status-complete);
+  --active-text-color: var(--status-complete);
+}
+
+.dark .link-with-progress-container--skipped {
+  --dot-and-line-color: var(--status-skipped);
+  --active-text-color: var(--brand-cream);
+}
+
+.dark .link-with-progress-container--ignored {
+  --dot-and-line-color: var(--status-ignored);
+  --active-text-color: rgba(244, 237, 234, 0.6);
+}
+
+.dark .link-with-progress-container--active,
+.dark .link-with-progress-container--default {
+  --dot-and-line-color: rgba(244, 237, 234, 0.22);
+  --active-text-color: var(--brand-cream);
+}
+
+.dark .link-with-progress-container--active {
+  --dot-and-line-color: var(--brand-cream);
+}
+
+.dark .link-with-progress-link.link-with-progress-link--active {
+  background: rgba(244, 237, 234, 0.06);
+  font-weight: 600;
+}
+
+.dark .link-with-progress-link:hover {
+  color: var(--brand-cream);
+}

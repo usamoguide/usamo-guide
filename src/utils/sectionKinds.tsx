@@ -69,7 +69,7 @@ export const SECTION_KINDS: Record<
     label: 'Solution',
     plural: 'Solutions',
     mark: '■',
-    hue: '#b9b0ab',
+    hue: '#6fd6d0',
   },
   notes: {
     label: 'Notes',

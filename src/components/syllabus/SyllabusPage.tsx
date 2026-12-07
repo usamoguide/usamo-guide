@@ -22,15 +22,8 @@ import Layout from '../layout';
 import SEO from '../seo';
 import TopNavigationBar from '../TopNavigationBar/TopNavigationBar';
 import ModuleLink from './ModuleLink';
-
-/* All sections share the one page background; see --bg-page in src/styles/theme.css. */
-const HeroAccentColor: { [key in SectionID]: string } = {
-  general: 'bg-[var(--bg-page)]',
-  foundations: 'bg-[var(--bg-page)]',
-  intermediate: 'bg-[var(--bg-page)]',
-  advanced: 'bg-[var(--bg-page)]',
-  usamo: 'bg-[var(--bg-page)]',
-};
+import ModuleStatusSelect from './ModuleStatusSelect';
+import TrackField from './TrackField';
 
 const SECTION_DESCRIPTION: { [key in SectionID]: React.ReactNode } = {
   general: (
@@ -115,6 +108,16 @@ export default function SyllabusPage({
     ...new Set(data.problems.nodes.map(x => x.uniqueId) as string[]),
   ];
   const problemsProgressInfo = useProblemsProgressInfo(problemIDs);
+  const problemIDsByModule = React.useMemo(() => {
+    const byModule: Record<string, string[]> = {};
+    data.problems.nodes.forEach(problem => {
+      const id = problem.module?.frontmatter.id;
+      if (!id) return;
+      (byModule[id] ??= []).includes(problem.uniqueId) ||
+        byModule[id].push(problem.uniqueId);
+    });
+    return byModule;
+  }, [data.problems.nodes]);
 
   // Determine if the user has started any module in this division
   const userProgressOnModules = useUserProgressOnModules();
@@ -196,21 +199,22 @@ export default function SyllabusPage({
         <TopNavigationBar />
 
         <main>
-          <div className="relative py-12 sm:py-16">
-            <div
-              className={`absolute inset-x-0 top-0 h-full ${HeroAccentColor[division]} opacity-90`}
-            />
+          <div
+            className="syl-hero relative py-12 sm:py-16"
+            data-track={division}
+          >
+            <TrackField division={division} />
 
             <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-              <h1 className="mb-6 text-center text-5xl leading-10 font-semibold tracking-tight text-[#F4EDEA] sm:leading-none md:text-6xl">
+              <h1 className="mb-6 text-center text-5xl leading-10 font-semibold tracking-tight text-[#F4EDEA] sm:leading-none md:text-6xl lg:max-w-xl lg:text-left">
                 {SECTION_LABELS[division]}
               </h1>
-              <p className="mx-auto mb-8 max-w-4xl text-center text-[#F4EDEA]/90 sm:mb-10">
+              <p className="mx-auto mb-8 max-w-4xl text-center text-[#F4EDEA]/90 sm:mb-10 lg:mx-0 lg:max-w-xl lg:text-left">
                 {SECTION_DESCRIPTION[division]}
               </p>
 
               {(division === 'advanced' || division === 'usamo') && (
-                <div className="mx-auto mb-8 max-w-4xl rounded-2xl bg-[var(--card-bg)] px-6 py-4 text-center">
+                <div className="mx-auto mb-8 max-w-4xl rounded-2xl bg-[var(--card-bg)] px-6 py-4 text-center lg:mx-0 lg:max-w-xl lg:text-left">
                   <p className="text-sm font-semibold text-[var(--accent)] sm:text-base">
                     This section is currently under development. The content you
                     see here is filler for now.
@@ -218,7 +222,19 @@ export default function SyllabusPage({
                 </div>
               )}
 
-              <div className="mb-8 flex flex-wrap items-center justify-center gap-4">
+              <p className="syl-stats">
+                <span>
+                  <strong>{section.length}</strong> chapters
+                </span>
+                <span>
+                  <strong>{moduleIDs.length}</strong> modules
+                </span>
+                <span>
+                  <strong>{problemIDs.length}</strong> practice problems
+                </span>
+              </p>
+
+              <div className="mb-8 flex flex-wrap items-center justify-center gap-4 lg:justify-start">
                 <Link
                   to={continueLearningURL}
                   className="btn btn-primary btn-lg"
@@ -268,47 +284,62 @@ export default function SyllabusPage({
             </div>
           </div>
 
-          <div className="syllabus-dotted-line-container relative mx-auto max-w-(--breakpoint-xl) space-y-6 px-4 py-12">
-            {section.map(category => (
-              <div
-                key={category.name}
-                className="group/category flex flex-col rounded-2xl bg-[var(--card-bg)] p-4 transition md:flex-row"
-              >
-                <div className="flex flex-1 flex-col items-center justify-center pr-0 text-center md:pr-12">
-                  <h2 className="py-3 text-2xl leading-tight font-bold tracking-tight text-[#F4EDEA] transition group-hover/category:text-[var(--accent)] md:text-3xl">
-                    {category.name}
-                  </h2>
-                  <div className="py-2 leading-6 text-[#D2D4C8] transition group-hover/category:text-[#F4EDEA]">
-                    {/* eslint-disable-next-line react-hooks/rules-of-hooks */}
-                    {useProgressBarForCategory(category)}
+          <div className="syl-chapters">
+            {section.map((category, c) => {
+              const items = category.items.filter(
+                (x): x is NonNullable<typeof x> => Boolean(x)
+              );
+              return (
+                <section
+                  key={category.name}
+                  className="syl-chapter"
+                  aria-labelledby={`chapter-${c}`}
+                >
+                  <div className="syl-chapter-head">
+                    <span className="syl-chapter-n" aria-hidden="true">
+                      {String(c + 1).padStart(2, '0')}
+                    </span>
+                    <h2 id={`chapter-${c}`} className="syl-chapter-title">
+                      {category.name}
+                    </h2>
+                    <p className="syl-chapter-desc">{category.description}</p>
+                    <div className="syl-chapter-progress">
+                      {/* eslint-disable-next-line react-hooks/rules-of-hooks */}
+                      {useProgressBarForCategory(category)}
+                    </div>
+                    <span className="syl-chapter-count">
+                      {items.length} module{items.length === 1 ? '' : 's'}
+                    </span>
                   </div>
-                  <p className="max-w-sm text-sm text-[#D2D4C8] transition group-hover/category:text-[#F4EDEA]">
-                    {category.description}
-                  </p>
-                </div>
-                <div className="flex-1 pl-12">
-                  {category.items
-                    .filter((x): x is NonNullable<typeof x> => Boolean(x))
-                    .map(item => (
-                      <ModuleLink
-                        key={item.frontmatter.id}
-                        link={
-                          new ModuleLinkInfo(
-                            item.frontmatter.id,
-                            division,
-                            item.frontmatter.title,
-                            item.frontmatter.description,
-                            item.frontmatter.frequency as ModuleFrequency,
-                            item.isIncomplete,
-                            [],
-                            item.fields?.gitAuthorTime
-                          )
-                        }
-                      />
+                  <ol className="syl-modules">
+                    {items.map((item, i) => (
+                      <li key={item.frontmatter.id} className="syl-item">
+                        <ModuleStatusSelect
+                          moduleID={item.frontmatter.id}
+                          title={item.frontmatter.title}
+                        />
+                        <ModuleLink
+                          index={`${c + 1}.${i + 1}`}
+                          problemIDs={problemIDsByModule[item.frontmatter.id]}
+                          link={
+                            new ModuleLinkInfo(
+                              item.frontmatter.id,
+                              division,
+                              item.frontmatter.title,
+                              item.frontmatter.description,
+                              item.frontmatter.frequency as ModuleFrequency,
+                              item.isIncomplete,
+                              [],
+                              item.fields?.gitAuthorTime
+                            )
+                          }
+                        />
+                      </li>
                     ))}
-                </div>
-              </div>
-            ))}
+                  </ol>
+                </section>
+              );
+            })}
           </div>
         </main>
       </div>

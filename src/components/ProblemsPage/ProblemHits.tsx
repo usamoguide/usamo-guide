@@ -115,7 +115,7 @@ function ProblemHit({ hit }: ProblemHitProps) {
 
       <div className="problem-hit-foot">
         {!hideDifficulty ? (
-          <DifficultyBox difficulty={hit.difficulty} />
+          <DifficultyBox difficulty={hit.difficulty} problem={hit} />
         ) : (
           <span />
         )}

@@ -3,7 +3,6 @@ import { useDarkMode } from '../../context/DarkModeContext';
 import {
   classifyHeading,
   classifyLabel,
-  KindMark,
   kindStyle,
   textOf,
 } from '../../utils/sectionKinds';
@@ -93,7 +92,6 @@ const h2 = ({ id, children, ...props }): JSX.Element => {
       {...props}
     >
       <OffsetAnchor id={id} />
-      {kind && <KindMark kind={kind} className="kind-mark-h2" />}
       <span className="min-w-0">
         <HeadingLink id={id}>{children}</HeadingLink>
       </span>
@@ -110,7 +108,6 @@ const h3 = ({ id, children, ...props }): JSX.Element => {
       style={kind ? kindStyle(kind) : undefined}
     >
       <OffsetAnchor id={id} />
-      {kind && <KindMark kind={kind} className="kind-mark-h3" />}
       <HeadingLink id={id}>{children}</HeadingLink>
     </h3>
   );

@@ -65,19 +65,18 @@
 }
 
 .landing-wordmark-mascot {
+  /* Sits on the baseline beside "Guide", feet on the line. */
   display: inline-block;
-  height: 0.78em;
+  height: 0.6em;
   width: auto;
-  margin-left: 0.06em;
-  margin-top: -0.16em;
-  vertical-align: top;
-  transform: rotate(12deg);
-  transform-origin: 30% 90%;
+  margin-left: 0.08em;
+  vertical-align: baseline;
+  transform-origin: 50% 100%;
   transition: transform 420ms var(--landing-ease);
 }
 
 .lx-wordmark:hover .landing-wordmark-mascot {
-  transform: rotate(4deg) translateY(-0.04em);
+  transform: translateY(-0.08em);
 }
 
 .lx-hero-side {
@@ -122,7 +121,7 @@
   background:
     radial-gradient(
       70% 90% at 88% 108%,
-      rgba(255, 55, 100, 0.5),
+      rgba(244, 237, 234, 0.35),
       transparent 62%
     ),
     radial-gradient(
@@ -218,14 +217,14 @@
   font-weight: 550;
   color: var(--brand-cream);
   text-decoration: underline;
-  text-decoration-color: rgba(255, 55, 100, 0.7);
+  text-decoration-color: rgba(244, 237, 234, 0.49);
   text-decoration-thickness: 1.5px;
   text-underline-offset: 0.22em;
   transition: text-decoration-color 160ms var(--landing-ease);
 }
 
 .lx-link:hover {
-  text-decoration-color: var(--brand-red);
+  text-decoration-color: var(--accent);
 }
 
 /* Text link with a drawn underline and a sliding arrow. */
@@ -237,7 +236,7 @@
   font-weight: 550;
   color: var(--brand-cream);
   text-decoration: none;
-  background: linear-gradient(var(--brand-red), var(--brand-red)) left 100% / 0%
+  background: linear-gradient(var(--accent), var(--accent)) left 100% / 0%
     1.5px no-repeat;
   transition: background-size 320ms var(--landing-ease);
 }
@@ -245,7 +244,7 @@
 .lx-more svg {
   width: 1rem;
   height: 1rem;
-  color: var(--brand-red);
+  color: var(--accent);
   transition: transform 320ms var(--landing-ease);
 }
 
@@ -456,7 +455,7 @@
 }
 
 .lx-rung:hover .lx-rung-arrow {
-  color: var(--brand-red);
+  color: var(--accent);
   transform: translate(2px, -2px);
 }
 
@@ -476,7 +475,7 @@
   border-radius: 0.375rem 0.375rem 0.125rem 0.125rem;
   background: color-mix(
     in oklab,
-    var(--brand-red) calc(30% + var(--rung) * 23%),
+    var(--accent) calc(30% + var(--rung) * 23%),
     #1a1720
   );
   transform-origin: 50% 100%;
@@ -545,7 +544,7 @@
   position: absolute;
   inset: 3px;
   border-radius: 999px;
-  background: var(--brand-red);
+  background: var(--accent);
   transform: scale(0.4);
   opacity: 0;
   transition:
@@ -562,7 +561,7 @@
 }
 
 .is-solved .lx-problem-check {
-  border-color: var(--brand-red);
+  border-color: var(--accent);
 }
 
 .is-solved .lx-problem-check::after {
@@ -689,7 +688,7 @@
     ),
     radial-gradient(
       40% 140% at 100% 50%,
-      rgba(255, 55, 100, 0.08),
+      rgba(244, 237, 234, 0.06),
       transparent 70%
     );
 }
@@ -794,16 +793,104 @@
 
 /* ---------- Footer ---------- */
 
+/* No panel: the footer is the page's own ink, lit from its foot by a slow
+   shader gradient in the section kinds' hues (FooterGradient.tsx) that fades
+   out before it reaches the content above. The CSS ground behind the canvas
+   is the same light when WebGL is not there. */
 .lx-footer {
   position: relative;
-  overflow: hidden;
-  border-top: 1px solid var(--hair);
-  padding-top: clamp(5rem, 10vw, 8rem);
-  background: radial-gradient(
-    60% 50% at 50% 100%,
-    rgba(255, 55, 100, 0.16),
-    transparent 70%
-  );
+  margin-top: clamp(3rem, 6vw, 5rem);
+}
+
+.lx-slab {
+  position: relative;
+  overflow: clip;
+  background: var(--bg-page);
+  isolation: isolate;
+}
+
+.lx-footer-ground {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(55% 45% at 18% 108%, rgba(143, 181, 255, 0.3), transparent 70%),
+    radial-gradient(45% 40% at 52% 112%, rgba(127, 211, 167, 0.24), transparent 70%),
+    radial-gradient(50% 45% at 86% 106%, rgba(255, 143, 179, 0.26), transparent 70%),
+    var(--bg-page);
+  mask-image: linear-gradient(to bottom, transparent, #000 45%);
+}
+
+.lx-footer-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 900ms ease;
+}
+
+.lx-footer-canvas[data-ready='true'] {
+  opacity: 1;
+}
+
+/* A fine grain over the gradient, so it reads as material, not banding. */
+.lx-footer-ground::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.18;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.lx-slab-inner {
+  width: min(100% - 2 * var(--landing-gutter), var(--landing-wrap));
+  margin: 0 auto;
+  padding-top: clamp(3.5rem, 7vw, 6rem);
+}
+
+.lx-close-copy {
+  display: grid;
+  gap: 1rem;
+  max-width: 44rem;
+}
+
+.lx-motion-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 0.875rem;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  color: rgba(244, 237, 234, 0.6);
+  transition:
+    background-color 160ms var(--landing-ease),
+    color 160ms var(--landing-ease);
+}
+
+.lx-motion-toggle:hover {
+  background: rgba(244, 237, 234, 0.06);
+  color: var(--brand-cream);
+}
+
+.lx-motion-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #7fd3a7;
+  box-shadow: 0 0 0 3px rgba(127, 211, 167, 0.18);
+}
+
+.lx-motion-toggle[aria-pressed='true'] .lx-motion-dot {
+  background: rgba(244, 237, 234, 0.4);
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lx-motion-toggle {
+    display: none;
+  }
 }
 
 .lx-close {
@@ -817,16 +904,22 @@
 }
 
 .lx-close-title {
-  max-width: 46rem;
-  font-size: clamp(1.75rem, 3.4vw, 2.75rem);
-  font-weight: 550;
-  line-height: 1.12;
-  letter-spacing: -0.03em;
-  color: var(--soft);
+  max-width: 36rem;
+  margin: 0;
+  font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+  font-weight: 450;
+  line-height: 1.5;
+  color: rgba(244, 237, 234, 0.72);
 }
 
 .lx-close-strong {
+  margin: 0;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
   color: var(--brand-cream);
+  text-wrap: balance;
 }
 
 .lx-footer-grid {
@@ -912,6 +1005,7 @@
 .lx-footer-base {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
   gap: 1rem;
   padding-block: 1.5rem;
@@ -924,7 +1018,7 @@
 .lx-footer-mark {
   position: relative;
   max-width: calc(var(--landing-wrap) + 2 * var(--landing-gutter));
-  margin: clamp(1rem, 3vw, 2.5rem) auto 0;
+  margin: clamp(0.5rem, 2vw, 1.5rem) auto 0;
   padding-inline: var(--landing-gutter);
   aspect-ratio: 1200 / 150;
   overflow: hidden;
@@ -941,7 +1035,9 @@
   font-family: var(--font-family);
   font-size: 186px;
   font-weight: 600;
-  fill: rgba(244, 237, 234, 0.075);
+  /* Overlay: the letters brighten the colours under them, never grey. */
+  fill: rgba(244, 237, 234, 0.32);
+  mix-blend-mode: overlay;
 }
 
 .lx-footer-mascot {
@@ -1016,8 +1112,22 @@
   }
 
   .landing-wordmark-mascot {
-    animation: landing-mascot-hop 900ms cubic-bezier(0.22, 1, 0.36, 1) 520ms
+    animation: landing-mascot-hop 900ms cubic-bezier(0.22, 1, 0.36, 1) 1250ms
       backwards;
+  }
+
+  /* "Guide" writes itself in, left to right, after "USAMO" has risen. */
+  .lx-line-in.lx-wordmark-accent {
+    animation: lx-write 1100ms cubic-bezier(0.65, 0, 0.35, 1) 300ms both;
+  }
+
+  @keyframes lx-write {
+    from {
+      clip-path: inset(-0.3em 100% -0.35em -0.1em);
+    }
+    to {
+      clip-path: inset(-0.3em -0.6em -0.35em -0.1em);
+    }
   }
 
   @keyframes lx-line-rise {
@@ -1033,18 +1143,22 @@
     }
   }
 
+  /* Drops in and lands: a squash on touchdown, then still on the line. */
   @keyframes landing-mascot-hop {
     from {
       opacity: 0;
-      transform: translateY(45%) rotate(-18deg) scale(0.6);
+      transform: translateY(-60%);
     }
-    70% {
+    55% {
       opacity: 1;
-      transform: translateY(-6%) rotate(16deg);
+      transform: translateY(0) scale(1.08, 0.9);
+    }
+    75% {
+      transform: translateY(-8%) scale(0.98, 1.03);
     }
     to {
       opacity: 1;
-      transform: rotate(12deg);
+      transform: none;
     }
   }
 
@@ -1225,8 +1339,8 @@
       left: -0.25rem;
       right: -0.25rem;
       border-radius: 0.375rem;
-      background: rgba(255, 55, 100, 0.14);
-      box-shadow: inset 0 0 0 1px rgba(255, 55, 100, 0.28);
+      background: rgba(244, 237, 234, 0.1);
+      box-shadow: inset 0 0 0 1px rgba(244, 237, 234, 0.2);
     }
 
     .lx-scr-progress {
@@ -1258,10 +1372,14 @@
       border-radius: 999px;
       background: var(--brand-cream);
       color: #01000c;
-      font-size: 0.8125rem;
+      /* Scales with the frame, and wraps rather than leave a short one. */
+      max-width: calc(100cqw - var(--cx) * var(--u) - 0.5rem);
+      font-size: clamp(0.625rem, calc(var(--u) * 13), 0.8125rem);
       font-weight: 600;
+      line-height: 1.25;
       letter-spacing: -0.005em;
-      white-space: nowrap;
+      white-space: normal;
+      text-wrap: balance;
       box-shadow:
         0 10px 28px -8px rgba(1, 0, 12, 0.85),
         0 0 0 1px rgba(1, 0, 12, 0.12);
@@ -1277,7 +1395,7 @@
       height: 0.5rem;
       border-radius: 999px;
       background: var(--accent);
-      box-shadow: 0 0 0 3px rgba(255, 55, 100, 0.25);
+      box-shadow: 0 0 0 3px rgba(244, 237, 234, 0.17);
     }
 
     @media (max-width: 639px) {
@@ -1287,7 +1405,7 @@
       }
 
       .lx-callout {
-        font-size: 0.75rem;
+        font-size: clamp(0.625rem, calc(var(--u) * 24), 0.75rem);
       }
     }
 
@@ -1379,5 +1497,72 @@
 
   .lx-word {
     color: rgba(244, 237, 234, 0.9);
+  }
+}
+
+/* The footer wordmark rises out of the slab's foot as it scrolls in. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .lx-footer-mark svg {
+      animation: lx-mark-rise linear both;
+      animation-timeline: --footmark;
+      animation-range: entry 0% entry 100%;
+    }
+
+    @keyframes lx-mark-rise {
+      from {
+        opacity: 0;
+        transform: translateY(45%);
+      }
+    }
+  }
+}
+
+/* The stage's rim: a slow light in the section kinds' hues travels round
+   the edge of the lesson's stage. Paused with the footer's background
+   control, still under reduced motion. */
+@property --rim {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 200deg;
+}
+
+.lx-stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 1px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--rim),
+    transparent 0deg,
+    rgba(143, 181, 255, 0.55) 40deg,
+    rgba(127, 211, 167, 0.5) 80deg,
+    transparent 130deg,
+    transparent 200deg,
+    rgba(255, 143, 179, 0.5) 250deg,
+    rgba(242, 196, 109, 0.45) 290deg,
+    transparent 340deg
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lx-stage::before {
+    animation: lx-rim 16s linear infinite;
+  }
+
+  .landing[data-motion='paused'] .lx-stage::before {
+    animation-play-state: paused;
+  }
+
+  @keyframes lx-rim {
+    to {
+      --rim: 560deg;
+    }
   }
 }

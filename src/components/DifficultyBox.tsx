@@ -1,5 +1,10 @@
 import * as React from 'react';
 import { ProblemDifficulty } from '../models/problem';
+import {
+  estimateRating,
+  ratingBand,
+  ratingDescription,
+} from '../utils/difficultyRating';
 import TextTooltip from './Tooltip/TextTooltip';
 
 /*
@@ -26,16 +31,53 @@ export const difficultyClasses = {
   Easy: 'text-[#f4edea]',
   Normal: 'text-[#f4edea]',
   Medium: 'text-[#f4edea]',
-  Hard: 'text-[#ff8aa5]',
-  'Very Hard': 'text-[#ff8aa5]',
-  Insane: 'text-[#ff3764]',
+  Hard: 'text-[#f2c46d]',
+  'Very Hard': 'text-[#ff8fb3]',
+  Insane: 'text-[#ff8fb3]',
 };
 
 export default function DifficultyBox({
   difficulty,
+  problem,
 }: {
   difficulty: ProblemDifficulty | 'Medium';
+  /** When given, the difficulty shows on the guide's 0.5–10 scale. */
+  problem?: {
+    source?: string | null;
+    name?: string | null;
+    uniqueId?: string | null;
+  };
 }): JSX.Element {
+  const rating = problem ? estimateRating({ ...problem, difficulty }) : null;
+  if (rating !== null) {
+    const bars = Math.min(4, Math.max(1, Math.ceil(rating / 2.25)));
+    return (
+      <TextTooltip
+        content={`About ${rating} on the 0.5–10 scale: ${ratingDescription(
+          rating
+        )}. Estimated from the contest and problem number.`}
+      >
+        <span
+          className="difficulty"
+          data-band={ratingBand(rating)}
+          data-bars={bars}
+          aria-label={`Difficulty about ${rating} out of 10`}
+        >
+          <span className="difficulty-bars" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+            <i />
+          </span>
+          <span className="difficulty-label" aria-hidden="true">
+            <span className="difficulty-approx">≈</span>
+            {rating.toFixed(1)}
+          </span>
+        </span>
+      </TextTooltip>
+    );
+  }
+
   const level = difficultyLevel[difficulty] ?? 0;
   const label =
     difficulty === 'N/A' ? (

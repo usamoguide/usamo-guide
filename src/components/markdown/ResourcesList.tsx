@@ -52,21 +52,28 @@ const moduleSources = {
   WP: ['https://en.wikipedia.org/wiki/', 'Wikipedia'],
 };
 
-export function Resource({
-  source,
-  sourceDescription,
-  url,
-  starred,
-  title,
-  children,
-}: {
+type ResourceProps = {
   source?: string;
   sourceDescription?: string;
   url?: string;
   starred?: boolean;
   title?: string;
   children?: React.ReactNode;
-}): JSX.Element {
+};
+
+export function Resource(props: ResourceProps): JSX.Element {
+  return <ResourcesListItem resource={resolveResource(props)} />;
+}
+
+/** The resource with its source named and its URL made absolute. */
+export function resolveResource({
+  source,
+  sourceDescription,
+  url,
+  starred,
+  title,
+  children,
+}: ResourceProps): ResourceInfo {
   source = source ?? '';
   sourceDescription = sourceDescription ?? '';
   if (source in books) {
@@ -95,7 +102,7 @@ export function Resource({
       throw `URL ${url} is not valid. Did you make a typo in the source (${source}), or in the URL? Resource name: ${title}`;
     }
   }
-  const resource: ResourceInfo = {
+  return {
     source,
     sourceDescription,
     url,
@@ -103,5 +110,4 @@ export function Resource({
     title,
     children,
   };
-  return <ResourcesListItem resource={resource} />;
 }

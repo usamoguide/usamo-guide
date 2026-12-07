@@ -10,8 +10,6 @@ import { getProblemURL } from '../../../models/problem';
 import { useProblemsProgressInfo } from '../../../utils/getProgressInfo';
 import {
   classifyHeading,
-  KindMark,
-  kindStyle,
   SECTION_KINDS,
   SectionKind,
 } from '../../../utils/sectionKinds';
@@ -64,12 +62,7 @@ function ModuleAnatomy({
             : n > 1 && meta.plural !== meta.label
               ? `${n} ${meta.plural.toLowerCase()}`
               : meta.label;
-        return (
-          <li key={kind} style={kindStyle(kind)}>
-            <KindMark kind={kind} />
-            {text}
-          </li>
-        );
+        return <li key={kind}>{text}</li>;
       })}
     </ul>
   );
@@ -207,7 +200,7 @@ export default function ModuleHeaders({
         {/*)}*/}
 
         {markdownData instanceof ModuleInfo && markdownData.description && (
-          <p className="mb-5 max-w-[46rem] text-xl leading-relaxed text-[var(--text-secondary)]">
+          <p className="mb-5 max-w-[40rem] text-[1.0625rem] leading-relaxed text-[var(--text-secondary)] italic">
             {markdownData.description}
           </p>
         )}
@@ -219,7 +212,21 @@ export default function ModuleHeaders({
           />
         )}
 
-        {moduleHeaderLinks?.length > 0 || problem ? (
+        {markdownData instanceof ModuleInfo &&
+        moduleHeaderLinks?.length > 0 ? (
+          <p className="module-prereqs">
+            <span className="module-prereqs-label">Prerequisites</span>
+            {moduleHeaderLinks.map(link =>
+              link.url ? (
+                <a key={link.url} href={link.url}>
+                  {link.label}
+                </a>
+              ) : (
+                <span key={link.label}>{link.label}</span>
+              )
+            )}
+          </p>
+        ) : moduleHeaderLinks?.length > 0 || problem ? (
           <div className="mb-4 rounded-md border border-transparent bg-gray-50 px-4 py-5 sm:p-6 dark:border-[var(--border)] dark:bg-white/[0.03]">
             {moduleHeaderLinks?.length > 0 && (
               <div>

@@ -1,31 +1,16 @@
-import clsx from 'clsx';
 import { Link } from 'gatsby';
 import 'katex/dist/katex.min.css';
 import * as React from 'react';
 import ReactMarkdown from 'react-markdown';
 import rehypeKatex from 'rehype-katex';
 import remarkMath from 'remark-math';
-import { useUserProgressOnModules } from '../../context/UserDataContext/properties/userProgress';
+import {
+  useUserProgressOnModules,
+  useUserProgressOnProblems,
+} from '../../context/UserDataContext/properties/userProgress';
 import { ModuleLinkInfo } from '../../models/module';
 import { FrequencyLabels } from '../Frequency';
-import ModuleFrequencyDots from '../MarkdownLayout/ModuleFrequencyDots';
 import Tooltip from '../Tooltip/Tooltip';
-
-const FrequencyCircleColors = [
-  'group-hover:text-[#D8B4E8]',
-  'group-hover:text-[#C79CDA]',
-  'group-hover:text-[#B98CD1]',
-  'group-hover:text-[#AA79C4]',
-  'group-hover:text-[var(--accent)]',
-];
-
-const FrequencyTextColors = [
-  'group-hover:text-[#D8B4E8]',
-  'group-hover:text-[#C79CDA]',
-  'group-hover:text-[#B98CD1]',
-  'group-hover:text-[#AA79C4]',
-  'group-hover:text-[var(--accent)]',
-];
 
 // https://stackoverflow.com/questions/3177836/how-to-format-time-since-xxx-e-g-4-minutes-ago-similar-to-stack-exchange-site
 function time_ago(time: unknown): string {
@@ -82,99 +67,118 @@ function timeAgoString(time: unknown): string {
   return res && `Updated: ${res}`;
 }
 
-const ModuleLink = ({ link }: { link: ModuleLinkInfo }): JSX.Element => {
+/*
+  One module in a track's syllabus: its number in the chapter, a ring for the
+  student's progress, the title, what it covers and how often it comes up.
+  Styles: .syl-* in src/styles/components.css.
+*/
+const SOLVED = ['Solved', 'Reviewing'];
+
+const ModuleLink = ({
+  link,
+  index,
+  problemIDs = [],
+}: {
+  link: ModuleLinkInfo;
+  index?: string;
+  /** The module's practice problems, for the solved count. */
+  problemIDs?: string[];
+}): JSX.Element => {
   const userProgressOnModules = useUserProgressOnModules();
+  const userProgressOnProblems = useUserProgressOnProblems();
   const progress = userProgressOnModules[link.id] || 'Not Started';
-
-  let linkWithProgressColorClass = 'link-with-progress-container--default';
-
-  if (progress === 'Reading') {
-    linkWithProgressColorClass = 'link-with-progress-container--reading';
-  } else if (progress === 'Practicing') {
-    linkWithProgressColorClass = 'link-with-progress-container--practicing';
-  } else if (progress === 'Complete') {
-    linkWithProgressColorClass = 'link-with-progress-container--complete';
-  } else if (progress === 'Skipped') {
-    linkWithProgressColorClass = 'link-with-progress-container--skipped';
-  } else if (progress === 'Ignored') {
-    linkWithProgressColorClass = 'link-with-progress-container--ignored';
-  }
+  const solved = problemIDs.filter(id =>
+    SOLVED.includes(userProgressOnProblems[id])
+  ).length;
+  const updated = timeAgoString(link.gitAuthorTime);
 
   return (
-    <span
-      className={clsx(
-        'link-with-progress-container link-with-progress-container--syllabus',
-        linkWithProgressColorClass,
-        (progress === 'Not Started' || progress === 'Ignored') &&
-          'link-with-progress-container--syllabus--small'
-      )}
+    <Link
+      to={link.url}
+      className="syl-module group"
+      data-progress={progress.toLowerCase().replace(' ', '-')}
     >
-      <Link to={link.url}>
-        <div className="link-with-progress-link link-with-progress-link--syllabus group py-3 text-xl leading-6">
-          <p
-            className={`${
-              progress === 'Ignored'
-                ? 'text-gray-400 dark:text-gray-600'
-                : 'text-gray-700 dark:text-gray-400'
-            } dark:group-hover:text-dark-high-emphasis mb-1 flex items-center transition group-hover:text-[var(--accent)]`}
-          >
-            <span className="mr-2 inline-flex items-end">
-              {link.title}{' '}
-              {link.isIncomplete ? (
-                <Tooltip content={'This module has incomplete sections.'}>
-                  <svg
-                    className="ml-1.5 h-5 w-5 text-gray-300 transition duration-150 ease-in-out group-hover:text-[var(--accent)]"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                  >
-                    <path
-                      fillRule="evenodd"
-                      d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z"
-                      clipRule="evenodd"
-                    />
-                  </svg>
-                </Tooltip>
-              ) : null}
-            </span>
-          </p>
-          {link.frequency !== null && (
-            <p className="mb-1 flex items-center text-sm leading-4">
-              <ModuleFrequencyDots
-                count={link.frequency}
-                totalCount={4}
-                color={
-                  'transition text-gray-400 ' +
-                  FrequencyCircleColors[link.frequency ?? 0]
-                }
-              />
-              <span
-                className={
-                  `ml-1 text-gray-500 transition ` +
-                  FrequencyTextColors[link.frequency ?? 0]
-                }
-              >
-                {FrequencyLabels[link.frequency ?? 0]}
+      <span className="syl-ring" aria-hidden="true" />
+      {index && <span className="syl-index">{index}</span>}
+      <span className="syl-body">
+        <span className="syl-title">
+          {link.title}
+          {link.isIncomplete ? (
+            <Tooltip content={'This module has incomplete sections.'}>
+              <span className="syl-incomplete" aria-label="Incomplete">
+                <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path
+                    fillRule="evenodd"
+                    d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z"
+                    clipRule="evenodd"
+                  />
+                </svg>
               </span>
-            </p>
-          )}
-          {/* https://stackoverflow.com/questions/9229213/convert-iso-date-to-milliseconds-in-javascript */}
-          <div className="dark:group-hover:text-dark-high-emphasis block text-sm leading-5 text-gray-400 transition group-hover:text-[#D8B4E8]">
-            <ReactMarkdown
-              remarkPlugins={[remarkMath] as any}
-              rehypePlugins={[rehypeKatex]}
-              components={{ p: ({ children }) => <span>{children}</span> }}
-            >
-              {link.description}
-            </ReactMarkdown>
-
-            <i>
-              <br />
-              {timeAgoString(link.gitAuthorTime)}
-            </i>
-          </div>
-        </div>
-      </Link>
-    </span>
+            </Tooltip>
+          ) : null}
+        </span>
+        <span className="syl-desc">
+          <ReactMarkdown
+            remarkPlugins={[remarkMath] as any}
+            rehypePlugins={[rehypeKatex]}
+            components={{ p: ({ children }) => <span>{children}</span> }}
+          >
+            {link.description}
+          </ReactMarkdown>
+        </span>
+        {(link.frequency !== null ||
+          updated ||
+          progress !== 'Not Started' ||
+          problemIDs.length > 0) && (
+          <span className="syl-meta">
+            {link.frequency !== null && link.frequency !== undefined && (
+              <span className="syl-freq" data-level={link.frequency}>
+                <span className="syl-freq-bars" aria-hidden="true">
+                  {[1, 2, 3, 4].map(n => (
+                    <span
+                      key={n}
+                      data-on={n <= (link.frequency ?? 0) || undefined}
+                    />
+                  ))}
+                </span>
+                {FrequencyLabels[link.frequency]}
+              </span>
+            )}
+            {updated && <span>{updated}</span>}
+            {problemIDs.length > 0 && (
+              <span
+                className="syl-solved"
+                data-done={solved === problemIDs.length || undefined}
+                aria-label={`${solved} of ${problemIDs.length} problems solved`}
+              >
+                <span className="syl-solved-bar" aria-hidden="true">
+                  <span
+                    style={{ width: `${(solved / problemIDs.length) * 100}%` }}
+                  />
+                </span>
+                <span aria-hidden="true">
+                  {solved}/{problemIDs.length}
+                </span>
+              </span>
+            )}
+          </span>
+        )}
+      </span>
+      <svg
+        className="syl-arrow"
+        viewBox="0 0 20 20"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        aria-hidden="true"
+      >
+        <path
+          d="M4 10h11M11 5l5 5-5 5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </Link>
   );
 };
 

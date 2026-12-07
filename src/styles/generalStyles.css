@@ -126,6 +126,15 @@ html.transitioning-color-scheme * {
 
 .dark .markdown a {
   color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: rgba(244, 237, 234, 0.35);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 150ms ease;
+}
+
+.dark .markdown a:hover {
+  text-decoration-color: currentColor;
 }
 
 .markdown a:hover {
@@ -567,10 +576,13 @@ html.transitioning-color-scheme * {
 }
 
 .lesson-toc-title {
-  margin-bottom: 0.75rem;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--text-muted);
+  margin-bottom: 0.875rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--brand-cream);
 }
 
 .lesson-toc-link {
@@ -705,33 +717,23 @@ html.transitioning-color-scheme * {
   vertical-align: 0.08em;
 }
 
-/* Module anatomy row under the description */
+/* Module anatomy under the description: one dimmed line, the parts
+   separated by middle dots. */
 .module-anatomy {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.25rem 0;
   margin: 0 0 1.5rem;
   padding: 0;
   list-style: none;
+  font-size: 0.875rem;
+  color: var(--text-muted);
 }
 
-.module-anatomy li {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4375rem;
-  min-height: 2rem;
-  padding: 0 0.75rem 0 0.625rem;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--kind), transparent 90%);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--kind), transparent 78%);
-  font-size: 0.8125rem;
-  font-weight: 550;
-  color: var(--text-primary);
-}
-
-.module-anatomy .kind-mark {
-  min-width: 0.9em;
-  font-size: 1rem;
+.module-anatomy li + li::before {
+  content: '\00B7';
+  margin: 0 0.625rem;
+  color: rgba(244, 237, 234, 0.3);
 }
 
 /* ---------- Heading links (HeadingLink in HTMLComponents.tsx) ---------- */
@@ -745,6 +747,7 @@ html.transitioning-color-scheme * {
 .dark .markdown a.heading-link:hover {
   color: inherit;
   font-weight: inherit;
+  text-decoration: none;
 }
 
 .markdown .heading-link {
@@ -884,4 +887,167 @@ html.transitioning-color-scheme * {
 /* Inline SVG diagrams: thin strokes stay thin at any zoom, labels in Inter. */
 .markdown svg text {
   font-family: var(--font-family);
+}
+
+/* ---------- Collapsed proofs and answers (<details> in the MDX) ----------
+   The proof's own line, as examples have theirs: teal, the solution kind's
+   hue, with the box that ends a proof as its mark. */
+.markdown details {
+  --kind: #6fd6d0;
+  margin: 1.5rem 0;
+  padding-left: 1.125rem;
+  border-left: 3px solid color-mix(in srgb, var(--kind), transparent 55%);
+  transition: border-color 200ms ease;
+}
+
+.markdown details[open] {
+  border-left-color: var(--kind);
+}
+
+.markdown details > summary {
+  display: inline-flex;
+  min-height: 2.25rem;
+  align-items: center;
+  gap: 0.625rem;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 600;
+  color: var(--kind);
+  user-select: none;
+}
+
+.markdown details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.markdown details > summary::before {
+  content: '■';
+  font-family: KaTeX_AMS, KaTeX_Main, 'STIX Two Math', serif;
+  font-size: 0.8em;
+  font-weight: 400;
+}
+
+.markdown details > summary::after {
+  content: '';
+  width: 0.4375rem;
+  height: 0.4375rem;
+  margin-left: 0.125rem;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-0.125rem) rotate(45deg);
+  transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.markdown details[open] > summary::after {
+  transform: translateY(0.0625rem) rotate(225deg);
+}
+
+.markdown details > summary strong {
+  color: inherit;
+  font-weight: inherit;
+}
+
+.markdown details > summary:hover {
+  color: color-mix(in srgb, var(--kind), white 25%);
+}
+
+.markdown details > summary:focus-visible {
+  outline: 2px solid var(--kind);
+  outline-offset: 3px;
+  border-radius: 0.25rem;
+}
+
+.markdown details[open] > summary {
+  margin-bottom: 0.5rem;
+}
+
+/* Opening glides where the browser can size to auto. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports selector(::details-content) {
+    .markdown details {
+      interpolate-size: allow-keywords;
+    }
+
+    .markdown details::details-content {
+      block-size: 0;
+      overflow-y: clip;
+      transition:
+        block-size 320ms cubic-bezier(0.2, 0.8, 0.2, 1),
+        content-visibility 320ms allow-discrete;
+    }
+
+    .markdown details[open]::details-content {
+      block-size: auto;
+    }
+  }
+}
+
+/* ---------- Pro Tip / Pitfall to Avoid (markdown/Callouts.tsx) ---------- */
+.markdown .md-callout {
+  --tone: #f2c46d;
+  margin: 1.5rem 0;
+  padding: 0.875rem 1.125rem 0.875rem 1rem;
+  border-left: 3px solid var(--tone);
+  border-radius: 0 0.625rem 0.625rem 0;
+  background: color-mix(in srgb, var(--tone), transparent 93%);
+}
+
+.markdown .md-callout[data-tone='pitfall'] {
+  --tone: #ff9a6b;
+}
+
+.markdown .md-callout-label {
+  margin: 0 0 0.25rem;
+  font-size: 0.8125rem;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  color: var(--tone);
+}
+
+.markdown .md-callout-body > :first-child {
+  margin-top: 0;
+}
+
+.markdown .md-callout-body > :last-child {
+  margin-bottom: 0;
+}
+
+.markdown .md-callout-body ul {
+  margin: 0;
+}
+
+/* Prerequisites: one quiet line under the module's anatomy. */
+.module-prereqs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.875rem;
+  margin: -0.5rem 0 1.5rem;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.module-prereqs-label {
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.module-prereqs a {
+  color: var(--text-secondary);
+  text-decoration: underline;
+  text-decoration-color: rgba(244, 237, 234, 0.3);
+  text-underline-offset: 0.2em;
+}
+
+.module-prereqs a:hover {
+  color: var(--brand-cream);
+  text-decoration-color: currentColor;
+}
+
+/* The article's first block starts level with the contents rail. Headings
+   carry Tailwind's mt-16, a utility that outranks this file, hence the
+   !important. */
+.lesson-article .markdown > :not(:empty):first-child,
+.lesson-article .markdown > :first-child:empty + * {
+  margin-top: 0 !important;
 }

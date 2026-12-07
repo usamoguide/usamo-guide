@@ -1,5 +1,5 @@
 import { Link } from 'gatsby';
-import { ArrowRight, Flame, Target } from 'lucide-react';
+import { ArrowRight, Flame } from 'lucide-react';
 import * as React from 'react';
 import MODULE_ORDERING, {
   SECTION_LABELS,
@@ -48,9 +48,10 @@ function DailyRing({ done, goal }: { done: number; goal: number }) {
 
 const STATUS_CLASS: Partial<Record<ModuleProgress, string>> = {
   Complete: 'is-complete',
-  Reading: 'is-active',
-  Practicing: 'is-active',
+  Reading: 'is-reading',
+  Practicing: 'is-practicing',
   Skipped: 'is-skipped',
+  Ignored: 'is-ignored',
 };
 
 export default function TrackFocus({
@@ -95,12 +96,10 @@ export default function TrackFocus({
             {SECTION_LABELS[section]}
             {goals?.completedAt && goals.target ? (
               <Link to="/onboarding" className="track-goal-chip">
-                <Target aria-hidden="true" />
-                Training for {TARGET_LABELS[goals.target]}
+                Training for <strong>{TARGET_LABELS[goals.target]}</strong>
               </Link>
             ) : (
               <Link to="/onboarding" className="track-goal-chip">
-                <Target aria-hidden="true" />
                 Set your goals
               </Link>
             )}
@@ -169,7 +168,13 @@ export default function TrackFocus({
           <i className="is-complete" /> Complete
         </span>
         <span>
-          <i className="is-active" /> In progress
+          <i className="is-practicing" /> Practicing
+        </span>
+        <span>
+          <i className="is-reading" /> Reading
+        </span>
+        <span>
+          <i className="is-skipped" /> Skipped
         </span>
         <span>
           <i className="is-here" /> Last opened

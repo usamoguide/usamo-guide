@@ -138,7 +138,6 @@ const PAGE_BG = 'var(--bg-page)';
 const VANILLA = '#F4EDEA';
 const TEXT_SECONDARY = 'rgba(244, 237, 234, 0.74)';
 const MAUVE = 'var(--accent)';
-const PURPLE = 'var(--brand-red)';
 const BORDER_STRONG = 'rgba(244,237,234,0.30)';
 const DIFFICULTY_SCALE_TEXT = `Scale
 
@@ -637,7 +636,7 @@ export default function ProblemTemplate(props: PageProps): JSX.Element {
         }}
       >
         <TopNavigationBar />
-        <main className="relative mx-auto max-w-3xl px-4 py-8 sm:px-6 lg:px-8">
+        <main className="problem-page relative mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
           <nav className="mb-6 text-sm" style={{ color: TEXT_SECONDARY }}>
             <Link
               to="/problems/"
@@ -647,226 +646,53 @@ export default function ProblemTemplate(props: PageProps): JSX.Element {
               Problems
             </Link>
             <span className="mx-2">/</span>
-            <span style={{ color: VANILLA }}>{node.name}</span>
+            <span style={{ color: VANILLA }} title={sourceTooltip ?? undefined}>
+              {node.source}
+            </span>
           </nav>
 
-          <header
-            className="mb-8 rounded-2xl pb-6"
-            style={{
-              background: 'var(--card-bg)',
-            }}
-          >
-            <div className="px-5 pt-5 sm:px-6 sm:pt-6">
+          <header className="problem-head">
+            <div>
               <h1
-                className="text-2xl font-bold sm:text-3xl"
+                className="text-3xl font-semibold tracking-tight sm:text-4xl"
                 style={{ color: VANILLA }}
               >
                 {node.name}
               </h1>
-              <div className="mt-3 flex flex-wrap items-center gap-3 text-sm">
-                <span className="font-medium" style={{ color: MAUVE }}>
-                  {sourceTooltip ? (
-                    <span title={sourceTooltip}>{node.source}</span>
-                  ) : (
-                    node.source
-                  )}
-                </span>
+              <div className="problem-head-meta">
+                <ConfettiProvider>
+                  <ProblemStatusCheckbox problem={problem} size="large" />
+                </ConfettiProvider>
+
                 {node.author ? (
                   <>
-                    <span style={{ color: TEXT_SECONDARY }}>·</span>
                     <span style={{ color: TEXT_SECONDARY }}>{node.author}</span>
                   </>
                 ) : null}
                 <DifficultyBox
                   difficulty={(node.difficulty ?? 'N/A') as ProblemDifficulty}
+                  problem={node}
                 />
-              </div>
-              {node.module?.frontmatter?.id && node.module.fields?.division ? (
-                <p className="mt-3 text-sm" style={{ color: TEXT_SECONDARY }}>
-                  From module{' '}
-                  <Link
-                    className="hover:underline"
-                    style={{ color: MAUVE }}
-                    to={`/${node.module.fields.division}/${node.module.frontmatter.id}/`}
-                  >
-                    {node.module.frontmatter.title}
-                  </Link>
-                </p>
-              ) : null}
-              <div className="mt-4">
-                <ConfettiProvider>
-                  <ProblemStatusCheckbox problem={problem} size="large" />
-                </ConfettiProvider>
-              </div>
-              <div
-                className="mt-5 rounded-2xl px-4 py-4"
-                style={{
-                  background: 'var(--card-bg)',
-                }}
-              >
-                <div className="flex flex-wrap items-center gap-3">
-                  <span
-                    className="text-sm font-semibold"
-                    style={{ color: VANILLA }}
-                  >
-                    Community difficulty
+                {node.module?.frontmatter?.id &&
+                node.module.fields?.division ? (
+                  <span style={{ color: TEXT_SECONDARY }}>
+                    From module{' '}
+                    <Link
+                      className="hover:underline"
+                      style={{ color: MAUVE }}
+                      to={`/${node.module.fields.division}/${node.module.frontmatter.id}/`}
+                    >
+                      {node.module.frontmatter.title}
+                    </Link>
                   </span>
-                  <span
-                    className="rounded-full px-3 py-1 text-sm font-medium"
-                    style={{ color: MAUVE }}
-                  >
-                    {difficultyAverage === null
-                      ? 'No ratings yet'
-                      : `${difficultyAverage.toFixed(1)} / 10`}
-                  </span>
-                  <span className="text-sm" style={{ color: TEXT_SECONDARY }}>
-                    {difficultyVoteCount === 0
-                      ? 'Be the first to rate this problem.'
-                      : `${difficultyVoteCount} ${difficultyVoteCount === 1 ? 'vote' : 'votes'}`}
-                  </span>
-                </div>
-                <form
-                  className="mt-4 flex flex-wrap items-center gap-3"
-                  onSubmit={handleDifficultySubmit}
-                >
-                  <label
-                    htmlFor="difficulty-rating"
-                    className="text-sm font-medium"
-                    style={{ color: TEXT_SECONDARY }}
-                  >
-                    Your rating
-                  </label>
-                  <select
-                    id="difficulty-rating"
-                    value={difficultyValue}
-                    onChange={event => setDifficultyValue(event.target.value)}
-                    className="rounded-md px-3 py-2 text-sm"
-                    style={{
-                      borderColor: BORDER_STRONG,
-                      background: 'rgba(14, 11, 31, 0.72)',
-                      color: VANILLA,
-                    }}
-                  >
-                    {DIFFICULTY_OPTIONS.map(option => (
-                      <option
-                        key={option}
-                        value={option}
-                        style={{ color: '#0A0818' }}
-                      >
-                        {option.toFixed(1)}
-                      </option>
-                    ))}
-                  </select>
-                  <button
-                    type="submit"
-                    disabled={isSubmittingDifficulty}
-                    className="btn btn-primary"
-                  >
-                    {isSubmittingDifficulty ? 'Saving…' : 'Submit rating'}
-                  </button>
-                </form>
-                {difficultyMessage ? (
-                  <p className="mt-3 text-sm" style={{ color: MAUVE }}>
-                    {difficultyMessage}
-                  </p>
                 ) : null}
-                <details className="mt-4">
-                  <summary
-                    className="cursor-pointer text-sm font-medium"
-                    style={{ color: MAUVE }}
-                  >
-                    Understand the scale
-                  </summary>
-                  <div
-                    className="mt-3 text-sm leading-6 whitespace-pre-wrap"
-                    style={{ color: TEXT_SECONDARY }}
-                  >
-                    {DIFFICULTY_SCALE_TEXT}
-                  </div>
-                </details>
               </div>
             </div>
           </header>
 
-          {visibleTags.length > 0 ? (
-            <section className="mb-8" aria-label="Problem tags">
-              <div className="flex flex-wrap gap-2">
-                {visibleTags.map(tag => (
-                  <span
-                    key={tag}
-                    className="rounded-full px-3 py-1 text-sm font-medium"
-                    style={{
-                      background: 'rgba(14, 11, 31, 0.72)',
-                      color: MAUVE,
-                    }}
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </section>
-          ) : null}
-
-          {visibleTags.length === 0 ? (
-            <section
-              className="mb-10 rounded-2xl p-5"
-              style={{
-                background: 'var(--card-bg)',
-              }}
-              aria-label="Suggest tags"
-            >
-              <h2 className="text-lg font-semibold" style={{ color: VANILLA }}>
-                Suggest tags for this problem
-              </h2>
-              <p className="mt-2 text-sm" style={{ color: TEXT_SECONDARY }}>
-                This problem does not have any tags yet. Add a few useful tags
-                and once enough people agree, they will be added here
-                automatically.
-              </p>
-              <form className="mt-4" onSubmit={handleTagSubmission}>
-                <label
-                  className="mb-2 block text-sm font-medium"
-                  style={{ color: TEXT_SECONDARY }}
-                >
-                  Suggested tags
-                </label>
-                <input
-                  type="text"
-                  value={tagInput}
-                  onChange={event => setTagInput(event.target.value)}
-                  placeholder="algebra, combinatorics"
-                  className="ui-input w-full rounded-md px-3 py-2"
-                  style={{
-                    borderColor: BORDER_STRONG,
-                    background: 'rgba(14, 11, 31, 0.72)',
-                    color: VANILLA,
-                  }}
-                />
-                <div className="mt-4 flex flex-wrap items-center gap-3">
-                  <button
-                    type="submit"
-                    disabled={isSubmittingTags}
-                    className="btn btn-primary"
-                  >
-                    {isSubmittingTags ? 'Submitting…' : 'Submit tags'}
-                  </button>
-                </div>
-                {tagSubmissionMessage ? (
-                  <p className="mt-3 text-sm" style={{ color: MAUVE }}>
-                    {tagSubmissionMessage}
-                  </p>
-                ) : null}
-              </form>
-            </section>
-          ) : null}
-
           <section className="mb-10" aria-labelledby="problem-statement">
-            <h2
-              id="problem-statement"
-              className="mb-4 text-lg font-semibold"
-              style={{ color: VANILLA }}
-            >
-              Problem
+            <h2 id="problem-statement" className="sr-only">
+              Problem statement
             </h2>
             <ProblemStatementMarkdown>
               {node.statement ?? ''}
@@ -966,12 +792,7 @@ export default function ProblemTemplate(props: PageProps): JSX.Element {
               <button
                 type="button"
                 onClick={runCheck}
-                className="mt-4 min-h-11 rounded-full px-5 py-2 text-sm font-semibold transition hover:opacity-95 active:scale-[0.98]"
-                style={{
-                  backgroundColor: PURPLE,
-                  color: 'var(--btn-primary-text)',
-                  border: '1px solid transparent',
-                }}
+                className="btn btn-primary mt-4"
               >
                 Check
               </button>
@@ -1034,6 +855,158 @@ export default function ProblemTemplate(props: PageProps): JSX.Element {
                 No solution is configured for this problem yet.
               </p>
             )}
+          </section>
+
+          {visibleTags.length > 0 ? (
+            <section className="mb-8" aria-label="Problem tags">
+              <div className="flex flex-wrap gap-2">
+                {visibleTags.map(tag => (
+                  <span key={tag} className="problem-chip">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </section>
+          ) : null}
+
+          {visibleTags.length === 0 ? (
+            <section
+              className="mb-10 rounded-2xl p-5"
+              style={{
+                background: 'var(--card-bg)',
+              }}
+              aria-label="Suggest tags"
+            >
+              <h2 className="text-lg font-semibold" style={{ color: VANILLA }}>
+                Suggest tags for this problem
+              </h2>
+              <p className="mt-2 text-sm" style={{ color: TEXT_SECONDARY }}>
+                This problem does not have any tags yet. Add a few useful tags
+                and once enough people agree, they will be added here
+                automatically.
+              </p>
+              <form className="mt-4" onSubmit={handleTagSubmission}>
+                <label
+                  className="mb-2 block text-sm font-medium"
+                  style={{ color: TEXT_SECONDARY }}
+                >
+                  Suggested tags
+                </label>
+                <input
+                  type="text"
+                  value={tagInput}
+                  onChange={event => setTagInput(event.target.value)}
+                  placeholder="algebra, combinatorics"
+                  className="ui-input w-full rounded-md px-3 py-2"
+                  style={{
+                    borderColor: BORDER_STRONG,
+                    background: 'rgba(14, 11, 31, 0.72)',
+                    color: VANILLA,
+                  }}
+                />
+                <div className="mt-4 flex flex-wrap items-center gap-3">
+                  <button
+                    type="submit"
+                    disabled={isSubmittingTags}
+                    className="btn btn-primary"
+                  >
+                    {isSubmittingTags ? 'Submitting…' : 'Submit tags'}
+                  </button>
+                </div>
+                {tagSubmissionMessage ? (
+                  <p className="mt-3 text-sm" style={{ color: MAUVE }}>
+                    {tagSubmissionMessage}
+                  </p>
+                ) : null}
+              </form>
+            </section>
+          ) : null}
+
+          <section className="problem-feedback" aria-label="Rate this problem">
+            <div
+              className="mt-5 rounded-2xl px-4 py-4"
+              style={{
+                background: 'var(--card-bg)',
+              }}
+            >
+              <div className="flex flex-wrap items-center gap-3">
+                <span
+                  className="text-sm font-semibold"
+                  style={{ color: VANILLA }}
+                >
+                  Community difficulty
+                </span>
+                <span className="problem-chip" data-tone="rating">
+                  {difficultyAverage === null
+                    ? 'No ratings yet'
+                    : `${difficultyAverage.toFixed(1)} / 10`}
+                </span>
+                <span className="text-sm" style={{ color: TEXT_SECONDARY }}>
+                  {difficultyVoteCount === 0
+                    ? 'Be the first to rate this problem.'
+                    : `${difficultyVoteCount} ${difficultyVoteCount === 1 ? 'vote' : 'votes'}`}
+                </span>
+              </div>
+              <form
+                className="mt-4 flex flex-wrap items-center gap-3"
+                onSubmit={handleDifficultySubmit}
+              >
+                <label
+                  htmlFor="difficulty-rating"
+                  className="text-sm font-medium"
+                  style={{ color: TEXT_SECONDARY }}
+                >
+                  Your rating
+                </label>
+                <select
+                  id="difficulty-rating"
+                  value={difficultyValue}
+                  onChange={event => setDifficultyValue(event.target.value)}
+                  className="rounded-md px-3 py-2 text-sm"
+                  style={{
+                    borderColor: BORDER_STRONG,
+                    background: 'rgba(14, 11, 31, 0.72)',
+                    color: VANILLA,
+                  }}
+                >
+                  {DIFFICULTY_OPTIONS.map(option => (
+                    <option
+                      key={option}
+                      value={option}
+                      style={{ color: '#0A0818' }}
+                    >
+                      {option.toFixed(1)}
+                    </option>
+                  ))}
+                </select>
+                <button
+                  type="submit"
+                  disabled={isSubmittingDifficulty}
+                  className="btn btn-primary"
+                >
+                  {isSubmittingDifficulty ? 'Saving…' : 'Submit rating'}
+                </button>
+              </form>
+              {difficultyMessage ? (
+                <p className="mt-3 text-sm" style={{ color: MAUVE }}>
+                  {difficultyMessage}
+                </p>
+              ) : null}
+              <details className="mt-4">
+                <summary
+                  className="cursor-pointer text-sm font-medium"
+                  style={{ color: MAUVE }}
+                >
+                  Understand the scale
+                </summary>
+                <div
+                  className="mt-3 text-sm leading-6 whitespace-pre-wrap"
+                  style={{ color: TEXT_SECONDARY }}
+                >
+                  {DIFFICULTY_SCALE_TEXT}
+                </div>
+              </details>
+            </div>
           </section>
 
           <p className="text-sm" style={{ color: TEXT_SECONDARY }}>

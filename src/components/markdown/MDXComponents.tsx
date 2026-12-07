@@ -3,6 +3,7 @@ import { useDarkMode } from '../../context/DarkModeContext';
 import { figureUrl } from '../../utils/problemFigures';
 import Asterisk from '../Tooltip/Asterisk';
 import TextTooltip from '../Tooltip/TextTooltip';
+import { Pitfall, ProTip } from './Callouts';
 import CodeBlock from './CodeBlock/CodeBlock';
 import FigureBox from './FigureBox';
 import FocusProblem from './FocusProblem';
@@ -96,6 +97,8 @@ const AsyDiagram = ({ code }: { code?: string }) => {
 };
 
 export const components = {
+  ProTip,
+  Pitfall,
   Spoiler,
   Info,
   Warning,

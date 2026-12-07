@@ -32,7 +32,7 @@
 }
 
 .react-calendar-heatmap rect:hover {
-  stroke: rgba(112, 66, 138, 0.75);
+  stroke: rgba(11, 10, 16, 0.6);
   stroke-width: 1.5;
   filter: none;
 }
@@ -70,7 +70,7 @@
 }
 
 .dark .react-calendar-heatmap rect:hover {
-  stroke: rgba(255, 107, 139, 0.85);
+  stroke: rgba(244, 237, 234, 0.85);
   stroke-width: 1.5;
   filter: none;
 }

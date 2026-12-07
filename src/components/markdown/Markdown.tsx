@@ -77,8 +77,10 @@ function getNearestH1SectionEndIndex(
   return h1Indexes.reduce((nearestEndIndex, h1Index, sectionIndex) => {
     const nextH1Index = h1Indexes[sectionIndex + 1];
     const sectionEndIndex = nextH1Index ?? childList.length;
-    const sectionEndTextLength = cumulativeTextLengths[sectionEndIndex - 1] ?? 0;
-    const nearestEndTextLength = cumulativeTextLengths[nearestEndIndex - 1] ?? 0;
+    const sectionEndTextLength =
+      cumulativeTextLengths[sectionEndIndex - 1] ?? 0;
+    const nearestEndTextLength =
+      cumulativeTextLengths[nearestEndIndex - 1] ?? 0;
 
     return Math.abs(sectionEndTextLength - targetTextLength) <
       Math.abs(nearestEndTextLength - targetTextLength)
@@ -95,7 +97,10 @@ function insertPromptIntoChildren(children: React.ReactNode): React.ReactNode {
   }
 
   const childTextLengths = childList.map(child => getTextLength(child));
-  const totalTextLength = childTextLengths.reduce((sum, value) => sum + value, 0);
+  const totalTextLength = childTextLengths.reduce(
+    (sum, value) => sum + value,
+    0
+  );
 
   const insertionIndex = (() => {
     if (totalTextLength <= 0) {
@@ -122,12 +127,17 @@ function insertPromptIntoChildren(children: React.ReactNode): React.ReactNode {
   ];
 }
 
-const Markdown = (props: { body: string }) => {
+const Markdown = (props: {
+  body: string;
+  /** Replace some MDX components (the resources page draws cards). */
+  overrides?: Partial<typeof components>;
+  hideSignInWarning?: boolean;
+}) => {
   const mdxComponent = new Function(props.body)({
     Fragment,
     jsx,
     jsxs,
-  }).default({ components });
+  }).default({ components: { ...components, ...props.overrides } });
 
   const renderedContent = React.isValidElement(mdxComponent)
     ? (() => {
@@ -145,7 +155,9 @@ const Markdown = (props: { body: string }) => {
 
   return (
     <div className="markdown">
-      <NotSignedInWarning key="not-signed-in-warning" />
+      {!props.hideSignInWarning && (
+        <NotSignedInWarning key="not-signed-in-warning" />
+      )}
       {renderedContent}
     </div>
   );

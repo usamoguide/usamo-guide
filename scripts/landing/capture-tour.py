@@ -179,7 +179,9 @@ async def desktop(p):
 
 async def phone(p):
     b = await p.chromium.launch(channel="chrome", headless=True)
-    ctx = await b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True)
+    # 1.5x, not 2x: Chrome repeats the top of a full-page shot taller than
+    # 16384 device pixels, and the lesson runs past 8192 CSS pixels.
+    ctx = await b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=1.5, is_mobile=True, has_touch=True)
     pg = await ctx.new_page()
     await settle(pg)
     shot = Image.open(io.BytesIO(await pg.screenshot())).convert("RGB").resize((390, 844), Image.LANCZOS)
@@ -188,10 +190,9 @@ async def phone(p):
     stops = await measure_stops(pg, 0)
     doc_h = await pg.evaluate("() => document.documentElement.scrollHeight")
     last = max((s["y"] for s in stops), default=MAX_HEIGHT)
-    height = min(doc_h, 9000, round(last + 700))
+    height = min(doc_h, 10000, round(last + 700))
     tall = Image.open(io.BytesIO(await pg.screenshot(full_page=True))).convert("RGB")
-    # 1.5x keeps a tall page under WebP's 16383 px limit.
-    tall = tall.crop((0, 0, 780, height * 2)).resize((585, round(height * 1.5)), Image.LANCZOS)
+    tall = tall.crop((0, 0, 585, round(height * 1.5)))
     save(tall, f"{TOUR}/article-390.webp", 55)
     await b.close()
     travel = height - 844
