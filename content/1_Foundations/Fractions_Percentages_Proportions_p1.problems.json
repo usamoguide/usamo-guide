@@ -178,7 +178,7 @@
         "Powers",
         "Digits"
       ],
-      "statement": "Suppose \\$15\\%\\$ of \\$x\\$ equals \\$20\\%\\$ of \\$y.\\$ What percentage of \\$x\\$ is \\$y?\\$",
+      "statement": "Suppose $15\\%$ of $x$ equals $20\\%$ of $y.$ What percentage of $x$ is $y?$",
       "solutionMetadata": {
         "kind": "none"
       }

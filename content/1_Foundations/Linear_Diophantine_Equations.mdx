@@ -10,7 +10,7 @@ prerequisites: []
 
 A Diophantine equation is an algebraic equation where we are strictly looking for *integer* solutions. The most fundamental type is the Linear Diophantine Equation, which takes the form $ax + by = c$, where $a, b, c$ are given integers, and $x, y$ are unknown integers.
 
-Geometrically, the equation $ax + by = c$ represents a line in the Cartesian plane. Solving the Diophantine equation means finding the exact points on this line where both the x-coordinate and y-coordinate are integers (often called lattice points). 
+Geometrically, the equation $ax + by = c$ represents a line in the Cartesian plane. Solving the Diophantine equation means finding the exact points on this line where both the x-coordinate and y-coordinate are integers (often called lattice points).
 
 ## Key Ideas
 
@@ -32,7 +32,7 @@ Geometrically, the equation $ax + by = c$ represents a line in the Cartesian pla
 Find all integer solutions to $12x + 15y = 39$.
 
 **1. Check for existence:**
-First, compute $\gcd(12, 15) = 3$. We check if $3 \mid 39$. Since $39 / 3 = 13$, integer solutions exist. 
+First, compute $\gcd(12, 15) = 3$. We check if $3 \mid 39$. Since $39 / 3 = 13$, integer solutions exist.
 
 **2. Simplify the equation:**
 Divide the entire equation by the GCD to make the coefficients coprime:
@@ -41,7 +41,7 @@ $$
 $$
 
 **3. Find a base solution:**
-By inspection, $4(2) + 5(1) = 8 + 5 = 13$. So, $(x_0, y_0) = (2, 1)$ is a valid base solution. 
+By inspection, $4(2) + 5(1) = 8 + 5 = 13$. So, $(x_0, y_0) = (2, 1)$ is a valid base solution.
 
 **4. Write the general solution:**
 Using the simplified coefficients $a'=4$ and $b'=5$, we apply the general formula. As $x$ increases by $5$, $y$ must decrease by $4$:
@@ -58,7 +58,7 @@ where $k \in \mathbb{Z}$.
 Does the equation $14x + 21y = 50$ have any integer solutions?
 
 **1. Check for existence:**
-Compute $\gcd(14, 21) = 7$. 
+Compute $\gcd(14, 21) = 7$.
 We then check if $7 \mid 50$. Since $50$ is not a multiple of $7$, Bézout's Identity tells us that it is impossible to form the sum of $50$ using integer multiples of $14$ and $21$.
 **Conclusion:** There are no integer solutions.
 
@@ -67,7 +67,7 @@ We then check if $7 \mid 50$. Since $50$ is not a multiple of $7$, Bézout's Ide
 A farmer buys chickens for $3$ dollars each and pigs for $5$ dollars each. If he spends exactly $34$ dollars, what are all the possible combinations of chickens and pigs he could have bought?
 
 **1. Set up the equation:**
-Let $c$ be the number of chickens and $p$ be the number of pigs. 
+Let $c$ be the number of chickens and $p$ be the number of pigs.
 $$
 3c + 5p = 34
 $$

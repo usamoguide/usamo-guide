@@ -8,7 +8,7 @@ prerequisites: []
 
 ## The Intuition Prime Factor and Exponent Methods
 One of the most fundamental rules of arithmetic guarantees that every nonzero positive integer (excluding 1) can be uniquely
-factored into a product of prime numbers and their powers. 
+factored into a product of prime numbers and their powers.
 
 This is very often the starting point of working on a math competition problem because you dig into the core components of elements you are working with to better understand them.
 
@@ -30,12 +30,12 @@ $$
 d(n) = (e_1 + 1)(e_2 + 1)\cdots(e_k + 1)
 $$
 
-Aswell as in similar manner 
+Aswell as in similar manner
 
-**Sum of Divisors $\sigma(n)$**: 
+**Sum of Divisors $\sigma(n)$**:
 The sum of all positive factors expands into:
 $$
-\sigma(n) = (1 + p_1 + \dots + p_1^{e_1})(1 + p_2 + \dots + 
+\sigma(n) = (1 + p_1 + \dots + p_1^{e_1})(1 + p_2 + \dots +
 p_2^{e_2}) \cdots (1 + p_k + \dots + p_k^{e_k})
 $$
 
@@ -45,7 +45,7 @@ Other quick rules you should familiarize with are:
 
 The same rule holds for cubes and so on but with their respective power divisiblity.
 
-**GCD and LCM via Prime Factorization**: 
+**GCD and LCM via Prime Factorization**:
 
 $$
 \gcd(a, b) = \prod p_i^{\min(e_i, f_i)}
@@ -94,7 +94,7 @@ Suppose $2^n + 121 = m^2$ for some positive integer $m$.
  $$
  m^2 - 121 = 2^n \implies (m - 11)(m + 11) = 2^n
  $$
- By unique prime factorization, any factor of a power of $2$ must itself be a power of $2$. 
+ By unique prime factorization, any factor of a power of $2$ must itself be a power of $2$.
 
  Let WLOG where $a < b$ and $a + b = n$:
  $$
@@ -104,7 +104,7 @@ Subtracting the two equations eliminates $m$:
 $$
 (m + 11) - (m - 11) = 2^b - 2^a \implies 22 = 2^a(2^{b-a} - 1) = 2 \cdot 11
 $$
-And since $b > a$, we know  $2^{b-a} - 1$ must be an odd integer. 
+And since $b > a$, we know  $2^{b-a} - 1$ must be an odd integer.
 Comparing the even power of $2$ and odd factors on both sides:
 $$
 2^a = 2 \implies 2^{b-1} - 1 = 11 \implies 2^{b-1} = 12
@@ -153,7 +153,7 @@ $$
 ab^2 + b + 1 = b^4 + b + 1
 $$
 Since $b^4 + b + 1 \mid b(b^4 + b + 1)$ holds for all positive integers $b$, $(b^2, b)$ is a valid solution family.
- 
+
 **Case 2:** $b^2 - a > 0$
 
 For a positive integer to be divisible by another, the dividend must be at least as large as the divisor:
@@ -161,7 +161,7 @@ $$
 b^2 - a \ge ab^2 + b + 1
 $$
 However, since $a \ge 1$ and $b \ge 1$, we have $ab^2 + b + 1 > b^2 > b^2 - a$, creating a contradiction.
- 
+
 **Case 3:** $b^2 - a < 0$
 
 Let $a - b^2 > 0$ for the sake of contradiction.
@@ -169,7 +169,7 @@ Divisibility requires:
 $$
 a - b^2 \ge ab^2 + b + 1 \implies a(1 - b^2) \ge b^2 + b + 1
 $$
-Since $b \ge 1$, we have $(1 - b^2) \le 0$, while $b^2 + b + 1 > 0$. 
+Since $b \ge 1$, we have $(1 - b^2) \le 0$, while $b^2 + b + 1 > 0$.
 
 A non-positive quantity cannot be greater than or equal to a positive quantity, so no solutions exist here.
 
@@ -182,7 +182,7 @@ $$
 
 Exponent manipulation and prime decomposition allow you to reduce high-degree polynomial expressions and complex divisibility statements down to fundamental properties of prime integer factors.
 
-Important usages are Prime Factorization Identities: 
+Important usages are Prime Factorization Identities:
 
 -**Divisor Count** and **Divisor sum** as seen above.
 

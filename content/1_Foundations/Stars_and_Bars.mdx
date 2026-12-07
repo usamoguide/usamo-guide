@@ -17,10 +17,10 @@ Counting arrangements of stars and bars can reduce a distribution problem into a
 
 - The number of ways to place $n$ identical objects into $k$ distinct boxes
   with non-negative integers is $\binom{n+k-1}{k-1}$.
-- For positive integer solutions (each bin gets at least 1), give each box 
+- For positive integer solutions (each bin gets at least 1), give each box
   one object first, then distribute the rest: $\binom{n-1}{k-1}$.
 - Stars and bars only applies when objects are identical and boxes are
-  distinct. If objects are distinct, the rule of product can be used. 
+  distinct. If objects are distinct, the rule of product can be used.
 - Upper-bound constraints (in other words, "each bin gets at most $m$") require
   inclusion-exclusion with stars and bars.
 - Equations of the form $x_1 + x_2 + \cdots + x_k = n$ with non-negative
@@ -48,7 +48,7 @@ The number of solutions to $x_1 + x_2 + \cdots + x_k = n$ with each $x_i \geq 0$
 is $\binom{n+k-1}{k-1}$.
 
 Think of each $x_i$ as the number of stars in bin $i$. Arranging $n$ stars and
-$k-1$ bars gives us the same way as this. There is also the notation of H that some people use instead of P (Permutations) and C (Combinatorics). 
+$k-1$ bars gives us the same way as this. There is also the notation of H that some people use instead of P (Permutations) and C (Combinatorics).
 
 ### Lower Bounds Other than 0 or 1
 
@@ -66,7 +66,7 @@ If each $x_i \leq m$, use inclusion and exclusion. First, count all solutions, a
 subtract those where at least one variable exceeds $m$.
 
 Let $A_i$ = solutions where $x_i \geq m+1$. We substitute $y_i = x_i - (m+1)$
-to count $|A_i|$, then apply the two or three-set PIE formula. For more information about PIE, read Inclusion Exclusion 1. 
+to count $|A_i|$, then apply the two or three-set PIE formula. For more information about PIE, read Inclusion Exclusion 1.
 
 ## Worked Example
 
@@ -79,12 +79,12 @@ $$
 \binom{8 + 3 - 1}{3 - 1} = \binom{10}{2} = 45.
 $$
 
-If instead each child must receive at least one book, 
+If instead each child must receive at least one book,
 
 $$
 \binom{8-1}{3-1} = \binom{7}{2} = 21.
 $$
- 
+
 ## More Examples
 
 ### Example 1: Counting Solutions to an Equation
@@ -116,7 +116,7 @@ $$
 
 Thus, we obtain $$\binom{10 + 3 - 1}{3 - 1} = \binom{12}{2} = 66.$$
 
-### Example 4: Utilizing Inclusion-Exclusion (PIE) 
+### Example 4: Utilizing Inclusion-Exclusion (PIE)
 
 How many ways can 10 identical balls be placed into 3 boxes with each box
 holding at most 4 balls?
@@ -139,9 +139,6 @@ $$
 
 Solutions with each box $\leq 4$: $66 - 60 = \boxed{6}$.
 
- 
- 
-
 ## Strategy Checklist
 
 - Identical vs. Distinct Objects
@@ -163,7 +160,7 @@ In summary, always check whether the objects are truly identical before applying
   This could come from memorizing the formula by its derivation: $n$ stars and $k-1$ bars among
   $n+k-1$ total symbols.
 - Forgetting to subtract when doing the positive-solution shift , and thus giving one
-  object to each of $k$ bins first. 
+  object to each of $k$ bins first.
 - Treating unlabeled boxes or "spaces" as labeled.  
 ## Practice Problems
 

@@ -114,7 +114,7 @@ export const ContentAccessModal: React.FC<ContentAccessModalProps> = ({
               <button
                 type="button"
                 onClick={() => onClose()}
-                className="rounded-md bg-transparent text-[rgba(240,194,255,0.50)] transition-colors hover:text-[#F0C2FF] focus:ring-2 focus:ring-[#70428A] focus:ring-offset-2 focus:ring-offset-[#120F24] focus:outline-hidden"
+                className="rounded-md bg-transparent text-[rgba(244,237,234,0.5)] transition-colors hover:text-[var(--accent)] focus:ring-2 focus:ring-[var(--brand-red)] focus:ring-offset-2 focus:ring-offset-[#120F24] focus:outline-hidden"
               >
                 <span className="sr-only">Close</span>
                 <XIcon aria-hidden="true" className="size-6" />
@@ -148,12 +148,7 @@ export const ContentAccessModal: React.FC<ContentAccessModalProps> = ({
               <div className="mt-5 sm:mt-6">
                 <button
                   type="button"
-                  className="inline-flex items-center justify-center rounded-full px-6 py-2.5 font-mono text-sm leading-tight font-bold focus:outline-hidden"
-                  style={{
-                    border: '1px solid rgba(240, 194, 255, 0.34)',
-                    background: '#6D3B9F',
-                    color: '#F4EDEA',
-                  }}
+                  className="btn btn-primary"
                   onClick={() =>
                     onPrimaryAction ? onPrimaryAction() : onClose()
                   }
@@ -166,12 +161,7 @@ export const ContentAccessModal: React.FC<ContentAccessModalProps> = ({
                 <div className="flex flex-col items-center justify-center space-y-2 sm:flex-row sm:items-center sm:justify-center sm:space-y-0 sm:space-x-4">
                   <button
                     type="button"
-                    className="inline-flex items-center rounded-full px-4 py-2 pl-3 font-mono text-sm leading-tight font-bold focus:outline-hidden transition-opacity hover:opacity-90 disabled:opacity-50"
-                    style={{
-                      border: '1px solid rgba(240, 194, 255, 0.34)',
-                      background: '#6D3B9F',
-                      color: '#F4EDEA',
-                    }}
+                    className="btn btn-primary"
                     onClick={handleSignInWithGoogle}
                     disabled={isSigningIn}
                   >
@@ -206,12 +196,7 @@ export const ContentAccessModal: React.FC<ContentAccessModalProps> = ({
                   </button>
                   <button
                     type="button"
-                    className="inline-flex items-center rounded-full px-4 py-2 pl-3 font-mono text-sm leading-tight font-bold focus:outline-hidden transition-opacity hover:opacity-90 disabled:opacity-50"
-                    style={{
-                      border: '1px solid rgba(240, 194, 255, 0.34)',
-                      background: '#6D3B9F',
-                      color: '#F4EDEA',
-                    }}
+                    className="btn btn-primary"
                     onClick={handleSignInWithGithub}
                     disabled={isSigningIn}
                   >
@@ -219,7 +204,7 @@ export const ContentAccessModal: React.FC<ContentAccessModalProps> = ({
                       xmlns="http://www.w3.org/2000/svg"
                       viewBox="0 0 120 120"
                       version="1.1"
-                      className="h-5 w-5 text-[#F0C2FF]"
+                      className="h-5 w-5 text-[var(--accent)]"
                     >
                       <g
                         stroke="none"
@@ -258,7 +243,7 @@ export const ContentAccessModal: React.FC<ContentAccessModalProps> = ({
                       type="email"
                       value={email}
                       onChange={e => setEmail(e.target.value)}
-                      className="mt-1 w-full rounded-md border border-[rgba(240,194,255,0.25)] bg-[rgba(10,8,24,0.60)] px-3 py-2 text-sm text-[#F4EDEA] placeholder-[rgba(244,237,234,0.35)] focus:border-[#70428A] focus:ring-1 focus:ring-[#70428A] focus:outline-none"
+                      className="mt-1 w-full rounded-md border border-[rgba(244,237,234,0.25)] bg-[rgba(10,8,24,0.60)] px-3 py-2 text-sm text-[#F4EDEA] placeholder-[rgba(244,237,234,0.35)] focus:border-[var(--brand-red)] focus:ring-1 focus:ring-[var(--brand-red)] focus:outline-none"
                       placeholder="Eg: mathnerdforlife@gmail.com"
                     />
                   </div>
@@ -271,7 +256,7 @@ export const ContentAccessModal: React.FC<ContentAccessModalProps> = ({
                         type={showPassword ? 'text' : 'password'}
                         value={password}
                         onChange={e => setPassword(e.target.value)}
-                        className="mt-1 w-full rounded-md border border-[rgba(240,194,255,0.25)] bg-[rgba(10,8,24,0.60)] px-3 py-2 pr-11 text-sm text-[#F4EDEA] placeholder-[rgba(244,237,234,0.35)] focus:border-[#70428A] focus:ring-1 focus:ring-[#70428A] focus:outline-none"
+                        className="mt-1 w-full rounded-md border border-[rgba(244,237,234,0.25)] bg-[rgba(10,8,24,0.60)] px-3 py-2 pr-11 text-sm text-[#F4EDEA] placeholder-[rgba(244,237,234,0.35)] focus:border-[var(--brand-red)] focus:ring-1 focus:ring-[var(--brand-red)] focus:outline-none"
                         placeholder="••••••••"
                       />
                       <button
@@ -280,7 +265,7 @@ export const ContentAccessModal: React.FC<ContentAccessModalProps> = ({
                         aria-label={
                           showPassword ? 'Hide password' : 'Show password'
                         }
-                        className="absolute inset-y-0 right-0 flex w-11 items-center justify-center text-[rgba(244,237,234,0.5)] transition-colors hover:text-[#F0C2FF] focus:outline-none"
+                        className="absolute inset-y-0 right-0 flex w-11 items-center justify-center text-[rgba(244,237,234,0.5)] transition-colors hover:text-[var(--accent)] focus:outline-none"
                       >
                         {showPassword ? (
                           <EyeOff className="size-5" />
@@ -293,12 +278,7 @@ export const ContentAccessModal: React.FC<ContentAccessModalProps> = ({
                   <div className="flex flex-wrap gap-3">
                     <button
                       type="button"
-                      className="inline-flex items-center justify-center rounded-full px-5 py-2 font-mono text-sm leading-tight font-bold focus:outline-hidden disabled:opacity-50"
-                      style={{
-                        border: '1px solid rgba(240, 194, 255, 0.34)',
-                        background: '#6D3B9F',
-                        color: '#F4EDEA',
-                      }}
+                      className="btn btn-primary"
                       disabled={isSigningIn || !email || !password}
                       onClick={handleEmailSignIn}
                     >
@@ -306,12 +286,7 @@ export const ContentAccessModal: React.FC<ContentAccessModalProps> = ({
                     </button>
                     <button
                       type="button"
-                      className="inline-flex items-center justify-center rounded-full px-5 py-2 font-mono text-sm leading-tight font-bold focus:outline-hidden disabled:opacity-50"
-                      style={{
-                        border: '1px solid rgba(240, 194, 255, 0.34)',
-                        background: '#EFE3FF',
-                        color: '#2C1842',
-                      }}
+                      className="btn btn-secondary"
                       disabled={isSigningIn || !email || !password}
                       onClick={() => {
                         setIsSigningUp(true);

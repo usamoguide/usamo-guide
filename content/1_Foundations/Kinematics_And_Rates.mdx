@@ -11,11 +11,11 @@ description: Solving tricky problems involving rate, proportions, and distance-r
 
 Take a look at the *riddle* above. As you probably already knew, the answer is **not** 5 seconds, it is indeed 100 seconds.
 
-Throughout this module, we will explore some more ~~challenging~~ variants of such problems involving rates. These problems do appear quite often on the AMCs, but not so much on the AIME. This section will provide knowledge on how to use the distance-rate formula and manipulate rates to solve for unknowns. 
+Throughout this module, we will explore some more ~~challenging~~ variants of such problems involving rates. These problems do appear quite often on the AMCs, but not so much on the AIME. This section will provide knowledge on how to use the distance-rate formula and manipulate rates to solve for unknowns.
 
 ## Key Ideas
 
-All one really needs to solve such problems is what fraction of a task can a person, object, whatever complete of the given task in 1 unit of time. 
+All one really needs to solve such problems is what fraction of a task can a person, object, whatever complete of the given task in 1 unit of time.
 
 >Suppose Person X can complete $Y\%$ of a task in $Z$ hours.
 
@@ -26,23 +26,23 @@ Then we can derive the following:
 
 Also, Person $X$ can complete $\frac{Y}{100Z}$ of the task in $1$ hour.
 
-For instance, if Bob takes $5$ hours to do $20\%$ of a task, he can finish the task in $\frac{100\cdot5}{20}$ hours, i.e, $25$ hours. He does $\frac{1}{25}$ of the task in an hour. 
+For instance, if Bob takes $5$ hours to do $20\%$ of a task, he can finish the task in $\frac{100\cdot5}{20}$ hours, i.e, $25$ hours. He does $\frac{1}{25}$ of the task in an hour.
 
 We will use this simple concept to easily solve more complex applications later on. Additionally, consider:
 
 - $d = rt$ where d is distance, r is the rate, and t is time. This formula is at the heart of rate-based problems in the AMC and AIME.
 
-- This formula can be rearranged to fit other contexts of problems. For example, you can alter the variables' meaning to form the equation 
+- This formula can be rearranged to fit other contexts of problems. For example, you can alter the variables' meaning to form the equation
 $ts = d$
 where s is speed, t is time, and d is distance. You could also interpret distance as other metrics, for example, items produced.
 
 - To understand this better, we can imagine the quantities here as being linked to their respective units of measurement.
 For example, if $d$ is measured in miles and $t$ is measured in hours, then $r$ will be measured in miles per hour (mph).
-Now the distance-rate formula is intuitive, because miles per hour times hours gives miles. This is literally the 
+Now the distance-rate formula is intuitive, because miles per hour times hours gives miles. This is literally the
 distance-rate formula.
 
-- Take note of the givens in a certain problem and use them to create an equation to solve for the unknown quantity. For example, 
-if you are given 
+- Take note of the givens in a certain problem and use them to create an equation to solve for the unknown quantity. For example,
+if you are given
 the rate and the distance, you can use the relation $\frac{d}{r} = t$ to create an equation for t.
 
 - Most of the rate problems in the AMC and the AIME involve speed as the rate.
@@ -67,9 +67,9 @@ From the above, we can find that Alice can complete $\dfrac{3}{50}$ of the fence
 ## Worked Example
 
 > ### Problem (2014 AMC 10A #15 / AMC 12A #11)
-> David drives from his home to the airport. He drives 35 miles in the first hour, 
-> but realizes he will be 1 hour late if he continues at this speed. 
-> He then increases his speed by 15 mph for the rest of the trip and arrives 30 minutes early. 
+> David drives from his home to the airport. He drives 35 miles in the first hour,
+> but realizes he will be 1 hour late if he continues at this speed.
+> He then increases his speed by 15 mph for the rest of the trip and arrives 30 minutes early.
 > How many miles is the airport from his home?
 
 > Let the total distance be $$d$$ miles.
@@ -113,14 +113,14 @@ $$
 $$
 
 > ### Example 2 (2008 AIME, Problem #3)
-> Ed and Sue bike at equal and constant rates. Similarly, they jog at equal and constant rates, and they swim at equal and constant rates. 
-> Ed covers $$74$$ kilometers after biking for $$2$$ hours, jogging for $$3$$ hours, and swimming for $$4$$ hours, 
-> while Sue covers $$91$$ kilometers after jogging for $$2$$ hours, swimming for $$3$$ hours, and biking for $$4$$ hours. 
-> Their biking, jogging, and swimming rates are all whole numbers of kilometers per hour. Find the sum of the squares of Ed’s biking, 
+> Ed and Sue bike at equal and constant rates. Similarly, they jog at equal and constant rates, and they swim at equal and constant rates.
+> Ed covers $$74$$ kilometers after biking for $$2$$ hours, jogging for $$3$$ hours, and swimming for $$4$$ hours,
+> while Sue covers $$91$$ kilometers after jogging for $$2$$ hours, swimming for $$3$$ hours, and biking for $$4$$ hours.
+> Their biking, jogging, and swimming rates are all whole numbers of kilometers per hour. Find the sum of the squares of Ed’s biking,
 > jogging, and swimming rates.
 
-**Solution:** 
-Let us begin by establishing some variables to represent the relevant rates (in kilometers per hour). 
+**Solution:**
+Let us begin by establishing some variables to represent the relevant rates (in kilometers per hour).
 Let $$b$$ denote the biking rate of Ed and Sue, let $$j$$ denote the jogging rate of Ed and Sue, and
 let $$s$$ denote the swimming rate of Ed and Sue. Using Equation (1.8), we have
 $$
@@ -132,10 +132,10 @@ and
 $$4b + 2j + 3s = 91.$$ (1.9)
 
 Therefore, we have three unknowns, but only two equations. Normally,
-such a system of linear equations cannot have a unique solution for $$b$$, $$j$$, and $$s$$, 
+such a system of linear equations cannot have a unique solution for $$b$$, $$j$$, and $$s$$,
 but because we are also given that $$b$$, $$j$$, and $$s$$ are whole numbers, it will turn out that a unique solution is forthcoming.
 
-We must compute $$b^2 + j^2 + s^2$$. The strategy is to eliminate one of the variables by using the two equations above. 
+We must compute $$b^2 + j^2 + s^2$$. The strategy is to eliminate one of the variables by using the two equations above.
 For instance, by doubling the first equation, we can solve for $$4b$$ in each equation and set the results equal to each other:
 $$
 148 - 6j - 8s = 4b = 91 - 2j - 3s.
@@ -171,8 +171,8 @@ $$
 
 ### (2007 AIME II, Problem #4)
 > The workers in a factory produce widgets and whoosits. For each product,
-> production time is constant and identical for all workers, but not necessarily equal for the two products. 
-> In one hour, 100 workers can produce 300 widgets and 200 whoosits. In two hours, 60 workers can produce 240 widgets and 300 whoosits. 
+> production time is constant and identical for all workers, but not necessarily equal for the two products.
+> In one hour, 100 workers can produce 300 widgets and 200 whoosits. In two hours, 60 workers can produce 240 widgets and 300 whoosits.
 > In three hours, 50 workers can produce 150 widgets and $$m$$ whoosits. Find $$m$$.
 
 **Solution:**

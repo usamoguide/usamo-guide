@@ -206,14 +206,14 @@ export default function ContributorsSection(): JSX.Element {
             <p className="text-center text-base leading-6 font-semibold tracking-wide text-blue-600 uppercase dark:text-blue-300">
               Contributors
             </p>
-            <h1 className="mt-2 mb-8 max-w-prose text-center text-3xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl sm:leading-10 dark:text-gray-100">
+            <h1 className="mt-2 mb-8 max-w-prose text-center text-3xl leading-8 font-semibold tracking-tight text-gray-900 sm:text-4xl sm:leading-10 dark:text-gray-100">
               By the Community, for the Community.
             </h1>
             <p className="mx-auto mb-6 max-w-prose text-lg leading-8 text-gray-500 dark:text-gray-400">
               Our team includes math contest finalists, coaches, and educators
               committed to growing the olympiad math community.
             </p>
-            {/*<h1 className="mt-2 mb-8 text-3xl text-center leading-8 font-extrabold tracking-tight text-gray-900 dark:text-gray-100 sm:text-2xl sm:leading-10">
+            {/*<h1 className="mt-2 mb-8 text-3xl text-center leading-8 font-semibold tracking-tight text-gray-900 dark:text-gray-100 sm:text-2xl sm:leading-10">
               Current Team Members
             </h1>*/}
             <ul className="mx-auto grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))]">
@@ -232,7 +232,7 @@ export default function ContributorsSection(): JSX.Element {
               })}
             </ul>
 
-            <h1 className="mt-[5rem] mb-8 text-center text-3xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-2xl sm:leading-10 dark:text-gray-100">
+            <h1 className="mt-[5rem] mb-8 text-center text-3xl leading-8 font-semibold tracking-tight text-gray-900 sm:text-2xl sm:leading-10 dark:text-gray-100">
               Former Team Members
             </h1>
             <ul className="mx-auto grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))]">

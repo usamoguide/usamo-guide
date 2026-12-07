@@ -39,7 +39,7 @@ export default function ProblemsListItem(
   const id = `problem-${problem.uniqueId}`;
 
   const statusCol = (
-    <ListTableCell className="font-medium whitespace-nowrap">
+    <ListTableCell className="w-10 pl-4 sm:pl-5">
       <div
         style={{ height: '1.25rem' }}
         className="flex items-center justify-center"
@@ -54,7 +54,7 @@ export default function ProblemsListItem(
         (probSources[problem.source as keyof typeof probSources]?.[1] ?? null)
       : null;
   const sourceCol = (
-    <ListTableCell className="font-medium whitespace-nowrap">
+    <ListTableCell className="list-table-source">
       {sourceTooltip ? (
         <TextTooltip content={sourceTooltip}>{problem.source}</TextTooltip>
       ) : (
@@ -64,12 +64,12 @@ export default function ProblemsListItem(
   );
 
   const nameCol = (
-    <ListTableCell className="font-medium whitespace-nowrap">
-      <div className="flex items-center">
+    <ListTableCell className="w-full min-w-[11rem]">
+      <div className="flex items-center gap-2">
         {isDivisionTable == false && problem.isStarred && (
           <Tooltip content="We highly recommend you do all starred problems!">
             <svg
-              className="h-4 w-4 text-blue-400"
+              className="list-table-star"
               fill="currentColor"
               viewBox="0 0 20 20"
             >
@@ -81,12 +81,7 @@ export default function ProblemsListItem(
           to={getProblemURL(problem)}
           target="_blank"
           rel="noopener noreferrer"
-          className={
-            (isDivisionTable == false && problem.isStarred
-              ? 'pl-1 sm:pl-2'
-              : 'sm:pl-6') + ' problem-list-item-anchor truncate'
-          }
-          style={{ maxWidth: '20rem' }}
+          className="list-table-title problem-list-item-anchor"
         >
           {problem.name}
         </Link>
@@ -106,14 +101,11 @@ export default function ProblemsListItem(
       {sourceCol}
       {nameCol}
       {props.showDifficulty && !isDivisionTable && difficultyCol}
-      <ListTableCell className="font-medium whitespace-nowrap">
+      <ListTableCell className="list-table-tags">
         {problem.tags && problem.tags.length ? (
-          <details
-            open={props.showTags}
-            className="dark:text-dark-med-emphasis text-gray-500"
-          >
+          <details open={props.showTags}>
             <summary>Show Tags</summary>
-            <span className="text-xs">{problem.tags.sort().join(', ')}</span>
+            <span>{problem.tags.sort().join(', ')}</span>
           </details>
         ) : null}
       </ListTableCell>

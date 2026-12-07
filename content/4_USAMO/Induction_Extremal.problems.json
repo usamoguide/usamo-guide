@@ -11,7 +11,7 @@
       "tags": [
         "Induction"
       ],
-      "statement": "Find all functions $f\\colon \\mathbb{Z}_{>0}\rightarrow \\mathbb{Z}_{>0}$, such that $(n-1)^2<f(n)f(f(n))<n^2+n$ for every positive integer $n$.",
+      "statement": "Find all functions $f\\colon \\mathbb{Z}_{>0}\\rightarrow \\mathbb{Z}_{>0}$, such that $(n-1)^2<f(n)f(f(n))<n^2+n$ for every positive integer $n$.",
       "solutionMetadata": {
         "kind": "none"
       }

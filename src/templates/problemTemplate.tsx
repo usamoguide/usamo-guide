@@ -102,22 +102,44 @@ function templateNodeToProblemInfo(node: ProblemTemplateNode): ProblemInfo {
   };
 }
 
+/**
+ * Strip the formatting people type around an answer: whitespace, thousands
+ * separators, `$`, `\boxed{}`, and a trailing period.
+ */
+function cleanAnswer(raw: string): string {
+  return raw
+    .trim()
+    .replace(/^\$+|\$+$/g, '')
+    .replace(/^\\boxed\{([\s\S]*)\}$/, '$1')
+    .replace(/[\s,]/g, '')
+    .replace(/\.$/, '');
+}
+
+/** Parse an integer, decimal, or a/b fraction; null if it is none of those. */
+function answerValue(s: string): number | null {
+  if (/^[-+]?(\d+\.?\d*|\.\d+)$/.test(s)) return Number(s);
+  const frac = /^([-+]?\d+)\/(\d+)$/.exec(s);
+  if (frac && Number(frac[2]) !== 0) return Number(frac[1]) / Number(frac[2]);
+  return null;
+}
+
 function answersMatch(user: string, correct: string): boolean {
-  const u = user.trim();
-  const c = correct.trim();
+  const u = cleanAnswer(user);
+  const c = cleanAnswer(correct);
+  // An empty box must never match (Number('') is 0, which matched "0").
+  if (!u) return false;
   if (u === c) return true;
-  const nu = Number(u);
-  const nc = Number(c);
-  if (!Number.isNaN(nu) && !Number.isNaN(nc) && nu === nc) return true;
-  return false;
+  const nu = answerValue(u);
+  const nc = answerValue(c);
+  return nu !== null && nc !== null && Math.abs(nu - nc) < 1e-9;
 }
 
 const PAGE_BG = 'var(--bg-page)';
 const VANILLA = '#F4EDEA';
 const TEXT_SECONDARY = 'rgba(244, 237, 234, 0.74)';
-const MAUVE = '#F0C2FF';
-const PURPLE = '#70428A';
-const BORDER_STRONG = 'rgba(240, 194, 255, 0.30)';
+const MAUVE = 'var(--accent)';
+const PURPLE = 'var(--brand-red)';
+const BORDER_STRONG = 'rgba(244,237,234,0.30)';
 const DIFFICULTY_SCALE_TEXT = `Scale
 
 0.5: Easiest math competition problems, often solvable even for early middle school students without experience.
@@ -507,12 +529,17 @@ export default function ProblemTemplate(props: PageProps): JSX.Element {
         data: { user },
       } = await supabase.auth.getUser();
 
+      if (!user) {
+        setDifficultyMessage('Sign in to rate this problem.');
+        return;
+      }
+
       const { error } = await supabase
         .from('problem_difficulty_ratings')
         .upsert(
           {
             problem_id: problem.uniqueId,
-            user_id: user?.id ?? null,
+            user_id: user.id,
             rating,
           },
           { onConflict: 'problem_id,user_id' }
@@ -703,12 +730,14 @@ export default function ProblemTemplate(props: PageProps): JSX.Element {
                   onSubmit={handleDifficultySubmit}
                 >
                   <label
+                    htmlFor="difficulty-rating"
                     className="text-sm font-medium"
                     style={{ color: TEXT_SECONDARY }}
                   >
                     Your rating
                   </label>
                   <select
+                    id="difficulty-rating"
                     value={difficultyValue}
                     onChange={event => setDifficultyValue(event.target.value)}
                     className="rounded-md px-3 py-2 text-sm"
@@ -731,12 +760,7 @@ export default function ProblemTemplate(props: PageProps): JSX.Element {
                   <button
                     type="submit"
                     disabled={isSubmittingDifficulty}
-                    className="rounded-full px-4 py-2 text-sm font-semibold transition hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-70"
-                    style={{
-                      border: `1px solid ${BORDER_STRONG}`,
-                      background: '#6D3B9F',
-                      color: VANILLA,
-                    }}
+                    className="btn btn-primary"
                   >
                     {isSubmittingDifficulty ? 'Saving…' : 'Submit rating'}
                   </button>
@@ -822,16 +846,7 @@ export default function ProblemTemplate(props: PageProps): JSX.Element {
                   <button
                     type="submit"
                     disabled={isSubmittingTags}
-                    className="purple-motion-effect inline-flex items-center justify-center rounded-full px-5 py-2 font-mono text-sm leading-tight font-bold disabled:cursor-not-allowed disabled:opacity-70"
-                    style={
-                      {
-                        border: '1px solid rgba(240, 194, 255, 0.34)',
-                        background: '#6D3B9F',
-                        '--pme-color': '#F4EDEA',
-                        '--pme-hover-color': '#201C36',
-                        '--pme-wipe-bg': '#F0C2FF',
-                      } as React.CSSProperties
-                    }
+                    className="btn btn-primary"
                   >
                     {isSubmittingTags ? 'Submitting…' : 'Submit tags'}
                   </button>
@@ -886,16 +901,7 @@ export default function ProblemTemplate(props: PageProps): JSX.Element {
                 <button
                   type="button"
                   onClick={runCheck}
-                  className="purple-motion-effect inline-flex items-center justify-center rounded-full px-6 py-2 font-mono text-sm leading-tight font-bold"
-                  style={
-                    {
-                      border: '1px solid rgba(240, 194, 255, 0.34)',
-                      background: '#6D3B9F',
-                      '--pme-color': '#F4EDEA',
-                      '--pme-hover-color': '#201C36',
-                      '--pme-wipe-bg': '#F0C2FF',
-                    } as React.CSSProperties
-                  }
+                  className="btn btn-primary"
                 >
                   Check
                 </button>
@@ -941,7 +947,18 @@ export default function ProblemTemplate(props: PageProps): JSX.Element {
                         }}
                         className="mt-1"
                       />
-                      <span style={{ color: VANILLA }}>{choice}</span>
+                      <span
+                        className="flex items-baseline gap-2"
+                        style={{ color: VANILLA }}
+                      >
+                        <span className="font-semibold">
+                          ({String.fromCharCode(65 + i)})
+                        </span>
+                        {/* Choices hold TeX like $10$; render it, not the raw source. */}
+                        <ProblemStatementMarkdown className="[&_p]:m-0">
+                          {choice}
+                        </ProblemStatementMarkdown>
+                      </span>
                     </label>
                   </li>
                 ))}
@@ -949,11 +966,11 @@ export default function ProblemTemplate(props: PageProps): JSX.Element {
               <button
                 type="button"
                 onClick={runCheck}
-                className="mt-4 rounded-md px-4 py-2 text-sm font-medium transition hover:opacity-95"
+                className="mt-4 min-h-11 rounded-full px-5 py-2 text-sm font-semibold transition hover:opacity-95 active:scale-[0.98]"
                 style={{
                   backgroundColor: PURPLE,
-                  color: VANILLA,
-                  border: `1px solid ${BORDER_STRONG}`,
+                  color: 'var(--btn-primary-text)',
+                  border: '1px solid transparent',
                 }}
               >
                 Check
@@ -978,16 +995,7 @@ export default function ProblemTemplate(props: PageProps): JSX.Element {
                 href={problem.solutionReveal.url}
                 target="_blank"
                 rel="nofollow noopener noreferrer"
-                className="purple-motion-effect inline-flex items-center justify-center rounded-full px-6 py-2.5 font-mono text-sm leading-tight font-bold"
-                style={
-                  {
-                    border: '1px solid rgba(240, 194, 255, 0.34)',
-                    background: '#6D3B9F',
-                    '--pme-color': '#F4EDEA',
-                    '--pme-hover-color': '#201C36',
-                    '--pme-wipe-bg': '#F0C2FF',
-                  } as React.CSSProperties
-                }
+                className="btn btn-primary"
               >
                 Show me the solution
                 <svg
@@ -1004,16 +1012,7 @@ export default function ProblemTemplate(props: PageProps): JSX.Element {
                 <button
                   type="button"
                   onClick={() => setSolutionOpen(o => !o)}
-                  className="purple-motion-effect inline-flex items-center justify-center rounded-full px-6 py-2.5 font-mono text-sm leading-tight font-bold"
-                  style={
-                    {
-                      border: '1px solid rgba(240, 194, 255, 0.34)',
-                      background: '#6D3B9F',
-                      '--pme-color': '#F4EDEA',
-                      '--pme-hover-color': '#201C36',
-                      '--pme-wipe-bg': '#F0C2FF',
-                    } as React.CSSProperties
-                  }
+                  className="btn btn-primary"
                 >
                   {solutionOpen ? 'Hide solution' : 'Show me the solution'}
                 </button>

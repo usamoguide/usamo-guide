@@ -23,11 +23,6 @@ const Layout = ({
     <BlindModeProvider>
       <div className="relative min-h-screen font-sans">
         <PageLoadingOverlay containerRef={pageContentRef} />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 bg-repeat bg-center opacity-5"
-          style={{ backgroundImage: "url(/images/math-doodles.png)" }}
-        />
         <div ref={pageContentRef} className="relative z-10">
           {children}
         </div>

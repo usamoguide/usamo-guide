@@ -5,18 +5,82 @@ import { SECTION_LABELS } from '../../../../content/ordering';
 import { useMarkdownLayout } from '../../../context/MarkdownLayoutContext';
 import { useMarkdownProblems } from '../../../context/MarkdownProblemListsContext';
 import { ProblemSolutionContext } from '../../../context/ProblemSolutionContext';
-import { ModuleInfo, ModuleLinkInfo } from '../../../models/module';
+import { ModuleInfo, ModuleLinkInfo, TOCHeading } from '../../../models/module';
 import { getProblemURL } from '../../../models/problem';
 import { useProblemsProgressInfo } from '../../../utils/getProgressInfo';
+import {
+  classifyHeading,
+  KindMark,
+  kindStyle,
+  SECTION_KINDS,
+  SectionKind,
+} from '../../../utils/sectionKinds';
 import { ClientOnly } from '../../ClientOnly';
 import { DashboardProgressSmall } from '../../Dashboard/DashboardProgress';
 import { Frequency } from '../../Frequency';
 import MarkCompleteButton from '../MarkCompleteButton';
 
+/*
+  The module's anatomy, read from its section headings: how many concepts,
+  examples, pitfalls... it holds, each in its kind's icon and hue, plus the
+  real number of practice problems. Gives every lesson the same at-a-glance
+  shape before the reader starts.
+*/
+const KIND_ORDER: SectionKind[] = [
+  'overview',
+  'concept',
+  'example',
+  'strategy',
+  'pitfall',
+  'practice',
+  'notes',
+];
+
+function ModuleAnatomy({
+  tableOfContents,
+  problemCount,
+}: {
+  tableOfContents: TOCHeading[];
+  problemCount: number;
+}): JSX.Element | null {
+  const top = Math.min(...tableOfContents.map(h => h.depth));
+  const counts = new Map<SectionKind, number>();
+  for (const heading of tableOfContents) {
+    if (heading.depth !== top) continue;
+    const kind = classifyHeading(heading.value);
+    if (kind) counts.set(kind, (counts.get(kind) ?? 0) + 1);
+  }
+  if (problemCount > 0) counts.set('practice', problemCount);
+  const kinds = KIND_ORDER.filter(kind => counts.has(kind));
+  if (kinds.length < 2) return null;
+  return (
+    <ul className="module-anatomy" aria-label="What this module covers">
+      {kinds.map(kind => {
+        const n = counts.get(kind)!;
+        const meta = SECTION_KINDS[kind];
+        const text =
+          kind === 'practice' && problemCount > 0
+            ? `${n} practice problem${n === 1 ? '' : 's'}`
+            : n > 1 && meta.plural !== meta.label
+              ? `${n} ${meta.plural.toLowerCase()}`
+              : meta.label;
+        return (
+          <li key={kind} style={kindStyle(kind)}>
+            <KindMark kind={kind} />
+            {text}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 export default function ModuleHeaders({
   moduleLinks,
+  tableOfContents = [],
 }: {
   moduleLinks: ModuleLinkInfo[];
+  tableOfContents?: TOCHeading[];
 }): JSX.Element {
   const {
     markdownLayoutInfo: markdownData,
@@ -98,7 +162,7 @@ export default function ModuleHeaders({
           )}
         <div className="mb-4 sm:flex sm:items-center sm:justify-between">
           <div className="min-w-0 flex-1">
-            <h1 className="dark:text-dark-high-emphasis text-4xl font-bold text-gray-900 sm:text-6xl">
+            <h1 className="text-4xl font-semibold tracking-[-0.035em] text-[var(--text-primary)] sm:text-6xl">
               {markdownData.title}
             </h1>
             {markdownData.author && (
@@ -143,20 +207,27 @@ export default function ModuleHeaders({
         {/*)}*/}
 
         {markdownData instanceof ModuleInfo && markdownData.description && (
-          <p className="mb-4 text-xl leading-relaxed italic">
+          <p className="mb-5 max-w-[46rem] text-xl leading-relaxed text-[var(--text-secondary)]">
             {markdownData.description}
           </p>
         )}
 
+        {markdownData instanceof ModuleInfo && (
+          <ModuleAnatomy
+            tableOfContents={tableOfContents}
+            problemCount={problemIDs.length}
+          />
+        )}
+
         {moduleHeaderLinks?.length > 0 || problem ? (
-          <div className="mb-4 rounded-md bg-gray-50 px-4 py-5 sm:p-6 dark:bg-gray-900">
+          <div className="mb-4 rounded-md border border-transparent bg-gray-50 px-4 py-5 sm:p-6 dark:border-[var(--border)] dark:bg-white/[0.03]">
             {moduleHeaderLinks?.length > 0 && (
               <div>
-                <h3 className="my-0 text-sm leading-5 font-medium text-gray-800 dark:text-gray-200">
+                <h2 className="my-0 text-sm leading-5 font-medium text-gray-800 dark:text-gray-200">
                   {markdownData instanceof ModuleInfo
                     ? 'Prerequisites'
                     : 'Appears In'}
-                </h3>
+                </h2>
                 <div className="no-y-margin mt-1 text-sm leading-5 text-gray-700 dark:text-gray-300">
                   <ul className="list-inside list-disc space-y-1 pl-3">
                     {moduleHeaderLinks.map(link => (

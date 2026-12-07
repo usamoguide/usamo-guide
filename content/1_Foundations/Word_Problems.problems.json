@@ -3322,11 +3322,11 @@
       "interaction": {
         "type": "mcq",
         "choices": [
-          "\\text{Bill, Amy, Celine}",
-          "\\text{Amy, Bill, Celine}",
-          "\\text{Celine, Amy, Bill}",
-          "\\text{Celine, Bill, Amy}",
-          "\\text{Amy, Celine, Bill}"
+          "$\\text{Bill, Amy, Celine}$",
+          "$\\text{Amy, Bill, Celine}$",
+          "$\\text{Celine, Amy, Bill}$",
+          "$\\text{Celine, Bill, Amy}$",
+          "$\\text{Amy, Celine, Bill}$"
         ],
         "correctIndex": 4
       },
@@ -3376,11 +3376,11 @@
       "interaction": {
         "type": "mcq",
         "choices": [
-          "\\text{Alice}",
-          "\\text{Ben}",
-          "\\text{Cindy}",
-          "\\text{Dave}",
-          "\\text{Ellen}"
+          "$\\text{Alice}$",
+          "$\\text{Ben}$",
+          "$\\text{Cindy}$",
+          "$\\text{Dave}$",
+          "$\\text{Ellen}$"
         ],
         "correctIndex": 0
       },
@@ -3431,11 +3431,11 @@
       "interaction": {
         "type": "mcq",
         "choices": [
-          "\\text{Graph A}",
-          "\\text{Graph B}",
-          "\\text{Graph C}",
-          "\\text{Graph D}",
-          "\\text{Graph E}"
+          "$\\text{Graph A}$",
+          "$\\text{Graph B}$",
+          "$\\text{Graph C}$",
+          "$\\text{Graph D}$",
+          "$\\text{Graph E}$"
         ],
         "correctIndex": 3
       },
@@ -4675,11 +4675,11 @@
       "interaction": {
         "type": "mcq",
         "choices": [
-          "\\frac{7}{18}",
-          "\\frac{7}{15}",
-          "\\frac{22}{45}",
-          "\\frac{1}{2}",
-          "\\frac{23}{45}"
+          "$\\frac{7}{18}$",
+          "$\\frac{7}{15}$",
+          "$\\frac{22}{45}$",
+          "$\\frac{1}{2}$",
+          "$\\frac{23}{45}$"
         ],
         "correctIndex": 2
       },
@@ -5268,11 +5268,11 @@
       "interaction": {
         "type": "mcq",
         "choices": [
-          "\\frac{2}{15}",
-          "\\frac{4}{11}",
-          "\\frac{11}{30}",
-          "\\frac{3}{8}",
-          "\\frac{11}{15}"
+          "$\\frac{2}{15}$",
+          "$\\frac{4}{11}$",
+          "$\\frac{11}{30}$",
+          "$\\frac{3}{8}$",
+          "$\\frac{11}{15}$"
         ],
         "correctIndex": 1
       },
@@ -6686,7 +6686,7 @@
           "$37$",
           "$45$"
         ],
-        "correctIndex": 1
+        "correctIndex": 3
       },
       "solutionMetadata": {
         "kind": "none"

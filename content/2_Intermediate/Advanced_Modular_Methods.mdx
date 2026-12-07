@@ -47,13 +47,11 @@ $$
 $$
 This formula is able to find the remainder of any factorial $n!$ when divided by a prime larger than $n$.
 
-**Special Cases:** Wilson's theorem can also be applied to composite modulus with extra steps. When you have a composite modulus for a factorial $n!$, first remove as many prime factors of the modulus as possible that can divide $n!$. Then, compute the remainder using each of the remaining prime factors of the original modulus, and recombine with Chinese Remainder Theorem. 
+**Special Cases:** Wilson's theorem can also be applied to composite modulus with extra steps. When you have a composite modulus for a factorial $n!$, first remove as many prime factors of the modulus as possible that can divide $n!$. Then, compute the remainder using each of the remaining prime factors of the original modulus, and recombine with Chinese Remainder Theorem.
 
 Note that this is only applicible if the remaining prime factors of the modulus are not repeated (ie. $p^2 \text{ or } p^3$ would not work).
 
-
 >**Special Case Example:** Find the remainder when $10!$ is divided by $11 \times 13 \times 7 = 1001$.
-
 
 Factor the modulus into its three prime factors and check each one against $n = 10$.
 
@@ -72,7 +70,7 @@ Since $2 \cdot 7 = 14 \equiv 1 \pmod{13}$, we can find $-\frac{1}{2} \equiv 7$, 
 $x \equiv 0 \pmod{7}, \qquad x \equiv 10 \pmod{11}, \qquad x \equiv 6 \pmod{13}.$
 
 We apply Chinese Remainder Theorem to get that $x=175$, and thus $10! \pmod {1001}=\boxed{175}$.
- 
+
 ### Quadratic Residues and Euler's Criterion
 
 > **Definition:** Let $p$ be an odd prime with $\gcd(a,p)=1$. We say $a$ is a **quadratic residue (QR)** mod $p$ if and only if $x^2 \equiv a \pmod p$ has a solution, and a **quadratic non-residue (QNR)** otherwise.
@@ -107,8 +105,6 @@ $$
 5^5 = 5^2\cdot 5^2 \cdot 5 \equiv 3 \cdot 3 \cdot 5 = 45 \equiv 1 \pmod{11},
 $$
 confirming $5$ is a QR mod $11$.
-
-
 
 ## Worked Examples
 
@@ -172,7 +168,6 @@ This means the original expression is an integer for every $n$ *except*  when $\
 
 The expression is not an integer when $n$ is prime or $n = 4$. Between $1$ and $50$ there are $15$ primes ($2,3,5,7,11,13,17,19,23,29,31,37,41,43,47$), plus the single exceptional value $n=4$. There are, thus, $50-16= \boxed{\textbf{(D) } 34}$ integers $n$ such that the expression is an integer.
 
-
 ## Final Remarks
 
 **Check requirements before solving:** Fermat's Little Theorem needs $p$ prime and $p \nmid a$; Wilson's Theorem needs $n$ to be prime; Euler's Criterion needs an odd prime $p$ and $\gcd(a,p)=1$. If the requirements aren't met, try reducing via Chinese Remainder Theorem.
@@ -181,8 +176,7 @@ The expression is not an integer when $n$ is prime or $n = 4$. Between $1$ and $
 
 **Use rules for squares mod 4 and mod 8:** check whether an equation is possible mod $4$ or mod $8$
 
-### Which Tool to Use:
-
+### Which Tool to Use
 | Tool | Situation | Why |
 | --- | --- | --- |
 | Fermat's Little Theorem | Prime modulus of large exponent | Reduce the exponent mod $p-1$ before computing |

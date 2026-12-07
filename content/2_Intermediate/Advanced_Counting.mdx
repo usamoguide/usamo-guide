@@ -8,22 +8,22 @@ prerequisites: [counting-fundamentals, stars-and-bars, inclusion-exclusion]
 
 ## Introduction
 
-Previously at the introductiory level of the AMC 8/10, just applying the formula itself is more prominent than the AMC 12 or early AIME level. 
+Previously at the introductiory level of the AMC 8/10, just applying the formula itself is more prominent than the AMC 12 or early AIME level.
 However, harder problems are designed so that the method of direct counting is either impossible or significantly tedious. Therefore in this module, we will seek to explain many
-ways of restructuring an advanced counting problem to become solvable. 
+ways of restructuring an advanced counting problem to become solvable.
 
 In the level of the AMC 12, a similar theme is that most hard counting problems have several representative patterns, transform the objects you are counting so they
 correspond to something simpler (bijection), count a large set and subtract
 the bad cases (inclusion-exclusion), or use symmetry to collapse the count
 (Burnside's Lemma), or using recurrences.
 
-This module covers the core techniques, strategies, and the classical structures that appear, to give an understanding of advanced casework. 
+This module covers the core techniques, strategies, and the classical structures that appear, to give an understanding of advanced casework.
 
-First, we recap some basic counting techniques. 
+First, we recap some basic counting techniques.
 
 ## Inclusion-Exclusion
 
-### Principle 
+### Principle
 
 For $n$ finite sets $A_1, A_2, \ldots, A_n$:
 
@@ -77,7 +77,7 @@ for $k \geq 1$, and $0$ for $k=0$. So every element in at least one set is count
 
 ### Derangements
 
-Another important technique that one should ensure to know is how to solve problems using derangements. 
+Another important technique that one should ensure to know is how to solve problems using derangements.
 A derangement of $\lbrace 1, 2, \ldots, n \rbrace$ is a permutation where no element appears in its original position, or in other words, a permutation with no fixed points.
 
 Let $A_i$ be the set of permutations where element $i$ is fixed. By
@@ -241,7 +241,7 @@ These are often for more complex problems, but it may be fruitful to know.
 
 ## Examples
 
-### Example 1: Inclusion-Exclusion 
+### Example 1: Inclusion-Exclusion
 
 **Problem.** How many permutations of $AABBCC$ have no two adjacent identical
 letters?
@@ -320,7 +320,7 @@ $$
 \frac{44}{120}=\mathbf{\frac{11}{30}}.
 $$
 
-### Example 3: Catalan Numbers 
+### Example 3: Catalan Numbers
 
 **Problem.** How many sequences of $+1$ and $-1$ of length $10$ have all
 partial sums nonnegative? In other words, every prefix has at least as many $+1$s as $-1$s.
@@ -348,7 +348,7 @@ C_5
 \mathbf{42}.
 $$
 
-### Example 4: Recursion 
+### Example 4: Recursion
 
 **Problem.** A frog starts at step $0$ of a staircase. At each jump, it
 can go up $1$ or $2$ steps. How many ways can it reach step $10$?

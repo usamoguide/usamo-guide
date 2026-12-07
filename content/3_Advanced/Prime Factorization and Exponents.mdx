@@ -8,21 +8,21 @@ prerequisites: [arithmetic-nt-basics, exponent-rules, counting-fundamentals]
 
 ## Introduction
 
-AIME problems 1-5 usually include a variety of number theory problem that mentions divisors, gcd, lcm, factorials, or powers of huge numbers. Obviously, the numbers in these problems are far too large to compute directly, such as $12^{12}$, $100!$, $10^{2025}-1$ and they are never meant to be expanded. 
-In this module, we build into the various strategies and ideas that shape these types of problems. We start with exponents and divisor counting, then to more advanced gcd and lcm problems, then to factorials (Legendre and Kummer's theorem), and lastly how to lift the exponent and orders. 
+AIME problems 1-5 usually include a variety of number theory problem that mentions divisors, gcd, lcm, factorials, or powers of huge numbers. Obviously, the numbers in these problems are far too large to compute directly, such as $12^{12}$, $100!$, $10^{2025}-1$ and they are never meant to be expanded.
+In this module, we build into the various strategies and ideas that shape these types of problems. We start with exponents and divisor counting, then to more advanced gcd and lcm problems, then to factorials (Legendre and Kummer's theorem), and lastly how to lift the exponent and orders.
 
 ---
 
 ## Explanation of Concepts
 
-### 1. The Exponent 
+### 1. The Exponent
 
 By the Fundamental Theorem of Arithmetic (Or otherwise known as the unique factorization theorem), every positive integer has a unique factorization
 
 $$n = p_1^{a_1} p_2^{a_2} \cdots p_k^{a_k}.$$
 
 We notate $v_p(n)$ for the exponent of the prime $p$ in $n$ (zero if $p$ does not divide $n$). This is also known as the $p$-adic valuation, and it satisfies various equations such as $v_p(ab) = v_p(a) + v_p(b)$. For sums, $v_p(a+b) \ge \min(v_p(a), v_p(b))$, with equality whenever the two valuations are different.
-A summarization of this can be useful when having to deal with exponent problems mid AIME. 
+A summarization of this can be useful when having to deal with exponent problems mid AIME.
 
 | In terms of integers | In terms of exponents |
 |---|---|
@@ -37,18 +37,18 @@ Also, since $\min(x,y) + \max(x,y) = x + y$ for any two numbers, we can get the 
 
 $$\gcd(a,b) \cdot \text{lcm}(a,b) = ab.$$
 
-**Factorizations worth recognizing for AIME** Common factorizations should be memorized to save time. 
+**Factorizations worth recognizing for AIME** Common factorizations should be memorized to save time.
 
 - $1001 = 7 \cdot 11 \cdot 13$, $\ 999 = 3^3 \cdot 37$, $\ 9999 = 3^2 \cdot 11 \cdot 101$, $\ 10001 = 73 \cdot 137$.
 - $2^{10}-1 = 3 \cdot 11 \cdot 31$, $\ 2^{12}-1 = 3^2 \cdot 5 \cdot 7 \cdot 13$, $\ 2^{20}-1 = 3 \cdot 5^2 \cdot 11 \cdot 31 \cdot 41$.
 - $10^6 - 1 = 3^3 \cdot 7 \cdot 11 \cdot 13 \cdot 37$.
 - $2024 = 2^3 \cdot 11 \cdot 23$ and $2025 = 3^4 \cdot 5^2$.
 
-NOTE: Remembering the current's year's factorization can be useful. For example, if you are taking the AIME/AMC at 2027, memorize the prime factorization for 2027 as there is a high chance that it will emerge. 
+NOTE: Remembering the current's year's factorization can be useful. For example, if you are taking the AIME/AMC at 2027, memorize the prime factorization for 2027 as there is a high chance that it will emerge.
 
 ### 2. Counting and Summing Divisors
 
-Next, $n = p_1^{a_1} \cdots p_k^{a_k}$, a divisor of $n$ is the exponent $0 \le b_i \le a_i$ for each prime. Hence, that gives the number of divisors where 
+Next, $n = p_1^{a_1} \cdots p_k^{a_k}$, a divisor of $n$ is the exponent $0 \le b_i \le a_i$ for each prime. Hence, that gives the number of divisors where
 
 $$\tau(n) = (a_1 + 1)(a_2 + 1) \cdots (a_k + 1).$$
 
@@ -56,15 +56,15 @@ For the sum of the divisors, we note that expanding the product $(1 + p_1 + \cdo
 
 $$\sigma(n) = \prod_{i=1}^{k} \frac{p_i^{a_i+1} - 1}{p_i - 1}.$$
 
-Some examples: 
+Some examples:
 
 - **Pairing.** Divisors are in pairs $d$ and $n/d$, so the product of all divisors is $n^{\tau(n)/2}$. Also $\tau(n)$ is odd exactly when $n$ is a perfect square, because we know that the unpaired divisor is $\sqrt{n}$.
 - **Reciprocals.** The sum of the reciprocals of the divisors is $\sigma(n)/n$, because $1/d = (n/d)/n$. For instance $n = 360 = 2^3 \cdot 3^2 \cdot 5$ we get $\sigma = 15 \cdot 13 \cdot 6 = 1170$, so the reciprocals sum to $1170/360 = 13/4$.
 - **Divisors below the square root.** The divisors of $N$ less than $\sqrt{N}$ number $\tau(N)/2$ if $N$ is not a perfect square, and $(\tau(N)-1)/2$ if it is.
 
-NOTE: We dive more into restricted divisor counts in the USAMO Level. 
+NOTE: We dive more into restricted divisor counts in the USAMO Level.
 
-### 3. GCD and LCM 
+### 3. GCD and LCM
 
 For a single prime, we count the pairs of exponents $(x, y)$ with $x, y \ge 0$ and $\max(x,y) = e$, as $x = e$ and $y$ is anything in $0, \ldots, e$ (that is $e+1$ pairs), or $y = e$ and $x$ is anything in $0, \ldots, e$ ($e + 1$ pairs), and we double counted $(e,e)$. Therefore, there are $2e + 1$ pairs. So if $n = p_1^{a_1} \cdots p_k^{a_k}$ and $L(n)$ denotes the number of ordered pairs $(a,b)$ of positive integers with $\text{lcm}(a,b) = n$, then
 
@@ -74,13 +74,13 @@ If we also fix the gcd $g$ with $g \mid n$, then for each prime we need $\min = 
 
 **LCM Conditions** Frequently in AMC 12 or early AIME problems, it asks for three unknowns $x, y, z$ with $\text{lcm}(x,y)$, $\text{lcm}(x,z)$, $\text{lcm}(y,z)$ given. Looking at one prime at a time, we have three target exponents $A = \max(x,y)$, $B = \max(x,z)$, $C = \max(y,z)$. Thus the largest of $A, B, C$ must appear at least twice (as the biggest of $x,y,z$ is involved in two of the three maxes). We use the smallest possible value which then forces the third, and count what is left over.
 
-### 4. Legendre and Kummer's Theorem 
+### 4. Legendre and Kummer's Theorem
 
 **Legendre's formula.** Among $1, 2, \ldots, n$, the multiples of $p$ are in one factor of $p$, the multiples of $p^2$ are in a second, the multiples of $p^3$ are in a third, and so on. Hence, we write
 
 $$v_p(n!) = \sum_{k \ge 1} \left\lfloor \frac{n}{p^k} \right\rfloor = \frac{n - s_p(n)}{p - 1},$$
 
-where $s_p(n)$ is the digit sum of $n$ in base $p$. Both forms can be used, but the second form is more likely in proofs. 
+where $s_p(n)$ is the digit sum of $n$ in base $p$. Both forms can be used, but the second form is more likely in proofs.
 
 For example, the number of trailing zeros of $n!$ is $v_5(n!)$, because factors of $2$ are always more plentiful. More generally, the largest $k$ with $m^k \mid n!$ is the minimum over the primes of $m$ of $\left\lfloor v_p(n!) / v_p(m) \right\rfloor$. For example, to find the largest $k$ with $12^k \mid 100!$: $v_2(100!) = 97$ and $v_3(100!) = 48$, and $12 = 2^2 \cdot 3$, so $k = \min(\lfloor 97/2 \rfloor, 48) = 48$.
 
@@ -88,9 +88,9 @@ For example, the number of trailing zeros of $n!$ is $v_5(n!)$, because factors 
 
 $$v_p\binom{m+n}{m} = \frac{s_p(m) + s_p(n) - s_p(m+n)}{p-1}.$$
 
-Hence, when a problem involves a product like $1! \cdot 2! \cdots n!$, compute $v_p$ of each factorial and adding them would solve the problem. 
+Hence, when a problem involves a product like $1! \cdot 2! \cdots n!$, compute $v_p$ of each factorial and adding them would solve the problem.
 
-### 5. Lifting the Exponent (More in: https://artofproblemsolving.com/wiki/index.php/Lifting_the_Exponent_Lemma) 
+### 5. Lifting the Exponent (More in: https://artofproblemsolving.com/wiki/index.php/Lifting_the_Exponent_Lemma)
 
 When you need $v_p(x^n - y^n)$ for large $n$, the Lifting the Exponent lemma (or LTE) can be very fruitful. Throughout, $x$ and $y$ are integers.
 
@@ -105,7 +105,7 @@ If $n$ is odd, then $v_2(x^n - y^n) = v_2(x - y)$.
 
 A sketch of the proof is when we take odd $p$ with $p \mid x - y$. Then $x^p - y^p = (x - y)(x^{p-1} + x^{p-2}y + \cdots + y^{p-1})$, and each of the $p$ terms in the second factor is congruent to $y^{p-1}$ modulo $p$, so the factor is divisible by $p$ but only to the first power. That is one extra factor of $p$ for the exponent $p$. For an exponent $m$ coprime to $p$ the second factor is $\equiv m\,y^{m-1} \not\equiv 0 \pmod p$, so there is no extra factor. Writing $n = p^k m$ and combining gives the lemma.
 
-### 6. Orders 
+### 6. Orders
 
 If $\gcd(a, m) = 1$, the **order** of $a$ modulo $m$, written $\text{ord}_m(a)$, is the smallest positive $k$ with $a^k \equiv 1 \pmod m$. The key property is
 
@@ -123,7 +123,7 @@ To see this, note $a^m - 1 = a^{m-n}(a^n - 1) + (a^{m-n} - 1)$, so $\gcd(a^m - 1
 
 ## Some Examples
 
-### Example 1 
+### Example 1
 
 **Problem.** Let $N = 1! \cdot 2! \cdot 3! \cdots 9!$. Find the number of positive divisors of $N$ that are perfect squares.
 
@@ -167,8 +167,7 @@ The total , therefore, is $1 \cdot 25 = \mathbf{25}$.
 
 ---
 
-### Example 4: 
-
+### Example 4
 **Problem.** Find the number of ordered triples of positive integers $(x, y, z)$ with
 $\text{lcm}(x,y) = 72$, $\text{lcm}(x,z) = 600$, $\text{lcm}(y,z) = 900$.
 
@@ -188,7 +187,7 @@ The total is $5 \cdot 3 \cdot 1 = \mathbf{15}$.
 
 **Problem.** Let $n$ be the smallest positive integer such that $n/2$ is a perfect square, $n/3$ is a perfect cube, and $n/5$ is a perfect fifth power. How many positive divisors of $n$ are not multiples of $10$?
 
-**Solution.** First, let $n = 2^a 3^b 5^c \cdots$. Dividing this into the 3 primes, 
+**Solution.** First, let $n = 2^a 3^b 5^c \cdots$. Dividing this into the 3 primes,
 
 - Prime $2$: $a - 1$ is even, $a \equiv 0 \pmod 3$, $a \equiv 0 \pmod 5$. So $a$ is an odd multiple of $15$, and the smallest is $a = 15$.
 - Prime $3$: $b$ is even, $b - 1 \equiv 0 \pmod 3$, $b \equiv 0 \pmod 5$. So $b$ is a multiple of $10$ with $b \equiv 1 \pmod 3$, and $b = 10$ works.

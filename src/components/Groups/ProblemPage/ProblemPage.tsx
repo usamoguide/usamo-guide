@@ -69,7 +69,7 @@ export default function ProblemPage(props) {
               <div className="rounded-2xl bg-white/90 p-6 dark:bg-slate-900/75">
                 <div className="md:flex md:items-center md:justify-between md:space-x-4 xl:border-b xl:pb-6 dark:border-gray-700">
                   <div>
-                    <h1 className="text-3xl font-extrabold tracking-tight text-gray-900 md:text-4xl dark:text-white">
+                    <h1 className="text-3xl font-semibold tracking-tight text-gray-900 md:text-4xl dark:text-white">
                       Problem: {problem.name}
                     </h1>
                     <p className="mt-2 text-base font-medium text-orange-700 dark:text-orange-300">

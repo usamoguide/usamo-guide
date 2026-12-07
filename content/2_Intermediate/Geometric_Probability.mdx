@@ -38,7 +38,7 @@ A dart board is a regular octagon divided into regions as shown. Suppose that a 
 
 ## Worked Example #2 (1998 AIME #9)
 Two mathematicians take a morning coffee break each day.  They arrive at the cafeteria independently, at random times between 9 a.m. and 10 a.m., and stay for exactly $m$ minutes.  The probability that either one arrives while the other is in the cafeteria is $40 \%,$ and $m = a - b\sqrt {c},$ where $a, b,$ and $c$ are positive integers, and $c$ is not divisible by the square of any prime.  Find $a + b + c.$
- 
+
 > ### Solution
 > The problem statement doesn't directly mention geometry, so we have to make a model of the problem that involves geometry.
 >
@@ -81,7 +81,7 @@ A point $P$ is chosen uniformly AND also randomly inside of a square whose side 
 > ### Solution
 > First off, notice that the problem is asking for a probability based on a distance constraint from the corners of a square, and we can easily visualize this as circular regions!
 >
-> So now, realize that the total area of the square is merely $4 \times 4 = 16$. Next, the region where the distance to a vertex is LESS than or equal to $2$ makes a quarter-circle that has a radius of $2$ at EACH of the $4$ corners. 
+> So now, realize that the total area of the square is merely $4 \times 4 = 16$. Next, the region where the distance to a vertex is LESS than or equal to $2$ makes a quarter-circle that has a radius of $2$ at EACH of the $4$ corners.
 >
 > Combining all this, we get that these $4$ quarter-circles form a $1$ complete circle of radius $2$. Now, the total area of this INVALID region is simply as follows:
 >
@@ -94,7 +94,6 @@ A point $P$ is chosen uniformly AND also randomly inside of a square whose side 
 > Thus, our answer is just the ratio of the valid area to the total area, and we get our answer below!
 >
 > $$\frac{16 - 4\pi}{16} = \boxed{1 - \frac{\pi}{4}}$$
-
 
 ## Worked Example #5 (Points on a segment! (how boring))
 A point $P$ is chosen uniformly and randomly on a line segment $AB$ that has length of $10$. Your job is to find the probability that the area of a square with side length of $AP$ is less than or equal to $16$.
@@ -112,14 +111,13 @@ A point $P$ is chosen uniformly and randomly on a line segment $AB$ that has len
 >
 > $$\frac{4}{10} = \boxed{\frac{2}{5}}$$
 
-
 ## Worked Example #6 (The Tilted Cutting Line)
 A point $P = (x,y)$ is chosen uniformly and randomly inside the following rectangle: rectangle $R = [0, 4] \times [0, 2]$. Your job is to find the probability that the coordinates of $P$ satisfy the inequality $x + 2y \le 4$.
 
 > ### Solution
 > We can find the probability by plotting the region defined by the inequality inside the boundaries of the rectangle in the coordinate plane.
 >
-> The total area of the rectangle is $\text{width} \times \text{height} = 4 \times 2 = 8$. 
+> The total area of the rectangle is $\text{width} \times \text{height} = 4 \times 2 = 8$.
 >
 > To find the valid region, we determine where the boundary line $x + 2y = 4$ intersects the edges of our rectangle:
 > * Setting $y = 0$ gives $x = 4$, which is the bottom-right corner.
@@ -130,7 +128,6 @@ A point $P = (x,y)$ is chosen uniformly and randomly inside the following rectan
 > Since the line bisects the rectangle perfectly, the area of this triangle is exactly half of the total area.
 >
 > $$\frac{4}{8} = \boxed{\frac{1}{2}}$$
-
 
 ## Worked Example #7 (Closer to the Center)
 A point $P$ is chosen uniformly at random inside a square $S$ of side length $2$. Your job is to find the probability that $P$ is closer to the center of the square than it is to any of the four corners of the square.

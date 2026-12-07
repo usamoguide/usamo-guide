@@ -17,7 +17,7 @@ export default function PrivacyPolicyPage(props: PageProps) {
         style={{ background: 'var(--bg-page)' }}
       >
         <div className="mx-auto max-w-3xl px-4 pb-16 sm:px-6 lg:px-8">
-          <h1 className="mt-8 text-4xl font-extrabold text-[#F4EDEA]">
+          <h1 className="mt-8 text-4xl font-semibold text-[#F4EDEA]">
             Privacy Policy
           </h1>
 
@@ -81,7 +81,7 @@ export default function PrivacyPolicyPage(props: PageProps) {
               For privacy questions, contact us at{' '}
               <a
                 href="mailto:contact@usamoguide.com"
-                className="text-[#F0C2FF] underline hover:text-[#F4EDEA]"
+                className="text-[var(--accent)] underline hover:text-[#F4EDEA]"
               >
                 contact@usamoguide.com
               </a>
@@ -90,7 +90,7 @@ export default function PrivacyPolicyPage(props: PageProps) {
 
             <Link
               to="/"
-              className="mb-4 block text-[#F0C2FF] underline hover:text-[#F4EDEA]"
+              className="mb-4 block text-[var(--accent)] underline hover:text-[#F4EDEA]"
             >
               &larr; Back to Home
             </Link>

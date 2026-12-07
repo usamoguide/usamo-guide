@@ -6,13 +6,13 @@ description: Orders
 prerequisites: ["number-theory-advanced", "proof-writing-basics"]
 ---
 
-resource: evan's handout, MONT, etc. 
+resource: evan's handout, MONT, etc.
 
 ## Overview
 
-This is a module about orders, which deals with exponents in NT. 
+This is a module about orders, which deals with exponents in NT.
 
-## Definition 
+## Definition
 
 The **order** of $a\pmod p$, sometimes written as $\text{ord}_p (a)$, is the **smallest** positive integer $m$ such that $a^m\equiv 1\pmod p$.
 
@@ -24,7 +24,7 @@ First, you may question how do you know this value exists. After all, what if, f
 
 **Fermat's Little Theorem.** $a^{p-1} \equiv 1 \pmod p$ for all integers $a$ and primes $p$ where $\gcd(a,p) = 1$.
 
-To prove this, consider two sets $A = \{1,2,\ldots, p-1\}$ and $B = \{a\cdot 1, a\cdot 2,\ldots, a\cdot (p-1)\}$. We will show all elements of $B$ are distinct. 
+To prove this, consider two sets $A = \{1,2,\ldots, p-1\}$ and $B = \{a\cdot 1, a\cdot 2,\ldots, a\cdot (p-1)\}$. We will show all elements of $B$ are distinct.
 
 Consider two elements $\epsilon_1,\epsilon_2 \in A$. For the sake of contradiction, suppose $a\cdot \epsilon_1$ and $a\cdot \epsilon_2$ are the same. Then,
 
@@ -44,11 +44,11 @@ With that conclusion, it is safe to conclude there exists an integer $m$ such th
 
 ## Power of Orders
 
-The power of orders is its minimality. To be more precise: 
+The power of orders is its minimality. To be more precise:
 
 **Theorem 1.** If $k$ is a nonnegative integer such that $a^k\equiv 1\pmod p$, then $\text{ord}_p(a) \mid k$.
 
-Write $m = ord_p(a)$. To prove this, note that due to Divison Algorithm, we can write $k = mq+r$ for integers $m$, $q$, and $r$ where $0 \leq r < m. Notice, 
+Write $m = ord_p(a)$. To prove this, note that due to Divison Algorithm, we can write $k = mq+r$ for integers $m$, $q$, and $r$ where $0 \leq r < m$. Notice,
 
 $$
 a^k\equiv 1\pmod p \implies \left(a^{m}\right)^q\cdot a^r \equiv 1 \pmod p \implies a^r \equiv 1 \pmod p.
@@ -58,7 +58,7 @@ But, if $0 < r < m$ then we contradict the minimality of order. So, $r = 0$ and 
 
 In conjunction with Fermat's Little Theorem, it is clear that $a^{p-1} \equiv 1 \pmod p$, and so $\text{ord}_p(a) \mid (p-1)$.
 
-## Primitive Roots 
+## Primitive Roots
 
 The converse also holds for a prime: there **exists** an integer $a$ such that $\text{ord}_p (a)=p-1$. In particular, the sequence
 
@@ -68,9 +68,9 @@ $$
 
 cycles through all elements from $1$ to $p-1$.
 
-For example, $2$ is a primitive root modulo $3$ as $2^1 \equiv 2 \pmod 3$ and $2^2 \equiv 1 \pmod 3$, and so $\text{ord}_3(2) = 2$. To sum, primitive roots always **exist** for a prime $p$, oftenly denoted by $g$. However, to our surprise, we do not know how to determine the exact value of $g$. 
+For example, $2$ is a primitive root modulo $3$ as $2^1 \equiv 2 \pmod 3$ and $2^2 \equiv 1 \pmod 3$, and so $\text{ord}_3(2) = 2$. To sum, primitive roots always **exist** for a prime $p$, oftenly denoted by $g$. However, to our surprise, we do not know how to determine the exact value of $g$.
 
-I will leave it to you to check that $2$ is a primitive root modulo $11$ and $13$. 
+I will leave it to you to check that $2$ is a primitive root modulo $11$ and $13$.
 
 ## Warm-Up Examples
 

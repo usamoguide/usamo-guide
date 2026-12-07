@@ -8,7 +8,7 @@ prerequisites: ["linear-equations-inequalities"]
 
 ## Overview
 
-Solving inequalities is fundamentally different from solving equations. While an equation usually gives you a specific destination (e.g., $x = 5$), an inequality defines a *landscape* of possibilities. Mastering inequalities for the AMC 8 and AMC 10 requires shifting your mindset from finding "the answer" to finding the boundaries of what is possible. 
+Solving inequalities is fundamentally different from solving equations. While an equation usually gives you a specific destination (e.g., $x = 5$), an inequality defines a *landscape* of possibilities. Mastering inequalities for the AMC 8 and AMC 10 requires shifting your mindset from finding "the answer" to finding the boundaries of what is possible.
 
 This module covers the core tools for bounding expressions, visualizing absolute values, recognizing symmetry, and utilizing the strict mathematical hierarchy of averages.
 
@@ -29,7 +29,7 @@ $$
 ac, \quad ad, \quad bc, \quad bd
 $$
 
-The minimum of $xy$ is the smallest of these four, and the maximum is the largest. 
+The minimum of $xy$ is the smallest of these four, and the maximum is the largest.
 
 ### The "Plugging Endpoints" Strategy
 
@@ -39,8 +39,7 @@ If an expression is strictly **linear** in a variable (e.g., $3x - 7$), it has n
 
 Absolute value is one of the most frequently tested concepts on the AMC. While the algebraic definition is piece-wise ($|x| = x$ if $x \ge 0$, and $-x$ if $x < 0$), the geometric definition is far more powerful: **$|x - c|$ is the distance between $x$ and $c$ on the number line.**
 
-### Core Inequality Forms:
-
+### Core Inequality Forms
 - **The "Less Than" Trap (Inside the Radius):** $|x| \le a \implies -a \le x \le a$. *Geometric meaning:* The distance from $x$ to $0$ is at most $a$. The solutions are "trapped" between $-a$ and $a$.
 
 - **The "Greater Than" Split (Outside the Radius):** $|x| \ge a \implies x \le -a \text{ or } x \ge a$. *Geometric meaning:* The distance from $x$ to $0$ is at least $a$. The solutions split outward in two opposite directions.
@@ -59,18 +58,18 @@ When dealing with quadratics like $ax^2 + bx + c$, you have two ways to find the
 
 ## 4. Symmetry, Equalization, and Matching
 
-Nature loves balance, and so do inequalities. 
+Nature loves balance, and so do inequalities.
 
 ### The Equalization Principle
 
-When you have an expression with symmetric variables (meaning you could swap $x$ and $y$ and the expression doesn't change), the extreme values almost always occur when the variables are **equal to each other**. 
+When you have an expression with symmetric variables (meaning you could swap $x$ and $y$ and the expression doesn't change), the extreme values almost always occur when the variables are **equal to each other**.
 - If $x + y = 10$, the product $xy$ is maximized when $x = y = 5$ (Max = 25).
 - If $x + y = 10$, the sum of squares $x^2 + y^2$ is minimized when $x = y = 5$ (Min = 50).
 
 ### Rearrangement-Lite (Matching Intuition)
 
-To maximize the sum of products of two sequences, pair the **largest with the largest**. To minimize, pair the **largest with the smallest**. 
-For example, if you have weights $3$ and $2$, and variables $a$ and $b$ where $a \ge b$, the sum $3a + 2b$ is strictly greater than or equal to $2a + 3b$. 
+To maximize the sum of products of two sequences, pair the **largest with the largest**. To minimize, pair the **largest with the smallest**.
+For example, if you have weights $3$ and $2$, and variables $a$ and $b$ where $a \ge b$, the sum $3a + 2b$ is strictly greater than or equal to $2a + 3b$.
 
 ## 5. The Mean Inequalities (QM-AM-GM-HM)
 
@@ -139,7 +138,7 @@ We test the four corner products of the intervals:
 - $(5)(-3) = -15$
 - $(5)(4) = 20$
 
-The smallest product is $-15$ and the largest is $20$. Therefore, $-15 \le xy \le 20$. 
+The smallest product is $-15$ and the largest is $20$. Therefore, $-15 \le xy \le 20$.
 
 ### Example 2: Absolute Value Distance
 
@@ -164,9 +163,9 @@ $$
 -1 \le x \le 4
 $$
 
-*Method 2 (Geometric):* Rewrite as $|x - 1.5| \le 2.5$. The distance from $x$ to $1.5$ is at most $2.5$. 
-Going left: $1.5 - 2.5 = -1$. 
-Going right: $1.5 + 2.5 = 4$. 
+*Method 2 (Geometric):* Rewrite as $|x - 1.5| \le 2.5$. The distance from $x$ to $1.5$ is at most $2.5$.
+Going left: $1.5 - 2.5 = -1$.
+Going right: $1.5 + 2.5 = 4$.
 The range is $[-1, 4]$.
 
 ### Example 3: The Vertex Shortcut
@@ -221,7 +220,7 @@ $$
 > Let $a$ and $b$ be positive real numbers such that $a + b = 1$. Find the minimum value of $1/a + 1/b$.
 
 **Solution:**
-We are given a constant sum and asked to minimize the sum of their reciprocals. 
+We are given a constant sum and asked to minimize the sum of their reciprocals.
 
 Apply the AM-HM inequality ($AM \ge HM$):
 

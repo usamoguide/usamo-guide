@@ -6,7 +6,7 @@ description: Interior and exterior angles, diagonals, area, circumradius, inradi
 prerequisites: [geometry-basics, triangle-fundamentals, right-triangles]
 ---
 
-## Brief Introduction 
+## Brief Introduction
 
 First, a regular polygon has all sides equal and all interior angles equal.
 These two conditions are equivalent for convex polygons, and there are many strategies using these such as angle chasing, and computing areas.
@@ -34,7 +34,7 @@ $$
 \phi = 180° - \theta = \frac{360}{n}.
 $$
 
-An important fact to understand is that all exterior angles of any convex polygon always sum to exactly $360°$. 
+An important fact to understand is that all exterior angles of any convex polygon always sum to exactly $360°$.
 hence why the exterior angle formula is $360°/n$. (Because all $n$ exterior angles
 are equal and they sum to $360°$, each must be $360°/n$.)
 
@@ -50,7 +50,6 @@ are equal and they sum to $360°$, each must be $360°/n$.)
 | 8 | Octagon | 135° | 45° |
 | 10 | Decagon | 144° | 36° |
 | 12 | Dodecagon | 150° | 30° |
-
 
 ## Side Length, Circumradius, and Inradius
 
@@ -82,7 +81,7 @@ The second identity follows from the Pythagorean theorem applied to the right tr
 ## Area of Polygons
 
 The area formula comes from dividing the polygon into $n$ congruent isoceles
-triangles from the center. Each triangle has base $s$ and height $r$ (the apothem), so therefore, 
+triangles from the center. Each triangle has base $s$ and height $r$ (the apothem), so therefore,
 
 $$
 A = n \cdot \frac{1}{2} \cdot s \cdot r = \frac{1}{2} \cdot P \cdot r
@@ -90,7 +89,7 @@ $$
 
 where $P = ns$ is the perimeter. A useful form of the formula is that the area equals half the perimeter times the apothem.
 
-Hence in terms of side length alone, we find that 
+Hence in terms of side length alone, we find that
 
 $$
 A = \frac{ns^2}{4}\cot\!\left(\frac{\pi}{n}\right).
@@ -107,12 +106,12 @@ $$
 A = \frac{s^2\sqrt{3}}{4}, \quad R = \frac{s}{\sqrt{3}}, \quad r = \frac{s}{2\sqrt{3}}.
 $$
 
-For a square with side $s$, 
+For a square with side $s$,
 $$
 A = s^2, \quad R = \frac{s\sqrt{2}}{2}, \quad r = \frac{s}{2}.
 $$
 
-For a regular hexagon with side $s$, 
+For a regular hexagon with side $s$,
 $$
 A = \frac{3s^2\sqrt{3}}{2}, \quad R = s, \quad r = \frac{s\sqrt{3}}{2}.
 $$
@@ -141,18 +140,18 @@ A regular $n$-gon has:
   odd $n$).
 - We also see a rotational symmetry of order $n$, where there are rotations by $360°k/n$ for $k=0,1,\ldots,n-1$
   all map the polygon to itself.
-- Dihedral group $D_n$ of order $2n$ as its symmetry group. The concept of dihedral groups can be found in the USAMO Series. 
+- Dihedral group $D_n$ of order $2n$ as its symmetry group. The concept of dihedral groups can be found in the USAMO Series.
 
 ## Examples
 
-### Example 1: Finding Exterior Angles 
+### Example 1: Finding Exterior Angles
 
 **Problem.** A regular polygon has an interior angle of $150°$. How many sides does it have?
 
 **Solution.** Exterior angle $= 180° - 150° = 30°$. Since exterior angles
 sum to $360°$: $n = 360°/30° = \mathbf{12}$ sides.
 
-### Example 2: Finding Diagonals of a Hexagon 
+### Example 2: Finding Diagonals of a Hexagon
 
 **Problem.** A regular hexagon has side length $2$. What is the area of the
 triangle formed by every other vertex?
@@ -167,7 +166,7 @@ $$
 A = \frac{(2\sqrt{3})^2 \sqrt{3}}{4} = \frac{12\sqrt{3}}{4} = \mathbf{3\sqrt{3}}.
 $$
 
-### Example 3: Area via Apothem 
+### Example 3: Area via Apothem
 
 **Problem.** A regular octagon is inscribed in a circle of radius $5$.
 Find the area of the octagon.
@@ -178,7 +177,7 @@ $$
 A = \frac{1}{2}(8)(25)\sin(45°) = 100 \cdot \frac{\sqrt{2}}{2} = \mathbf{50\sqrt{2}}.
 $$
 
-### Example 4: Using Pentagons and its Golden Ratio 
+### Example 4: Using Pentagons and its Golden Ratio
 
 **Problem.** In a regular pentagon with side length $1$, find the length of
 a diagonal.
@@ -197,8 +196,6 @@ $\frac{\sin 72°}{\sin 36°} = 2\cos 36° = 1 + \frac{1}{\phi}$.
 We let $d$ be the diagonal. The triangle $ABC$ has $AB = 1$ and $AC = d$.
 By the similarity of the golden gnomon: $d/1 = 1/(d-1)$, giving
 $d^2 - d - 1 = 0$, so $d = \frac{1+\sqrt{5}}{2} = \phi \approx \mathbf{1.618}$.
-
-
 
 ## Practice Problems
 

@@ -27,7 +27,7 @@ import TableOfContentsBlock from './TableOfContents/TableOfContentsBlock';
 
 const ContentContainer = ({ children }) => (
   <main
-    className="relative overflow-x-hidden pt-6 focus:outline-hidden lg:pt-2"
+    className="relative overflow-x-clip pt-6 focus:outline-hidden lg:pt-2"
     tabIndex={0}
   >
     <div className="mx-auto">
@@ -37,16 +37,20 @@ const ContentContainer = ({ children }) => (
           className="order-1 hidden shrink-0 lg:block"
           style={{ width: '20rem' }}
         />
-        <div className="order-2 w-0 min-w-0 flex-1 overflow-x-auto px-5 sm:px-8 lg:px-10 xl:px-12">
-          <div className="hidden lg:block">
-            <NavBar />
-            <div className="h-8" />
-          </div>
+        <div className="order-2 w-0 min-w-0 flex-1 overflow-x-clip px-5 sm:px-8 lg:px-10 xl:px-12">
+          {/* One centred frame for the nav, the header, the article and its
+              contents rail, so wide screens never leave a void on one side. */}
+          <div className="lesson-frame">
+            <div className="hidden lg:block">
+              <NavBar />
+              <div className="h-8" />
+            </div>
 
-          {children}
+            {children}
 
-          <div className="pt-4 pb-6">
-            <NavBar alignNavButtonsRight={false} />
+            <div className="pt-4 pb-6">
+              <NavBar alignNavButtonsRight={false} />
+            </div>
           </div>
         </div>
       </div>
@@ -127,7 +131,7 @@ export default function MarkdownLayout({
   const problemSolutionFromTree = useContext(ProblemSolutionContext);
   const solutionLayoutContext: ProblemSolutionContextValue | null =
     markdownData instanceof SolutionInfo
-      ? problemSolution ?? problemSolutionFromTree
+      ? (problemSolution ?? problemSolutionFromTree)
       : null;
 
   if (markdownData instanceof SolutionInfo && !solutionLayoutContext) {
@@ -165,21 +169,30 @@ export default function MarkdownLayout({
           <MobileAppBar />
 
           <ContentContainer>
-            <ModuleHeaders moduleLinks={moduleLinks} />
+            <ModuleHeaders
+              moduleLinks={moduleLinks}
+              tableOfContents={tableOfContents}
+            />
 
-            <TableOfContentsBlock tableOfContents={tableOfContents} />
+            {/* Article column plus a sticky contents rail on wide screens;
+                below xl the contents sit above the article. */}
+            <div className="lesson-grid">
+              <TableOfContentsBlock tableOfContents={tableOfContents} />
 
-            {children}
+              <div className="lesson-article">
+                {children}
 
-            {markdownData instanceof ModuleInfo && (
-              <div className="mt-6 mb-2">
-                <LinksToEdit className="group inline-flex items-center rounded-md border border-gray-200 bg-white px-3 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-50 hover:text-gray-900 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700" />
+                {markdownData instanceof ModuleInfo && (
+                  <div className="mt-6 mb-2">
+                    <LinksToEdit className="btn btn-secondary btn-sm" />
+                  </div>
+                )}
+
+                <ModuleProgressUpdateBanner />
+
+                <ForumCTA />
               </div>
-            )}
-
-            <ModuleProgressUpdateBanner />
-
-            <ForumCTA />
+            </div>
           </ContentContainer>
         </div>
       </ProblemSuggestionModalProvider>

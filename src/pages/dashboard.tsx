@@ -1,14 +1,21 @@
-import { graphql, Link, PageProps } from 'gatsby';
+import { graphql, navigate, PageProps } from 'gatsby';
 import * as React from 'react';
-import { SECTION_LABELS } from '../../content/ordering';
+import { SECTION_LABELS, SectionID } from '../../content/ordering';
 import ActiveItems, { ActiveItem } from '../components/Dashboard/ActiveItems';
 import Activity from '../components/Dashboard/Activity';
 import DailyStreak from '../components/Dashboard/DailyStreak';
 import Card from '../components/Dashboard/DashboardCard';
+import TrackFocus from '../components/Dashboard/TrackFocus';
 import Layout from '../components/layout';
 import SEO from '../components/seo';
 import TopNavigationBar from '../components/TopNavigationBar/TopNavigationBar';
 import { useSignIn } from '../context/SignInContext';
+import {
+  firstModuleOf,
+  recommendSection,
+  useGoals,
+  useSolvedToday,
+} from '../context/UserDataContext/properties/goals';
 import { useLastVisitInfo } from '../context/UserDataContext/properties/lastVisit';
 import {
   useLastViewedModule,
@@ -18,7 +25,10 @@ import {
   useUserProgressOnModules,
   useUserProgressOnProblems,
 } from '../context/UserDataContext/properties/userProgress';
-import { useCurrentUser } from '../context/UserDataContext/UserDataContext';
+import {
+  useCurrentUser,
+  useIsUserDataLoaded,
+} from '../context/UserDataContext/UserDataContext';
 import {
   useModulesProgressInfo,
   useProblemsProgressInfo,
@@ -77,6 +87,16 @@ export default function DashboardPage(props: PageProps) {
   const { signIn } = useSignIn();
 
   const lastViewedModuleURL = moduleInfoById[lastViewedModuleID]?.url;
+  const moduleTitles = React.useMemo(
+    () =>
+      Object.fromEntries(
+        Object.entries(moduleInfoById).map(([id, info]) => [
+          id,
+          (info as { title: string }).title,
+        ])
+      ),
+    [moduleInfoById]
+  );
   const activeModules: ActiveItem[] = React.useMemo(() => {
     return Object.keys(userProgressOnModules)
       .filter(
@@ -118,8 +138,28 @@ export default function DashboardPage(props: PageProps) {
       }));
   }, [userProgressOnProblems, showIgnored]);
 
+  const goals = useGoals();
+  const solvedToday = useSolvedToday();
+  const userDataLoaded = useIsUserDataLoaded();
+  // With no module opened yet, the track and first module come from the
+  // goals set in onboarding.
+  const goalSection = goals.completedAt ? recommendSection(goals) : null;
+  const goalModuleID = goalSection ? firstModuleOf(goalSection) : null;
+  const goalModule = goalModuleID ? moduleInfoById[goalModuleID] : null;
   const lastViewedSection =
-    moduleInfoById[lastViewedModuleID]?.section || 'foundations';
+    moduleInfoById[lastViewedModuleID]?.section || goalSection || 'foundations';
+
+  // New students (no goals, no progress) set up their goals first.
+  React.useEffect(() => {
+    if (
+      userDataLoaded &&
+      !goals.completedAt &&
+      !goals.skipped &&
+      Object.keys(userProgressOnModules).length === 0
+    ) {
+      navigate('/onboarding', { replace: true });
+    }
+  }, [userDataLoaded, goals, userProgressOnModules]);
   const moduleProgressIDs = Object.keys(moduleInfoById).filter(
     x => moduleInfoById[x].section === lastViewedSection
   );
@@ -197,7 +237,7 @@ export default function DashboardPage(props: PageProps) {
               >
                 <span
                   className="h-2.5 w-2.5 rounded-full"
-                  style={{ backgroundColor: '#70428A' }}
+                  style={{ backgroundColor: 'rgba(244, 237, 234, 0.45)' }}
                 />
                 Completed
               </span>
@@ -212,7 +252,7 @@ export default function DashboardPage(props: PageProps) {
               >
                 <span
                   className="h-2.5 w-2.5 rounded-full"
-                  style={{ backgroundColor: '#E085FF' }}
+                  style={{ backgroundColor: 'rgba(255, 55, 100, 0.45)' }}
                 />
                 In progress
               </span>
@@ -227,7 +267,7 @@ export default function DashboardPage(props: PageProps) {
               >
                 <span
                   className="h-2.5 w-2.5 rounded-full"
-                  style={{ backgroundColor: '#F0C2FF' }}
+                  style={{ backgroundColor: 'rgba(244, 237, 234, 0.45)' }}
                 />
                 Skipped
               </span>
@@ -260,21 +300,21 @@ export default function DashboardPage(props: PageProps) {
               <div
                 style={{
                   width: `${segment(counts.completed)}%`,
-                  background: '#70428A',
+                  background: 'var(--brand-red)',
                 }}
                 className="h-2"
               />
               <div
                 style={{
                   width: `${segment(counts.inProgress)}%`,
-                  background: '#E085FF',
+                  background: 'rgba(255, 55, 100, 0.45)',
                 }}
                 className="h-2"
               />
               <div
                 style={{
                   width: `${segment(counts.skipped)}%`,
-                  background: '#F0C2FF',
+                  background: 'rgba(244, 237, 234, 0.45)',
                 }}
                 className="h-2"
               />
@@ -310,6 +350,7 @@ export default function DashboardPage(props: PageProps) {
 
         {finishedRendering && (
           <main className="pb-12">
+            <h1 className="sr-only">Dashboard</h1>
             <div className="mx-auto mb-4 max-w-screen-2xl">
               <div className="pt-4 pb-6 lg:px-4">
                 <div className="mb-4 flex flex-wrap">
@@ -320,20 +361,21 @@ export default function DashboardPage(props: PageProps) {
                       </>
                     ) : (
                       <div
-                        className="w-full rounded-2xl px-5 py-5 text-center"
+                        className="w-full rounded-2xl px-5 py-3 text-left"
                         style={{
-                          background: 'rgba(242, 216, 244, 0.9)',
-                          color: '#120F24',
+                          background: 'rgba(244, 237, 234, 0.05)',
+                          border: '1px solid var(--border)',
+                          color: 'var(--brand-cream)',
                         }}
                       >
-                        <div className="flex w-full flex-col items-center gap-4 sm:flex-row sm:justify-center sm:gap-6 lg:justify-between">
-                          <div className="max-w-2xl text-center lg:text-left">
-                            <div className="text-xl font-semibold sm:text-2xl">
+                        <div className="flex w-full flex-wrap items-center gap-x-5 gap-y-3">
+                          <div className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-3 gap-y-1">
+                            <div className="text-base font-semibold">
                               You&apos;re not signed in!
                             </div>
                             <div
-                              className="mt-1 text-sm"
-                              style={{ color: 'rgba(18, 15, 36, 0.8)' }}
+                              className="text-sm"
+                              style={{ color: 'var(--text-secondary)' }}
                             >
                               Track progress, unlock problem sets, and sync
                               across devices.
@@ -341,16 +383,7 @@ export default function DashboardPage(props: PageProps) {
                             <button
                               type="button"
                               onClick={() => signIn()}
-                              className="purple-motion-effect mt-4 inline-flex items-center justify-center rounded-full px-6 py-2 font-mono text-sm leading-tight font-bold"
-                              style={
-                                {
-                                  border: '1px solid rgba(240, 194, 255, 0.34)',
-                                  background: '#6D3B9F',
-                                  '--pme-color': '#F4EDEA',
-                                  '--pme-hover-color': '#201C36',
-                                  '--pme-wipe-bg': '#F0C2FF',
-                                } as React.CSSProperties
-                              }
+                              className="btn btn-primary btn-sm"
                             >
                               Save Progress
                             </button>
@@ -358,7 +391,7 @@ export default function DashboardPage(props: PageProps) {
                           <img
                             src="/images/cryingmascot.png"
                             alt="Crying mascot"
-                            className="h-24 w-auto shrink-0 object-contain sm:h-28"
+                            className="hidden h-12 w-auto shrink-0 object-contain sm:block"
                           />
                         </div>
                       </div>
@@ -367,20 +400,43 @@ export default function DashboardPage(props: PageProps) {
                 </div>
               </div>
             </div>
+            <div className="mx-auto mb-12 max-w-screen-2xl px-4 sm:px-6 lg:px-4">
+              <TrackFocus
+                section={lastViewedSection as SectionID}
+                lastViewedModuleID={lastViewedModuleID}
+                continueURL={
+                  lastViewedModuleURL ||
+                  goalModule?.url ||
+                  '/foundations/fractions_percentages_proportions_p1'
+                }
+                continueLabel={
+                  lastViewedModuleURL
+                    ? `Continue: ${moduleInfoById[lastViewedModuleID]?.title}`
+                    : goalModule
+                      ? `Start: ${goalModule.title}`
+                      : 'Start: Fractions, Proportions and Percentage Conversions!'
+                }
+                goals={goals}
+                solvedToday={solvedToday}
+                progress={userProgressOnModules}
+                moduleTitles={moduleTitles}
+                streak={consecutiveVisits}
+              />
+            </div>
             <div className="mx-auto mb-8 max-w-screen-2xl px-4 sm:px-6 lg:px-4">
               <div className="grid gap-8 lg:grid-cols-3">
                 <section className="lg:col-span-2">
-                  <h1
-                    className="text-3xl leading-tight font-bold"
+                  <h2
+                    className="text-2xl leading-tight font-semibold tracking-[-0.02em]"
                     style={{ color: VANILLA }}
                   >
                     Activity
-                  </h1>
+                  </h2>
                   <Activity />
                 </section>
                 <section className="lg:col-span-1">
                   <h2
-                    className="text-2xl leading-tight font-bold"
+                    className="text-2xl leading-tight font-semibold tracking-[-0.02em]"
                     style={{ color: VANILLA }}
                   >
                     Active items
@@ -406,37 +462,15 @@ export default function DashboardPage(props: PageProps) {
                   </div>
                 </section>
               </div>
-              <div className="mt-6 flex">
-                <Link
-                  className="purple-motion-effect inline-flex w-full items-center justify-center rounded-full px-5 py-3 font-mono text-base leading-tight font-bold"
-                  style={
-                    {
-                      border: '1px solid rgba(240, 194, 255, 0.34)',
-                      background: '#6D3B9F',
-                      '--pme-color': '#F4EDEA',
-                      '--pme-hover-color': '#201C36',
-                      '--pme-wipe-bg': '#F0C2FF',
-                    } as React.CSSProperties
-                  }
-                  to={
-                    lastViewedModuleURL ||
-                    '/foundations/fractions_percentages_proportions_p1'
-                  }
-                >
-                  {lastViewedModuleURL
-                    ? `Continue: ${moduleInfoById[lastViewedModuleID]?.title}`
-                    : 'Start: Fractions, Proportions and Percentage Conversions!'}
-                </Link>
-              </div>
             </div>
             <header>
               <div className="mx-auto max-w-screen-2xl px-8">
-                <h1
-                  className="text-3xl leading-tight font-bold"
+                <h2
+                  className="text-2xl leading-tight font-semibold tracking-[-0.02em]"
                   style={{ color: VANILLA }}
                 >
                   Statistics
-                </h1>
+                </h2>
               </div>
             </header>
             <div className="mx-auto max-w-screen-2xl">

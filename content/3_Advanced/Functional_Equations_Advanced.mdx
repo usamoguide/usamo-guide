@@ -7,18 +7,18 @@ prerequisites: ["functional-equations-p1"]
 ---
 
 ## Introduction
- 
+
 To begin, a functional equation is an equation where the unknown is a function rather than a number. So instead of solving for $x$, you are solving for $f$ and hence finding
 every function that satisfies a given identity for all inputs in some domain. A common approach of these problems is instead finding information about $f$, for instance finding $f(0)$, then $f(1)$, then show $f$ must be linear, or show $f(x+1)$ is determined by $f(x)$, or prove $f$ is injective etc...
 
 ---
- 
+
 ## Problem Solving Techniques
- 
-### Substitution 
+
+### Substitution
 
 **Common standard substitutions to try, in order**
- 
+
 - $x = y = 0$, which determines $f(0)$.
 - $y = 0$ (or $x = 0$): relates $f(x)$ to $f(0)$, may simplify significantly.
 - $x = y$: can turn a two-variable equation into one variable.
@@ -27,71 +27,70 @@ every function that satisfies a given identity for all inputs in some domain. A 
 - $x \leftrightarrow y$ (swap): reveals symmetry or gives a second equation
   to combine with the first.
 
-A very common functional equation is an additive equation (Cauchy's equation), which we will dive deeper into later: \(f(x + y) = f(x) + f(y)\). 
+A very common functional equation is an additive equation (Cauchy's equation), which we will dive deeper into later: $f(x + y) = f(x) + f(y)$.
 
 First, setting $x = y = 0$: $f(0) = 2f(0) \Rightarrow f(0) = 0$.
 Then setting $y = -x$: $f(0) = f(x) + f(-x) \Rightarrow f(-x) = -f(x)$.
 Therefore, $f$ is odd and $f(0) = 0$.
 
 ### 2. Injectivity and Surjectivity
- 
+
 Recalling, a function $f$ is **injective** (one-to-one) if $f(a) = f(b) \Rightarrow a = b$.
 A function $f$ is **surjective** (onto) if for every $c$ in the codomain,
 there exists $x$ with $f(x) = c$.
- 
+
 Thus, we can prove injectivity from a functional equation.** Suppose
 $f(a) = f(b)$. We then substitute both into the equation in a way that forces or shapes the form $a = b$. For example, if $f(x + f(y)) = y + f(x)$, set $x = 0$:
 $f(f(y)) = y + f(0)$. This tells you $f$ is injective, if $f(a) = f(b)$, then $f(f(a)) = f(f(b))$, so $a + f(0) = b + f(0)$,
 giving $a = b$.
- 
+
 ### 3. Cauchy's Functional Equation
- 
+
 The equation $$f(x + y) = f(x) + f(y)$$ is called Cauchy's equation, where the rationals (or with any regularity
 condition such as monotonicity or continuity), the only solutions are the linear form
- 
+
 $$f(x) = cx$$ for some constant $c$.
- 
+
 **Proof over $\mathbb{Q}$.** From substitution, when $f(0)=0$, $f(-x)=-f(x)$,
 $f(2x)=2f(x)$, and by induction, $f(nx)=nf(x)$ for all integers $n$.
 Hence setting $x = p/q$ and using $f(q \cdot p/q) = qf(p/q)$ and $f(p) = pf(1)$
-gives $f(p/q) = f(1) \cdot p/q$. So $f$ is determined entirely by $c = f(1)$. This proof may not particularly be too useful when solving an AIME problem, but can be useful to know in the future. 
- 
+gives $f(p/q) = f(1) \cdot p/q$. So $f$ is determined entirely by $c = f(1)$. This proof may not particularly be too useful when solving an AIME problem, but can be useful to know in the future.
+
 In competition problems, the domain is usually $\mathbb{Z}$ or $\mathbb{Q}$,
 so this conclusion always applies.
- 
+
 ### 4. Multiplicative Equations
- 
+
 Now, we take a look at some multiplicative functional equations. The equation $f(xy) = f(x) + f(y)$ is called the logarithmic Cauchy equation.
 Like the previous pattern, we set $x = y = 1$: $f(1) = 2f(1) \Rightarrow f(1) = 0$. This is also consistent
 with $f(x) = c\log x$.
- 
+
 The equation $f(xy) = f(x)f(y)$ has solutions $f(x) = x^c$ (power functions)
 or $f \equiv 0$ and $f \equiv 1$. Hence setting $x = y = 0$: $f(0) = f(0)^2$,
 so $f(0) \in \{0,1\}$. Setting $y = 0$: $f(0) = f(x)f(0)$ — if $f(0) = 0$,
 then $f \equiv 0$ unless the domain excludes $0$.
- 
+
 ### 5. The $f(f(x)) = x$ Family (Involutions = Functions that act as its own inverse)
- 
-An **involution** is a function satisfying $f(f(x)) = x$ for all $x$. 
+
+An **involution** is a function satisfying $f(f(x)) = x$ for all $x$.
 Hence, if $f(a) = b$, then $f(b) = a$, and we know that it is bijective. Another important note that can be said is that over the real numbers, the graph of an involution is symmetric across the line $y = x$. For instance, $f(x) = c - x$, $f(x) = \dfrac{c}{x}$, or fractional linear transformations of the form $f(x) = \dfrac{ax + b}{cx - a}$ (where $a^2 + bc \ne 0$).
- 
- 
+
 ### 8. Telescoping and Iteration
- 
+
 Sometimes substituting $x \to f(x)$ repeatedly (iterating the equation) can be helpful. If $f(f(x)) = f(x) + 1$, then applying the equation again
 gives $f(f(f(x))) = f(f(x)) + 1 = f(x) + 2$, and so on. This telescopes to
-$f^{(n)}(x) = f(x) + (n-1)$. 
+$f^{(n)}(x) = f(x) + (n-1)$.
 
 Ex: Suppose $f : \mathbb{R} \to \mathbb{R}$ satisfies $f(f(x)) = f(x) + 1$ for all real $x$, and $f(0) = 7$. Find $f^{(2025)}(0)$ and $f(2025)$.
 > **Using iteration:** By the formula above, $f^{(n)}(x) = f(x) + (n-1)$, so
 > $$f^{(2025)}(0) = f(0) + 2024 = 7 + 2024 = 2031.$$
 > Thus, we put $x = 0$: $f(f(0)) = f(0) + 1$, so $f(7) = 8$. Plugging in $x = 7$: $f(f(7)) = f(7) + 1$, so $f(8) = 9$. Similarly, $x = 8$: $f(9) = 10$. We see that value $f(k) = k + 1$ is the input for the next step, so by induction $f(k) = k + 1$ for every integer $k \ge 7$. In particular,
 > $$f(2025) = 2026.$$
- 
+
 ---
- 
-## Summary of the various functional equations 
- 
+
+## Summary of the various functional equations
+
 | Equation | Solution (over $\mathbb{Q}$ or with regularity) |
 |----------|------------------------------------------------|
 | $f(x+y) = f(x)+f(y)$ | $f(x) = cx$ |
@@ -102,102 +101,98 @@ Ex: Suppose $f : \mathbb{R} \to \mathbb{R}$ satisfies $f(f(x)) = f(x) + 1$ for a
 | $f\!\left(\frac{x+y}{2}\right)=\frac{f(x)+f(y)}{2}$ | $f(x) = ax+b$ |
 | $f(f(x)) = x$ | Involution; many solutions |
 | $f(x+1) = f(x) + c$ | $f(x) = cx + f(0)$ |
- 
+
 ---
- 
+
 ## Examples
- 
-### Easy Example 1:
- 
+
+### Easy Example 1
 **Problem.** Let $f : \mathbb{Z} \to \mathbb{Z}$ satisfy $f(m+n) = f(m) + f(n)$
 for all integers $m, n$. Given that $f(3) = 12$, find $f(2019)$.
- 
+
 **Solution.** By Cauchy's equation over $\mathbb{Z}$, $f(n) = cn$ for some
 constant $c$. Since $f(3) = 3c = 12$, we get $c = 4$.
- 
+
 $$f(2019) = 4 \times 2019 = \boxed{8076}.$$
- 
-### Example 2: 
- 
+
+### Example 2
 **Problem.** $f : \mathbb{R} \to \mathbb{R}$ satisfies
-$$f(x + y) + f(x - y) = 2f(x)\cos y$ for all real $x, y$. Find all functions $f$.
- 
+$f(x + y) + f(x - y) = 2f(x)\cos y$ for all real $x, y$. Find all functions $f$.
+
 **Solution.** First, we set $x = 0$: $$f(y) + f(-y) = 2f(0)\cos y.$$
 Then, let $y = 0$: $$2f(x) = 2f(x)\cos 0 = 2f(x). \quad \checkmark \text{ (no new info)}$$
- 
+
 Hence, now we set $x = y$:
- 
+
 $$f(2x) + f(0) = 2f(x)\cos x.$$
- 
+
 Lastly, we use $f(x) = A\sin x$. Then, $$A\sin(x+y) + A\sin(x-y) = 2A\sin x \cos y.$$
- 
+
 This is now the trigonomic sum-to-product identity $\sin(x+y)+\sin(x-y) = 2\sin x\cos y$. ✓
- 
+
 Again, when $f(x) = A\cos x$. Then $$A\cos(x+y)+A\cos(x-y) = 2A\cos x \cos y.$$
- 
+
 **Therefore, the following solutions are:** $f(x) = A\sin x$, $f(x) = A\cos x$, and $f \equiv 0$.
- 
+
 ---
- 
-### Example 3: 
- 
+
+### Example 3
 **Problem.** $f$ satisfies $f(x+1) = \dfrac{f(x) - 1}{f(x) + 1}$ for all
 real $x$. If $f(1) = 2$, find $f(2025)$.
- 
+
 **Solution.** First we compute the first few values:
- 
+
 $$f(1) = 2, \quad f(2) = \frac{2-1}{2+1} = \frac{1}{3}.$$
- 
+
 $$f(3) = \frac{\frac{1}{3}-1}{\frac{1}{3}+1} = \frac{-2/3}{4/3} = -\frac{1}{2}.$$
- 
+
 $$f(4) = \frac{-\frac{1}{2}-1}{-\frac{1}{2}+1} = \frac{-3/2}{1/2} = -3.$$
- 
+
 $$f(5) = \frac{-3-1}{-3+1} = \frac{-4}{-2} = 2 = f(1).$$
- 
-The function is periodic with period $4$. Since $2025 = 4 \times 506 + 1$, thus 
+
+The function is periodic with period $4$. Since $2025 = 4 \times 506 + 1$, thus
 $f(2025) = f(1) = \boxed{2}$.
- 
+
 ---
- 
+
 ### Example 4: Determining $f$ on $\mathbb{Q}$ (AIME Level)
- 
+
 **Problem.** $f : \mathbb{Q} \to \mathbb{Q}$ satisfies $f(1) = 2$ and
- 
+
 $$f(x + y) = f(x) + f(y) + xy$$
- 
+
 for all rationals $x, y$. Find $f(3)$.
- 
+
 **Solution.** Set $x = y = 0$: $f(0) = 2f(0) \Rightarrow f(0) = 0$.
- 
+
 Let $y = 1$: $f(x+1) = f(x) + f(1) + x = f(x) + 2 + x$; Thus, $f(2) = f(1) + 2 + 1 = 5$ and $f(3) = f(2) + 2 + 2 = 9$.
- 
+
 Using another alternate substitution in a functional equations, we let $f(x) = ax^2 + bx$. Then:
- 
+
 $$a(x+y)^2 + b(x+y) = ax^2+bx + ay^2+by + xy.$$
 $$2axy = xy \Rightarrow a = \frac{1}{2}, \quad b \text{ free}.$$
- 
+
 With $f(1) = \frac{1}{2} + b = 2 \Rightarrow b = \frac{3}{2}$.
- 
+
 $$f(x) = \frac{x^2}{2} + \frac{3x}{2} \Rightarrow f(3) = \frac{9}{2} + \frac{9}{2} = \boxed{9}.$$
 
 ---
 
-### Example 5: 
- 
+### Example 5
 **Problem.** Functions $f$ and $g$ satisfy
- 
+
 $$f(x+y) = f(x)g(y) + g(x)f(y), \quad g(x+y) = g(x)g(y) - f(x)f(y)$$
- 
+
 for all reals $x, y$. If $f(1) = \sin\theta$ and $g(1) = \cos\theta$, find
 $f(n)$ and $g(n)$ for all positive integers $n$.
- 
+
 **Solution.** These are the sine and cosine addition formulas. By induction,
- 
+
 $$f(n) = \sin(n\theta), \quad g(n) = \cos(n\theta).$$
 $f(1) = \sin\theta$, $g(1) = \cos\theta$. ✓
 $f(n+1) = f(n)g(1)+g(n)f(1) = \sin(n\theta)\cos\theta + \cos(n\theta)\sin\theta = \sin((n+1)\theta)$. ✓
- 
+
 ## Practice Problems
- 
+
 <Problems problems="practice" />
- 
+

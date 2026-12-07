@@ -27,17 +27,17 @@ This point is also the balance point of the triangle. They also give rise to tri
   <svg viewBox="0 0 360 320" width="320" height="300">
 
     <!-- Triangle -->
-    <line x1="180" y1="40" x2="60" y2="260" stroke="white" strokeWidth="2" />
-    <line x1="180" y1="40" x2="300" y2="260" stroke="white" strokeWidth="2" />
-    <line x1="60" y1="260" x2="300" y2="260" stroke="white" strokeWidth="2" />
+    <line x1="180" y1="40" x2="60" y2="260" stroke="#f4edea" strokeWidth="1.688" />
+    <line x1="180" y1="40" x2="300" y2="260" stroke="#f4edea" strokeWidth="1.688" />
+    <line x1="60" y1="260" x2="300" y2="260" stroke="#f4edea" strokeWidth="1.688" />
 
     <!-- Midpoints -->
     <!-- N on AB -->
-    <circle cx="120" cy="150" r="4" fill="white" />
+    <circle cx="120" cy="150" r="4" fill="#f4edea" />
     <!-- L on AC -->
-    <circle cx="240" cy="150" r="4" fill="white" />
+    <circle cx="240" cy="150" r="4" fill="#f4edea" />
     <!-- M on BC -->
-    <circle cx="180" cy="260" r="4" fill="white" />
+    <circle cx="180" cy="260" r="4" fill="#f4edea" />
 
     <!-- Medians -->
     <line
@@ -45,8 +45,8 @@ This point is also the balance point of the triangle. They also give rise to tri
       y1="40"
       x2="180"
       y2="260"
-      stroke="white"
-      strokeWidth="1.5"
+      stroke="#f4edea"
+      strokeWidth="1.688"
       strokeDasharray="5 5"
     />
 
@@ -55,8 +55,8 @@ This point is also the balance point of the triangle. They also give rise to tri
       y1="260"
       x2="240"
       y2="150"
-      stroke="white"
-      strokeWidth="1.5"
+      stroke="#f4edea"
+      strokeWidth="1.688"
       strokeDasharray="5 5"
     />
 
@@ -65,34 +65,34 @@ This point is also the balance point of the triangle. They also give rise to tri
       y1="260"
       x2="120"
       y2="150"
-      stroke="white"
-      strokeWidth="1.5"
+      stroke="#f4edea"
+      strokeWidth="1.688"
       strokeDasharray="5 5"
     />
 
     <!-- Centroid -->
-    <circle cx="180" cy="186.7" r="5" fill="white" />
+    <circle cx="180" cy="186.7" r="5" fill="#f4edea" />
 
     <!-- Vertices -->
-    <circle cx="180" cy="40" r="5" fill="white" />
-    <circle cx="60" cy="260" r="5" fill="white" />
-    <circle cx="300" cy="260" r="5" fill="white" />
+    <circle cx="180" cy="40" r="5" fill="#f4edea" />
+    <circle cx="60" cy="260" r="5" fill="#f4edea" />
+    <circle cx="300" cy="260" r="5" fill="#f4edea" />
 
     <!-- Labels -->
-    <text x="174" y="24" fill="white" fontSize="18" fontFamily="serif">A</text>
-    <text x="44" y="280" fill="white" fontSize="18" fontFamily="serif">B</text>
-    <text x="306" y="280" fill="white" fontSize="18" fontFamily="serif">C</text>
+    <text x="174" y="24" fill="#f4edea" fontSize="18" fontFamily="serif">A</text>
+    <text x="44" y="280" fill="#f4edea" fontSize="18" fontFamily="serif">B</text>
+    <text x="306" y="280" fill="#f4edea" fontSize="18" fontFamily="serif">C</text>
 
-    <text x="103" y="146" fill="white" fontSize="18" fontFamily="serif">L</text>
-    <text x="246" y="146" fill="white" fontSize="18" fontFamily="serif">N</text>
-    <text x="174" y="282" fill="white" fontSize="18" fontFamily="serif">M</text>
+    <text x="103" y="146" fill="#f4edea" fontSize="18" fontFamily="serif">L</text>
+    <text x="246" y="146" fill="#f4edea" fontSize="18" fontFamily="serif">N</text>
+    <text x="174" y="282" fill="#f4edea" fontSize="18" fontFamily="serif">M</text>
 
-    <text x="190" y="168" fill="white" fontSize="18" fontFamily="serif">G</text>
+    <text x="190" y="168" fill="#f4edea" fontSize="18" fontFamily="serif">G</text>
 
   </svg>
 </div>
 
-In $\triangle ABC,$ 
+In $\triangle ABC,$
 
 $$
 [AMB] = [AMC],
@@ -106,14 +106,14 @@ $$
 [GLA] = [GBL] = [GBM] = [GCM] = [GNC] = [GAN]
 $$
 
-**Proof:** If we drop an altitude from $A$ to $BC,$ triangles $AMB$ and $AMC$ will share this altitude. Their bases are also the same length since $BM=MC.$ Then using $Area = \frac{1}{2} bh,$ these triangles have the same area. 
+**Proof:** If we drop an altitude from $A$ to $BC,$ triangles $AMB$ and $AMC$ will share this altitude. Their bases are also the same length since $BM=MC.$ Then using $Area = \frac{1}{2} bh,$ these triangles have the same area.
 Also, if we drop an altitude from $G$ to $BC,$ we can show $[GBM] = [GMC] = x.$ Repeat for the other three pairs of triangles, obtaining $[GLA] = [GBL] = y$ and $[GAN] = [GNC] = z.$ Then from our previous result, $2y+x = 2z+x.$ Thus $y=z.$ By a similar argument, $x=y,$ so $x=y=z$ and we are done.
 
 ### Ratio Properties
 
 In $\triangle ABC,$ with $M$ as the midpoint of $BC$ and $G$ the centroid, it holds that
 
-$$AG : GM = 2 : 1.$
+$$AG : GM = 2 : 1.$$
 
 **Proof:** We follow the opposite reasoning as our area properties proof. We know that $[BAG] = 2[BGM].$ Therefore since these triangles share an altitude  from $B$ to $AM,$ $AG = 2GM.$ Repeat for the other three medians symmetrically.
 
@@ -127,13 +127,13 @@ $$
 
 You may recognize this as the average of the corresponding $x$ and $y$ coordinates.
 
-**Proof:** First, the midpoint of $(x_2, y_2), (x_3,y_3)$ is 
+**Proof:** First, the midpoint of $(x_2, y_2), (x_3,y_3)$ is
 
 $$
 \left(\dfrac{x_2+x_3}{2},\dfrac{y_2+y_3}{2} \right).
 $$
 
-Next, the point $2/3$ of the way to this point along the median from $(x_1,y_1)$ will be 
+Next, the point $2/3$ of the way to this point along the median from $(x_1,y_1)$ will be
 
 $$
 \dfrac{1}{3} \left [ 2\left(\dfrac{x_2+x_3}{2},\dfrac{y_2+y_3}{2} \right) + (x_1,y_1) \right]
@@ -142,13 +142,11 @@ $$
 \left(\dfrac{x_1+x_2+x_3}{3},\dfrac{y_1+y_2+y_3}{3} \right).
 $$
 
-
 ## Common Pitfalls
 
 - Flipping the $2:1$ ratio, or mistaking it for $1:1.$
 - Assuming medians are perpendicular from their appearance on a diagram.
 - Confusing medians with angle bisectors or altitudes.
-
 
 ## Worked Example
 
@@ -177,8 +175,6 @@ The medians divide a triangle into six equal areas. If one of the small
 triangles has area $5$, what is the area of the whole triangle?
 
 $6\cdot 5 = 30$.
-
-
 
 ## Practice Problems
 

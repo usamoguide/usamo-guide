@@ -19,26 +19,21 @@ export default function ProblemsListHeader(
   props: ProblemsListHeaderProps
 ): JSX.Element {
   return (
-    <tr className="border-b border-gray-200 bg-gray-50 pr-4 md:pr-6 dark:border-gray-700 dark:bg-gray-800">
+    <tr className="list-table-head">
       <th
-        className="px-3 py-3 text-center text-xs leading-4 font-medium tracking-wider uppercase"
         colSpan={2} // first column is anchor
       >
         Status
       </th>
 
-      <th className="px-3 py-3 text-left text-xs leading-4 font-medium tracking-wider uppercase">
-        {props.isDivisionTable ? 'Contest' : 'Source'}
-      </th>
+      <th>{props.isDivisionTable ? 'Contest' : 'Source'}</th>
 
-      <th className="px-3 py-3 text-left text-xs leading-4 font-medium tracking-wider whitespace-nowrap uppercase sm:pl-9">
-        Problem Name
-      </th>
+      <th>Problem Name</th>
 
       {props.showDifficulty &&
         (props.isDivisionTable ? (
           props.showSolvePercentage && (
-            <th className="px-3 py-3 text-left text-xs leading-4 font-medium tracking-wider uppercase">
+            <th>
               <TextTooltip
                 content={
                   props.showPlatinumSolvePercentageMessage
@@ -51,24 +46,14 @@ export default function ProblemsListHeader(
             </th>
           )
         ) : (
-          <th className="px-3 py-3 text-left text-xs leading-4 font-medium tracking-wider uppercase">
-            Difficulty
-          </th>
+          <th>Difficulty</th>
         ))}
 
-      <th className="px-3 py-3 text-left text-xs leading-4 font-medium tracking-wider uppercase">
-        Tags
-      </th>
+      <th>Tags</th>
 
-      {props.isDivisionTable && (
-        <th className="px-3 py-3 text-left text-xs leading-4 font-medium tracking-wider uppercase">
-          Module
-        </th>
-      )}
+      {props.isDivisionTable && <th>Module</th>}
 
-      <th className="py-3 pr-2 text-left text-xs leading-4 font-medium tracking-wider uppercase md:pr-3">
-        {/*More*/}
-      </th>
+      <th>{/*More*/}</th>
     </tr>
   );
 }
