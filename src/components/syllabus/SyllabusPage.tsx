@@ -22,7 +22,6 @@ import Layout from '../layout';
 import SEO from '../seo';
 import TopNavigationBar from '../TopNavigationBar/TopNavigationBar';
 import ModuleLink from './ModuleLink';
-import ModuleStatusSelect from './ModuleStatusSelect';
 
 const SECTION_DESCRIPTION: { [key in SectionID]: React.ReactNode } = {
   general: (
@@ -167,34 +166,6 @@ export default function SyllabusPage({
         pathname={path}
       />
       <div className="relative min-h-screen overflow-hidden bg-[var(--bg-page)]">
-        <div className="pointer-events-none absolute inset-0">
-          <div className="absolute inset-0 opacity-20">
-            <svg className="h-full w-full" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <pattern
-                  id="syllabus-grid-pattern"
-                  width="50"
-                  height="50"
-                  patternUnits="userSpaceOnUse"
-                >
-                  <path
-                    d="M 50 0 L 0 0 0 50"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1"
-                    className="text-[var(--accent)]/30"
-                  />
-                </pattern>
-              </defs>
-              <rect
-                width="100%"
-                height="100%"
-                fill="url(#syllabus-grid-pattern)"
-              />
-            </svg>
-          </div>
-        </div>
-
         <TopNavigationBar />
 
         <main>
@@ -281,62 +252,51 @@ export default function SyllabusPage({
             </div>
           </div>
 
-          <div className="syl-chapters">
-            {section.map((category, c) => {
-              const items = category.items.filter(
-                (x): x is NonNullable<typeof x> => Boolean(x)
-              );
-              return (
-                <section
-                  key={category.name}
-                  className="syl-chapter"
-                  aria-labelledby={`chapter-${c}`}
-                >
-                  <div className="syl-chapter-head">
-                    <span className="syl-chapter-n" aria-hidden="true">
-                      {String(c + 1).padStart(2, '0')}
-                    </span>
-                    <h2 id={`chapter-${c}`} className="syl-chapter-title">
-                      {category.name}
-                    </h2>
-                    <p className="syl-chapter-desc">{category.description}</p>
-                    <div className="syl-chapter-progress">
-                      {/* eslint-disable-next-line react-hooks/rules-of-hooks */}
-                      {useProgressBarForCategory(category)}
-                    </div>
-                    <span className="syl-chapter-count">
-                      {items.length} module{items.length === 1 ? '' : 's'}
-                    </span>
+          <div
+            className="syllabus-dotted-line-container syl-list relative mx-auto max-w-(--breakpoint-xl) space-y-6 px-4 py-12"
+            data-track={division}
+          >
+            {section.map(category => (
+              <div
+                key={category.name}
+                className="group/category flex flex-col rounded-2xl bg-[var(--card-bg)] p-4 transition md:flex-row"
+              >
+                <div className="flex flex-1 flex-col items-center justify-center pr-0 text-center md:pr-12">
+                  <h2 className="py-3 text-2xl leading-tight font-bold tracking-tight text-[#F4EDEA]/80 transition duration-150 group-hover/category:text-[#F4EDEA] md:text-3xl">
+                    {category.name}
+                  </h2>
+                  <div className="py-2 leading-6 text-[#D2D4C8] transition group-hover/category:text-[#F4EDEA]">
+                    {/* eslint-disable-next-line react-hooks/rules-of-hooks */}
+                    {useProgressBarForCategory(category)}
                   </div>
-                  <ol className="syl-modules">
-                    {items.map((item, i) => (
-                      <li key={item.frontmatter.id} className="syl-item">
-                        <ModuleStatusSelect
-                          moduleID={item.frontmatter.id}
-                          title={item.frontmatter.title}
-                        />
-                        <ModuleLink
-                          index={`${c + 1}.${i + 1}`}
-                          problemIDs={problemIDsByModule[item.frontmatter.id]}
-                          link={
-                            new ModuleLinkInfo(
-                              item.frontmatter.id,
-                              division,
-                              item.frontmatter.title,
-                              item.frontmatter.description,
-                              item.frontmatter.frequency as ModuleFrequency,
-                              item.isIncomplete,
-                              [],
-                              item.fields?.gitAuthorTime
-                            )
-                          }
-                        />
-                      </li>
+                  <p className="max-w-sm text-sm text-[#D2D4C8] transition group-hover/category:text-[#F4EDEA]">
+                    {category.description}
+                  </p>
+                </div>
+                <div className="flex-1 pl-12">
+                  {category.items
+                    .filter((x): x is NonNullable<typeof x> => Boolean(x))
+                    .map(item => (
+                      <ModuleLink
+                        key={item.frontmatter.id}
+                        problemIDs={problemIDsByModule[item.frontmatter.id]}
+                        link={
+                          new ModuleLinkInfo(
+                            item.frontmatter.id,
+                            division,
+                            item.frontmatter.title,
+                            item.frontmatter.description,
+                            item.frontmatter.frequency as ModuleFrequency,
+                            item.isIncomplete,
+                            [],
+                            item.fields?.gitAuthorTime
+                          )
+                        }
+                      />
                     ))}
-                  </ol>
-                </section>
-              );
-            })}
+                </div>
+              </div>
+            ))}
           </div>
         </main>
       </div>

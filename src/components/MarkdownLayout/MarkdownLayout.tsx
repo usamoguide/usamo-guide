@@ -169,10 +169,7 @@ export default function MarkdownLayout({
           <MobileAppBar />
 
           <ContentContainer>
-            <ModuleHeaders
-              moduleLinks={moduleLinks}
-              tableOfContents={tableOfContents}
-            />
+            <ModuleHeaders moduleLinks={moduleLinks} />
 
             {/* Article column plus a sticky contents rail on wide screens;
                 below xl the contents sit above the article. */}

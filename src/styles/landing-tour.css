@@ -2,59 +2,53 @@
 /* Design pixels of the captured lesson; landing.css scales them with --u. */
 .lx-screen {
   --side-w: 340;
-  --art-h: 5966;
-  --travel: 5066;
+  --art-h: 5685;
+  --travel: 4785;
   --toc-x: 794;
-  --toc-y: 461;
+  --toc-y: 354;
   --toc-w: 255;
   --toc-h: 832;
   --lead: 230;
 }
 
 .lx-scr-mark {
-  top: calc(calc(52.5 + 42.1 * clamp(0, (var(--read) - 623) / 24, 1) + 31.4 * clamp(0, (var(--read) - 1201) / 24, 1) + 31.4 * clamp(0, (var(--read) - 1387) / 24, 1) + 42.1 * clamp(0, (var(--read) - 1609) / 24, 1) + 31.4 * clamp(0, (var(--read) - 2221) / 24, 1) + 42.1 * clamp(0, (var(--read) - 2624) / 24, 1) + 31.4 * clamp(0, (var(--read) - 2703) / 24, 1) + 31.4 * clamp(0, (var(--read) - 2918) / 24, 1) + 54.0 * clamp(0, (var(--read) - 3066) / 24, 1) + 42.1 * clamp(0, (var(--read) - 3231) / 24, 1) + 31.4 * clamp(0, (var(--read) - 3309) / 24, 1) + 52.2 * clamp(0, (var(--read) - 3515) / 24, 1) + 31.4 * clamp(0, (var(--read) - 3721) / 24, 1) + 31.4 * clamp(0, (var(--read) - 3869) / 24, 1) + 52.2 * clamp(0, (var(--read) - 4046) / 24, 1) + 62.9 * clamp(0, (var(--read) - 4268) / 24, 1) + 42.1 * clamp(0, (var(--read) - 4779) / 24, 1) + 31.4 * clamp(0, (var(--read) - 4857) / 24, 1) + 31.4 * clamp(0, (var(--read) - 5372) / 24, 1) + 52.2 * clamp(0, (var(--read) - 5915) / 24, 1) + 73.1 * clamp(0, (var(--read) - 6949) / 24, 1) + 83.7 * clamp(0, (var(--read) - 8741) / 24, 1)) * var(--u));
-  height: calc(calc(31.4 + 22.6 * clamp(0, (var(--read) - 2918) / 24, 1) + -22.6 * clamp(0, (var(--read) - 3066) / 24, 1) + 20.8 * clamp(0, (var(--read) - 3309) / 24, 1) + -20.8 * clamp(0, (var(--read) - 3515) / 24, 1) + 20.8 * clamp(0, (var(--read) - 3869) / 24, 1) + -20.8 * clamp(0, (var(--read) - 4268) / 24, 1) + 20.8 * clamp(0, (var(--read) - 5372) / 24, 1) + 20.8 * clamp(0, (var(--read) - 5915) / 24, 1) + -41.6 * clamp(0, (var(--read) - 8741) / 24, 1)) * var(--u));
+  top: calc(calc(52.5 + 31.4 * clamp(0, (var(--read) - 948) / 24, 1) + 31.4 * clamp(0, (var(--read) - 1135) / 24, 1) + 42.1 * clamp(0, (var(--read) - 1357) / 24, 1) + 31.4 * clamp(0, (var(--read) - 1969) / 24, 1) + 42.1 * clamp(0, (var(--read) - 2372) / 24, 1) + 31.4 * clamp(0, (var(--read) - 2451) / 24, 1) + 31.4 * clamp(0, (var(--read) - 2666) / 24, 1) + 54.0 * clamp(0, (var(--read) - 2814) / 24, 1) + 42.1 * clamp(0, (var(--read) - 2979) / 24, 1) + 31.4 * clamp(0, (var(--read) - 3057) / 24, 1) + 52.2 * clamp(0, (var(--read) - 3234) / 24, 1) + 31.4 * clamp(0, (var(--read) - 3440) / 24, 1) + 31.4 * clamp(0, (var(--read) - 3588) / 24, 1) + 52.2 * clamp(0, (var(--read) - 3765) / 24, 1) + 62.9 * clamp(0, (var(--read) - 3987) / 24, 1) + 42.1 * clamp(0, (var(--read) - 4498) / 24, 1) + 31.4 * clamp(0, (var(--read) - 4576) / 24, 1) + 31.4 * clamp(0, (var(--read) - 5090) / 24, 1) + 52.2 * clamp(0, (var(--read) - 5634) / 24, 1) + 52.2 * clamp(0, (var(--read) - 6667) / 24, 1) + 83.7 * clamp(0, (var(--read) - 8460) / 24, 1) + 35.7 * clamp(0, (var(--read) - 8663) / 24, 1)) * var(--u));
+  height: calc(calc(31.4 + 22.6 * clamp(0, (var(--read) - 2666) / 24, 1) + -22.6 * clamp(0, (var(--read) - 2814) / 24, 1) + 20.8 * clamp(0, (var(--read) - 3057) / 24, 1) + -20.8 * clamp(0, (var(--read) - 3234) / 24, 1) + 20.8 * clamp(0, (var(--read) - 3588) / 24, 1) + -20.8 * clamp(0, (var(--read) - 3987) / 24, 1) + 20.8 * clamp(0, (var(--read) - 5090) / 24, 1) + 20.8 * clamp(0, (var(--read) - 6667) / 24, 1) + -41.6 * clamp(0, (var(--read) - 8460) / 24, 1)) * var(--u));
 }
 
-.lx-callout[data-k="0"] { --cx: 393; --cy: 282; --ty: -50%; --at: 271; }
-.lx-callout[data-k="2"] { --cx: 754; --cy: 2117; --ty: -50%; --at: 2020; }
-.lx-callout[data-k="3"] { --cx: 372; --cy: 5094; --ty: -50%; --at: 5066; }
+.lx-callout[data-k="0"] { --cx: 754; --cy: 1865; --ty: -50%; --at: 1767; }
+.lx-callout[data-k="1"] { --cx: 372; --cy: 4813; --ty: -50%; --at: 4785; }
 
 @keyframes lx-read {
   0% { --read: 0; }
   5.0% { --read: 0; }
-  5.57% { --read: 41; }
-  12.57% { --read: 41; }
-  36.73% { --read: 1790; }
-  43.73% { --read: 1790; }
-  85.82% { --read: 4836; }
-  92.82% { --read: 4836; }
-  96.0% { --read: 5066; }
-  100% { --read: 5066; }
+  29.73% { --read: 1537; }
+  36.73% { --read: 1537; }
+  85.3% { --read: 4555; }
+  92.3% { --read: 4555; }
+  96.0% { --read: 4785; }
+  100% { --read: 4785; }
 }
 
 @keyframes lx-read-phone {
   0% { --read: 0; }
   5.0% { --read: 0; }
-  5.99% { --read: 106; }
-  12.99% { --read: 106; }
-  43.03% { --read: 3336; }
-  50.03% { --read: 3336; }
-  88.48% { --read: 7469; }
-  95.48% { --read: 7469; }
-  96.0% { --read: 7525; }
-  100% { --read: 7525; }
+  38.17% { --read: 3170; }
+  45.17% { --read: 3170; }
+  88.41% { --read: 7303; }
+  95.41% { --read: 7303; }
+  96.0% { --read: 7359; }
+  100% { --read: 7359; }
 }
 
 @media (max-width: 639px) {
   .lx-screen {
     --side-w: 0;
-    --art-h: 8369;
-    --travel: 7525;
+    --art-h: 8203;
+    --travel: 7359;
     --lead: 200;
   }
 
-  .lx-callout[data-k="0"] { --cx: 21; --cy: 296; --ty: -100%; --at: 306; }
-  .lx-callout[data-k="2"] { --cx: 21; --cy: 3526; --ty: -100%; --at: 3536; }
-  .lx-callout[data-k="3"] { --cx: 21; --cy: 7659; --ty: -100%; --at: 7669; }
+  .lx-callout[data-k="0"] { --cx: 21; --cy: 3360; --ty: -100%; --at: 3370; }
+  .lx-callout[data-k="1"] { --cx: 21; --cy: 7493; --ty: -100%; --at: 7503; }
 }

@@ -46,26 +46,7 @@ export default function SectionsDropdown({
               <div className="sections-dropdown-list py-1">
                 {SECTIONS.map(section => {
                   const className = `sections-dropdown-item relative block w-full rounded-lg px-5 py-2.5 text-left font-sans text-base leading-normal whitespace-nowrap text-[#F4EDEA] transition-[background-color,color,padding-left,box-shadow] duration-200 hover:bg-white/10 hover:pl-[26px] hover:text-[#FF3764] focus:outline-hidden data-[active]:bg-white/10 data-[active]:text-[#F4EDEA] data-[disabled]:text-[#F4EDEA]/45 ${section === currentSection ? 'sections-dropdown-item-current' : ''}`;
-                  const children = (
-                    <>
-                      {SECTION_LABELS[section]}
-                      {section === currentSection && (
-                        <span className="dark:text-dark-med-emphasis absolute inset-y-0 right-0 flex items-center pr-4 text-gray-300">
-                          <svg
-                            className="h-5 w-5"
-                            viewBox="0 0 20 20"
-                            fill="currentColor"
-                          >
-                            <path
-                              fillRule="evenodd"
-                              d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                              clipRule="evenodd"
-                            />
-                          </svg>
-                        </span>
-                      )}
-                    </>
-                  );
+                  const children = <>{SECTION_LABELS[section]}</>;
                   return (
                     <MenuItem
                       key={section}

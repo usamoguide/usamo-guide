@@ -36,8 +36,6 @@ CSS = "src/styles/landing-tour.css"
 # The features the tour stops at, in reading order: (selector, label).
 # "selector@n" takes the nth match.
 STOPS = [
-    (".module-anatomy", "Every lesson mapped at a glance"),
-    (".kind-tile@1", "Sections marked by kind"),
     (".math-display@4", "Typeset like a textbook"),
     ('.md-h2[data-kind="example"]', "Worked examples, step by step"),
 ]

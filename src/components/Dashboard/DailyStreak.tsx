@@ -36,7 +36,7 @@ const ComeBackTimer = ({ tomorrowMilliseconds }) => {
 
 const PhotoCard = ({ text, day, tomorrowMilliseconds, hiddenOnDesktop }) => {
   return (
-    <div className={'mb-8 w-full' + (hiddenOnDesktop ? ' lg:hidden' : '')}>
+    <div className={'mb-4 w-full' + (hiddenOnDesktop ? ' lg:hidden' : '')}>
       <div
         className="flex flex-col overflow-hidden sm:rounded-2xl"
         style={{
@@ -61,7 +61,7 @@ const PhotoCard = ({ text, day, tomorrowMilliseconds, hiddenOnDesktop }) => {
             </div>
           ) : null}
           <div
-            className="flex min-h-[220px] items-center justify-center px-6 py-10 text-center text-lg font-semibold"
+            className="flex min-h-[140px] items-center justify-center px-6 py-8 text-center text-lg font-semibold"
             style={
               tomorrowMilliseconds >= 0
                 ? {
@@ -178,22 +178,6 @@ export default function DailyStreak({ streak }) {
       );
     }
   };
-  const leftCows = () => {
-    // 2-column format for desktop, so hide every other cow
-    const items: React.ReactElement[] = [];
-    for (let i = maxInd; i >= 0; --i) {
-      items.push(getComponent(i, (maxInd - i) % 2 == 1));
-    }
-    return items;
-  };
-  const rightCows = () => {
-    // desktop-only
-    const items: React.ReactElement[] = [];
-    for (let i = maxInd - 1; i >= 0; i -= 2) {
-      items.push(getComponent(i, false));
-    }
-    return items;
-  };
   return (
     <>
       <div
@@ -227,8 +211,12 @@ export default function DailyStreak({ streak }) {
         </div>
       </div>
 
-      <div>{leftCows()}</div>
-      <div className="hidden lg:block">{rightCows()}</div>
+      {/* One column on the dashboard: the next insight and the latest one. */}
+      <div className="mt-6">
+        {[maxInd, maxInd - 1]
+          .filter(i => i >= 0)
+          .map(i => getComponent(i, false))}
+      </div>
     </>
   );
 }

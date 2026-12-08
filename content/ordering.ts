@@ -275,7 +275,7 @@ const MODULE_ORDERING: { [key in SectionID]: Chapter[] } = {
     },
     {
       name: 'Vectors',
-      description: 'Lifting the exponent, orders, and deeper divisibility arguments.',
+      description: 'Vector operations, linear combinations, and vector methods in geometry.',
       items: ['intro-to-vectors'],
     },
     {

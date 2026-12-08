@@ -51,8 +51,6 @@ function FoldLayers(): JSX.Element {
   stage shows the still lesson page instead.
 */
 const TOUR_STOPS = [
-  'Every lesson mapped at a glance',
-  'Sections marked by kind',
   'Typeset like a textbook',
   'Worked examples, step by step',
 ];

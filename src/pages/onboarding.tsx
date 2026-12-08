@@ -162,8 +162,6 @@ const STEPS = [
 const MOODS: Mood[] = ['hello', 'happy', 'cheer', 'sad'];
 const LEAVING = 'Leaving already? You can set your goals any time.';
 const WEEK = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
-// The marks of the lesson pages, scattered behind the stage.
-const FIELD = '§∀∴⇒⊥†∑π√∞∫∂∈'.split('');
 
 const reducedMotion = () =>
   typeof window !== 'undefined' &&
@@ -470,28 +468,7 @@ export default function OnboardingPage(props: PageProps): JSX.Element {
   return (
     <Layout>
       <SEO title="Set your goals" image={null} pathname={props.path} noIndex />
-      <div
-        className="ob-page"
-        data-page-tone="dark"
-        style={{ '--step': step } as React.CSSProperties}
-      >
-        <div className="ob-field" aria-hidden="true">
-          {FIELD.map((g, i) => (
-            <span
-              key={i}
-              style={
-                {
-                  '--x': `${(i * 61) % 100}%`,
-                  '--y': `${(i * 37 + 11) % 100}%`,
-                  '--z': (i % 4) + 1,
-                } as React.CSSProperties
-              }
-            >
-              {g}
-            </span>
-          ))}
-        </div>
-
+      <div className="ob-page" data-page-tone="dark">
         <header className="ob-top">
           <button
             type="button"

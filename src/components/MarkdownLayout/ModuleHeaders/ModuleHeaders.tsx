@@ -5,75 +5,18 @@ import { SECTION_LABELS } from '../../../../content/ordering';
 import { useMarkdownLayout } from '../../../context/MarkdownLayoutContext';
 import { useMarkdownProblems } from '../../../context/MarkdownProblemListsContext';
 import { ProblemSolutionContext } from '../../../context/ProblemSolutionContext';
-import { ModuleInfo, ModuleLinkInfo, TOCHeading } from '../../../models/module';
+import { ModuleInfo, ModuleLinkInfo } from '../../../models/module';
 import { getProblemURL } from '../../../models/problem';
 import { useProblemsProgressInfo } from '../../../utils/getProgressInfo';
-import {
-  classifyHeading,
-  SECTION_KINDS,
-  SectionKind,
-} from '../../../utils/sectionKinds';
 import { ClientOnly } from '../../ClientOnly';
 import { DashboardProgressSmall } from '../../Dashboard/DashboardProgress';
 import { Frequency } from '../../Frequency';
 import MarkCompleteButton from '../MarkCompleteButton';
 
-/*
-  The module's anatomy, read from its section headings: how many concepts,
-  examples, pitfalls... it holds, each in its kind's icon and hue, plus the
-  real number of practice problems. Gives every lesson the same at-a-glance
-  shape before the reader starts.
-*/
-const KIND_ORDER: SectionKind[] = [
-  'overview',
-  'concept',
-  'example',
-  'strategy',
-  'pitfall',
-  'practice',
-  'notes',
-];
-
-function ModuleAnatomy({
-  tableOfContents,
-  problemCount,
-}: {
-  tableOfContents: TOCHeading[];
-  problemCount: number;
-}): JSX.Element | null {
-  const top = Math.min(...tableOfContents.map(h => h.depth));
-  const counts = new Map<SectionKind, number>();
-  for (const heading of tableOfContents) {
-    if (heading.depth !== top) continue;
-    const kind = classifyHeading(heading.value);
-    if (kind) counts.set(kind, (counts.get(kind) ?? 0) + 1);
-  }
-  if (problemCount > 0) counts.set('practice', problemCount);
-  const kinds = KIND_ORDER.filter(kind => counts.has(kind));
-  if (kinds.length < 2) return null;
-  return (
-    <ul className="module-anatomy" aria-label="What this module covers">
-      {kinds.map(kind => {
-        const n = counts.get(kind)!;
-        const meta = SECTION_KINDS[kind];
-        const text =
-          kind === 'practice' && problemCount > 0
-            ? `${n} practice problem${n === 1 ? '' : 's'}`
-            : n > 1 && meta.plural !== meta.label
-              ? `${n} ${meta.plural.toLowerCase()}`
-              : meta.label;
-        return <li key={kind}>{text}</li>;
-      })}
-    </ul>
-  );
-}
-
 export default function ModuleHeaders({
   moduleLinks,
-  tableOfContents = [],
 }: {
   moduleLinks: ModuleLinkInfo[];
-  tableOfContents?: TOCHeading[];
 }): JSX.Element {
   const {
     markdownLayoutInfo: markdownData,
@@ -205,15 +148,7 @@ export default function ModuleHeaders({
           </p>
         )}
 
-        {markdownData instanceof ModuleInfo && (
-          <ModuleAnatomy
-            tableOfContents={tableOfContents}
-            problemCount={problemIDs.length}
-          />
-        )}
-
-        {markdownData instanceof ModuleInfo &&
-        moduleHeaderLinks?.length > 0 ? (
+        {markdownData instanceof ModuleInfo && moduleHeaderLinks?.length > 0 ? (
           <p className="module-prereqs">
             <span className="module-prereqs-label">Prerequisites</span>
             {moduleHeaderLinks.map(link =>

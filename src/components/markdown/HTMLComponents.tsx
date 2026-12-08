@@ -80,8 +80,8 @@ const h1 = ({ id, children, ...props }): JSX.Element => (
     {children}
   </h1>
 );
-// Section headings carry their kind (src/utils/sectionKinds.tsx): its margin
-// mark in the kind's hue, and a data-kind for the hairline beneath.
+// Section headings carry their kind (src/utils/sectionKinds.tsx); its hue
+// colours the heading link's hover underline.
 const h2 = ({ id, children, ...props }): JSX.Element => {
   const kind = classifyHeading(textOf(children));
   return (
