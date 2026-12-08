@@ -1,0 +1,133 @@
+---
+id: congruences-advanced-modular-methods
+title: "Module 05: Congruences & Advanced Modular Methods"
+author: Emily Qian 
+description: Finding cycles by hand, solving linear congruences with the Euclidean algorithm, merging congruences with CRT (even when moduli share factors), and using residue tables to rule out solutions.
+prerequisites:
+---
+
+# Module 05: Congruences & Advanced Modular Methods
+
+## Overview
+
+Congruences replace huge or unknown integers with small remainders. This module is about working with them by hand, with no big theorems required: finding the cycle of a power directly, undoing multiplication with the Euclidean algorithm, gluing congruences together, and building residue tables that prove an equation is impossible.
+
+## Key Ideas
+
+### Cycles by Hand
+
+Write $a \equiv b \pmod n$ when $n \mid a-b$. Congruences add and multiply, so we can reduce at every step. The powers of a number mod $n$ always repeat, and the exponent only matters modulo the length of that repetition.
+
+The fastest way to find the cycle is to build powers by squaring and reducing each time, until you hit $1$.
+
+**Example.** Find the last two digits of $3^{2027}$.
+
+Work mod $100$:
+
+$$3^2=9,\quad 3^4=81,\quad 3^5=243\equiv 43,\quad 3^{10}\equiv 43^2=1849\equiv 49,\quad 3^{20}\equiv 49^2=2401\equiv 1.$$
+
+So the cycle length divides $20$, and only $2027 \bmod 20 = 7$ matters:
+
+$$3^{2027}\equiv 3^7 = 3^5\cdot 9\equiv 43\cdot 9 = 387 \equiv 87 \pmod{100}.$$
+
+The cycle length always divides $\varphi(n)$ when $\gcd(a,n)=1$ (here $20 \mid \varphi(100)=40$), but you rarely need that. Finding $a^k\equiv 1$ by squaring is usually faster than invoking a theorem.
+
+### Inverses and Linear Congruences
+
+To solve $ax \equiv b \pmod n$ with $\gcd(a,n)=1$, multiply by the inverse of $a$. For small numbers you can guess it. For larger ones, run the Euclidean algorithm and back-substitute.
+
+**Example.** Solve $17x \equiv 5 \pmod{43}$.
+
+Euclid: $43 = 2\cdot 17 + 9$, $17 = 1\cdot 9 + 8$, $9 = 1\cdot 8 + 1$. Back-substituting:
+
+$$1 = 9 - 8 = 9 - (17-9) = 2\cdot 9 - 17 = 2(43 - 2\cdot 17) - 17 = 2\cdot 43 - 5\cdot 17.$$
+
+So $17\cdot(-5)\equiv 1 \pmod{43}$, and the inverse of $17$ is $-5\equiv 38$. Then
+
+$$x \equiv 5\cdot(-5) = -25 \equiv 18 \pmod{43}.$$
+
+Check: $17\cdot 18 = 306 = 301 + 5$ and $301 = 7\cdot 43$ ✓.
+
+If $\gcd(a,n)=g>1$, there is a solution only when $g \mid b$. In that case divide $a$, $b$, and $n$ all by $g$, and you get exactly $g$ solutions mod $n$.
+
+**Example.** Solve $12x\equiv 18 \pmod{30}$.
+
+Here $g=6$ and $6\mid 18$. Dividing by $6$: $2x\equiv 3 \pmod 5$, so $x\equiv 3\cdot 3=9\equiv 4 \pmod 5$. The solutions mod $30$ are $x\equiv 4,9,14,19,24,29$.
+
+### Merging Congruences
+
+The Chinese Remainder Theorem says that if the moduli are pairwise coprime, a system has a unique solution modulo their product. In practice, you merge two congruences at a time: write the first as $x = r + m k$ and substitute into the second.
+
+The method also works when the moduli share a factor. The system is solvable if and only if the two remainders agree modulo $\gcd(m_1,m_2)$, and then the answer is unique modulo $\operatorname{lcm}(m_1,m_2)$.
+
+**Example.** Solve $x\equiv 5 \pmod{12}$ and $x\equiv 11 \pmod{18}$.
+
+Both remainders are $5 \pmod 6$ (since $\gcd(12,18)=6$), so a solution exists. Write $x=12a+5$:
+
+$$12a+5\equiv 11 \pmod{18}\implies 12a\equiv 6 \pmod{18}\implies 2a\equiv 1 \pmod 3\implies a\equiv 2 \pmod 3.$$
+
+So $x = 12\cdot 2 + 5 = 29$, and $x\equiv 29 \pmod{36}$. Check: $29 = 2\cdot 12+5 = 18+11$ ✓.
+
+### Residue Tables as Obstructions
+
+To show an equation has no integer solutions, build a table of every possible residue of each power mod a small number, then check whether the sides can ever match. Which modulus to use depends on the power:
+
+| Expression | Good modulus | Possible residues |
+| --- | --- | --- |
+| $x^2$ | $3$ | $0, 1$ |
+| $x^2$ | $4$ | $0, 1$ |
+| $x^2$ | $8$ | $0, 1, 4$ |
+| $x^3$ | $7$ | $0, 1, 6$ |
+| $x^3$ | $9$ | $0, 1, 8$ |
+| $x^4$ | $5$ | $0, 1$ |
+| $x^4$ | $16$ | $0, 1$ |
+
+A rule of thumb is to match the modulus to the exponent. For squares try $4$ or $8$, for cubes try $7$ or $9$, and for fourth powers try $16$.
+
+**Example.** Show $x^3+y^3+z^3=2020$ has no integer solutions.
+
+Since $2020 = 9\cdot 224+4$, the right side is $4 \pmod 9$. Each cube is $0$, $1$, or $8\equiv -1 \pmod 9$, so a sum of three cubes is between $-3$ and $3$ mod $9$, which gives residues $\{0,1,2,3,6,7,8\}$. The residues $4$ and $5$ never appear, so no solution exists.
+
+## Practice Problems
+
+**1. Smart Reductions.** Find the remainder when
+
+$$N = 9\times 99\times 999\times\cdots\times \underbrace{99\cdots9}_{999\text{ nines}}$$
+
+is divided by $1000$.
+
+<details>
+<summary>Show/Hide Answer</summary>
+
+Each factor has the form $10^k-1$. For $k\ge 3$, $10^k\equiv 0 \pmod{1000}$, so $10^k-1\equiv -1$. This is the motivation: almost every factor collapses to the same residue.
+
+The first two factors are $9$ and $99$. The remaining $999-2=997$ factors are each $-1$:
+
+$$N \equiv 9\cdot 99\cdot(-1)^{997} = -891 \equiv 109 \pmod{1000}.$$
+
+Therefore the remainder is $\boxed{109}$.
+
+</details>
+
+**2. Fourteen Fourth Powers.** Show that $x_1^4+x_2^4+\cdots+x_{14}^4 = 1599$ has no integer solutions.
+
+<details>
+<summary>Show/Hide Answer</summary>
+
+**Motivation.** A fourth power is a very restricted residue mod $16$, so a long sum of them is restricted too.
+
+If $x$ is even, $x^4$ is a multiple of $16$, so $x^4\equiv 0$. If $x$ is odd, $x^2\equiv 1 \pmod 8$, so $x^2=1+8t$ and $x^4=1+16t+64t^2\equiv 1 \pmod{16}$. Thus every fourth power is $0$ or $1 \pmod{16}$.
+
+A sum of $14$ such terms is at most $14$ mod $16$, in the sense that it lies in $\{0,1,\dots,14\}$. But $1599=16\cdot 99+15\equiv 15 \pmod{16}$. Therefore no solution exists.
+
+</details>
+
+## Tips
+
+- Before computing anything, ask what the modulus wants: is there a cycle, or does something vanish?
+- For "last $k$ digits" problems, work mod $10^k$. If it's awkward, split it as $2^k$ and $5^k$ and recombine with CRT.
+- To find a cycle, square repeatedly and reduce until you reach $1$. It's usually faster than looking up a theorem.
+- Before inverting, check $\gcd(a,n)$. If it's more than $1$, the congruence may have no solution or several.
+- When merging congruences, check the remainders agree mod the gcd of the moduli before you start.
+- When showing impossibility, match the modulus to the exponent (see the table), list the residues, and check every possible sum.
+- Always verify your final residue with a quick sanity check on a small case.
