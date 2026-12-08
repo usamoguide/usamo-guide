@@ -91,6 +91,10 @@
   background-color: transparent;
   color: var(--brand-cream);
   box-shadow: none;
+  /* Selects don't inherit type by default: match the page numbers. */
+  font: inherit;
+  font-weight: 600;
+  padding-left: 0.875rem;
 }
 
 .problems-page .ais-HitsPerPage-option {
