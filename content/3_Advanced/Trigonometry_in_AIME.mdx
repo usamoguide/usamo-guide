@@ -1,0 +1,276 @@
+---
+id: trigonometry-aime
+title: Trigonometry
+author: USAMO Guide Team
+description: Identities, triangle trigonometry, telescoping sums and products, complex numbers and roots of unity, and counting solutions, at the AIME level.
+prerequisites: [trigonometry-basics, complex-numbers-basics]
+---
+
+## Introduction
+
+This module explains the various trigonometric methods and identities at the AIME level, as frequently, AIME Trig problems are meant to recognizing structure and being able to convert the question into different forms that can be solved. 
+
+Most AIME trigonometry problems ask for an exact, rational, or integer answer coming from an expression that looks transcendental. The main ideas are:
+
+- the product-to-sum and sum-to-product identities
+- Frequently **telescoping** problems , for instance using identities like $\cot x - \cot 2x = \csc 2x$;
+- the fact that a triangle's angles add to $\pi$, which gives identities such as $\tan A + \tan B + \tan C = \tan A \tan B \tan C$;
+- complex numbers, where $\cos\theta + i\sin\theta$ turns sums of cosines into geometric series and products of tangents into arguments;
+- Vieta's formulas, once you know that certain cosines are roots of a polynomial. (2016 AIME II) 
+
+---
+
+## Important Concepts
+
+### 1. The Unit Circle and Reduction
+
+For any angle $\theta$, the point on the unit circle at angle $\theta$ from the positive $x$-axis is $(\cos\theta, \sin\theta)$, and $\tan\theta = \dfrac{\sin\theta}{\cos\theta}$, therefore forming many symmetric equations. 
+
+$$\sin(180^\circ - \theta) = \sin\theta, \qquad \cos(180^\circ - \theta) = -\cos\theta, \qquad \sin(90^\circ - \theta) = \cos\theta.$$
+
+The periods are $360^\circ$ for $\sin$, $\cos$, $\csc$, $\sec$, and $180^\circ$ for $\tan$ and $\cot$. Sine and tangent are odd functions, and cosine is even.
+
+Values to remember
+
+| $\theta$ | $0^\circ$ | $30^\circ$ | $45^\circ$ | $60^\circ$ | $90^\circ$ |
+|---|---|---|---|---|---|
+| $\sin\theta$ | $0$ | $\frac12$ | $\frac{\sqrt2}{2}$ | $\frac{\sqrt3}{2}$ | $1$ |
+| $\cos\theta$ | $1$ | $\frac{\sqrt3}{2}$ | $\frac{\sqrt2}{2}$ | $\frac12$ | $0$ |
+
+Two further values that appear often are $\sin 15^\circ = \dfrac{\sqrt6 - \sqrt2}{4}$ and $\sin 75^\circ = \dfrac{\sqrt6 + \sqrt2}{4}$. However, if you can't remember these, it can be derived from the sum-to-product trigonometric identity. 
+
+### 2. REVIEW of Fundamental Identities
+
+We review some fundamental identities that are useful when solving problems. Again, if you used USAMO Guide to study AMC 12, you would have already seen this in Trig I, II in the intermediate section. $$\sin^2\theta + \cos^2\theta = 1, \qquad 1 + \tan^2\theta = \sec^2\theta, \qquad 1 + \cot^2\theta = \csc^2\theta.$$
+
+### 3. Addition, Double, Triple, and Half Angles
+
+$$\sin(a \pm b) = \sin a\cos b \pm \cos a \sin b, \qquad \cos(a \pm b) = \cos a\cos b \mp \sin a\sin b,$$
+
+$$\tan(a \pm b) = \frac{\tan a \pm \tan b}{1 \mp \tan a \tan b}.$$
+
+Setting $a = b$ gives the double-angle formulas:
+
+$$\sin 2\theta = 2\sin\theta\cos\theta, \qquad \cos 2\theta = \cos^2\theta - \sin^2\theta = 2\cos^2\theta - 1 = 1 - 2\sin^2\theta, \qquad \tan 2\theta = \frac{2\tan\theta}{1 - \tan^2\theta}.$$
+
+Rearranging the cosine formula gives the identities $\sin^2\theta = \dfrac{1 - \cos 2\theta}{2}$ and $\cos^2\theta = \dfrac{1 + \cos 2\theta}{2}$. The triple-angle formulas are
+
+$$\sin 3\theta = 3\sin\theta - 4\sin^3\theta, \qquad \cos 3\theta = 4\cos^3\theta - 3\cos\theta,$$
+
+and the half-angle form $\tan\dfrac{\theta}{2} = \dfrac{\sin\theta}{1 + \cos\theta} = \dfrac{1 - \cos\theta}{\sin\theta}$ is useful for rationalizing.
+
+### 4. Product-to-Sum and Sum-to-Product
+
+These convert between products and sums, and these are the main formulas that are used for telescoping problems in trig. 
+
+$$\sin a \cos b = \tfrac12\big[\sin(a+b) + \sin(a-b)\big], \qquad \cos a\cos b = \tfrac12\big[\cos(a-b) + \cos(a+b)\big],$$
+
+$$\sin a \sin b = \tfrac12\big[\cos(a-b) - \cos(a+b)\big].$$
+
+Going the other way,
+
+$$\sin a + \sin b = 2\sin\frac{a+b}{2}\cos\frac{a-b}{2}, \qquad \cos a + \cos b = 2\cos\frac{a+b}{2}\cos\frac{a-b}{2},$$
+
+$$\cos a - \cos b = -2\sin\frac{a+b}{2}\sin\frac{a-b}{2}.$$
+
+### 5. Trigonometry of Triangles
+
+In a triangle with sides $a, b, c$ opposite angles $A, B, C$ and circumradius $R$:
+
+$$\frac{a}{\sin A} = \frac{b}{\sin B} = \frac{c}{\sin C} = 2R \quad\text{(Law of Sines)}, \qquad c^2 = a^2 + b^2 - 2ab\cos C \quad\text{(Law of Cosines)}.$$
+
+The area has several useful forms including, the important law of Sines. 
+
+$$K = \tfrac12 ab\sin C = \frac{abc}{4R} = rs = 2R^2 \sin A\sin B\sin C,$$
+
+where $r$ is the inradius and $s$ is the semiperimeter. We also know the condition $A + B + C = \pi$. Since $C = \pi - (A + B)$, we have $\tan C = -\tan(A+B)$, we get the important identity
+$$\tan A + \tan B + \tan C = \tan A\tan B\tan C.$$
+
+The same substitution gives the additional $\cot A\cot B + \cot B\cot C + \cot C\cot A = 1$. Both require that no angle is $90^\circ$.
+
+### 6. Telescoping, and Arithmetic Sequences of Trigonometric Functions 
+
+**Common Telescoping Techniques in Problems** To add $\sin d + \sin 2d + \cdots + \sin Nd$, multiply the sum by $2\sin\frac d2$. Each term then becomes a difference of two cosines:
+
+$$2\sin\frac d2\,\sin kd = \cos\Big(k - \tfrac12\Big)d - \cos\Big(k + \tfrac12\Big)d.$$
+
+Adding these up, we see that the middle terms cancel in pairs:
+
+$$\Big[\cos\tfrac d2 - \cos\tfrac{3d}{2}\Big] + \Big[\cos\tfrac{3d}{2} - \cos\tfrac{5d}{2}\Big] + \cdots + \Big[\cos\big(N - \tfrac12\big)d - \cos\big(N + \tfrac12\big)d\Big] = \cos\tfrac d2 - \cos\big(N + \tfrac12\big)d.$$
+
+Hence, turning that difference back into a product and dividing by $2\sin\frac d2$ gives
+
+$$\sum_{k=1}^{N}\sin kd = \frac{\sin\frac{Nd}{2}\,\sin\frac{(N+1)d}{2}}{\sin\frac d2}, \qquad \sum_{k=1}^{N}\cos kd = \frac{\sin\frac{Nd}{2}\,\cos\frac{(N+1)d}{2}}{\sin\frac d2}.$$
+
+**Simple Example** Evaluate $\displaystyle\sum_{k=1}^{17}\sin(10k^\circ)$.
+
+Here $d = 10^\circ$ and $N = 17$, so $\frac{Nd}{2} = 85^\circ$ and $\frac{(N+1)d}{2} = 90^\circ$. Then
+
+$$\frac{\sin 85^\circ\cdot\sin 90^\circ}{\sin 5^\circ} = \frac{\cos 5^\circ}{\sin 5^\circ} = \cot 5^\circ.$$
+
+We now look at another common example for a product of cosines whose angles double each time, where we multiply by $\sin\theta$ and use $\sin 2x = 2\sin x\cos x$ repeatedly. 
+
+$$\sin\theta\cos\theta\cos 2\theta\cos 4\theta = \tfrac12\sin 2\theta\cos 2\theta\cos 4\theta = \tfrac14\sin 4\theta\cos 4\theta = \tfrac18\sin 8\theta.$$
+
+Dividing by $\sin\theta$, a product of $n$ cosines is
+
+$$\prod_{k=0}^{n-1}\cos\big(2^k\theta\big) = \frac{\sin\big(2^n\theta\big)}{2^n\sin\theta}.$$
+
+**Simple Example** Evaluate $\cos 20^\circ\cos 40^\circ\cos 80^\circ$.
+
+The angles double each time, so we can see that $\theta = 20^\circ$ and $n = 3$:
+
+$$\frac{\sin 160^\circ}{8\sin 20^\circ} = \frac{\sin 20^\circ}{8\sin 20^\circ} = \frac18,$$
+
+because $\sin 160^\circ = \sin(180^\circ - 20^\circ) = \sin 20^\circ$.
+
+**The idea.** A sum of cosecants with doubling angles can be used for telescoping because of the identity
+
+$$\csc 2x = \cot x - \cot 2x.$$
+
+To see why, put the right side over a common denominator. Since $\cot x = \dfrac{2\cos^2 x}{\sin 2x}$,
+
+$$\cot x - \cot 2x = \frac{2\cos^2 x - \cos 2x}{\sin 2x} = \frac{1}{\sin 2x}.$$
+
+Now, we apply the identity to each term of a doubling sum, obtaining: 
+
+$$\csc 2x + \csc 4x + \csc 8x = \big[\cot x - \cot 2x\big] + \big[\cot 2x - \cot 4x\big] + \big[\cot 4x - \cot 8x\big] = \cot x - \cot 8x.$$
+
+In general,
+
+$$\sum_{k=1}^{n}\csc\big(2^k x\big) = \cot x - \cot\big(2^n x\big).$$
+
+**Example.** Evaluate $\csc 30^\circ + \csc 60^\circ + \csc 120^\circ$.
+
+The angles double each time, so $x = 15^\circ$ and $n = 3$, and the sum equals $\cot 15^\circ - \cot 120^\circ$. Since $\cot 15^\circ = 2 + \sqrt3$ and $\cot 120^\circ = -\frac{1}{\sqrt3}$,
+
+$$\cot 15^\circ - \cot 120^\circ = 2 + \sqrt3 + \frac{\sqrt3}{3} = 2 + \frac{4\sqrt3}{3}.$$
+
+### 7. Complex Numbers and Roots of Unity
+
+As learned in the intermediate section of USAMO Guide, Euler's formula $e^{i\theta} = \cos\theta + i\sin\theta$ gives De Moivre's theorem, $(\cos\theta + i\sin\theta)^n = \cos n\theta + i\sin n\theta$. For the $n$th roots of unity $\omega^k$, where $\omega = e^{2\pi i/n}$:
+
+$$\sum_{k=0}^{n-1}\omega^k = 0 \quad (n \ge 2), \qquad\text{so}\qquad \sum_{k=0}^{n-1}\cos\frac{2\pi k}{n} = 0.$$
+
+For complex numbers $z_1, \ldots, z_n$, $$\sum_{i \lt j}\lvert z_i - z_j\rvert^2 = n\sum_i\lvert z_i\rvert^2 - \Big\lvert\sum_i z_i\Big\rvert^2.$$
+
+Therefore, if the points are the vertices of a regular $n$-gon centered at the origin with circumradius $R$, then $\sum z_i = 0$ and each $\lvert z_i\rvert = R$, so the sum of squares of all $\binom{n}{2}$ side and diagonal lengths is equal to $n^2R^2$.
+
+### 8. Polynomials from Trigonometry (Trigonometric Algebra) 
+
+Because $\cos n\theta$ is a polynomial in $\cos\theta$, an equation like $\cos 4\theta = -\cos 3\theta$ becomes a polynomial equation in the form of = $c = \cos\theta$. When the angles that satisfy it give distinct values of $c$, those values are all the roots of the polynomial, and Vieta's formulas give their symmetric functions without computing any of them.
+
+To count solutions of an equation like $\sin(g(x)) = 0$ or $f(\sin kx) = 0$ on an interval:
+Note that this method is used to solve graphically. 
+
+1. First, you should substitute the inner trigonometric expression by a variable $s$ and solve for the allowed values of $s$ (these are bounded, for example $s \in [-1, 1]$ for $s = \sin kx$).
+2. On one period of $\sin kx$, a value $s$ with $\lvert s\rvert \lt 1$ is attained twice, and $s = \pm 1$ can only be attained once.
+3. Counting periods, on $0 \lt x \lt 2\pi$ the function $\sin kx$ goes through $k$ full periods.
+4. If the interval is open, solutions that fall exactly on an endpoint (for example $x = 0$ or $x = 2\pi$) must be removed.
+5. Lastly, it is important to check for tangency. A zero of $y = \phi(x)$ is a point where the graph touches the axis without crossing when $\phi' = 0$ there. For $\phi(x) = \sin\big(h(x)\big)$ the derivative is $h'(x)\cos\big(h(x)\big)$, and at a zero $\cos\big(h(x)\big) = \pm1$, so tangency happens exactly where $h'(x) = 0$.
+
+---
+
+## Examples
+
+### Example 1 - 2014 AIME II, P12
+
+**Problem.** The angles of triangle $ABC$ satisfy $\cos 3A + \cos 3B + \cos 3C = 1$. Two sides of the triangle have lengths $10$ and $13$. There is a positive integer $m$ such that the maximum possible length of the remaining side is $\sqrt m$. Find $m$.
+
+**Solution.** Since $3C = 540^\circ - 3(A+B)$, we have $\cos 3C = -\cos 3(A+B)$, so
+
+$$\cos 3A + \cos 3B = 1 - \cos 3C = 1 + \cos 3(A+B).$$
+
+By the sum-to-product on the LHS and the double-angle formula on the RHS, we find 
+
+$$2\cos\frac{3}{2}(A+B)\cos\frac{3}{2}(A-B) = 2\cos^2\frac{3}{2}(A+B).$$
+
+If $\cos\frac32(A+B) = 0$, then $\frac32(A+B) = 90^\circ$, so $A + B = 60^\circ$ and $C = 120^\circ$. Otherwise we can divide by $2\cos\frac32(A+B)$:
+
+$$\cos\frac{3}{2}(A-B) = \cos\frac{3}{2}(A+B) \quad\Longrightarrow\quad \sin\frac{3}{2}A\,\sin\frac{3}{2}B = 0,$$
+
+so $A = 120^\circ$ or $B = 120^\circ$. In every case one angle is $120^\circ$, and we know it is opposite the longest side.
+
+Let the third side be $x$. If $x$ is opposite the $120^\circ$ angle, the Law of Cosines gives
+
+$$x^2 = 10^2 + 13^2 - 2\cdot 10\cdot 13\cos 120^\circ = 399.$$
+
+(If $13$ were opposite the $120^\circ$ angle, $x$ would be about $4.7$, which is smaller.) The maximum is $\sqrt{399}$, so $m = \mathbf{399}$.
+---
+
+### Example 2
+
+**Problem.** The sum $\displaystyle\sum_{k=1}^{59}\sin(3k^\circ)$ equals $\tan\dfrac{m}{n}^\circ$, where $m$ and $n$ are relatively prime positive integers with $\dfrac mn \lt 90$. Find $m + n$.
+
+**Solution.** Again, a use of cleverly manipulating the question is require. Here, we add the sum by $2\sin 1.5^\circ$. Each term becomes $2\sin 1.5^\circ\sin 3k^\circ = \cos\big((3k - 1.5)^\circ\big) - \cos\big((3k + 1.5)^\circ\big)$, and the sum telescopes:
+
+$$2\sin 1.5^\circ\sum_{k=1}^{59}\sin 3k^\circ = \cos 1.5^\circ - \cos 178.5^\circ = 2\cos 1.5^\circ.$$
+
+Hence the sum equals $\dfrac{\cos 1.5^\circ}{\sin 1.5^\circ} = \cot 1.5^\circ = \tan 88.5^\circ = \tan\dfrac{177}{2}^\circ$.
+
+Since $177$ and $2$ are relatively prime, $m + n = 177 + 2 = \mathbf{179}$.
+
+---
+
+### Example 3
+
+**Problem.** In triangle $ABC$, $AB = 13$, $BC = 14$, and $CA = 15$. Let $\theta$ be the acute angle between the median and the angle bisector from $A$. Then $\tan\theta = \dfrac{m}{n}$ in lowest terms. Find $m + n$.
+
+**Solution.** This problem can be solved through coordinate geometry. Place $B = (0, 0)$, $C = (14, 0)$, and $A = (5, 12)$ (this gives $AB = 13$ and $AC = 15$). The altitude from $A$ meets $BC$ at $H = (5, 0)$ with $AH = 12$. The median meets $BC$ at the midpoint $M = (7, 0)$. By the angle bisector theorem, the bisector meets $BC$ at the point $D$ with $BD = \dfrac{13}{28}\cdot 14 = 6.5$, so $D = (6.5, 0)$.
+
+Hence, measuring angles from the altitude $AH$. Both $M$ and $D$ lie on the same side of $H$, with $HM = 2$ and $HD = 1.5$, so
+
+$$\tan\angle HAM = \frac{2}{12} = \frac16, \qquad \tan\angle HAD = \frac{1.5}{12} = \frac18.$$
+
+Since the angle between $AD$ and $AM$ is the difference, we get
+
+$$\tan\theta = \frac{\frac16 - \frac18}{1 + \frac16\cdot\frac18} = \frac{\frac{1}{24}}{\frac{49}{48}} = \frac{2}{49}.$$
+
+Therefore $m + n = 2 + 49 = \mathbf{51}$.
+
+
+### Example 4: A Product of Four Sines - Changed numbers from 2019 AIME I 
+
+**Problem.** Find the positive integer $n$ with $0 \lt n \lt 90$ such that
+
+$$\csc\big(2^2\big)^\circ + \csc\big(2^3\big)^\circ + \csc\big(2^4\big)^\circ + \cdots + \csc\big(2^{2018}\big)^\circ = \sec n^\circ.$$
+
+**Solution.** From $\csc 2x = \cot x - \cot 2x$ we have $\csc\big(2^k\big)^\circ = \cot\big(2^{k-1}\big)^\circ - \cot\big(2^k\big)^\circ$, we see that the sum telescopes nicely: 
+
+$$\sum_{k=2}^{2018}\csc\big(2^k\big)^\circ = \cot 2^\circ - \cot\big(2^{2018}\big)^\circ.$$
+
+Now we make $2^{2018}$ modulo $180$, which is the period of cotangent in degrees. Since $180 = 4\cdot 45$:
+
+- Modulo $4$: $2^{2018} \equiv 0 \equiv 4$.
+- Modulo $45$: $2^{12} = 4096 = 91\cdot 45 + 1 \equiv 1$, so the powers of $2$ repeat with period dividing $12$. Since $2018 = 12\cdot 168 + 2$, we get $2^{2018} \equiv 2^2 = 4 \pmod{45}$.
+
+By the Chinese Remainder Theorem (CRT), $2^{2018} \equiv 4 \pmod{180}$, so $\cot\big(2^{2018}\big)^\circ = \cot 4^\circ$. The sum is
+
+$$\cot 2^\circ - \cot 4^\circ = \csc 4^\circ = \sec 86^\circ,$$
+
+so $n = \mathbf{86}$. Note that the CRT is also explained in the intermediate section. 
+
+### Example 5: Cosines of Multiples of $\pi/7$
+
+**Problem.** Let $a = \cos\dfrac{\pi}{7}$, $b = \cos\dfrac{3\pi}{7}$, $c = \cos\dfrac{5\pi}{7}$. Find $\dfrac1{a^2} + \dfrac1{b^2} + \dfrac1{c^2}$.
+
+**Solution.** Let $\theta$ be one of $\frac\pi7, \frac{3\pi}7, \frac{5\pi}7$. Then, $7\theta$ is an odd multiple of $\pi$, so $\cos 7\theta = -1$ and $\sin 7\theta = 0$, and
+
+$$\cos 4\theta = \cos(7\theta - 3\theta) = \cos 7\theta\cos 3\theta + \sin 7\theta\sin 3\theta = -\cos 3\theta.$$
+
+In terms of $x = \cos\theta$ this reads $8x^4 - 8x^2 + 1 = -(4x^3 - 3x)$, hence we simplify it to 
+
+$$8x^4 + 4x^3 - 8x^2 - 3x + 1 = 0.$$
+
+This factors as $(x + 1)(8x^3 - 4x^2 - 4x + 1) = 0$, and $x = -1$ does not occur for our three angles. Since $a, b, c$ are distinct, they are exactly the three roots of $8x^3 - 4x^2 - 4x + 1 = 0$. By Vieta's Formulas, 
+
+$$a + b + c = \frac12, \qquad ab + bc + ca = -\frac12, \qquad abc = -\frac18.$$
+
+Then $\dfrac1a + \dfrac1b + \dfrac1c = \dfrac{ab + bc + ca}{abc} = 4$ and $\dfrac{1}{ab} + \dfrac1{bc} + \dfrac1{ca} = \dfrac{a + b + c}{abc} = -4$. Therefore
+
+$$\frac1{a^2} + \frac1{b^2} + \frac1{c^2} = \left(\frac1a + \frac1b + \frac1c\right)^2 - 2\left(\frac{1}{ab} + \frac1{bc} + \frac1{ca}\right) = 16 + 8 = \mathbf{24}.$$
+
+
+## Practice Problems
+
+<Problems problems="practice" />
