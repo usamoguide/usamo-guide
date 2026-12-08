@@ -252,10 +252,7 @@ export default function SyllabusPage({
             </div>
           </div>
 
-          <div
-            className="syllabus-dotted-line-container syl-list relative mx-auto max-w-(--breakpoint-xl) space-y-6 px-4 py-12"
-            data-track={division}
-          >
+          <div className="syllabus-dotted-line-container relative mx-auto max-w-(--breakpoint-xl) space-y-6 px-4 py-12">
             {section.map(category => (
               <div
                 key={category.name}

@@ -259,8 +259,8 @@
 }
 
 /* Syllabus timeline: the dots are solid (the line never shows through
-   them), and the module under the pointer lights its dot in the track's
-   hue (--track-hue, set on .syl-list in components.css). */
+   them), and the module under the pointer grows a light dot with a soft
+   glow. */
 .dark .link-with-progress-container--syllabus::after {
   background:
     linear-gradient(var(--dot-and-line-color), var(--dot-and-line-color)),
@@ -268,7 +268,6 @@
 }
 
 .dark .link-with-progress-link--syllabus:hover::before {
-  background: var(--track-hue, var(--brand-cream));
-  box-shadow: 0 0 16px 2px
-    color-mix(in srgb, var(--track-hue, var(--brand-cream)), transparent 45%);
+  background: #d6d0cd;
+  box-shadow: 0 0 14px 2px rgba(244, 237, 234, 0.28);
 }

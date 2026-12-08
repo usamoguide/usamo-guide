@@ -112,18 +112,17 @@ const ModuleLink = ({
       <Link to={link.url}>
         <div className="link-with-progress-link link-with-progress-link--syllabus group py-3 text-xl leading-6">
           <p
-            className={`${
-              progress === 'Ignored'
-                ? 'text-gray-400 dark:text-gray-600'
-                : 'text-gray-700 dark:text-gray-400'
-            } dark:group-hover:text-dark-high-emphasis mb-1 flex items-center transition group-hover:text-[var(--brand-cream)]`}
+            className={clsx(
+              'syl-title mb-1 flex items-center transition duration-150',
+              progress === 'Ignored' && 'opacity-50'
+            )}
           >
             <span className="mr-2 inline-flex items-end">
               {link.title}{' '}
               {link.isIncomplete ? (
                 <Tooltip content={'This module has incomplete sections.'}>
                   <svg
-                    className="ml-1.5 h-5 w-5 text-gray-300 transition duration-150 ease-in-out group-hover:text-[var(--brand-cream)]"
+                    className="ml-1.5 h-5 w-5 text-gray-500 transition duration-150 ease-in-out group-hover:text-[var(--brand-cream)]"
                     viewBox="0 0 20 20"
                     fill="currentColor"
                   >
@@ -137,17 +136,10 @@ const ModuleLink = ({
               ) : null}
             </span>
           </p>
-          <div className="dark:group-hover:text-dark-high-emphasis block text-sm leading-5 text-gray-400 transition duration-150 group-hover:text-[var(--brand-cream)]">
-            <ReactMarkdown
-              remarkPlugins={[remarkMath] as any}
-              rehypePlugins={[rehypeKatex]}
-              components={{ p: ({ children }) => <span>{children}</span> }}
-            >
-              {link.description}
-            </ReactMarkdown>
-          </div>
-          {/* Frequency, last update and problems solved: one quiet line. */}
-          <span className="syl-meta mt-2">
+          {/* As on USACO Guide: frequency under the title, then the
+              description and when it was last updated. The problems
+              solved sit at the end of the frequency row. */}
+          <span className="syl-meta mb-1">
             {link.frequency !== null && link.frequency !== undefined && (
               <span className="syl-freq" data-level={link.frequency}>
                 <span className="syl-freq-dots" aria-hidden="true">
@@ -161,7 +153,6 @@ const ModuleLink = ({
                 {FrequencyLabels[link.frequency]}
               </span>
             )}
-            {updated && <span>{updated}</span>}
             {problemIDs.length > 0 && (
               <span
                 className="syl-solved"
@@ -179,6 +170,16 @@ const ModuleLink = ({
               </span>
             )}
           </span>
+          <div className="syl-desc block text-sm leading-5 transition duration-150">
+            <ReactMarkdown
+              remarkPlugins={[remarkMath] as any}
+              rehypePlugins={[rehypeKatex]}
+              components={{ p: ({ children }) => <span>{children}</span> }}
+            >
+              {link.description}
+            </ReactMarkdown>
+            {updated && <i className="mt-1 block">{updated}</i>}
+          </div>
         </div>
       </Link>
     </span>
