@@ -1,0 +1,110 @@
+---
+id: exponential-power-diophantine
+title: "Module 06: Exponential & Power Diophantine Problems"
+author: Emily Qian :3 
+description: Solving equations with unknowns in exponents using modular obstructions, factoring into powers, lifting the exponent, and Hensel's Lemma.
+prerequisites: congruences-advanced-modular-methods
+---
+
+# Module 06: Exponential & Power Diophantine Problems
+
+## Overview
+
+These problems ask for integer solutions to equations like $3^x-2^y=1$ or $2^n+3=y^2$, where the unknowns sit in exponents or powers. Brute force fails because the numbers explode. Instead we combine four things: modular obstructions to restrict the exponents, factoring to turn a power into a product of powers, lifting the exponent to count prime factors exactly, and Hensel's Lemma to lift solutions from mod $p$ to mod $p^k$.
+
+## Key Ideas
+
+### Modular Obstructions on Exponents
+
+Powers cycle mod small numbers, so a congruence can pin down the parity or other properties of an exponent.
+
+**Example.** Show $2^n+3=y^2$ has no solutions in positive integers.
+
+- If $n=1$: $5$ is not a square.
+- If $n\ge 2$: $2^n + 3\equiv 3\pmod 4$, but squares are $0$ or $1 \pmod 4$. Contradiction.
+
+So there are no solutions.
+
+### Factoring Into Powers
+
+If $AB=p^k$ for a prime $p$, then $A$ and $B$ are both powers of $p$. This is very restrictive, especially when $A$ and $B$ differ by a small amount.
+
+**Example.** Find all positive integer solutions of $2^x+1=y^2$.
+
+Rewrite as $2^x=(y-1)(y+1)$. Both factors are powers of $2$, and they differ by $2$. The only powers of $2$ differing by $2$ are $2$ and $4$, so $y-1=2$, $y+1=4$ gives $y=3$ and $2^x=8$.
+
+The only solution is $(x,y)=(3,3)$.
+
+### Lifting the Exponent (LTE)
+
+Let $p$ be an odd prime with $p\mid a-b$ and $p\nmid ab$. Then
+
+$$v_p(a^n-b^n)=v_p(a-b)+v_p(n).$$
+
+(For $p=2$ with $n$ even there is an adjusted version, so be careful.)
+
+**Example.** Find the largest $k$ such that $3^k \mid 4^{81}-1$.
+
+Here $a=4$, $b=1$, and $3\mid 4-1$:
+
+$$v_3(4^{81}-1)=v_3(3)+v_3(81)=1+4=5.$$
+
+So $k=5$.
+
+LTE is most useful in Diophantine problems when you need to show that two sides have different amounts of some prime.
+
+### Hensel's Lemma
+
+LTE counts prime factors of a given number. Hensel's Lemma goes the other way: it lifts a solution of a polynomial congruence mod $p$ to a solution mod $p^2$, $p^3$, and so on.
+
+Let $f$ be a polynomial with integer coefficients and $p$ a prime. Suppose $f(a)\equiv 0 \pmod{p^k}$ for some $k\ge 1$ and $f'(a)\not\equiv 0 \pmod p$. Then there is a unique $t \pmod{p^{k+1}}$ with $t\equiv a \pmod{p^k}$ and
+
+$$f(t)\equiv 0 \pmod{p^{k+1}}.$$
+
+To find it, write $t=a+p^k s$. Expanding, $f(a+p^k s)\equiv f(a)+p^k s\,f'(a) \pmod{p^{k+1}}$, so we need
+
+$$s\equiv -\frac{f(a)}{p^k}\cdot f'(a)^{-1} \pmod p.$$
+
+The condition $p\nmid f'(a)$ is what makes this work. If $p \mid f'(a)$, the root may fail to lift, or it may lift in several ways, so check each case separately.
+
+**Example.** Solve $x^2\equiv 2 \pmod{49}$.
+
+Let $f(x)=x^2-2$, so $f'(x)=2x$. Mod $7$, $3^2=9\equiv 2$, so $a=3$ is a root, and $f'(3)=6\not\equiv 0 \pmod 7$. Here $f(3)=7$, so write $x=3+7s$:
+
+$$f(3+7s)=7+42s+49s^2\equiv 7+42s \pmod{49}.$$
+
+We need $7+42s\equiv 0 \pmod{49}$, i.e. $1+6s\equiv 0 \pmod 7$, so $s\equiv 1$. Then $x\equiv 10 \pmod{49}$.
+
+Check: $10^2-2=98=2\cdot 49$ ✓. The other root is $-10\equiv 39 \pmod{49}$.
+
+Hensel's Lemma also gives a quick obstruction in the other direction: if $f(x)\equiv 0 \pmod p$ has no solution, then $f(x)\equiv 0 \pmod{p^k}$ has none for any $k$.
+
+## Practice Problem
+
+**Mod, Then Factor.** Find all positive integer solutions of $3^x=2^y+1$.
+
+<details>
+<summary>Show/Hide Answer</summary>
+
+**Motivation.** The right side is $2^y+1$, so we want to turn $3^x-1$ into a product, but only even exponents allow that. A congruence should force $x$ to be even.
+
+**Case $y=1$:** $3^x=3$, so $x=1$. This gives $(1,1)$.
+
+**Case $y\ge 2$:** Then $2^y+1\equiv 1 \pmod 4$. Since $3^x\equiv (-1)^x \pmod 4$, we need $x$ even. Write $x=2k$:
+
+$$(3^k-1)(3^k+1)=2^y.$$
+
+Both factors are powers of $2$ and differ by $2$, so they are $2$ and $4$. Then $3^k=3$, so $k=1$, $x=2$, and $2^y=8$, so $y=3$.
+
+The solutions are $\boxed{(x,y)=(1,1)\text{ and }(2,3)}$.
+
+</details>
+
+## Tips
+
+- First try small values to guess the answer, since most of these problems have only a few solutions.
+- Use a modulus that makes one side nearly constant, such as $3^x\bmod 4$ or $2^y \bmod 3$, to force the parity of an exponent.
+- Once an exponent is even, factor as a difference of squares. Powers of one prime can only multiply to a power of that prime.
+- When two factors are both powers of a prime and differ by a small constant, only tiny cases survive.
+- If a prime divides $a-b$, think LTE. If the equation involves $a^n+b^n$, check whether $n$ is odd.
+- To lift a root mod $p$ to mod $p^k$, use Hensel's Lemma, but first check that $f'(a)\not\equiv 0 \pmod p$.
