@@ -73,8 +73,8 @@
     --hero-glow: none;
 
     --banner-bg: var(--bg-surface-alt);
-    --banner-glow-from: transparent;
-    --banner-glow-to: transparent;
+    --banner-glow-from: #f0c2ff;
+    --banner-glow-to: #f0c2ff;
 
     --sidebar-active-bg: rgba(22, 20, 27, 0.07);
     --sidebar-hover-bg: rgba(22, 20, 27, 0.05);
@@ -171,8 +171,8 @@
     --hero-glow: none;
 
     --banner-bg: var(--bg-surface-alt);
-    --banner-glow-from: transparent;
-    --banner-glow-to: transparent;
+    --banner-glow-from: #f0c2ff;
+    --banner-glow-to: #f0c2ff;
 
     --sidebar-active-bg: rgba(244, 237, 234, 0.08);
     --sidebar-hover-bg: rgba(244, 237, 234, 0.05);

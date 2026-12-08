@@ -1,3 +1,4 @@
+import { Link2 } from 'lucide-react';
 import * as React from 'react';
 import { useDarkMode } from '../../context/DarkModeContext';
 import {
@@ -53,6 +54,7 @@ function HeadingLink({
   return (
     <>
       <a href={`#${id}`} className="heading-link" onClick={copy}>
+        <Link2 className="heading-link__icon" aria-hidden="true" />
         {content}
       </a>
       <span className="heading-copied" data-on={copied} aria-live="polite">
@@ -80,8 +82,7 @@ const h1 = ({ id, children, ...props }): JSX.Element => (
     {children}
   </h1>
 );
-// Section headings carry their kind (src/utils/sectionKinds.tsx); its hue
-// colours the heading link's hover underline.
+// Section headings carry their kind (src/utils/sectionKinds.tsx).
 const h2 = ({ id, children, ...props }): JSX.Element => {
   const kind = classifyHeading(textOf(children));
   return (

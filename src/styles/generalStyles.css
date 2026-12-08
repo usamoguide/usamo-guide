@@ -613,33 +613,11 @@ html.transitioning-color-scheme * {
   border-bottom: 1px solid var(--border);
 }
 
-/* Colour that carries meaning while reading: a list straight under a
-   section heading takes the section's hue in its bullets (pitfalls orange,
-   strategy amber, concepts blue), and example headings read green so the
-   worked examples can be found at a glance. Hues: src/utils/sectionKinds.tsx. */
-.markdown .md-h2[data-kind='concept'] + :is(ul, ol) {
-  --list-kind: #8fb5ff;
-}
-.markdown .md-h2[data-kind='example'] + :is(ul, ol) {
-  --list-kind: #7fd3a7;
-}
-.markdown .md-h2[data-kind='strategy'] + :is(ul, ol) {
-  --list-kind: #f2c46d;
-}
-.markdown .md-h2[data-kind='pitfall'] + :is(ul, ol) {
-  --list-kind: #ff9a6b;
-}
-.markdown .md-h2[data-kind='solution'] + :is(ul, ol) {
-  --list-kind: #6fd6d0;
+/* Every bullet in a lesson takes the accent, the same everywhere. */
+.markdown :is(ul, ol) > li::marker {
+  color: var(--accent);
 }
 
-.markdown .md-h2[data-kind] + :is(ul, ol) > li::marker {
-  color: var(--list-kind, inherit);
-}
-
-.markdown .md-h3[data-kind='example'] {
-  color: color-mix(in srgb, var(--kind), white 25%);
-}
 .markdown .md-h3 {
   position: relative;
 }
@@ -661,21 +639,42 @@ html.transitioning-color-scheme * {
   text-decoration: none;
 }
 
+/* Pointing at a heading shows a link icon in the margin, as on USACO
+   Guide; clicking the heading copies a link to it. */
 .markdown .heading-link {
+  position: relative;
   text-decoration: none;
-  background-image: linear-gradient(
-    color-mix(in srgb, var(--kind, var(--accent)), transparent 30%),
-    color-mix(in srgb, var(--kind, var(--accent)), transparent 30%)
-  );
-  background-repeat: no-repeat;
-  background-position: 0 100%;
-  background-size: 0% 2px;
-  transition: background-size 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.markdown .heading-link:hover,
-.markdown .heading-link:focus-visible {
-  background-size: 100% 2px;
+.markdown .heading-link__icon {
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  width: 0.7em;
+  height: 0.7em;
+  margin-right: 0.3em;
+  color: var(--text-muted);
+  opacity: 0;
+  transform: translateY(-50%);
+  transition:
+    opacity 150ms ease,
+    color 150ms ease;
+}
+
+:is(h2, h3, h4):hover > * .heading-link__icon,
+:is(h2, h3, h4):hover > .heading-link .heading-link__icon,
+.markdown .heading-link:focus-visible .heading-link__icon {
+  opacity: 1;
+}
+
+.markdown .heading-link:hover .heading-link__icon {
+  color: var(--accent);
+}
+
+@media (max-width: 767px), (hover: none) {
+  .markdown .heading-link__icon {
+    display: none;
+  }
 }
 
 .markdown .heading-copied {
@@ -683,8 +682,8 @@ html.transitioning-color-scheme * {
   margin-left: 0.75rem;
   padding: 0.125rem 0.5rem;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--kind, var(--accent)), transparent 84%);
-  color: var(--kind, var(--accent));
+  background: var(--accent-soft);
+  color: var(--accent);
   font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0;
