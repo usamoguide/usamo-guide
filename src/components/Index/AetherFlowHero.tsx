@@ -1,6 +1,5 @@
 import { Link } from 'gatsby';
 import * as React from 'react';
-import { DISCORD_URL } from '../../constants/links';
 import { useSignIn } from '../../context/SignInContext';
 import {
   useCurrentUser,
@@ -22,20 +21,13 @@ const heroNavDropdowns: Record<string, HeroNavItem[]> = {
     { label: 'Advanced', href: '/advanced' },
     { label: 'Olympiad', href: '/usamo' },
   ],
-  Resources: [
-    { label: 'Other Useful Resources', href: '/resources' },
-    { label: 'USAMO Contests', href: 'https://contests.usamoguide.com/' },
-    {
-      label: 'Past AMC/AIME',
-      href: 'https://artofproblemsolving.com/wiki/index.php/AMC_Problems_and_Solutions',
-    },
-  ],
 };
 
 const heroNavLinks = [
   { label: 'Problems', href: '/problems' },
-  { label: 'Contests', href: 'https://www.olympiad4everyone.com/' },
+  { label: 'Contests', href: 'https://www.olympiad4everyone.com//' },
   { label: 'Philosophy', href: '/philosophy' },
+  { label: 'Partners', href: '/partners' },
   { label: 'Contact Us', href: '/contact-us' },
 ];
 
@@ -62,14 +54,7 @@ function HeroNavLink({
   );
 }
 
-export function HeroNavbar({
-  hidePromoBar = false,
-  redirectToDashboard = true,
-}: {
-  hidePromoBar?: boolean;
-  /** When false, the logo goes to the landing page even for signed-in users. */
-  redirectToDashboard?: boolean;
-}): JSX.Element {
+export function HeroNavbar(): JSX.Element {
   const currentUser = useCurrentUser();
   const isUserDataLoaded = useIsUserDataLoaded();
   const signOut = useSignOutAction();
@@ -134,39 +119,34 @@ export function HeroNavbar({
   );
 
   const navLinkClass =
-    'hero-nav-link hero-nav-typography text-[#F4EDEA] whitespace-nowrap no-underline transition-opacity duration-150';
+    'hero-nav-link hero-nav-typography text-[#F4EDEA] no-underline transition-opacity duration-150';
 
   return (
     <>
-      <a href="#content-start" className="skip-link">
-        Skip to content
-      </a>
-      {!hidePromoBar && (
-        <Banner
-          text="Join the USAMO Guide Discord Server. Regular updates are posted there!"
-          action="Let me Join!"
-          link={DISCORD_URL}
-        />
-      )}
+      <Banner
+        text="Join the USAMO Guide Discord Server. Regular updates are posted there!"
+        action="Let me Join!"
+        link="https://discord.gg/WZge4DWUuy"
+      />
       <nav className="hero-navbar relative z-[1100] flex h-20 items-center justify-between px-8 lg:px-[clamp(16px,4vw,55px)]">
         <Link
           to="/"
-          state={{ redirect: redirectToDashboard }}
-          className="flex shrink-0 items-center no-underline"
+          className="flex items-center no-underline"
+          aria-label="USAMO Guide home"
         >
-          <img
-            src="/images/landing/logo-96.webp"
-            alt=""
-            width={48}
-            height={48}
-            className="h-12 w-12 object-contain"
-          />
-          <span className="ml-2 font-[family-name:var(--font-display)] text-[20px] leading-normal font-bold tracking-tight whitespace-nowrap text-[var(--brand-cream)]">
+          <div className="h-12">
+            <img
+              src="/images/Test_logo.png"
+              alt="USAMO Guide"
+              className="h-12 w-12 object-contain"
+            />
+          </div>
+          <span className="ml-2 bg-transparent text-[20px] leading-normal font-bold tracking-tight whitespace-nowrap text-[#F4EDEA]">
             USAMO Guide
           </span>
         </Link>
 
-        <div className="hidden items-center gap-6 xl:flex">
+        <div className="hidden items-center gap-4 whitespace-nowrap xl:flex 2xl:gap-6">
           {Object.entries(heroNavDropdowns).map(([label, items]) => (
             <div
               key={label}
@@ -259,10 +239,10 @@ export function HeroNavbar({
             </button>
           )}
           <a
-            href={DISCORD_URL}
+            href="https://discord.gg/WZge4DWUuy"
             target="_blank"
             rel="noreferrer"
-            className="btn btn-light btn-sm"
+            className="hero-nav-cta hero-nav-typography inline-flex h-11 shrink-0 items-center justify-center rounded-full px-5 whitespace-nowrap no-underline"
           >
             Join the community
           </a>
@@ -296,7 +276,7 @@ export function HeroNavbar({
       {isMounted && (
         <div
           id="hero-mobile-navigation"
-          className={`hero-mobile-overlay fixed inset-0 z-[1090] overflow-y-auto bg-[var(--bg-page)]/[0.98] text-[#F4EDEA] backdrop-blur-[14px] xl:hidden ${
+          className={`hero-mobile-overlay fixed inset-0 z-[1090] overflow-y-auto bg-[#1D171D]/[0.98] text-[#F4EDEA] backdrop-blur-[14px] xl:hidden ${
             isOpen
               ? 'visible translate-y-0 opacity-100'
               : 'pointer-events-none invisible -translate-y-[14px] opacity-0'
@@ -338,10 +318,10 @@ export function HeroNavbar({
                 </HeroNavLink>
               ))}
               <a
-                href={DISCORD_URL}
+                href="https://discord.gg/WZge4DWUuy"
                 target="_blank"
                 rel="noreferrer"
-                className="btn btn-light mt-4 w-full"
+                className="hero-nav-cta hero-nav-typography mt-4 inline-flex shrink-0 items-center justify-center rounded-full px-6 py-2.5 text-center no-underline"
               >
                 Join the community
               </a>
@@ -372,7 +352,6 @@ export function HeroNavbar({
           </div>
         </div>
       )}
-      <span id="content-start" tabIndex={-1} className="block outline-none" />
     </>
   );
 }
@@ -381,7 +360,7 @@ export default function AetherFlowHero(): JSX.Element {
   return (
     <div
       data-page-tone="dark"
-      className="relative w-full overflow-clip bg-[var(--bg-page)] text-[var(--brand-cream)]"
+      className="relative flex min-h-[100svh] w-full flex-col overflow-hidden bg-[#050307] text-[#F4EDEA]"
     >
       <HeroNavbar />
       <LearnContestMathHero />

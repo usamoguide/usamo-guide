@@ -31,11 +31,11 @@ export default function TrustedBy() {
     <div className="mx-auto w-full max-w-4xl">
       <dl className="grid grid-cols-1 gap-4 rounded-lg sm:grid-cols-3 sm:gap-6">
         <div className="flex flex-col items-center py-2 text-center sm:p-0">
-          <dt className="order-2 text-lg leading-6 font-medium text-gray-600 dark:text-gray-400">
+          <dt className="order-2 text-lg leading-6 font-medium text-[var(--text-secondary)]">
             Registered Users
           </dt>
           <dd
-            className={`order-1 text-4xl leading-normal font-semibold text-blue-500 sm:text-5xl sm:leading-normal ${
+            className={`order-1 text-4xl leading-normal font-semibold text-[var(--brand-red)] sm:text-5xl sm:leading-normal ${
               numUsers === -1 ? 'opacity-0' : 'opacity-100'
             } transition`}
             title={numUsers !== -1 ? `${numUsers} registered users` : undefined}
@@ -44,11 +44,11 @@ export default function TrustedBy() {
           </dd>
         </div>
         <div className="flex flex-col items-center py-2 text-center sm:p-0">
-          <dt className="order-2 text-lg leading-6 font-medium text-gray-600 dark:text-gray-400">
-            Pageviews
+          <dt className="order-2 text-lg leading-6 font-medium text-[var(--text-secondary)]">
+            Unique Visitors
           </dt>
           <dd
-            className={`order-1 text-4xl leading-normal font-semibold text-blue-500 sm:text-5xl sm:leading-normal ${
+            className={`order-1 text-4xl leading-normal font-semibold text-[var(--brand-red)] sm:text-5xl sm:leading-normal ${
               numPageviews === -1 ? 'opacity-0' : 'opacity-100'
             } transition`}
             title={
@@ -59,11 +59,11 @@ export default function TrustedBy() {
           </dd>
         </div>
         <div className="flex flex-col items-center py-2 text-center sm:p-0">
-          <dt className="order-2 text-lg leading-6 font-medium text-gray-600 dark:text-gray-400">
+          <dt className="order-2 text-lg leading-6 font-medium text-[var(--text-secondary)]">
             GitHub Stars
           </dt>
           <dd
-            className={`order-1 text-4xl leading-normal font-semibold text-blue-500 sm:text-5xl sm:leading-normal ${
+            className={`order-1 text-4xl leading-normal font-semibold text-[var(--brand-red)] sm:text-5xl sm:leading-normal ${
               numStars === -1 ? 'opacity-0' : 'opacity-100'
             } transition`}
           >

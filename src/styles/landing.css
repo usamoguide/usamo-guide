@@ -260,7 +260,7 @@
 
 .lx-statement-row {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: 2rem;
   view-timeline-name: --statement;
@@ -291,7 +291,8 @@
 .lx-statement-mascot {
   flex: none;
   width: auto;
-  height: clamp(5rem, 12vw, 9.5rem);
+  height: clamp(5rem, 15vw, 12rem);
+  object-fit: contain;
 }
 
 /* ---------- Features ---------- */

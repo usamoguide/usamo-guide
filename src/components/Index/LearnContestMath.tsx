@@ -1,194 +1,272 @@
-import { Link } from 'gatsby';
-import { ArrowRight } from 'lucide-react';
+
 import * as React from 'react';
 
 const PREVIEW_PATH = '/intermediate/shoelace-theorem-p1';
-
-/*
-  Landing hero: the wordmark on the left, the promise and the two actions on
-  the right, and the real product (a lesson page) on a lit stage below.
-  Entrance (once, on load): the two wordmark lines rise out of their masks,
-  then the lede and the actions fade up. The stage is never hidden; it is the
-  page's scroll moment, a curved sheet that unfolds flat as it scrolls into
-  view (landing.css; flat where unsupported and under reduced motion).
-*/
-const FOLD_SEGMENTS = 10;
-
-/*
-  The unfolding sheet: the same screenshot cut into ten horizontal strips,
-  each nested in the one above and hinged on its top edge. Every strip bends
-  a few degrees further than its parent, so together they curl back like a
-  curved screen; as the stage scrolls into view the bend runs to zero and the
-  sheet straightens into the flat page (landing.css, .lx-fold). Decorative:
-  the real <picture> above carries the alt text and stays the still state.
-*/
-function FoldLayers(): JSX.Element {
-  let node: React.ReactNode = null;
-  for (let i = FOLD_SEGMENTS - 1; i >= 0; i--) {
-    node = (
-      <span className="lx-seg" style={{ '--i': i } as React.CSSProperties}>
-        {node}
-      </span>
-    );
-  }
-  return (
-    <span className="lx-fold" aria-hidden="true">
-      {node}
-    </span>
-  );
-}
-
-/*
-  The guided tour. Once the sheet has unfolded, the stage pins to the screen
-  and the lesson inside it scrolls: the sidebar stays put, the table of
-  contents sticks and marks the current section, and the reading pauses at
-  four features, each named by a small label. Then the stage tips back and
-  lets the page go on. The layers are real captures of the lesson
-  (scripts/landing/capture-tour.py, which also writes the stops and sizes to
-  src/styles/landing-tour.css); the labels below are matched to its stops by
-  order. All of it is driven by the scroll position in CSS (landing.css,
-  "guided tour"); without scroll-driven animations or with reduced motion the
-  stage shows the still lesson page instead.
-*/
-const TOUR_STOPS = [
-  'Typeset like a textbook',
-  'Worked examples, step by step',
-];
-
-function TourScreen(): JSX.Element {
-  return (
-    <span className="lx-screen" aria-hidden="true">
-      <span className="lx-scr-article">
-        <picture>
-          <source
-            media="(max-width: 639px)"
-            srcSet="/images/landing/tour/article-390.webp"
-            type="image/webp"
-          />
-          <img
-            src="/images/landing/tour/article-1440.webp"
-            alt=""
-            loading="lazy"
-            decoding="async"
-          />
-        </picture>
-        {TOUR_STOPS.map((label, k) => (
-          <span key={label} className="lx-callout" data-k={k}>
-            {label}
-          </span>
-        ))}
-      </span>
-      <img
-        className="lx-scr-side"
-        src="/images/landing/tour/side-1440.webp"
-        alt=""
-        loading="lazy"
-        decoding="async"
-      />
-      <span className="lx-scr-toc">
-        <img
-          src="/images/landing/tour/toc-1440.webp"
-          alt=""
-          loading="lazy"
-          decoding="async"
-        />
-        <span className="lx-scr-mark" />
-      </span>
-      <span className="lx-scr-progress" />
-    </span>
-  );
-}
+const PREVIEW_VIEWPORT_WIDTH = 1440;
+const PREVIEW_SCROLL_SPEED = 0.6;
 
 export default function LearnContestMathHero(): JSX.Element {
-  return (
-    <section className="lx-hero">
-      <div className="landing-wrap lx-hero-grid">
-        <h1 className="lx-wordmark">
-          <span className="lx-line">
-            <span className="lx-line-in">USAMO</span>
-          </span>{' '}
-          <span className="lx-line">
-            <span className="lx-line-in lx-wordmark-accent [animation-delay:80ms]">
-              Guide
-              <img
-                src="/images/landing/title-mascot.webp"
-                alt=""
-                aria-hidden="true"
-                width={160}
-                height={167}
-                className="landing-wordmark-mascot"
-              />
-            </span>
-          </span>
-        </h1>
+  const previewFrameRef = React.useRef<HTMLDivElement>(null);
+  const previewIframeRef = React.useRef<HTMLIFrameElement>(null);
 
-        <div className="lx-hero-side">
-          <p className="lx-lede lx-enter [--d:360ms]">
+  const [previewScale, setPreviewScale] = React.useState(1);
+  const [isPreviewEngaged, setIsPreviewEngaged] = React.useState(false);
+
+  React.useEffect(() => {
+    const frame = previewFrameRef.current;
+    if (!frame) return;
+
+    const updateScale = () => {
+      setPreviewScale(frame.clientWidth / PREVIEW_VIEWPORT_WIDTH);
+    };
+
+    updateScale();
+
+    const observer = new ResizeObserver(updateScale);
+    observer.observe(frame);
+
+    return () => observer.disconnect();
+  }, []);
+
+  React.useEffect(() => {
+    const frame = previewFrameRef.current;
+    const iframe = previewIframeRef.current;
+
+    if (!frame || !iframe) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    let animationId: number | null = null;
+    let isOnScreen = false;
+    let stopped = false;
+    let position = 0;
+    let detachInteraction: (() => void) | null = null;
+
+    const stop = () => {
+      stopped = true;
+
+      if (animationId !== null) {
+        cancelAnimationFrame(animationId);
+      }
+
+      animationId = null;
+      detachInteraction?.();
+      detachInteraction = null;
+    };
+
+    const start = () => {
+      if (stopped) return;
+
+      const iframeWindow = iframe.contentWindow;
+      const iframeDocument = iframe.contentDocument;
+
+      if (
+        !iframeWindow ||
+        !iframeDocument ||
+        iframeDocument.URL === 'about:blank'
+      ) {
+        return;
+      }
+
+      if (animationId !== null) {
+        cancelAnimationFrame(animationId);
+      }
+
+      animationId = null;
+      detachInteraction?.();
+
+      const interactionEvents = [
+        'wheel',
+        'touchstart',
+        'touchmove',
+        'pointerdown',
+        'keydown',
+      ] as const;
+
+      for (const eventType of interactionEvents) {
+        iframeDocument.addEventListener(eventType, stop, { passive: true });
+        iframeWindow.addEventListener(eventType, stop, { passive: true });
+      }
+
+      detachInteraction = () => {
+        for (const eventType of interactionEvents) {
+          iframeDocument.removeEventListener(eventType, stop);
+          iframeWindow.removeEventListener(eventType, stop);
+        }
+      };
+
+      position = iframeWindow.scrollY;
+
+      const step = () => {
+        if (stopped) return;
+
+        if (isOnScreen) {
+          const maxScroll =
+            iframeDocument.documentElement.scrollHeight -
+            iframeWindow.innerHeight -
+            1;
+
+          position =
+            maxScroll > 0 && position >= maxScroll
+              ? 0
+              : position + PREVIEW_SCROLL_SPEED;
+
+          iframeWindow.scrollTo(0, position);
+        }
+
+        animationId = requestAnimationFrame(step);
+      };
+
+      animationId = requestAnimationFrame(step);
+    };
+
+    const engagePreview = () => {
+      setIsPreviewEngaged(true);
+      stop();
+    };
+
+    const handleLoad = () => start();
+
+    frame.addEventListener('pointerdown', engagePreview);
+    iframe.addEventListener('load', handleLoad);
+
+    if (iframe.contentDocument?.readyState === 'complete') {
+      start();
+    }
+
+    const visibilityObserver = new IntersectionObserver(
+      entries => {
+        isOnScreen = entries.some(entry => entry.isIntersecting);
+      },
+      { threshold: 0.25 }
+    );
+
+    visibilityObserver.observe(frame);
+
+    return () => {
+      iframe.removeEventListener('load', handleLoad);
+      frame.removeEventListener('pointerdown', engagePreview);
+      visibilityObserver.disconnect();
+      stop();
+    };
+  }, []);
+
+  return (
+    <section
+      className="relative overflow-hidden"
+      style={{
+        background: 'var(--bg-page)',
+        color: 'var(--text-primary)',
+      }}
+    >
+      <div className="pointer-events-none overflow-hidden leading-[0]">
+        <svg
+          viewBox="0 0 1200 80"
+          preserveAspectRatio="none"
+          className="block h-16 w-full md:h-20"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M0,80 C300,80 400,0 600,0 C800,0 900,80 1200,80 L1200,0 L0,0 Z"
+            fill="var(--bg-page)"
+          />
+        </svg>
+      </div>
+
+      <div className="px-6 sm:px-8 lg:px-10">
+        <div className="mx-auto flex w-full max-w-6xl flex-col items-center pt-6">
+          <div className="relative inline-block">
+            <h1
+              className="text-[clamp(4.5rem,13vw,11rem)] leading-[0.82] font-black tracking-[-0.03em] text-balance text-[#F4EDEA]"
+              style={{ fontFamily: 'var(--font-family)' }}
+            >
+              USAMO
+              <span className="ml-[0.12em] text-[#FF3764]">Guide</span>
+            </h1>
+            <img
+              src="/images/Titlemascot.png"
+              alt=""
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-7 -right-3 hidden w-16 rotate-[14deg] min-[640px]:block md:-top-10 md:-right-8 md:w-24 lg:-top-13 lg:-right-14 lg:w-32"
+            />
+          </div>
+          <p
+            className="mx-auto mt-4 max-w-2xl text-center text-lg leading-relaxed font-medium md:text-xl 2xl:text-2xl"
+            style={{ color: 'var(--text-secondary)' }}
+          >
             <span className="lx-lede-strong">
               The world&rsquo;s largest youth-led movement
             </span>{' '}
             making math olympiad preparation free and accessible to everyone.
           </p>
-          <div className="lx-hero-actions lx-enter [--d:420ms]">
-            <Link
-              to="/foundations"
-              className="btn btn-primary btn-lg btn-arrow"
-            >
-              Start learning
-              <ArrowRight aria-hidden="true" strokeWidth={2.25} />
-            </Link>
-            <Link to="/problems" className="btn btn-secondary btn-lg">
-              Browse problems
-            </Link>
-          </div>
         </div>
       </div>
 
-      <div className="lx-tour">
-        <div className="lx-tour-pin">
-          <div className="landing-wrap">
-            <div className="lx-stage">
-              <Link
-                to={PREVIEW_PATH}
-                className="lx-shot"
-                aria-label="Open the Shoelace Theorem I lesson"
-              >
-                <picture>
-                  <source
-                    media="(max-width: 639px)"
-                    srcSet="/images/landing/lesson-preview-390.webp"
-                    type="image/webp"
-                    width={390}
-                    height={844}
-                  />
-                  <source
-                    media="(max-width: 639px)"
-                    srcSet="/images/landing/lesson-preview-390.jpg"
-                    width={390}
-                    height={844}
-                  />
-                  <source
-                    srcSet="/images/landing/lesson-preview-1440.webp"
-                    type="image/webp"
-                    width={1440}
-                    height={900}
-                  />
-                  <img
-                    src="/images/landing/lesson-preview-1440.jpg"
-                    alt="A USAMO Guide lesson page: Shoelace Theorem I, with the module sidebar, prerequisites and table of contents."
-                    width={1440}
-                    height={900}
-                    fetchPriority="high"
-                    decoding="async"
-                    className="block h-auto w-full"
-                  />
-                </picture>
-                <FoldLayers />
-                <TourScreen />
-              </Link>
+      <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-10">
+        <div className="h-10 md:h-16 2xl:h-24" />
+
+        <div
+          ref={previewFrameRef}
+          className="mx-auto w-full max-w-5xl overflow-hidden rounded-2xl"
+          style={{
+            border: '1px solid var(--border)',
+            background: 'rgba(255, 255, 255, 0.03)',
+            boxShadow: '0 24px 60px rgba(0, 0, 0, 0.35)',
+          }}
+        >
+          <div
+            className="flex items-center gap-3 px-4 py-3"
+            style={{
+              borderBottom: '1px solid var(--border)',
+              background: 'rgba(255, 255, 255, 0.04)',
+            }}
+          >
+            <div
+              className="flex shrink-0 items-center gap-1.5"
+              aria-hidden="true"
+            >
+              <span className="h-3 w-3 rounded-full bg-[var(--accent)]/70" />
+              <span className="h-3 w-3 rounded-full bg-[var(--accent)]/45" />
+              <span className="h-3 w-3 rounded-full bg-[var(--accent)]/25" />
             </div>
+
+            <div className="flex-1" />
+
+            <a
+              href={PREVIEW_PATH}
+              className="shrink-0 font-mono text-xs whitespace-nowrap md:text-sm"
+              style={{
+                color: 'var(--accent)',
+                textDecoration: 'none',
+                fontWeight: 700,
+              }}
+            >
+              Open ↗
+            </a>
+          </div>
+
+          <div
+            className="relative h-[520px] w-full overflow-hidden md:h-[680px] 2xl:h-[760px]"
+            style={{ background: 'var(--bg-page)' }}
+          >
+            <iframe
+              ref={previewIframeRef}
+              src={PREVIEW_PATH}
+              title="Live preview of the Shoelace Theorem module"
+              loading="lazy"
+              className="block border-0"
+              style={{
+                background: 'var(--bg-page)',
+                width: `${PREVIEW_VIEWPORT_WIDTH}px`,
+                height: `${100 / previewScale}%`,
+                transform: `scale(${previewScale})`,
+                transformOrigin: 'top left',
+                pointerEvents: isPreviewEngaged ? 'auto' : 'none',
+              }}
+            />
           </div>
         </div>
+
+        <div className="h-16 md:h-20 2xl:h-36" />
       </div>
     </section>
   );

@@ -8,6 +8,7 @@ import {
   ProgressPanel,
   TrackLadder,
 } from '../components/Index/LandingPanels';
+import TrustedBy from '../components/Index/TrustedBy';
 import Layout from '../components/layout';
 import SEO from '../components/seo';
 import { DISCORD_URL, GITHUB_URL, INSTAGRAM_URL } from '../constants/links';
@@ -336,11 +337,11 @@ export default function IndexPage({ path }): JSX.Element {
             <div className="landing-wrap">
               <div className="lx-statement-row">
                 <div className="lx-statement">
-                  <h2 id="learn-heading">Learn Contest Math</h2>
+                  <h2 id="learn-heading">The One-Stop-Shop for Contest Math</h2>
                   <p>
                     <RevealText
                       text={
-                        'Carefully designed for math contest students \u2013 available to everyone, for free.'
+                        'Available to everyone, all for free.'
                       }
                     />
                   </p>
@@ -349,8 +350,6 @@ export default function IndexPage({ path }): JSX.Element {
                   src="/images/landing/love-mascot.webp"
                   alt=""
                   aria-hidden="true"
-                  width={240}
-                  height={228}
                   loading="lazy"
                   className="lx-statement-mascot"
                 />
@@ -397,36 +396,6 @@ export default function IndexPage({ path }): JSX.Element {
                     <MoreLink to="/dashboard">Open Dashboard</MoreLink>
                   </div>
                 </FeatureRow>
-              </div>
-            </div>
-
-            <div className="lx-band">
-              <div className="landing-wrap lx-band-inner">
-                <img
-                  src="/images/discord.svg"
-                  alt=""
-                  aria-hidden="true"
-                  width={44}
-                  height={44}
-                  className="lx-band-icon"
-                />
-                <div className="min-w-0 flex-1">
-                  <h3 className="lx-band-title">Help when you need it</h3>
-                  <p className="lx-body mt-1.5">
-                    Ask questions, share solutions, and learn from other contest
-                    students in our Discord community.
-                  </p>
-                </div>
-                <a
-                  href={DISCORD_URL}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn btn-secondary btn-arrow"
-                >
-                  Visit Discord Community
-                  <ArrowUpRight aria-hidden="true" strokeWidth={2.25} />
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </a>
               </div>
             </div>
           </section>
@@ -484,8 +453,6 @@ export default function IndexPage({ path }): JSX.Element {
                 <Link to="/ambassadors" className="lx-link">
                   International Ambassador Program
                 </Link>{' '}
-                &ndash; olympiad students representing USAMO Guide in nine
-                countries so far.
               </p>
             </div>
           </section>
