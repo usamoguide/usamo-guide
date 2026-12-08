@@ -478,7 +478,7 @@
 }
 
 .hero-nav-cta:hover {
-  background-color: var(--accent);
+  background-color: var(--brand-red);
   color: var(--brand-ink);
 }
 
@@ -491,7 +491,7 @@
 }
 
 .hero-nav-auth:hover {
-  color: var(--accent);
+  color: var(--brand-red);
 }
 
 .hero-nav-arrow {
@@ -581,7 +581,7 @@
 
 .top-navigation .top-nav-link-current {
   position: relative;
-  color: var(--accent);
+  color: #ff3764;
 }
 
 .top-navigation .top-nav-link-current::after {
@@ -593,7 +593,7 @@
   left: 0;
   height: 2px;
   border-radius: 999px;
-  background: var(--accent);
+  background: #ff3764;
   transform: scaleX(0.65);
   transform-origin: center;
   transition: transform 180ms cubic-bezier(0.23, 1, 0.32, 1);
@@ -650,13 +650,13 @@
 
 .top-navigation .mobile-nav-link[aria-current='page'] {
   background-color: rgba(255, 255, 255, 0.08);
-  color: var(--accent);
+  color: #ff3764;
 }
 
 .top-navigation .mobile-nav-link:focus-visible,
 .top-navigation .mobile-nav-overlay .nav-cta:focus-visible,
 .top-navigation .mobile-menu-button-container:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid #ff3764;
   outline-offset: 2px;
 }
 
@@ -699,28 +699,28 @@
 .top-navigation .user-avatar-item:focus-visible,
 .top-navigation .user-avatar-item-focused {
   background-color: rgba(255, 255, 255, 0.08);
-  color: var(--accent);
+  color: #ff3764;
   padding-left: calc(0.75rem + 6px);
 }
 
 .top-navigation .sections-dropdown-item-current {
   background-color: rgba(255, 255, 255, 0.08);
-  color: var(--accent);
-  box-shadow: inset 3px 0 0 var(--accent);
+  color: #ff3764;
+  box-shadow: inset 3px 0 0 #ff3764;
   padding-left: calc(0.75rem + 6px);
 }
 
 .top-navigation .top-nav-dropdown-item-current {
   background-color: rgba(255, 255, 255, 0.08);
-  color: var(--accent);
-  box-shadow: inset 3px 0 0 var(--accent);
+  color: #ff3764;
+  box-shadow: inset 3px 0 0 #ff3764;
   padding-left: calc(0.75rem + 6px);
 }
 
 .top-navigation .sections-dropdown-item:focus-visible,
 .top-navigation .top-nav-dropdown-item:focus-visible,
 .top-navigation .user-avatar-item:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid #ff3764;
   outline-offset: -2px;
 }
 
@@ -770,7 +770,7 @@
 .top-navigation .top-nav-dropdown-item:hover,
 .top-navigation .top-nav-dropdown-item:focus-visible {
   background-color: rgba(255, 255, 255, 0.1);
-  color: var(--accent);
+  color: #ff3764;
   padding-left: calc(0.75rem + 6px);
 }
 
@@ -783,8 +783,8 @@
 }
 
 .top-navigation .nav-cta:hover {
-  background-color: #ffffff;
-  color: var(--brand-ink);
+  background-color: #ff3764;
+  color: #fff;
   transform: translateY(-1px);
 }
 
@@ -1109,7 +1109,7 @@
 .hero-nav-link[aria-current='page'] {
   color: var(--brand-cream);
   text-decoration: underline;
-  text-decoration-color: var(--accent);
+  text-decoration-color: var(--brand-red);
   text-decoration-thickness: 2px;
   text-underline-offset: 0.45em;
 }
@@ -1188,7 +1188,7 @@
 }
 
 .btn-primary {
-  background-color: var(--accent);
+  background-color: var(--brand-red);
   color: var(--brand-ink);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.32),
@@ -1197,7 +1197,7 @@
     0 8px 20px -10px rgba(1, 0, 12, 0.9);
 
   &:hover:not(:disabled) {
-    background-color: #ffffff;
+    background-color: #ff4d76;
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.38),
       inset 0 -1px 0 rgba(1, 0, 12, 0.14),
@@ -1628,7 +1628,7 @@
   background:
     radial-gradient(
       60% 120% at 100% 0%,
-      rgba(244, 237, 234, 0.1),
+      rgba(255, 55, 100, 0.14),
       transparent 60%
     ),
     color-mix(in srgb, var(--bg-surface), transparent 40%);
@@ -1852,8 +1852,8 @@
   overflow: clip;
   background:
     radial-gradient(
-      60% 45% at 25% 10%,
-      rgba(244, 237, 234, 0.06),
+      50% 40% at 50% 0%,
+      rgba(255, 55, 100, 0.1),
       transparent 70%
     ),
     var(--bg-page);
@@ -3582,52 +3582,18 @@
   }
 }
 
-/* ---------- Track hero (syllabus/TrackField.tsx) ----------
-   Each track has a hue: a drifting field of contour lines in it behind the
-   title, fading out towards the text. */
+/* ---------- Track hero (syllabus/SyllabusPage.tsx) ----------
+   Each track's hero is a solid band in a deep tone of its hue, so the level
+   reads at a glance (as on USACO Guide). */
 .syl-hero {
-  --track: rgba(244, 237, 234, 0.9);
-  isolation: isolate;
-  overflow: hidden;
+  --track-band: #24222c;
+  background: var(--track-band);
 }
 
-.syl-hero[data-track='foundations'] { --track: #7fd3a7; }
-.syl-hero[data-track='intermediate'] { --track: #8fb5ff; }
-.syl-hero[data-track='advanced'] { --track: #f2c46d; }
-.syl-hero[data-track='usamo'] { --track: #ff8fb3; }
-
-.syl-hero::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  background: radial-gradient(
-    55% 80% at 78% 45%,
-    color-mix(in srgb, var(--track), transparent 90%),
-    transparent 70%
-  );
-}
-
-.track-field {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 1.2s ease;
-}
-
-.track-field[data-ready] {
-  opacity: 1;
-}
-
-@media (min-width: 1024px) {
-  .syl-hero .syl-stats {
-    justify-content: flex-start;
-  }
-}
+.syl-hero[data-track='foundations'] { --track-band: #1d4a3c; }
+.syl-hero[data-track='intermediate'] { --track-band: #1e3a5c; }
+.syl-hero[data-track='advanced'] { --track-band: #553f16; }
+.syl-hero[data-track='usamo'] { --track-band: #552541; }
 
 /* Login in the nav: an outlined pill, set apart from the cream
    "Join the community" button beside it. */

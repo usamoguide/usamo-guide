@@ -691,31 +691,8 @@ html.transitioning-color-scheme * {
   opacity: 1;
 }
 
-/* Labelled blocks: "**Solution:** ...", "**Example 2.** ..." */
-.markdown .kind-block {
-  padding-left: 1rem;
-  border-left: 2px solid color-mix(in srgb, var(--kind), transparent 40%);
-}
-
-.markdown .kind-block > strong:first-child::before {
-  content: var(--kind-mark);
-  margin-right: 0.375em;
-  font-family: KaTeX_Main, KaTeX_AMS, 'STIX Two Math', serif;
-  font-weight: 400;
-}
-
-.markdown .kind-block > strong:first-child {
-  display: inline-block;
-  margin-right: 0.375rem;
-  padding: 0.0625rem 0.5rem;
-  border-radius: 0.375rem;
-  background: color-mix(in srgb, var(--kind), transparent 86%);
-  font-size: 0.8125em;
-  font-weight: 600;
-  letter-spacing: 0.005em;
-  color: var(--kind);
-  vertical-align: 0.08em;
-}
+/* Labelled blocks ("**Solution:** ...", "**Example 2.** ...") stay as the
+   author wrote them: a bold label, no box or extra rule. */
 
 /* Module anatomy under the description: one dimmed line, the parts
    separated by middle dots. */
@@ -986,10 +963,8 @@ html.transitioning-color-scheme * {
 .markdown .md-callout {
   --tone: #f2c46d;
   margin: 1.5rem 0;
-  padding: 0.875rem 1.125rem 0.875rem 1rem;
+  padding-left: 1rem;
   border-left: 3px solid var(--tone);
-  border-radius: 0 0.625rem 0.625rem 0;
-  background: color-mix(in srgb, var(--tone), transparent 93%);
 }
 
 .markdown .md-callout[data-tone='pitfall'] {

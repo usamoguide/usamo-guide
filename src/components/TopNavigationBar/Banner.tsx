@@ -18,7 +18,7 @@ export default function Banner({
             href={link}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex min-h-[2rem] items-center font-semibold text-[var(--brand-cream)] underline decoration-[rgba(244,237,234,0.4)] decoration-1 underline-offset-4 transition-colors hover:decoration-[var(--brand-cream)]"
+            className="inline-flex min-h-[2rem] items-center font-semibold text-[var(--brand-cream)] underline decoration-[var(--brand-red)] decoration-2 underline-offset-4 transition-colors hover:text-[var(--brand-red)]"
           >
             {action}
           </a>

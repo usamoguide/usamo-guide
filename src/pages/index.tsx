@@ -3,7 +3,6 @@ import { Link, navigate } from 'gatsby';
 import { ArrowRight, ArrowUpRight, Github, Instagram } from 'lucide-react';
 import * as React from 'react';
 import AetherFlowHero from '../components/Index/AetherFlowHero';
-import FooterGradient from '../components/Index/FooterGradient';
 import {
   ProblemsPanel,
   ProgressPanel,
@@ -59,28 +58,31 @@ const footerColumns: {
   links: { label: string; href: string; external?: boolean }[];
 }[] = [
   {
-    title: 'Learn',
+    title: 'Menu',
     links: [
-      { label: 'Foundations', href: '/foundations' },
-      { label: 'Problem sets', href: '/problems' },
-      { label: 'Progress dashboard', href: '/dashboard' },
-      { label: 'Other resources', href: '/resources' },
+      { label: 'Home', href: '/' },
+      { label: 'Learn Foundations', href: '/foundations' },
+      { label: 'Problem Sets', href: '/problems' },
+      { label: 'Progress Dashboard', href: '/dashboard' },
+      { label: 'Resources', href: '/resources' },
     ],
   },
   {
     title: 'Community',
     links: [
-      { label: 'Discord', href: DISCORD_URL, external: true },
+      { label: 'Contact Us', href: '/contact-us' },
       { label: 'Ambassador Program', href: '/ambassadors' },
-      { label: 'GitHub', href: GITHUB_URL, external: true },
-      { label: 'Contact us', href: '/contact-us' },
+      { label: 'Discord Community', href: DISCORD_URL, external: true },
+      { label: 'GitHub Repository', href: GITHUB_URL, external: true },
     ],
   },
   {
-    title: 'Legal',
+    title: 'Support',
     links: [
-      { label: 'Privacy policy', href: '/privacy-policy' },
-      { label: 'Terms of service', href: '/terms-of-service' },
+      { label: 'Contact Support', href: '/contact-us' },
+      { label: 'Privacy Policy', href: '/privacy-policy' },
+      { label: 'Terms of Service', href: '/terms-of-service' },
+      { label: 'Dashboard', href: '/dashboard' },
     ],
   },
 ];
@@ -312,7 +314,6 @@ export default function IndexPage({ path }): JSX.Element {
   const currentUser = useCurrentUser();
   const loading = useIsUserDataLoaded();
   const location = useLocation();
-  const [motionPaused, setMotionPaused] = React.useState(false);
 
   React.useEffect(() => {
     try {
@@ -326,10 +327,7 @@ export default function IndexPage({ path }): JSX.Element {
     <Layout>
       <SEO title={null} image={null} pathname={path} />
 
-      <div
-        className="landing"
-        data-motion={motionPaused ? 'paused' : undefined}
-      >
+      <div className="landing">
         <AetherFlowHero />
 
         <main id="main">
@@ -517,126 +515,129 @@ export default function IndexPage({ path }): JSX.Element {
         </main>
 
         <footer className="lx-footer">
-          <div className="lx-slab">
-            <FooterGradient paused={motionPaused} />
-            <div className="lx-slab-inner">
-              <div className="lx-close">
-                <div className="lx-close-copy">
-                  <h2 className="lx-close-strong">
-                    Your math contest second home
-                  </h2>
-                  <p className="lx-close-title">
-                    USAMO Guide brings lessons, resources, problem sets, and
-                    community support into one place for AMC, AIME, and Olympiad
-                    prep.
-                  </p>
+          <div className="mx-auto max-w-7xl px-6 pt-16 pb-10 lg:px-10 lg:pt-20">
+            <div className="grid gap-12 lg:grid-cols-[minmax(0,1.35fr)_repeat(3,minmax(0,0.75fr))] lg:gap-16">
+              <div className="max-w-xl">
+                <div className="flex items-center gap-3">
+                  <img
+                    src="/images/landing/logo-96.webp"
+                    alt=""
+                    aria-hidden="true"
+                    width={44}
+                    height={44}
+                    className="h-11 w-11 shrink-0 object-contain"
+                  />
+                  <span className="text-xl font-semibold tracking-tight text-[#F4EDEA]">
+                    USAMO Guide
+                  </span>
                 </div>
-                <Link
-                  to="/foundations"
-                  className="btn btn-primary btn-lg btn-arrow"
-                >
+
+                <h2 className="mt-6 max-w-md text-4xl font-semibold tracking-tight text-[#F4EDEA] sm:text-5xl">
+                  Your math contest second home
+                </h2>
+
+                <p className="mt-5 max-w-lg text-lg leading-8 text-[#B8B4C5]">
+                  USAMO Guide brings lessons, resources, problem sets, and
+                  community support into one place for AMC, AIME, and Olympiad
+                  prep.
+                </p>
+
+                <Link to="/foundations" className="btn btn-primary btn-lg mt-8">
                   Browse topics
-                  <ArrowRight aria-hidden="true" strokeWidth={2.25} />
                 </Link>
               </div>
 
-              <div className="lx-footer-grid">
-                <div>
-                  <Link to="/" className="lx-footer-brand">
-                    <img
-                      src="/images/landing/logo-96.webp"
-                      alt=""
-                      aria-hidden="true"
-                      width={36}
-                      height={36}
-                    />
-                    USAMO Guide
-                  </Link>
-                  <div className="mt-5 flex items-center gap-1">
-                    {socialLinks.map(({ label, href, icon: Icon }) => (
-                      <a
-                        key={label}
-                        href={href}
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label={`${label} (opens in a new tab)`}
-                        className="lx-social"
-                      >
-                        <Icon strokeWidth={1.75} />
-                      </a>
+              {footerColumns.map(column => (
+                <div key={column.title}>
+                  <h3 className="text-lg font-semibold text-[#F4EDEA]">
+                    {column.title}
+                  </h3>
+                  <ul className="mt-5 space-y-4 text-base">
+                    {column.links.map(link => (
+                      <li key={link.label}>
+                        {link.external ? (
+                          <a
+                            href={link.href}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="lx-footer-link"
+                          >
+                            {link.label}
+                            <span className="sr-only">
+                              {' '}
+                              (opens in a new tab)
+                            </span>
+                          </a>
+                        ) : (
+                          <Link to={link.href} className="lx-footer-link">
+                            {link.label}
+                          </Link>
+                        )}
+                      </li>
                     ))}
-                  </div>
+                  </ul>
                 </div>
+              ))}
+            </div>
 
-                {footerColumns.map(column => (
-                  <div key={column.title}>
-                    <h3 className="lx-footer-title">{column.title}</h3>
-                    <ul className="mt-4 space-y-0.5">
-                      {column.links.map(link => (
-                        <li key={link.label}>
-                          {link.external ? (
-                            <a
-                              href={link.href}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="lx-footer-link"
-                            >
-                              {link.label}
-                              <span className="sr-only">
-                                {' '}
-                                (opens in a new tab)
-                              </span>
-                            </a>
-                          ) : (
-                            <Link to={link.href} className="lx-footer-link">
-                              {link.label}
-                            </Link>
-                          )}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+            <div className="mt-10 flex flex-wrap items-center justify-end gap-4 text-sm text-[#8E8AA1]">
+              <span>
+                &copy; {new Date().getFullYear()} USAMO Guide - All rights
+                reserved
+              </span>
+              <div className="flex items-center gap-2">
+                {socialLinks.map(({ label, href, icon: Icon }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`${label} (opens in a new tab)`}
+                    className="lx-social"
+                  >
+                    <Icon strokeWidth={1.75} />
+                  </a>
                 ))}
               </div>
-
-              <div className="lx-footer-base">
-                <span>
-                  &copy; {new Date().getFullYear()} USAMO Guide. All rights
-                  reserved.
-                </span>
-                <button
-                  type="button"
-                  className="lx-motion-toggle"
-                  aria-pressed={motionPaused}
-                  onClick={() => setMotionPaused(p => !p)}
-                >
-                  <span className="lx-motion-dot" aria-hidden="true" />
-                  {motionPaused ? 'Play background' : 'Pause background'}
-                </button>
-              </div>
             </div>
+          </div>
 
-            <div className="lx-footer-mark" aria-hidden="true">
-              <svg viewBox="0 0 1200 190" preserveAspectRatio="xMidYMin meet">
-                <text
-                  x="600"
-                  y="168"
-                  textAnchor="middle"
-                  textLength="1170"
-                  lengthAdjust="spacing"
-                >
-                  USAMO Guide
-                </text>
-              </svg>
-              <img
-                src="/images/landing/title-mascot.webp"
-                alt=""
-                width={160}
-                height={167}
-                loading="lazy"
-                className="lx-footer-mascot"
-              />
-            </div>
+          {/* Full-bleed wordmark: the tree canopy behind it, grass in front. */}
+          <div className="lx-scene" aria-hidden="true">
+            <img
+              src="/images/landing/footer-tree.webp"
+              alt=""
+              width={1200}
+              height={951}
+              loading="lazy"
+              className="lx-scene-tree"
+            />
+            <svg
+              viewBox="0 0 1200 140"
+              preserveAspectRatio="xMidYMax meet"
+              className="lx-scene-mark"
+            >
+              <text
+                x="50%"
+                y="132"
+                textAnchor="middle"
+                fontSize="140"
+                fontWeight="600"
+                letterSpacing="-8"
+              >
+                USAMO Guide
+              </text>
+            </svg>
+            <img
+              src="/images/landing/footer-grass-2560.webp"
+              srcSet="/images/landing/footer-grass-1280.webp 1280w, /images/landing/footer-grass-2560.webp 2560w"
+              sizes="100vw"
+              alt=""
+              width={2560}
+              height={314}
+              loading="lazy"
+              className="lx-scene-grass"
+            />
           </div>
         </footer>
       </div>

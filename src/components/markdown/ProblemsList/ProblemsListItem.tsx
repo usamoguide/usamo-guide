@@ -91,7 +91,7 @@ export default function ProblemsListItem(
 
   const difficultyCol = (
     <ListTableCell className="whitespace-nowrap">
-      <DifficultyBox difficulty={problem.difficulty} problem={problem} />
+      <DifficultyBox difficulty={problem.difficulty} />
     </ListTableCell>
   );
 

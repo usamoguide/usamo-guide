@@ -94,7 +94,7 @@
     --code-snip-text-light: #3a363f;
     --code-snip-text-light-hover: rgba(22, 20, 27, 0.75);
     --code-snip-text-dark: #f4edea;
-    --code-snip-text-dark-hover: #ffffff;
+    --code-snip-text-dark-hover: #ff6b8b;
 
     /* select */
     --select-bg: #f4edea;
@@ -153,28 +153,21 @@
     --border: rgba(244, 237, 234, 0.12);
     --border-strong: rgba(244, 237, 234, 0.22);
 
-    /* Monotone: emphasis is cream and white on ink. Red is kept for the
-       wordmark and the section kinds that mean "careful" and "your turn". */
-    --focus: #f4edea;
+    --focus: #ff6b8b;
 
-    --accent: #f4edea;
-    --accent-strong: #ffffff;
-    --accent-glow: rgba(244, 237, 234, 0.18);
-
-    --btn-primary-bg: #f4edea;
-    --btn-primary-text: #0b0a10;
-    --btn-hover-bg: #ffffff;
-    --btn-hover-text: #0b0a10;
+    --accent: #ff6b8b;
+    --accent-strong: #ff3764;
+    --accent-glow: rgba(255, 55, 100, 0.32);
 
     /* pinkish tones in dark mode */
     --pink: #ff7cc8;
     --pink-soft: rgba(255, 124, 200, 0.18);
     --pink-glow: rgba(255, 124, 200, 0.32);
 
-    --accent-soft: rgba(244, 237, 234, 0.07);
-    --accent-soft-strong: rgba(244, 237, 234, 0.12);
+    --accent-soft: rgba(255, 55, 100, 0.1);
+    --accent-soft-strong: rgba(255, 55, 100, 0.16);
 
-    --accent-fill: #f4edea;
+    --accent-fill: #ff3764;
     --hero-glow: none;
 
     --banner-bg: var(--bg-surface-alt);
@@ -192,26 +185,26 @@
     --code-expand-icon-dark: #f4edea;
 
     --code-snip-icon-light: rgba(244, 237, 234, 0.4);
-    --code-snip-icon-light-hover: rgba(244, 237, 234, 0.9);
+    --code-snip-icon-light-hover: rgba(255, 107, 139, 0.8);
     --code-snip-icon-dark: rgba(244, 237, 234, 0.4);
-    --code-snip-icon-dark-hover: rgba(244, 237, 234, 0.9);
+    --code-snip-icon-dark-hover: rgba(255, 107, 139, 0.8);
     --code-snip-text-light: rgba(244, 237, 234, 0.8);
-    --code-snip-text-light-hover: #ffffff;
+    --code-snip-text-light-hover: #ff6b8b;
     --code-snip-text-dark: rgba(244, 237, 234, 0.8);
-    --code-snip-text-dark-hover: #ffffff;
+    --code-snip-text-dark-hover: #ff6b8b;
 
     --select-bg: #101010;
     --select-border: rgba(210, 212, 200, 0.3);
     --select-menu-bg: #0b0a10;
     --select-text: #f4edea;
     --select-option-hover: rgba(244, 237, 234, 0.08);
-    --select-option-selected: rgba(244, 237, 234, 0.12);
+    --select-option-selected: rgba(255, 55, 100, 0.16);
 
     --heatmap-empty: rgba(244, 237, 234, 0.1);
-    --heatmap-1: rgba(244, 237, 234, 0.28);
-    --heatmap-2: rgba(244, 237, 234, 0.48);
-    --heatmap-3: rgba(244, 237, 234, 0.72);
-    --heatmap-4: #f4edea;
+    --heatmap-1: rgba(255, 55, 100, 0.3);
+    --heatmap-2: rgba(255, 55, 100, 0.5);
+    --heatmap-3: rgba(255, 55, 100, 0.75);
+    --heatmap-4: #ff3764;
 
     --danger: #ff6b8b;
     --success: #6fcf97;

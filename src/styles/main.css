@@ -183,8 +183,8 @@
   }
 
   ::selection {
-    background: rgba(143, 181, 255, 0.38);
-    color: var(--brand-cream);
+    background: var(--brand-red);
+    color: var(--brand-ink);
   }
 
   :focus-visible {

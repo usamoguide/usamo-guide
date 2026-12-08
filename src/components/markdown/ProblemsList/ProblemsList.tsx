@@ -8,7 +8,6 @@ import {
   useShowTagsSetting,
 } from '../../../context/UserDataContext/properties/simpleProperties';
 import { ProblemInfo } from '../../../models/problem';
-import { estimateRating } from '../../../utils/difficultyRating';
 import { ListTable } from '../ListTable/ListTable';
 import { DivisionProblemInfo } from './DivisionList/DivisionProblemInfo';
 import ProblemsListHeader from './ProblemsListHeader';
@@ -48,18 +47,6 @@ type AnnotatedProblemsListProps =
       division?: string; // only if is division table
       modules?: boolean; // only if is division table
     };
-/** Easiest first on the 0.5–10 scale; ties keep the author's order. */
-function byDifficulty(problems: ProblemInfo[]): ProblemInfo[] {
-  return problems
-    .map((problem, i) => ({
-      problem,
-      i,
-      r: estimateRating(problem) ?? Number.POSITIVE_INFINITY,
-    }))
-    .sort((a, b) => a.r - b.r || a.i - b.i)
-    .map(x => x.problem);
-}
-
 export function ProblemsList(unannotatedProps: ProblemsListProps): JSX.Element {
   const markdownProblems = useMarkdownProblemLists() ?? [];
   let problems: ProblemInfo[] | DivisionProblemInfo[];
@@ -140,22 +127,20 @@ export function ProblemsList(unannotatedProps: ProblemsListProps): JSX.Element {
           })}
         {props.isDivisionTable === false && (
           <>
-            {byDifficulty(props.problems as ProblemInfo[]).map(
-              (problem: ProblemInfo) => (
-                <ProblemsListItem
-                  key={problem.uniqueId}
-                  problem={problem}
-                  showTags={showTags}
-                  showDifficulty={showDifficulty}
-                  onShowSolutionSketch={problem => {
-                    setProblem(problem);
-                    setShowModal(true);
-                  }}
-                  isDivisionTable={props.isDivisionTable}
-                  showPercent={shouldShowSolvePercentage}
-                />
-              )
-            )}
+            {props.problems.map((problem: ProblemInfo) => (
+              <ProblemsListItem
+                key={problem.uniqueId}
+                problem={problem}
+                showTags={showTags}
+                showDifficulty={showDifficulty}
+                onShowSolutionSketch={problem => {
+                  setProblem(problem);
+                  setShowModal(true);
+                }}
+                isDivisionTable={props.isDivisionTable}
+                showPercent={shouldShowSolvePercentage}
+              />
+            ))}
             {!props.hideSuggestProblemButton && path.includes('conclusion') && (
               <SuggestProblemRow listName={props.tableName!} />
             )}

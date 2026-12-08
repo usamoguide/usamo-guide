@@ -23,7 +23,6 @@ import SEO from '../seo';
 import TopNavigationBar from '../TopNavigationBar/TopNavigationBar';
 import ModuleLink from './ModuleLink';
 import ModuleStatusSelect from './ModuleStatusSelect';
-import TrackField from './TrackField';
 
 const SECTION_DESCRIPTION: { [key in SectionID]: React.ReactNode } = {
   general: (
@@ -203,18 +202,16 @@ export default function SyllabusPage({
             className="syl-hero relative py-12 sm:py-16"
             data-track={division}
           >
-            <TrackField division={division} />
-
             <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-              <h1 className="mb-6 text-center text-5xl leading-10 font-semibold tracking-tight text-[#F4EDEA] sm:leading-none md:text-6xl lg:max-w-xl lg:text-left">
+              <h1 className="mb-6 text-center text-5xl leading-10 font-semibold tracking-tight text-[#F4EDEA] sm:leading-none md:text-6xl">
                 {SECTION_LABELS[division]}
               </h1>
-              <p className="mx-auto mb-8 max-w-4xl text-center text-[#F4EDEA]/90 sm:mb-10 lg:mx-0 lg:max-w-xl lg:text-left">
+              <p className="mx-auto mb-8 max-w-4xl text-center text-[#F4EDEA]/90 sm:mb-10">
                 {SECTION_DESCRIPTION[division]}
               </p>
 
               {(division === 'advanced' || division === 'usamo') && (
-                <div className="mx-auto mb-8 max-w-4xl rounded-2xl bg-[var(--card-bg)] px-6 py-4 text-center lg:mx-0 lg:max-w-xl lg:text-left">
+                <div className="mx-auto mb-8 max-w-4xl rounded-2xl bg-[var(--card-bg)] px-6 py-4 text-center">
                   <p className="text-sm font-semibold text-[var(--accent)] sm:text-base">
                     This section is currently under development. The content you
                     see here is filler for now.
@@ -234,7 +231,7 @@ export default function SyllabusPage({
                 </span>
               </p>
 
-              <div className="mb-8 flex flex-wrap items-center justify-center gap-4 lg:justify-start">
+              <div className="mb-8 flex flex-wrap items-center justify-center gap-4">
                 <Link
                   to={continueLearningURL}
                   className="btn btn-primary btn-lg"
