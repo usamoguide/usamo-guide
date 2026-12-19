@@ -1,144 +1,327 @@
 ---
-id: polynomials-roots
+id: polynomials-root-techniques
 title: Polynomials and Root Techniques
-author: USAMO Guide Team
-description: Vieta's formulas, factor theorem, and root manipulation.
-prerequisites: ["polynomial-manipulations"]
+author: Wonwoo Choi
+description: The factor theorem, Vieta's formulas, symmetric sums, Newton's sums, transforming roots, evaluating products over roots, and roots of unity, at the AIME level.
+prerequisites: [polynomial-manipulations, complex-numbers-basics]
 ---
 
-## Overview
-
-Polynomials appear often at AIME level. Learn how to relate roots and
-coefficients and how to build polynomials with given roots.
-
-## Key Ideas
-
-- A polynomial $P(x)$ can be written as $c_nx^n+c_{n-1}x^{n-1}+\cdots+c_1x^1+c_0x^0$.
-- A polynomial $P(x)$ can be written as $C\cdot (x-r_1)(x-r_2)\cdots(x-r_n)$.
-- Symmetric expressions can often be rewritten in terms of a symmetric basis.
-
-## Core Skills
-
-### Key Terms (Introduction!)
-
-For a polynomial $P$ depending on variables $x_1, x_2, \ldots, x_n$, we usually write the polynomial as $P(x_1, x_2, \ldots, x_n)$.
-
-- The *degree* of a polynomial $P(x)$ is the highest exponent of a polynomial.
-- A *root* $r$ of a polynomial $P(x)$ satisfies $P(r) = 0$.
-
-### Factor Theorem
-
-For a polynomial $P(x)$ with root $r$, then we say $P(r) = 0$. In particular, there exists a polynomial $Q(x)$ such that $P(x) = (x-r)\cdot Q(x)$.
-
-### Two ways to interpret a polynomial
-
-**Roots.** For a polynomial $P(x)$ with roots $r_1, r_2, \ldots, r_n$, we can rewrite 
-
-$$
-P(x) = C\cdot (x-r_1)(x-r_2)\cdots (x-r_n)
-$$
-
-for a constant $C$.
-
-**Coefficients.** For a polynomial $P(x)$, there exists constants $c_0, c_1, c_2, \ldots, c_n$ such that 
-
-$$
-P(x) = c_n\cdot x^n+c_{n-1}\cdot x^{n-1}+\cdots+c_1\cdot x^1 + c_0\cdot x^0.
-$$
-
-### Symmetric Sums
-
-**Definition.** (Symmetric Expression) An expression $S(x_1, x_2, \ldots, x_n)$ is *symmetric* if for any permutation $\sigma = (\sigma_1, \sigma_2,\ldots, \sigma_n)$ of $(x_1,x_2, \ldots, x_n)$ satisfies
-
-$$
-S(x_1, x_2, \ldots, x_n) = S(\sigma_1, \sigma_2,\ldots, \sigma_n).
-$$
-
-In general, any symmetric expression can be written in terms of a symmetric basis. The symmetric basis, in particular, is the expressions that actually occur directly due to Vieta's Theorem. The basis, in particular, is
-
-$$
-\begin{aligned}
-s_1 &= r_1 + r_2 + r_3 + r_4 + \cdots + r_n \\
-s_2 &= r_1r_2 + r_1r_3 + r_1r_4 + r_2r_3 + r_2r_4 + r_3r_4 + \cdots \\
-s_3 &= r_1r_2r_3 + r_1r_2r_4 + r_1r_3r_4 + r_2r_3r_4 + \cdots \\
-&\vdots \\
-s_n &= r_1r_2r_3 \cdots r_n
-\end{aligned}
-$$
-
-For instance, $a^2+b^2+c^2=(a+b+c)^2 - 2(ab+bc+ca)$ and $\dfrac{1}{a}+\dfrac{1}{b}+\dfrac{1}{c} = \dfrac{ab+bc+ca}{abc}$ are both symmetric expressions.
+## Introduction
 
 
-## Worked Example
+This module focuses on AIME polynomial problems, which is an significant in algebra, if you want to do well on the exam. In AIME, usually simply bashing formulas will not work effectively to solve a problem. Therefore, we focus on alternate and creative approaches that can easily find the answer. An example is finding the sum of the 5th roots of powers of a polynomial, not by expanding it using Vieta's Formulas but using recursion (this will be covered in section 6). 
 
-If $r$ and $s$ are roots of $x^2-5x+6=0$, compute $r^2+s^2$.
+---
 
-We have $r+s=5$ and $rs=6$. Then $r^2+s^2=(r+s)^2-2rs=25-12=13$.
+## Important Concepts and Tools 
 
-## More Examples (Warmup)
+### Recall of Basic Notations
 
-### Example 1: Polynomial from Roots
+For a polynomial $P$ depending on variables $x_1, x_2, \ldots, x_n$, we usually write the polynomial as $P(x_1, x_2, \ldots, x_n)$. 
 
-Find the monic polynomial with roots $2$ and $-3$.
+$$P(x) = c_nx^n + c_{n-1}x^{n-1} + \cdots + c_1x + c_0, \qquad c_n \neq 0.$$
 
-$(x-2)(x+3)=x^2+x-6$.
+* The **degree** of $P(x)$ is the highest power of $x$ with a nonzero coefficient, here $n$.
+* The **leading coefficient** is $c_n$, and hence $P$ is **monic** if $c_n = 1$. The **constant term** is $c_0$.
+* A **root** $r$ of $P(x)$ satisfies $P(r) = 0$.
+* A root $r$ has **multiplicity** $m$ if $(x - r)^m$ divides $P(x)$ but $(x - r)^{m+1}$ does not. 
 
-### Example 2: Reciprocal Sum
+Therefore, some things to note are 
+$$P(0) = c_0, \qquad P(1) = c_n + c_{n-1} + \cdots + c_0, \qquad P(-1) = c_0 - c_1 + c_2 - \cdots.$$
 
-If $r+s=4$ and $rs=3$, find $\frac{1}{r}+\frac{1}{s}$.
+So $P(1)$ is the sum of the coefficients, and $\frac{P(1) + P(-1)}{2}$ is the sum of the coefficients of the even powers.
 
-$\frac{r+s}{rs}=4/3$.
+### 2. Remaninder Theorem 
 
-### Example 3: Factor Theorem
+First, we know that for polynomials $P(x)$ and $D(x)$ with $D \neq 0$, there are unique polynomials $Q(x)$ (the quotient) and $R(x)$ (the remainder) with
 
-If $p(x)=x^3-4x^2-x+4$, show that $x=1$ is a root and factor $p(x)$.
+$$P(x) = D(x)\,Q(x) + R(x), \qquad \deg R \lt \deg D.$$
 
-$p(1)=0$, so $(x-1)$ is a factor. Then $p(x)=(x-1)(x^2-3x-4)$.
+**Remainder theorem.** Hence dividing by $D(x) = x - a$ leaves a constant remainder $R$. Setting $x = a$ in $P(x) = (x - a)Q(x) + R$ gives $R = P(a)$. So the remainder when $P(x)$ is divided by $x - a$ is $P(a)$.
 
-### Example 4: Shifting Roots! (important concept, must remember!)
+**Factor theorem.** If $r$ is a root of $P(x)$, so that $P(r) = 0$, then the remainder on division by $x - r$ is zero. In particular, there exists a polynomial $Q(x)$ such that
 
-Let $P(x)=x^4-8x^3+22x^2-24x+9$ have roots $r_1,r_2,r_3,r_4$. We will define $s_i=r_i-2$. Your job is to find the $\sum s_i^5$.
+$$P(x) = (x-r)\cdot Q(x),$$
 
-$P(x+2)=x^4-2x^2+1=(x^2-1)^2$, so the shifted roots are simply $1,1,-1,-1$. Hence $1^5+1^5+(-1)^5+(-1)^5=0$.
+and $\deg Q = \deg P - 1$. Conversely, if $(x - r)$ divides $P(x)$, then $P(r) = 0$.
 
-### Example 5: Newton Sums (VERY IMPORTANT!)
+An application of this When dividing by a quadratic with known roots, and when the remainder is linear of the form $R(x) = ax + b$. You can find $a$ and $b$ by plugging in those roots. For example, the remainder when $x^{100}$ is divided by $x^2 - 3x + 2 = (x-1)(x-2)$ satisfies $R(1) = 1^{100}$ and $R(2) = 2^{100}$, which gives
 
-Let $r_1,r_2,r_3,r_4$ be the roots of $x^4-3x^3+5x^2-7x+11=0$. Your job is to find $\sum r_i^5$.
+$$R(x) = \big(2^{100} - 1\big)x + \big(2 - 2^{100}\big).$$
 
-We can use Newton sums to get: $p_1=3$, $p_2=-1$, $p_3=3$, $p_4=-9$, and $p_5=3p_4-5p_3+7p_2-11p_1=-82$. Thus $\sum r_i^5=-82$.
+Similarly, by the product rule, if $P(x) = (x - r)^2 Q(x)$ then $P'(x) = 2(x-r)Q(x) + (x-r)^2Q'(x)$, so $P'(r) = 0$ as well. In general, $r$ is a root of multiplicity at least $2$ if and only if $P(r) = P'(r) = 0$.
 
-### Example 6: Generalized Vieta (as a little exercise, prove that generalization!)
+### Using Recursions and Newton Sums
 
-Let $r_1,r_2,r_3,r_4$ be the roots of $x^4+2x^3-5x^2+7x-3$. Your job is to compute $\sum_{i\ne j}\frac{r_i}{r_j}$.
+Now, since we have covered the basics, we explore some harder topics about polynomials that are frequently dealt with in the AIME. For instance, a lot of AIME problems from 2017 to 2021 include finding a power sum of the roots, such as $a^7 + b^7 + c^7$ where $a, b, c$ are the roots of a given cubic. We define
 
-$\sum_{i\ne j}\frac{r_i}{r_j}=\left(\sum r_i\right)\left(\sum\frac1{r_i}\right)-4$. By Vieta, we have that $\sum r_i=-2$ and $\sum \frac1{r_i}=\frac{\sigma_3}{\sigma_4}=\frac73$, giving us $-\frac{26}{3}$.
+$$p_k = r_1^k + r_2^k + \cdots + r_n^k$$
 
-### Example 7: A New Polynomial (harder version of example 4)
+for the $k$th power sum of the roots, with $p_0 = n$ (since each $r_i^0 = 1$). With Newton's sums, we can find $p_k$ one step at a time from the coefficients, without finding any roots, through recursion. We know that every root satisfies the equation itself:
 
-Let $P(x)=x^3-6x^2+9x-1$ have roots $r_1,r_2,r_3$. Your job is to find the polynomial whose roots are $r_i+\frac1{r_i}$.
+$$c_n r^n + c_{n-1}r^{n-1} + \cdots + c_1 r + c_0 = 0.$$
 
-Let $t=r+\frac1r$. We can eliminate $r$ from $r^2-tr+1=0$ and $r^3-6r^2+9r-1=0$ to get $t^3-15t^2+66t-89=0$. Thus, the polynomial is $x^3-15x^2+66x-89$.
+Multiply by $r^{k-n}$, where $k \ge n$, to raise every exponent by $k - n$, we obtain
 
-### Example 8: Reciprocal Symmetric Sums (very common!)
+$$c_n r^k + c_{n-1}r^{k-1} + \cdots + c_0 r^{k-n} = 0.$$
 
-Let $r_1,r_2,r_3,r_4$ be the roots of $x^4-7x^3+17x^2-17x+6=0$. Your job is to compute the following: $\sum \frac1{r_i^2}$.
+This holds for each of the $n$ roots. So we add the $n$ equations turns every power, to find
 
-By Vieta, $\sum \frac1{r_i}=\frac{17}{6}$ and $\sum_{i<j}\frac1{r_ir_j}=\frac{17}{6}$. Hence, we get:
-$\sum \frac1{r_i^2}=\left(\frac{17}{6}\right)^2-2\left(\frac{17}{6}\right)=\frac{85}{36}$.
+$$c_n p_k + c_{n-1}p_{k-1} + \cdots + c_1 p_{k-n+1} + c_0 p_{k-n} = 0 \qquad (k \ge n).$$
 
-### Example 9: Polynomial + Roots of Unity!
+So once you know $p_0, p_1, \ldots, p_{n-1}$, every later power sum follows by solving for $p_k$.
 
-Let $r_1,r_2,r_3,r_4,r_5$ be the roots of $x^5-5x^4+10x^3-10x^2+5x-2=0$. Your job is to find $\sum \frac1{(r_i-1)^2}$.
+Therefore, once we find the starting values, we are able to solve the problem. For $1 \le k \le n - 1$ there are not enough lower powers, and the formula instead ends with $k$ times a coefficient:
 
-Since $x^5-5x^4+10x^3-10x^2+5x-2=(x-1)^5-1$, we have $(r_i-1)^5=1$. If we let $\zeta_i=r_i-1$; then $\frac1{\zeta_i^2}=\zeta_i^3$, so the sum simply equals $\sum \zeta_i^3=0$.
+$$c_n p_k + c_{n-1}p_{k-1} + \cdots + c_{n-k+1}p_1 + k\,c_{n-k} = 0 \qquad (1 \le k \le n - 1).$$
 
-## More Examples (Hard):
+This follows from Vieta's formulas. For a monic cubic $x^3 + ux^2 + vx + w$ it gives $p_1 = -u$ and $p_2 = u^2 - 2v$, and then
 
-## Strategy Checklist
+$$p_k = -u\,p_{k-1} - v\,p_{k-2} - w\,p_{k-3} \qquad (k \ge 3).$$
 
-- Test small integer roots first.
-- Use Vieta for symmetric expressions.
-- Keep polynomials factored when possible.
+For two numbers $x, y$ with sum $m$ and product $q$, the recursion is $x^k + y^k = m\big(x^{k-1} + y^{k-1}\big) - q\big(x^{k-2} + y^{k-2}\big)$.
+
+**Example of a modified AIME Problem.** Find $(2\cos 20^\circ)^{10} + (2\cos 100^\circ)^{10} + (2\cos 140^\circ)^{10}$.
+
+Despite the problem looking like a trigonometry problem, it is important to recognize the numbers as roots. This skill is also crucial to solving more problems in the AIME. Let $x = 2\cos\theta$. The triple-angle formula, which is covered in other trigonometry units, is $\cos 3\theta = 4\cos^3\theta - 3\cos\theta$ so hence it becomes $x^3 - 3x = 2\cos 3\theta$. For $\theta = 20^\circ, 100^\circ, 140^\circ$ the angle $3\theta$ is $60^\circ, 300^\circ, 420^\circ$, and each has cosine $\frac12$. So all three numbers satisfy $x^3 - 3x - 1 = 0$, and since they are distinct, they are exactly its three roots.
+
+Here, $u = 0$, $v = -3$, $w = -1$, so $p_0 = 3$, $p_1 = 0$, $p_2 = 0 - 2(-3) = 6$, and $$p_k = 3p_{k-2} + p_{k-3}.$$ You can also see this directly, each root satisfies $r^3 = 3r + 1$, so multiplying by $r^{k-3}$ gives $r^k = 3r^{k-2} + r^{k-3}$.
+
+
+| $k$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| $p_k$ | 3 | 0 | 6 | 3 | 18 | 15 | 57 | 63 | 186 | 246 | 621 |
+
+For instance, $p_{10} = 3p_8 + p_7 = 3 \cdot 186 + 63 = 621$, so the answer is $\mathbf{621}$.
+
+Like we discussed previously, the ability to interpret functions, polynomials, and many more elements in math is crucial to doing well on the AIME. 
+By the **Fundamental Theorem of Algebra**, a polynomial of degree $n \ge 1$ has exactly $n$ complex roots, counted with multiplicity. Applying the factor theorem once for each root, a polynomial $P(x)$ with roots $r_1, r_2, \ldots, r_n$ can be rewritten as
+
+$$P(x) = C\cdot (x-r_1)(x-r_2)\cdots (x-r_n)$$
+
+for a constant $C$. We compare the the $x^n$ terms to show that $C = c_n$, the leading coefficient. For a polynomial $P(x)$, there exist constants $c_0, c_1, c_2, \ldots, c_n$ such that
+
+$$P(x) = c_n x^n + c_{n-1} x^{n-1} + \cdots + c_1 x + c_0.$$
+
+Some applications of this are
+* Evaluating gives a product over the roots, by plugging any number $k$ into the root form gives
+$$P(k) = c_n(k - r_1)(k - r_2)\cdots(k - r_n).$$
+So $\prod (k - r_i) = \dfrac{P(k)}{c_n}$, and since there are $n$ factors, $\prod (r_i - k) = (-1)^n\dfrac{P(k)}{c_n}$.
+* Also, a polynomial is determined by enough values. A nonzero polynomial of degree at most $n$ has at most $n$ roots. So if two polynomials of degree at most $n$ agree at $n + 1$ points, their difference has $n + 1$ roots and must be zero. In particular, a polynomial with infinitely many roots is identically zero.
+* Obviously, roots come in pairs. If $P$ has real coefficients and $z$ is a root, then so is its complex conjugate $\bar z$: conjugating the equation $P(z) = 0$ conjugates every term but leaves the real coefficients alone, so $P(\bar z) = 0$. Similarly, if $P$ has rational coefficients and $a + b\sqrt{d}$ is a root (with $\sqrt d$ irrational), then so is $a - b\sqrt{d}$.
+
+**Rational root theorem.** If $P$ has integer coefficients and $\dfrac{p}{q}$ is a rational root in lowest terms, then $p$ divides $c_0$ and $q$ divides $c_n$. In particular, an integer root of a monic polynomial with integer coefficients divides the constant term. Also, you should know that the number of positive real roots of $P$, counted with multiplicity, equals the number of sign changes in its list of nonzero coefficients, or is less than that by an even number. Applying the rule to $P(-x)$ counts the negative roots. In particular, if the coefficients alternate in sign, $P$ has no negative roots, because every term of $P(x)$ has the same sign when $x \lt 0$.
+
+### Symmetric and Cyclic Sums
+
+An expression $S(x_1, x_2, \ldots, x_n)$ is symmetric if rearranging the variables in any order leaves it unchanged. That is, for every permutation $\sigma$ of $\{1, 2, \ldots, n\}$,
+
+$$S(x_1, x_2, \ldots, x_n) = S(x_{\sigma(1)}, x_{\sigma(2)}, \ldots, x_{\sigma(n)}).$$
+
+For example, $a^2 + b^2 + c^2$ and $\dfrac1a + \dfrac1b + \dfrac1c$ are symmetric. The expression $a^2b + b^2c + c^2a$ is not symmetric as swapping $a$ and $b$ turns it into $b^2a + a^2c + c^2b$, which is different. (It is only cyclic, meaning it is unchanged when you rotate $a \to b \to c \to a$.) The basic symmetric sums of $r_1, \ldots, r_n$ are the sums of all products of $k$ distinct variables. These are the expressions used in Vieta's Formulas.
+
+$$\begin{aligned} s_1 &= r_1 + r_2 + r_3 + \cdots + r_n \\ s_2 &= r_1r_2 + r_1r_3 + \cdots + r_2r_3 + \cdots + r_{n-1}r_n \\ s_3 &= r_1r_2r_3 + r_1r_2r_4 + \cdots + r_{n-2}r_{n-1}r_n \\ &\;\;\vdots \\ s_n &= r_1r_2r_3 \cdots r_n \end{aligned}$$
+
+Hence, the sum $s_k$ has $\binom{n}{k}$ terms, one for each choice of $k$ of the roots.
+
+Every symmetric polynomial in $r_1, \ldots, r_n$ is a polynomial in $s_1, s_2, \ldots, s_n$ (with integer coefficients, if the original had integer coefficients). Hence, this means **every symmetric polynomial in the roots can be computed from the coefficients alone**.
+
+Therefore for three numbers $a, b, c$ with $s_1 = a + b + c$, $s_2 = ab + bc + ca$, and $s_3 = abc$:
+
+| Symmetric expression | In terms of $s_1, s_2, s_3$ |
+|---|---|
+| $a^2 + b^2 + c^2$ | $s_1^2 - 2s_2$ |
+| $a^3 + b^3 + c^3$ | $s_1^3 - 3s_1s_2 + 3s_3$ |
+| $a^2b^2 + b^2c^2 + c^2a^2$ | $s_2^2 - 2s_1s_3$ |
+| $a^2b + a^2c + b^2a + b^2c + c^2a + c^2b$ | $s_1s_2 - 3s_3$ |
+| $(a+b)(b+c)(c+a)$ | $s_1s_2 - s_3$ |
+| $\dfrac{1}{a} + \dfrac{1}{b} + \dfrac{1}{c}$ | $\dfrac{s_2}{s_3}$ |
+| $\dfrac{1}{a^2} + \dfrac{1}{b^2} + \dfrac{1}{c^2}$ | $\dfrac{s_2^2 - 2s_1s_3}{s_3^2}$ |
+
+For two variables, the most common ones are $a^2 + b^2 = s_1^2 - 2s_2$, $a^3 + b^3 = s_1^3 - 3s_1s_2$, and $(a - b)^2 = s_1^2 - 4s_2$. A symmetric polynomial whose terms all have total degree $d$ is a combination of products $s_1^is_2^js_3^k$ with $i + 2j + 3k = d$. Thus it can be easier to find the general combination, then plug in simple values to find the constants.
+
+For example, $a^3 + b^3 + c^3$ has degree $3$, so it equals $\alpha s_1^3 + \beta s_1s_2 + \gamma s_3$ for some constants.
+
+* $(a,b,c) = (1,0,0)$: then $s_1 = 1$ and $s_2 = s_3 = 0$, so $1 = \alpha$.
+* $(a,b,c) = (1,1,0)$: then $s_1 = 2$, $s_2 = 1$, $s_3 = 0$, so $2 = 8 + 2\beta$, giving $\beta = -3$.
+* $(a,b,c) = (1,1,1)$: then $s_1 = 3$, $s_2 = 3$, $s_3 = 1$, so $3 = 27 - 27 + \gamma$, giving $\gamma = 3$.
+
+Hence $a^3 + b^3 + c^3 = s_1^3 - 3s_1s_2 + 3s_3$. 
+
+### Transforming Roots
+
+Another tool is also transforming roots, when you need a polynomial whose roots are related to the roots $r_i$ of $P(x)$. Simply substituting, however, does this without finding any roots:
+
+| New roots | Polynomial with those roots |
+|---|---|
+| $r_i + h$ | $P(x - h)$ |
+| $k\,r_i$ (with $k \neq 0$) | $P\!\left(\dfrac{x}{k}\right)$ |
+| $\dfrac{1}{r_i}$ (when $c_0 \neq 0$) | $x^nP\!\left(\dfrac1x\right) = c_0x^n + c_1x^{n-1} + \cdots + c_n$ |
+| $r_i^2$ | $Q(y)$, where $Q(x^2) = (-1)^n\dfrac{P(x)P(-x)}{c_n^2}$ |
+
+Plugging the new root into the new polynomial turns into $P(r_i) = 0$. For example, if $y = r_i + h$ then $P(y - h) = P(r_i) = 0$. Hence to get the reciprocal roots, reverse the list of coefficients.
+
+The squared-roots rule comes from $P(x)P(-x) = c_n^2\prod(x - r_i)(-x - r_i) = (-1)^nc_n^2\prod(x^2 - r_i^2)$. For example, with $P(x) = x^2 - 3x + 1$,
+
+$$P(x)P(-x) = (x^2 + 1 - 3x)(x^2 + 1 + 3x) = (x^2 + 1)^2 - 9x^2 = x^4 - 7x^2 + 1,$$
+
+so $r_1^2$ and $r_2^2$ are the roots of $y^2 - 7y + 1$.
+
+If the new roots are $y_i = f(r_i)$, we solve $y = f(r)$ for $r$, and substitute into $P(r) = 0$. For example, the numbers $y = \dfrac{1 + r}{1 - r}$ correspond to $r = \dfrac{y - 1}{y + 1}$ (Example 1). For a cubic, the numbers $a + b$, $b + c$, $c + a$ equal $s_1 - c$, $s_1 - a$, $s_1 - b$, so they are the roots of $P(s_1 - x)$.
+
+### Using differentiation
+
+To compute a sum like $\sum \dfrac{1}{k - r_i}$, differentiate the root form with the product rule. Differentiating a product of $n$ factors gives $n$ terms, each with one factor removed, so dividing by $P(x)$ gives
+
+$$\frac{P'(x)}{P(x)} = \frac{1}{x - r_1} + \frac{1}{x - r_2} + \cdots + \frac{1}{x - r_n}.$$
+
+So $\displaystyle\sum_{i} \frac{1}{k - r_i} = \frac{P'(k)}{P(k)}$. For example, if $r_1, r_2, r_3$ are the roots of $P(x) = x^3 - x - 1$, then
+
+$$\sum \frac{1}{1 - r_i} = \frac{P'(1)}{P(1)} = \frac{3 - 1}{1 - 1 - 1} = -2.$$
+
+You should also note that differentiating once more gives sums of inverse squares:
+
+$$\sum_{i}\frac{1}{(x - r_i)^2} = \frac{P'(x)^2 - P(x)P''(x)}{P(x)^2}.$$
+
+### Roots of Unity
+
+The roots of $x^n - 1$ are the **$n$th roots of unity** $1, \omega, \omega^2, \ldots, \omega^{n-1}$, where $\omega = \cos\dfrac{2\pi}{n} + i\sin\dfrac{2\pi}{n}$. So, we can also write this by the root form,
+
+$$x^n - 1 = (x - 1)(x - \omega)(x - \omega^2)\cdots(x - \omega^{n-1}).$$
+Some new identities we can obtain from this are, 
+
+* **Products.** Plugging in any number $a$ gives $\displaystyle\prod_{k=0}^{n-1}\big(a - \omega^k\big) = a^n - 1$.
+* **Sums.** By Vieta's Formulas, the sum of the roots of $x^n - 1$ is $0$ for $n \ge 2$, so $1 + \omega + \omega^2 + \cdots + \omega^{n-1} = 0$.
+
+To evaluate $\prod_k g\big(\omega^k\big)$ for a polynomial $g$, we can subsequently $g$ into linear factors $g(x) = (x - \alpha)(x - \beta)\cdots$ and apply the product formula to each factor (Example 9).
+
+Let $\omega = \cos 120^\circ + i\sin 120^\circ$, so $\omega^3 = 1$ and $1 + \omega + \omega^2 = 0$. Then $1 + \omega^k + \omega^{2k}$ equals $3$ when $3$ divides $k$ and $0$ otherwise. So for any polynomial $f(x) = \sum a_kx^k$,
+
+$$\frac{f(1) + f(\omega) + f(\omega^2)}{3} = a_0 + a_3 + a_6 + \cdots.$$
+
+Another example, take $f(x) = (1 + x)^{10}$. Since $1 + \omega = -\omega^2$ and $1 + \omega^2 = -\omega$, we get $f(\omega) = \omega^{20} = \omega^2$ and $f(\omega^2) = \omega^{10} = \omega$. Hence
+
+$$\binom{10}{0} + \binom{10}{3} + \binom{10}{6} + \binom{10}{9} = \frac{2^{10} + \omega^2 + \omega}{3} = \frac{1024 - 1}{3} = 341.$$
+
+The same idea with $n$th roots of unity picks out the coefficients $a_k$ with $n$ dividing $k$.
+
+---
+
+## Examples
+
+### Example 1 (Easy)
+
+**Problem.** Real numbers $a$, $b$, $x$, $y$ satisfy
+
+$$ax + by = 3, \qquad ax^2 + by^2 = 7, \qquad ax^3 + by^3 = 16, \qquad ax^4 + by^4 = 42.$$
+
+Find $ax^5 + by^5$.
+
+**Solution.** Let $S_k = ax^k + by^k$. The numbers $x$ and $y$ are the roots of $t^2 - mt + q$, where $m = x + y$ and $q = xy$, so $x^k = mx^{k-1} - qx^{k-2}$ and likewise for $y$. Therefore we multiply the first by $a$, the second by $b$, and add. By the weighted extension of Newton's sums (Section 3),
+
+$$S_k = m\,S_{k-1} - q\,S_{k-2}.$$
+
+We do not know $m$ and $q$, but from the given values we can find two equations for them:
+
+$$S_3 = mS_2 - qS_1: \quad 16 = 7m - 3q, \qquad S_4 = mS_3 - qS_2: \quad 42 = 16m - 7q.$$
+
+So we multiply the first equation by $7$ and the second by $3$ and subtract: $112 - 126 = 49m - 48m$, so $m = -14$. Then $3q = 7m - 16 = -114$, so $q = -38$. One more step of the recursion gives
+
+$$S_5 = mS_4 - qS_3 = (-14)(42) + 38(16) = -588 + 608 = \mathbf{20}.$$
+
+---
+
+### Example 2
+
+**Problem.** Let $P(x)$ be the polynomial of degree at most $6$ with $P(k) = 2^k$ for $k = 0, 1, 2, \ldots, 6$. Find $P(8)$.
+
+**Solution.** By the binomial theorem, $2^k = (1 + 1)^k = \sum_j \binom{k}{j}$. For $0 \le k \le 6$, every term with $j \gt 6$ is zero, so
+
+$$2^k = \binom{k}{0} + \binom{k}{1} + \cdots + \binom{k}{6} \qquad (0 \le k \le 6).$$
+
+The right side, which we can interpretate as a function of $x$ in place of $k$, is a polynomial $Q(x) = \sum_{j=0}^{6}\binom{x}{j}$ of degree $6$. Therefore
+$$P(8) = \sum_{j=0}^{6}\binom{8}{j} = 2^8 - \binom{8}{7} - \binom{8}{8} = 256 - 8 - 1 = \mathbf{247}.$$
+
+---
+
+### Example 3
+
+**Problem.** The polynomial $x^4 + ax^3 + bx^2 + cx + d$ has real coefficients and four non-real roots. The product of two of these roots is $13 + i$, and the sum of the other two roots is $3 + 4i$. Find $b$.
+
+**Solution.** Since the coefficients are real, the non-real roots come in conjugate pairs. The two roots with product $13 + i$ cannot be conjugates of each other, because a number times its conjugate is real. So call them $z$ and $w$, from different pairs. The other two roots are then $\bar z$ and $\bar w$, and we are told $\bar z + \bar w = 3 + 4i$, so $z + w = 3 - 4i$.
+
+By Vieta, $b$ is the sum of the products of the roots taken two at a time. Therefore, we can group these all,
+
+$$b = zw + \bar z\bar w + \big(z\bar z + z\bar w + w\bar z + w\bar w\big) = zw + \bar z\bar w + (z + w)(\bar z + \bar w).$$
+$$b = (13 + i) + (13 - i) + (3 - 4i)(3 + 4i) = 26 + 25 = \mathbf{51}.$$
+
+---
+
+### Example 5
+
+**Problem.** Let $a$, $b$, $c$ be the roots of $x^3 - 9x^2 + 11x - 1 = 0$, and let $s = \sqrt a + \sqrt b + \sqrt c$. Find $s^4 - 18s^2 - 8s$.
+
+**Solution.** The coefficients alternate in sign, so by Descartes' rule that we explained above, there are no negative roots, and $0$ is not a root. So $a, b, c \gt 0$ and the square roots are real. By Vieta, $a + b + c = 9$, $ab + bc + ca = 11$, and $abc = 1$.
+
+The expression $s$ is symmetric but not a polynomial, so an immediate idea should be to square it until only Vieta quantities remain. Let $t = \sqrt{ab} + \sqrt{bc} + \sqrt{ca}$. Then
+
+$$s^2 = (a + b + c) + 2t = 9 + 2t.$$
+
+Hence we square $t$ the same way. The cross terms are $\sqrt{ab}\sqrt{bc} = b\sqrt{ac}$ and so on, and they add up to $\sqrt{abc}\,(\sqrt a + \sqrt b + \sqrt c)$:
+
+$$t^2 = (ab + bc + ca) + 2\sqrt{abc}\,\big(\sqrt a + \sqrt b + \sqrt c\big) = 11 + 2s.$$ So, from some algebra, $2t = s^2 - 9$, so
+
+$$(s^2 - 9)^2 = 4t^2 = 44 + 8s \quad\Longrightarrow\quad s^4 - 18s^2 + 81 = 44 + 8s.$$
+
+Therefore $s^4 - 18s^2 - 8s = 44 - 81 = \mathbf{-37}$.
+
+### Example 6
+
+**Problem.** Let $z_1, z_2, z_3, z_4$ be the roots of $f(x) = x^4 + 14x^3 + 52x^2 + 56x + 16$. Find the smallest possible value of $\lvert z_az_b + z_cz_d\rvert$, where $\{a, b, c, d\} = \{1, 2, 3, 4\}$.
+
+**Solution.** The three possible values of $z_az_b + z_cz_d$ are the pairings $u$, $v$, $w$, so they are the roots of the cubic. By Vieta, $s_1 = -14$, $s_2 = 52$, $s_3 = -56$, $s_4 = 16$, and
+
+$$u + v + w = 52, \qquad uv + vw + wu = (-14)(-56) - 4 \cdot 16 = 720,$$
+
+$$uvw = (-14)^2 \cdot 16 + (-56)^2 - 4 \cdot 52 \cdot 16 = 3136 + 3136 - 3328 = 2944.$$
+
+So $u$, $v$, $w$ are the roots of $t^3 - 52t^2 + 720t - 2944 = 0$. Trying small divisors of $2944$, $t = 8$ works: $512 - 3328 + 5760 - 2944 = 0$. Dividing out $t - 8$ gives us
+
+$$t^2 - 44t + 368 = 0, \qquad t = 22 \pm 2\sqrt{29}.$$
+
+The three values are $8$, $22 + 2\sqrt{29} \approx 32.8$, and $22 - 2\sqrt{29} \approx 11.2$. The smallest absolute value is $\mathbf{8}$.
+
+Another approach could be the following. The coefficients $1, 14, 52, 56, 16$ satisfy $x^4 f\!\left(\frac{4}{x}\right) = 16 f(x)$, so if $z$ is a root then so is $\frac{4}{z}$. The roots therefore pair up with product $4$, and that pairing gives $4 + 4 = 8$. The resolvent is still needed to check that the other two pairings are larger.
+
+---
+
+### Example 7
+
+**Problem.** Let $z_1, z_2, \ldots, z_{20}$ be the roots of $P(x) = x^{20} - 7x^3 + 1$. Then
+
+$$\frac{1}{z_1^2 + 1} + \frac{1}{z_2^2 + 1} + \cdots + \frac{1}{z_{20}^2 + 1} = \frac{m}{n}$$
+
+in lowest terms. Find $m + n$.
+
+**Solution.** First, we split each term with partial fractions:
+
+$$\frac{1}{z^2 + 1} = \frac{1}{(z - i)(z + i)} = \frac{1}{2i}\left(\frac{1}{z - i} - \frac{1}{z + i}\right).$$
+
+By the logarithmic derivative $\sum\dfrac{1}{k - z_j} = \dfrac{P'(k)}{P(k)}$. Since $\dfrac{1}{z - i} = -\dfrac{1}{i - z}$ and $\dfrac{1}{z + i} = -\dfrac{1}{-i - z}$,
+
+$$\sum_{j=1}^{20}\frac{1}{z_j^2 + 1} = \frac{1}{2i}\left(-\frac{P'(i)}{P(i)} + \frac{P'(-i)}{P(-i)}\right).$$ Using $i^{20} = 1$, $i^{19} = -i$, and $i^3 = -i$, with $P'(x) = 20x^{19} - 21x^2$:
+
+$$P(i) = 1 + 7i + 1 = 2 + 7i, \qquad P'(i) = -20i + 21 = 21 - 20i.$$
+
+So
+
+$$\frac{P'(i)}{P(i)} = \frac{(21 - 20i)(2 - 7i)}{(2 + 7i)(2 - 7i)} = \frac{42 - 147i - 40i - 140}{53} = \frac{-98 - 187i}{53}.$$
+
+Since $P$ has real coefficients, $\dfrac{P'(-i)}{P(-i)}$ is the conjugate, $\dfrac{-98 + 187i}{53}$. Therefore
+
+$$\sum_{j=1}^{20}\frac{1}{z_j^2 + 1} = \frac{1}{2i}\cdot\frac{(98 + 187i) + (-98 + 187i)}{53} = \frac{1}{2i}\cdot\frac{374i}{53} = \frac{187}{53}.$$
+
+Since $187 = 11 \cdot 17$ and $53$ is prime, the fraction is in lowest terms, and $m + n = 187 + 53 = \mathbf{240}$.
 
 ## Practice Problems
 
