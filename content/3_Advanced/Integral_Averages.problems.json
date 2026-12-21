@@ -16,6 +16,107 @@
       "solutionMetadata": {
         "kind": "none"
       }
+    },
+    {
+      "uniqueId": "15th-annual-harvard-mit-mathematics-tournament-0jav",
+      "name": "15th Annual Harvard-MIT Mathematics Tournament #0jav",
+      "url": "https://usamoguide.com/",
+      "source": "15th Annual Harvard-MIT Mathematics Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Calculus",
+        "Counting Methods",
+        "Integral Calculus",
+        "Probability"
+      ],
+      "statement": "Problem:\n\nYou have a twig of length $1$. You repeatedly do the following: select two points on the twig independently and uniformly at random, make cuts on these two points, and keep only the largest piece. After $2012$ repetitions, what is the expected length of the remaining piece?",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nThe answer is $\\left(\\dfrac{11}{18}\\right)^{2012}$.\n\nFirst, let $p(x)$ be the probability density of $x$ being the longest length.\nLet $a_n$ be the expected length after $n$ cuts. Then\n$$\na_n = \\int_0^1 p(x) \\cdot (x a_{n-1}) \\, dx = a_{n-1} \\int_0^1 x p(x) \\, dx = a_1 a_{n-1}.\n$$\nIt follows that $a_n = a_1^n$, so our answer is $\\left(a_1\\right)^{2012}$.\n\nWe now calculate $a_1$.\nLet $P(z)$ be the probability that the longest section is $\\leq z$. Clearly $P(z) = 0$ for $z \\leq \\frac{1}{3}$.\n\nTo simulate making two cuts, we pick two random numbers $x, y$ from $[0,1]$, and assume without loss of generality that $x \\leq y$. Then picking two such points is equivalent to picking a point in the top left triangle half of the unit square. This figure has area $\\frac{1}{2}$, so our $P(z)$ will be double the area where $x \\leq z$, $y \\geq 1-z$, and $y-x \\leq z$.\n\nFor $\\frac{1}{3} \\leq z \\leq \\frac{1}{2}$, the probability is double the area bounded by $x = z$, $y = 1-z$, $y-x = z$. This is\n$$\n2\\left(\\frac{1}{2}(3z-1)^2\\right) = (3z-1)^2.\n$$\nFor $\\frac{1}{2} \\leq z \\leq 1$, this value is double the hexagon bounded by $x=0$, $y=1-z$, $y=x$, $x=z$, $y=1$, $y=x+z$. The complement of this set, however, is three triangles of area $\\frac{(1-z)^2}{2}$, so\n$$\nP(z) = 1 - 3(1-z)^2 \\quad \\text{for} \\quad \\frac{1}{2} \\leq z \\leq 1.\n$$\nNow note that $P'(z) = p(z)$. Therefore, by integration by parts,\n$$\na_1 = \\int_0^1 z p(z) \\, dz = \\int_0^1 z P'(z) \\, dz = \\left. z P(z) \\right|_0^1 - \\int_0^1 P(z) \\, dz.\n$$\nThis equals\n$$\n\\begin{gathered}\n1 - \\int_{1/3}^{1/2} (3z-1)^2 \\, dz - \\int_{1/2}^1 [1 - 3(1-z)^2] \\, dz \\\\\n= 1 - \\left[ \\frac{(3z-1)^3}{9} \\right]_{1/3}^{1/2} - \\left[ z - 3 \\int (1-z)^2 dz \\right]_{1/2}^1 \\\\\n= 1 - \\frac{1}{72} - \\frac{1}{2} + \\frac{1}{8} = \\frac{1}{2} + \\frac{1}{9} = \\frac{11}{18}\n\\end{gathered}\n$$\nSo the answer is $\\left(\\dfrac{11}{18}\\right)^{2012}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-february-0jtm",
+      "name": "HMMT February #0jtm",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT February",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Calculus",
+        "Counting Methods",
+        "Differential Equations",
+        "Integral Calculus"
+      ],
+      "statement": "Problem:\n\nKatherine has a piece of string that is $2016$ millimeters long. She cuts the string at a location chosen uniformly at random, and takes the left half. She continues this process until the remaining string is less than one millimeter long. What is the expected number of cuts that she makes?",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nLetting $f(x)$ be the expected number of cuts if the initial length of the string is $x$, we get the integral equation $f(x) = 1 + \\frac{1}{x} \\int_{1}^{x} f(y) d y$. Letting $g(x) = \\int_{1}^{x} f(y) d y$, we get $\\frac{d g}{d x} = 1 + \\frac{1}{x} g(x)$. Using integrating factors, we see that this has as its solution $g(x) = x \\log(x)$, and thus $f(x) = 1 + \\log(x)$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "64th-romanian-mathematical-olympiad-district-round-0bd8",
+      "name": "64th Romanian Mathematical Olympiad - District Round #0bd8",
+      "url": "https://usamoguide.com/",
+      "source": "64th Romanian Mathematical Olympiad - District Round",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Calculus",
+        "Integral Calculus",
+        "Limits",
+        "Precalculus"
+      ],
+      "statement": "Evaluate $\\lim_{n \\to \\infty} \\int_0^1 e^{x^n} dx$.",
+      "interaction": {
+        "type": "integer",
+        "correct": "1"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSince $e^{x^n} \\ge 1$ for all $x \\in [0, 1]$ we get $\\int_0^1 e^{x^n} dx \\ge 1$. Notice that $e^t \\le 1 + 3t$ for all $t \\in [0, 1]$ to obtain\n$$\n\\int_{0}^{1} e^{x^{n}} dx \\le \\int_{0}^{1} (1 + 3x^{n}) dx = 1 + \\frac{3}{n + 1}\n$$\nConsequently, the limit is equal to 1."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "62nd-romanian-mathematical-olympiad-0b9m",
+      "name": "62nd ROMANIAN MATHEMATICAL OLYMPIAD #0b9m",
+      "url": "https://usamoguide.com/",
+      "source": "62nd ROMANIAN MATHEMATICAL OLYMPIAD",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Calculus",
+        "Derivatives",
+        "Differential Calculus",
+        "Integral Calculus"
+      ],
+      "statement": "Show that $\\frac{1}{\\pi} \\int_{\\sin \\frac{\\pi}{13}}^{\\cos \\frac{\\pi}{13}} \\sqrt{1-x^2} \\, dx$ is a rational number.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nThus $F(t) = -t + k,\\ k \\in \\mathbb{C}$. Since $F(\\pi/4) = 0$, it follows that $k = \\pi/4$, implying $F(t) = \\pi/4 - t$. Consequently, $F(\\pi/13)/\\pi = (\\pi/4 - \\pi/13)/\\pi = 9/52$, which is a rational number."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
     }
   ]
 }

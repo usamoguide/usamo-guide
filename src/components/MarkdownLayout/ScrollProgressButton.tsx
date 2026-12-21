@@ -63,8 +63,8 @@ const ScrollProgressButton = (): JSX.Element | null => {
         transform: `scale(${isVisible ? 1 : 0.8})`,
         transition: 'opacity 0.3s ease-in-out, transform 0.3s ease-out',
         pointerEvents: pointerEvents as any,
-        background: '#6D3B9F',
-        border: '1px solid rgba(240, 194, 255, 0.34)',
+        background: 'var(--btn-primary-bg)',
+        border: '1px solid transparent',
       }}
       aria-label="Back to top"
       title="Back to top"
@@ -76,7 +76,7 @@ const ScrollProgressButton = (): JSX.Element | null => {
           cy="28"
           r={radius}
           fill="none"
-          stroke="rgba(240,194,255,0.25)"
+          stroke="rgba(244,237,234,0.25)"
           strokeWidth="1.5"
         />
         <circle
@@ -84,7 +84,7 @@ const ScrollProgressButton = (): JSX.Element | null => {
           cy="28"
           r={radius}
           fill="none"
-          stroke="rgba(240,194,255,0.85)"
+          stroke="rgba(244,237,234,0.85)"
           strokeWidth="1.5"
           strokeDasharray={circumference}
           strokeDashoffset={offset}

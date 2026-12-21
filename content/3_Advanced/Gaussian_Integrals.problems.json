@@ -16,6 +16,132 @@
       "solutionMetadata": {
         "kind": "none"
       }
+    },
+    {
+      "uniqueId": "harvard-mit-mathematics-tournament-0iw3",
+      "name": "Harvard-MIT Mathematics Tournament #0iw3",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Mathematics Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Calculus",
+        "Integral Calculus",
+        "Single-variable",
+        "Techniques"
+      ],
+      "statement": "Problem:\nCompute $e^{A}$ where $A$ is defined as\n$$\n\\int_{3 / 4}^{4 / 3} \\frac{2 x^{2}+x+1}{x^{3}+x^{2}+x+1} d x\n$$",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nWe can use partial fractions to decompose the integrand to $\\frac{1}{x+1}+\\frac{x}{x^{2}+1}$, and then integrate the addends separately by substituting $u=x+1$ for the former and $u=x^{2}+1$ for latter, to obtain $\\ln (x+1)+\\left.\\frac{1}{2} \\ln \\left(x^{2}+1\\right)\\right|_{3 / 4} ^{4 / 3}=\\left.\\ln \\left((x+1) \\sqrt{x^{2}+1}\\right)\\right|_{3 / 4} ^{4 / 3}=\\ln \\frac{16}{9}$. Thus $e^{A}=16 / 9$.\n\nAlternate solution: Substituting $u=1 / x$, we find\n$$\nA=\\int_{4 / 3}^{3 / 4} \\frac{2 u+u^{2}+u^{3}}{1+u+u^{2}+u^{3}}\\left(-\\frac{1}{u^{2}}\\right) d u=\\int_{3 / 4}^{4 / 3} \\frac{2 / u+1+u}{1+u+u^{2}+u^{3}} d u\n$$\nAdding this to the original integral, we find\n$$\n2 A=\\int_{3 / 4}^{4 / 3} \\frac{2 / u+2+2 u+2 u^{2}}{1+u+u^{2}+u^{3}} d u=\\int_{3 / 4}^{4 / 3} \\frac{2}{u} d u\n$$\nThus $A=\\ln \\frac{16}{9}$ and $e^{A}=\\frac{16}{9}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "harvard-mit-math-tournament-0i77",
+      "name": "Harvard-MIT Math Tournament #0i77",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Math Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Calculus",
+        "Integral Calculus",
+        "Single-variable",
+        "Techniques"
+      ],
+      "statement": "Problem:\n\nEvaluate $\\int_{0}^{(\\sqrt{2}-1) / 2} \\frac{\\mathrm{~d} x}{(2 x+1) \\sqrt{x^{2}+x}}$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nLet $u=\\sqrt{x^{2}+x}$. Then $d u=\\frac{2 x+1}{2 \\sqrt{x^{2}+x}} d x$. So the integral becomes $2 \\int \\frac{d u}{4 x^{2}+4 x+1}$, or $2 \\int \\frac{d u}{4 u^{2}+1}$. This is $\\tan^{-1}(2 u)$, yielding a final answer of $\\tan^{-1}\\left(2 \\sqrt{x^{2}+x}\\right)+C$ for the indefinite integral. The definite integral becomes $\\tan^{-1}(1)-\\tan^{-1}(0)=\\frac{\\pi}{4}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "74th-romanian-mathematical-olympiad-0cha",
+      "name": "74th Romanian Mathematical Olympiad #0cha",
+      "url": "https://usamoguide.com/",
+      "source": "74th Romanian Mathematical Olympiad",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Applications",
+        "Calculus",
+        "Differential Calculus",
+        "Integral Calculus"
+      ],
+      "statement": "Consider a continuous function $f : [0, 1] \\to \\mathbb{R}$ with $f(1) = 0$. Prove that the following limit exists and calculate its value:\n$$\n\\lim_{t \\to 1^+} \\left( \\frac{1}{1-t} \\cdot \\int_{0}^{1} x(f(tx) - f(x)) \\, dx \\right).\n$$",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nConsider $g : [0, 1] \\to \\mathbb{R}$ defined by $g(x) = x f(x)$, for any $x \\in [0, 1]$. Being continuous, $g$ has an antiderivative $G : [0, 1] \\to \\mathbb{R}$ with $G(0) = 0$. Then $g(1) = f(1) = 0$ and\n$$\n\\int_{0}^{1} x f(x) \\, dx = \\int_{0}^{1} g(x) \\, dx = G(1),\n$$\nand\n$$\n\\int_{0}^{1} x f(tx) \\, dx = \\frac{1}{t^2} \\cdot \\int_{0}^{1} t g(tx) \\, dx = \\frac{1}{t^2} \\cdot G(t),\n$$\nfor $t \\in (0, 1]$. Then\n$$\n\\frac{1}{1-t} \\cdot \\int_{0}^{1} x(f(tx) - f(x)) \\, dx = \\frac{1}{1-t} \\cdot \\left( \\frac{1}{t^2} \\cdot G(t) - G(1) \\right) = \\frac{1}{t^2} \\cdot \\frac{G(t) - t^2 G(1)}{1-t}.\n$$\nLet $u, v : [0, 1] \\to \\mathbb{R}$ defined by $u(t) = G(t) - t^2 G(1)$, and $v(t) = 1 - t$, respectively, for $t \\in [0, 1]$. Both are differentiable and $u'(t) = g(t) - 2t G(1)$, $v'(t) = -1$, for $t \\in (0, 1)$, and:\n$$\n\\lim_{t \\to 1^+} u(t) = \\lim_{t \\to 1^+} v(t) = 0 \\quad \\text{and} \\quad \\lim_{t \\to 1^+} \\frac{u'(t)}{v'(t)} = 2G(1) - g(1) = 2G(1).\n$$\nBy the l'Hospital rule,\n$$\n\\lim_{t \\to 1^+} \\left( \\frac{1}{1-t} \\cdot \\int_{0}^{1} x(f(tx) - f(x)) \\, dx \\right) = \\lim_{t \\to 1^+} \\frac{1}{t^2} \\cdot \\frac{u(t)}{v(t)} = \\lim_{t \\to 1^+} \\frac{u(t)}{v(t)}\n$$\nso\n$$\n\\lim_{t \\to 1^+} \\frac{u'(t)}{v'(t)} = 2G(1) = 2 \\int_{0}^{1} x f(x) \\, dx."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "the-73rd-romanian-mathematical-olympiad-final-round-0cdq",
+      "name": "THE 73rd ROMANIAN MATHEMATICAL OLYMPIAD - FINAL ROUND #0cdq",
+      "url": "https://usamoguide.com/",
+      "source": "THE 73rd ROMANIAN MATHEMATICAL OLYMPIAD - FINAL ROUND",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Calculus",
+        "Derivatives",
+        "Differential Calculus",
+        "Integral Calculus"
+      ],
+      "statement": "Let $f : [0, 1] \\to \\mathbb{R}$ be a monotone increasing differentiable function, with a continuous derivative, such that $f(0) = 0$. Let $g : [0, 1] \\to \\mathbb{R}$ be the function defined by\n$$\ng(x) = f(x) + (x-1)f'(x), \\quad \\text{for any } x \\in [0, 1].\n$$\n\na) Show that\n$$\n\\int_{0}^{1} g(x) \\, dx = 0.\n$$",
+      "interaction": {
+        "type": "integer",
+        "correct": "0"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\na) Because $g(x) = f(x) + (x-1)f'(x) = ((x-1)f(x))'$, it follows that\n$$\n\\int_{0}^{1} g(x) \\, dx = (x-1)f(x)\\Big|_{0}^{1} = 0.\n$$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "74th-romanian-mathematical-olympiad-0cg4",
+      "name": "74th Romanian Mathematical Olympiad #0cg4",
+      "url": "https://usamoguide.com/",
+      "source": "74th Romanian Mathematical Olympiad",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Calculus",
+        "Derivatives",
+        "Differential Calculus",
+        "Functions"
+      ],
+      "statement": "Let $f: \\mathbb{R} \\to \\mathbb{R}$ be a continuous function such that $f(x) + \\sin(f(x)) \\ge x$, for all $x \\in \\mathbb{R}$. Prove that\n$$\n\\int_{0}^{\\pi} f(x) \\, dx \\geq \\frac{\\pi^2}{2} - 2.\n$$",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nLet $g : \\mathbb{R} \\to \\mathbb{R}$ defined by $g(x) = x + \\sin(x)$, for any $x \\in \\mathbb{R}$. Obviously, $g$ is differentiable on $\\mathbb{R}$, with $g'(x) > 0$, for all $x \\in ((2k-1)\\pi, (2k+1)\\pi)$, for $k \\in \\mathbb{Z}$. Thus $g$ is increasing on any interval $[(2k-1)\\pi, (2k+1)\\pi]$, with $k \\in \\mathbb{Z}$, so $g$ is increasing on $\\mathbb{R}$.\nAs $\\lim_{x \\to -\\infty} g(x) = -\\infty$ and $\\lim_{x \\to \\infty} g(x) = \\infty$, $g$ is one-to-one, with $g^{-1} : \\mathbb{R} \\to \\mathbb{R}$ continuous and increasing on $\\mathbb{R}$. The given inequality can thus be written\n$$\ng(f(x)) \\geq x, \\text{ for any } x \\in \\mathbb{R} \\iff f(x) \\geq g^{-1}(x), \\text{ for any } x \\in \\mathbb{R}.\n$$\nThen\n$$\n\\int_{0}^{\\pi} f(x) \\, dx \\geq \\int_{0}^{\\pi} g^{-1}(x) \\, dx .\n$$\nAs $g(0) = 0$ and $g(\\pi) = \\pi$, by Young inequality, we have\n$$\n\\begin{align*}\n\\int_{0}^{\\pi} g^{-1}(x) \\, dx &= \\pi \\cdot g(\\pi) - 0 \\cdot g(0) - \\int_{0}^{\\pi} g(x) \\, dx \\\\\n&= \\pi^2 - \\left( \\frac{\\pi^2}{2} - \\cos(\\pi) \\right) + (0 - \\cos(0)) = \\frac{\\pi^2}{2} - 2\n\\end{align*}\n$$\nwhich gives the result."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
     }
   ]
 }

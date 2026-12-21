@@ -1,31 +1,19 @@
 import clsx from 'clsx';
 import { Link } from 'gatsby';
+import 'katex/dist/katex.min.css';
 import * as React from 'react';
 import ReactMarkdown from 'react-markdown';
 import rehypeKatex from 'rehype-katex';
 import remarkMath from 'remark-math';
-import 'katex/dist/katex.min.css';
-import { useUserProgressOnModules } from '../../context/UserDataContext/properties/userProgress';
+import {
+  useUserProgressOnModules,
+  useUserProgressOnProblems,
+} from '../../context/UserDataContext/properties/userProgress';
 import { ModuleLinkInfo } from '../../models/module';
 import { FrequencyLabels } from '../Frequency';
-import ModuleFrequencyDots from '../MarkdownLayout/ModuleFrequencyDots';
 import Tooltip from '../Tooltip/Tooltip';
 
-const FrequencyCircleColors = [
-  'group-hover:text-[#D8B4E8]',
-  'group-hover:text-[#C79CDA]',
-  'group-hover:text-[#B98CD1]',
-  'group-hover:text-[#AA79C4]',
-  'group-hover:text-[#F0C2FF]',
-];
-
-const FrequencyTextColors = [
-  'group-hover:text-[#D8B4E8]',
-  'group-hover:text-[#C79CDA]',
-  'group-hover:text-[#B98CD1]',
-  'group-hover:text-[#AA79C4]',
-  'group-hover:text-[#F0C2FF]',
-];
+const SOLVED = ['Solved', 'Reviewing'];
 
 // https://stackoverflow.com/questions/3177836/how-to-format-time-since-xxx-e-g-4-minutes-ago-similar-to-stack-exchange-site
 function time_ago(time: unknown): string {
@@ -82,9 +70,21 @@ function timeAgoString(time: unknown): string {
   return res && `Updated: ${res}`;
 }
 
-const ModuleLink = ({ link }: { link: ModuleLinkInfo }): JSX.Element => {
+const ModuleLink = ({
+  link,
+  problemIDs = [],
+}: {
+  link: ModuleLinkInfo;
+  /** The module's practice problems, for the solved count. */
+  problemIDs?: string[];
+}): JSX.Element => {
   const userProgressOnModules = useUserProgressOnModules();
+  const userProgressOnProblems = useUserProgressOnProblems();
   const progress = userProgressOnModules[link.id] || 'Not Started';
+  const solved = problemIDs.filter(id =>
+    SOLVED.includes(userProgressOnProblems[id])
+  ).length;
+  const updated = timeAgoString(link.gitAuthorTime);
 
   let linkWithProgressColorClass = 'link-with-progress-container--default';
 
@@ -112,22 +112,17 @@ const ModuleLink = ({ link }: { link: ModuleLinkInfo }): JSX.Element => {
       <Link to={link.url}>
         <div className="link-with-progress-link link-with-progress-link--syllabus group py-3 text-xl leading-6">
           <p
-            className={`${
-              progress === 'Ignored'
-                ? 'text-gray-400 dark:text-gray-600'
-                : 'text-gray-700 dark:text-gray-400'
-            } dark:group-hover:text-dark-high-emphasis mb-1 flex items-center transition group-hover:text-[#F0C2FF]`}
+            className={clsx(
+              'syl-title mb-1 flex items-center transition duration-150',
+              progress === 'Ignored' && 'opacity-50'
+            )}
           >
             <span className="mr-2 inline-flex items-end">
               {link.title}{' '}
               {link.isIncomplete ? (
-                <Tooltip
-                  content={
-                    'This module has incomplete sections.'
-                  }
-                >
+                <Tooltip content={'This module has incomplete sections.'}>
                   <svg
-                    className="ml-1.5 h-5 w-5 text-gray-300 transition duration-150 ease-in-out group-hover:text-[#F0C2FF]"
+                    className="ml-1.5 h-5 w-5 text-gray-500 transition duration-150 ease-in-out group-hover:text-[var(--brand-cream)]"
                     viewBox="0 0 20 20"
                     fill="currentColor"
                   >
@@ -141,28 +136,41 @@ const ModuleLink = ({ link }: { link: ModuleLinkInfo }): JSX.Element => {
               ) : null}
             </span>
           </p>
-          {link.frequency !== null && (
-            <p className="mb-1 flex items-center text-sm leading-4">
-              <ModuleFrequencyDots
-                count={link.frequency}
-                totalCount={4}
-                color={
-                  'transition text-gray-400 ' +
-                  FrequencyCircleColors[link.frequency ?? 0]
-                }
-              />
-              <span
-                className={
-                  `ml-1 text-gray-500 transition ` +
-                  FrequencyTextColors[link.frequency ?? 0]
-                }
-              >
-                {FrequencyLabels[link.frequency ?? 0]}
+          {/* As on USACO Guide: frequency under the title, then the
+              description and when it was last updated. The problems
+              solved sit at the end of the frequency row. */}
+          <span className="syl-meta mb-1">
+            {link.frequency !== null && link.frequency !== undefined && (
+              <span className="syl-freq" data-level={link.frequency}>
+                <span className="syl-freq-dots" aria-hidden="true">
+                  {[1, 2, 3, 4].map(n => (
+                    <span
+                      key={n}
+                      data-on={n <= (link.frequency ?? 0) || undefined}
+                    />
+                  ))}
+                </span>
+                {FrequencyLabels[link.frequency]}
               </span>
-            </p>
-          )}
-          {/* https://stackoverflow.com/questions/9229213/convert-iso-date-to-milliseconds-in-javascript */}
-          <div className="dark:group-hover:text-dark-high-emphasis block text-sm leading-5 text-gray-400 transition group-hover:text-[#D8B4E8]">
+            )}
+            {problemIDs.length > 0 && (
+              <span
+                className="syl-solved"
+                data-done={solved === problemIDs.length || undefined}
+                aria-label={`${solved} of ${problemIDs.length} problems solved`}
+              >
+                <span className="syl-solved-bar" aria-hidden="true">
+                  <span
+                    style={{ width: `${(solved / problemIDs.length) * 100}%` }}
+                  />
+                </span>
+                <span aria-hidden="true">
+                  {solved}/{problemIDs.length}
+                </span>
+              </span>
+            )}
+          </span>
+          <div className="syl-desc block text-sm leading-5 transition duration-150">
             <ReactMarkdown
               remarkPlugins={[remarkMath] as any}
               rehypePlugins={[rehypeKatex]}
@@ -170,11 +178,7 @@ const ModuleLink = ({ link }: { link: ModuleLinkInfo }): JSX.Element => {
             >
               {link.description}
             </ReactMarkdown>
-
-            <i>
-              <br />
-              {timeAgoString(link.gitAuthorTime)}
-            </i>
+            {updated && <i className="mt-1 block">{updated}</i>}
           </div>
         </div>
       </Link>

@@ -1,18 +1,17 @@
 ---
 id: intuition-behind-integrals
 title: Intuition Behind Integrals
+frequency: 0
 author: Pranav Ramesh
-description: A conceptual introduction to integrals — the sum interpretation, differential elements, integrals as areas, adding changes, and infinitesimal superposition, with physics applications and practice problems.
+description: "A conceptual introduction to integrals: the sum interpretation, differential elements, integrals as areas, adding changes, and infinitesimal superposition, with physics applications and practice problems."
 prerequisites: []
 ---
 
-## Overview
-
-Integrals are often seen in higher mathematics, and might look daunting to the uninformed. However, they are crucial in developing theories that accurately model the world — let's take a look at how to get familiar with them!
+Integrals are often seen in higher mathematics, and might look daunting to the uninformed. However, they are crucial in developing theories that accurately model the world: let's take a look at how to get familiar with them!
 
 ## 1. Definition & Intuition
 
-When you first learn integration in high school, you might have merely been introduced to it as a mathematical operator — something that inputs a function and spits out another function. However, that severely undermines the ideas that lie beneath it!
+When you first learn integration in high school, you might have merely been introduced to it as a mathematical operator: something that inputs a function and spits out another function. However, that severely undermines the ideas that lie beneath it!
 
 Take a look at the integration symbol:
 
@@ -36,9 +35,9 @@ $$
 \int_a^b dx
 $$
 
-The term $dx$ is called a **differential element** — you might have encountered it when learning differentiation, written as $\dfrac{dy}{dx}$.
+The term $dx$ is called a **differential element**; you might have encountered it when learning differentiation, written as $\dfrac{dy}{dx}$.
 
-The idea is to interpret the derivative operator as a fraction (ignore the wailing mathematicians) — the reason to motivate this perspective can be seen from the definition of a derivative:
+The idea is to interpret the derivative operator as a fraction (ignore the wailing mathematicians), the reason to motivate this perspective can be seen from the definition of a derivative:
 
 $$
 \frac{df}{dx} = \lim_{h \to 0} \frac{f(x+h) - f(x)}{h}
@@ -46,7 +45,7 @@ $$
 
 Seeing derivatives as the limit of a fraction is a great way to gain intuition behind this mathematical machinery.
 
-Going back to integrals, what would the $dx$ mean? If we take $dx$ to mean the same thing as in derivatives, it means something that is very, very small in the limit — which is precisely what it is! **An integral is nothing but a summation of infinitely small things.**
+Going back to integrals, what would the $dx$ mean? If we take $dx$ to mean the same thing as in derivatives, it means something that is very, very small in the limit, which is precisely what it is! **An integral is nothing but a summation of infinitely small things.**
 
 To add a sprinkle of mathematical rigor, the definition of a definite integral is:
 
@@ -58,17 +57,17 @@ where $\Delta x = \dfrac{b-a}{n}$ and $x_k = a + k \cdot \Delta x$.
 
 Now let's break down each part one by one.
 
-The reason we put $f(x)$ inside the integral is because most of the time we want to add something that varies with $x$. If $x$ denotes time, this might be something like velocity — the velocity might not be constant in time, but we want to find where something is at the end of the interval. To quantify how velocity varies with time, we write it as a function $f(x)$.
+The reason we put $f(x)$ inside the integral is because most of the time we want to add something that varies with $x$. If $x$ denotes time, this might be something like velocity, the velocity might not be constant in time, but we want to find where something is at the end of the interval. To quantify how velocity varies with time, we write it as a function $f(x)$.
 
-On the right side of the definition, $\lim$ refers to a limit where we take something to one extreme — in this case to infinity. We sum up infinitely many terms, and the summands are $f(x)$ multiplied by a finite interval $\Delta x$. In the kinematics example, $f(x)$ is velocity and $\Delta x$ is a small time interval, so we're adding velocity × time = displacement.
+On the right side of the definition, $\lim$ refers to a limit where we take something to one extreme: in this case to infinity. We sum up infinitely many terms, and the summands are $f(x)$ multiplied by a finite interval $\Delta x$. In the kinematics example, $f(x)$ is velocity and $\Delta x$ is a small time interval, so we're adding velocity × time = displacement.
 
-As we take the limit to infinity, $\Delta x \to 0$ and there are no gaps between consecutive $x_k$ values — all velocities are accounted for.
+As we take the limit to infinity, $\Delta x \to 0$ and there are no gaps between consecutive $x_k$ values: all velocities are accounted for.
 
 ## 2. Examples & Applications
 
 ### 2.1 Integrals as Areas
 
-The most popular application of integrals in math courses is to find areas under graphs. The reason integrals can directly correspond to areas is that they break down the graph into infinitely many small rectangular chunks, which when added together give the area. One thing to note is that the areas are **signed** — there are positive and negative areas.
+The most popular application of integrals in math courses is to find areas under graphs. The reason integrals can directly correspond to areas is that they break down the graph into infinitely many small rectangular chunks, which when added together give the area. One thing to note is that the areas are **signed**; there are positive and negative areas.
 
 Areas under curves crop up a lot in physics: from simple scenarios like deriving the formula for the energy of a spring, to more advanced cases like Maxwell's equal area construction in thermodynamics.
 
@@ -128,7 +127,7 @@ This is useful because if we know how velocity varies with time, $v(t)$, then we
 
 One more important place where integrals pop up is **superposition**. (Feel free to come back to this later when you've learned electrostatics.)
 
-In EM problems, we often have a charge distribution instead of point charges. Consider an infinitely long line of charge with linear charge density $\lambda$ — for each segment $\Delta l$ of the line there is $\Delta Q = \lambda\Delta l$ of charge. We want to find the electric potential at some point in space with perpendicular distance $d$ to the line.
+In EM problems, we often have a charge distribution instead of point charges. Consider an infinitely long line of charge with linear charge density $\lambda$: for each segment $\Delta l$ of the line there is $\Delta Q = \lambda\Delta l$ of charge. We want to find the electric potential at some point in space with perpendicular distance $d$ to the line.
 
 For a single point charge $Q$, the electric potential is simply
 
@@ -218,7 +217,7 @@ Derive the formula for an infinitesimal patch of area $dA$ in polar coordinates.
 
 (d) Derive the shape of the water surface from the result of (c).
 
-*Note: The result of (d) implies the surface has a well-defined focal point — telescopes have been built by rotating liquids like this (liquid-mirror telescopes), such as the Large Zenith Telescope!*
+*Note: The result of (d) implies the surface has a well-defined focal point: telescopes have been built by rotating liquids like this (liquid-mirror telescopes), such as the Large Zenith Telescope!*
 
 ## 4. Solutions
 
@@ -276,6 +275,6 @@ $$
 
 ## Conclusion
 
-Being acquainted with calculus-based physics is one of the big stepping stones on your way to becoming a theoretical physicist — congratulations on making it through this handout!
+Being acquainted with calculus-based physics is one of the big stepping stones on your way to becoming a theoretical physicist: congratulations on making it through this handout!
 
 <Problems problems="practice" />

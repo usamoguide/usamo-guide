@@ -51,6 +51,239 @@
       "solutionMetadata": {
         "kind": "none"
       }
+    },
+    {
+      "uniqueId": "amc12a-2025-2",
+      "name": "Problem 2 (2025 AMC 12A)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2025_AMC_12A_Problems/Problem_2",
+      "source": "AMC 12",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Word Problems",
+        "Percentages",
+        "Weighted Average"
+      ],
+      "statement": "A box contains $10$ pounds of a nut mix that is $50$ percent peanuts, $20$ percent cashews, and $30$ percent almonds. A second nut mix containing $20$ percent peanuts, $40$ percent cashews, and $40$ percent almonds is added to the box resulting in a new nut mix that is $40$ percent peanuts. How many pounds of cashews are now in the box?",
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2025-7",
+      "name": "Problem 7 (2025 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2025_AMC_8_Problems/Problem_4",
+      "source": "AMC 8",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Venn Diagrams",
+        "Overlapping Sets"
+      ],
+      "statement": "On the most recent exam in Prof. Xochi's class,\n- $5$ students earned a score of at least $95\\%$\n- $13$ students earned a score of at least $90\\%$\n- $27$ students earned a score of at least $85\\%$\n- $50$ students earned a score of at least $80\\%$.\nHow many students earned a score of at least $80\\%$ and less than $90\\%$?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$8$",
+          "$14$",
+          "$22$",
+          "$37$",
+          "$45$"
+        ],
+        "correctIndex": 3
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2005-11",
+      "name": "Problem 11 (2005 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2005_AMC_8_Problems/Problem_11",
+      "source": "AMC 8",
+      "difficulty": "Very Easy",
+      "isStarred": false,
+      "tags": [
+        "Percentages",
+        "Commutativity"
+      ],
+      "statement": "The sales tax rate in Bergville is $6\\%$. During a sale at the Bergville Coat Closet, the price of a coat is discounted $20\\%$ from its $\\$90.00$ price. Two clerks, Jack and Jill, calculate the bill independently. Jack rings up $\\$90.00$ and adds $6\\%$ sales tax, then subtracts $20\\%$ from this total. Jill rings up $\\$90.00$, subtracts $20\\%$ of the price, then adds $6\\%$ of the discounted price for sales tax. What is Jack's total minus Jill's total?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$\\$1.06$",
+          "$\\$0.53$",
+          "$0$",
+          "-\\$0.53$",
+          "-\\$1.06$"
+        ],
+        "correctIndex": 2
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-1999-16",
+      "name": "Problem 16 (1999 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=1999_AMC_8_Problems/Problem_16",
+      "source": "AMC 8",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Percentages",
+        "System of Equations"
+      ],
+      "statement": "Tori's mathematics test had $75$ problems: $10$ arithmetic, $30$ algebra, and $35$ geometry problems. Although she answered $70\\%$ of the arithmetic, $40\\%$ of the algebra, and $60\\%$ of the geometry problems correctly, she did not pass the test because she got less than $60\\%$ of the problems right. How many more problems would she have needed to answer correctly to earn a $60\\%$ passing grade?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$1$",
+          "$5$",
+          "$7$",
+          "$9$",
+          "$11$"
+        ],
+        "correctIndex": 1
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2010-9",
+      "name": "Problem 9 (2010 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2010_AMC_8_Problems/Problem_9",
+      "source": "AMC 8",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "Weighted Averages",
+        "Percentages"
+      ],
+      "statement": "Ryan got $80\\%$ of the problems on a $25$-problem test, $90\\%$ on a $40$-problem test, and $70\\%$ on a $10$-problem test. What percent of all problems did Ryan answer correctly?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$64$",
+          "$75$",
+          "$80$",
+          "$84$",
+          "$86$"
+        ],
+        "correctIndex": 3
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2010-15",
+      "name": "Problem 15 (2010 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2010_AMC_8_Problems/Problem_15",
+      "source": "AMC 8",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "Percentages",
+        "Fractions"
+      ],
+      "statement": "A jar contains $5$ different colors of gumdrops. $30\\%$ are blue, $20\\%$ are brown, $15\\%$ red, $10\\%$ yellow, and the other $30$ gumdrops are green. If half of the blue gumdrops are replaced with brown gumdrops, how many gumdrops will be brown?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$35$",
+          "$36$",
+          "$42$",
+          "$48$",
+          "$64$"
+        ],
+        "correctIndex": 2
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2006-12",
+      "name": "Problem 12 (2006 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2006_AMC_8_Problems/Problem_12",
+      "source": "AMC 8",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Weighted Average",
+        "Percentages"
+      ],
+      "statement": "Antonette gets $70\\%$ on a $10$-problem test, $80\\%$ on a $20$-problem test and $90\\%$ on a $30$-problem test. If the three tests are combined into one $60$-problem test, which percent is closest to her overall score?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$40$",
+          "$77$",
+          "$80$",
+          "$83$",
+          "$87$"
+        ],
+        "correctIndex": 3
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2007-17",
+      "name": "Problem 17 (2007 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2007_AMC_8_Problems/Problem_17",
+      "source": "AMC 8",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "Mixtures",
+        "Percentages"
+      ],
+      "statement": "A mixture of $30$ liters of paint is $25\\%$ red tint, $30\\%$ yellow tint, and $45\\%$ water. Five liters of yellow tint are added to the original mixture. What is the percent of yellow tint in the new mixture?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$25$",
+          "$35$",
+          "$40$",
+          "$45$",
+          "$50$"
+        ],
+        "correctIndex": 2
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2017-14",
+      "name": "Problem 14 (2017 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2017_AMC_8_Problems/Problem_14",
+      "source": "AMC 8",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "Weighted Averages",
+        "Percentages"
+      ],
+      "statement": "Chloe and Zoe are both students in Ms. Demeanor's math class. Last night they each solved half of the problems in their homework assignment alone and then solved the other half together. Chloe had correct answers to only $80\\%$ of the problems she solved alone, but overall $88\\%$ of her answers were correct. Zoe had correct answers to $90\\%$ of the problems she solved alone. What was Zoe's overall percentage of correct answers?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$89$",
+          "$92$",
+          "$93$",
+          "$96$",
+          "$98$"
+        ],
+        "correctIndex": 2
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
     }
   ]
 }

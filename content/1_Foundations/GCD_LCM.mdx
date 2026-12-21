@@ -1,6 +1,7 @@
 ---
 id: gcd-and-lcm
 title: GCD and LCM
+frequency: 3
 author: Siddhant Arora
 description: The fundamental number theory operations
 prerequisites: [divisibility-primes]
@@ -124,7 +125,6 @@ $$
 \operatorname{lcm}(2^3 \cdot 3 \cdot 5,\; n) = 5 \cdot \gcd(2^8 \cdot 3^4 \cdot 5^2 \cdot 7,\; n)
 $$
 
-
 Write $n = 2^a \cdot 3^b \cdot 5^c \cdot 7^d \cdot k$, where $k$ is coprime to $2, 3, 5, 7$. Any prime $p \geq 11$ dividing $n$ would appear on the LCM side (since the LCM keeps every prime in $n$) but could never appear on the GCD side (since $10!$ contributes no such prime). So $k = 1$, and the prime factors of $n$ lie in $\{2, 3, 5, 7\}$.
 
 Since $n$ must be a multiple of $5$, we also need $c \geq 1$.
@@ -135,11 +135,11 @@ The LCM takes the max of corresponding exponents; the GCD takes the min. Multipl
 
 **Prime $2$:** $\max(3, a) = \min(8, a)$.
 
-If $a \leq 3$, the left side is $3$ and the right side is $a$, forcing $a = 3$. If $a \geq 4$, the left side is $a$ and the right side is $\min(8, a)$, which holds for $4 \leq a \leq 8$. So $a \in \{3, 4, 5, 6, 7, 8\}$ — **6 choices**.
+If $a \leq 3$, the left side is $3$ and the right side is $a$, forcing $a = 3$. If $a \geq 4$, the left side is $a$ and the right side is $\min(8, a)$, which holds for $4 \leq a \leq 8$. So $a \in \{3, 4, 5, 6, 7, 8\}$, **6 choices**.
 
 **Prime $3$:** $\max(1, b) = \min(4, b)$.
 
-By the same logic, $b \in \{1, 2, 3, 4\}$ — **4 choices**.
+By the same logic, $b \in \{1, 2, 3, 4\}$: **4 choices**.
 
 **Prime $5$:** $\max(1, c) = 1 + \min(2, c)$.
 
@@ -147,7 +147,7 @@ If $c = 1$: left is $1$, right is $1 + 1 = 2$. ✗
 If $c = 2$: left is $2$, right is $1 + 2 = 3$. ✗
 If $c \geq 3$: left is $c$, right is $1 + 2 = 3$, forcing $c = 3$. ✓
 
-So $c = 3$ is the unique solution — **1 choice**. (Note this also satisfies $c \geq 1$ automatically.)
+So $c = 3$ is the unique solution: **1 choice**. (Note this also satisfies $c \geq 1$ automatically.)
 
 **Prime $7$:** $\max(0, d) = \min(1, d)$.
 
@@ -155,7 +155,7 @@ If $d = 0$: both sides are $0$. ✓
 If $d = 1$: left is $1$, right is $1$. ✓
 If $d \geq 2$: left is $d \geq 2$, right is $1$. ✗
 
-So $d \in \{0, 1\}$ — **2 choices**.
+So $d \in \{0, 1\}$: **2 choices**.
 
 Each prime's exponent is chosen independently, so the total number of valid $n$ is:
 
@@ -234,7 +234,6 @@ $$
 | Proving divisibility properties | Bézout or multiplicativity |
 | Problems with factorials or highly composite numbers | Prime factorization (Legendre's formula) |
 
-
 ## Remarks
 
 As you continue your math journey, you will see increasingly obscure manipulations and identities involving GCD and LCM that we will dive deeper on in more advanced modules like how:
@@ -242,7 +241,6 @@ As you continue your math journey, you will see increasingly obscure manipulatio
 $$
 \gcd(a^m - 1, a^n - 1) = a^{\gcd(m, n)} - 1
 $$
-
 
 The common thread across all of these: GCD and LCM are fundamentally about *prime-by-prime* behavior, and the cleverness in any problem usually comes from finding the right way to isolate one prime at a time. Please continue to build the habit of asking "what does each prime contribute?" and most GCD/LCM problems become a lot easier.
 

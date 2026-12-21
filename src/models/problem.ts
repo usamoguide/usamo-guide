@@ -184,7 +184,6 @@ export type ProblemSolutionMetadata =
       sketch: string;
     };
 
-
 export function getProblemURL(
   problem: Pick<ProblemInfo, 'source' | 'name' | 'uniqueId'> & {
     [x: string]: any;
@@ -224,9 +223,7 @@ function normalizeProblemInteraction(
       idx < 0 ||
       idx >= choices.length
     ) {
-      console.warn(
-        `Problem ${uniqueId}: invalid mcq interaction; using none`
-      );
+      console.warn(`Problem ${uniqueId}: invalid mcq interaction; using none`);
       return { type: 'none' };
     }
     return { type: 'mcq', choices, correctIndex: idx };
@@ -263,9 +260,20 @@ export const getProblemInfo = (
   if (!ordering) {
     ordering = defaultOrdering;
   }
-  let { solutionMetadata, interaction: rawInteraction, solutionReveal: rawSolutionReveal, statement, author, ...info } = metadata;
+  let {
+    solutionMetadata,
+    interaction: rawInteraction,
+    solutionReveal: rawSolutionReveal,
+    statement,
+    author,
+    ...info
+  } = metadata;
 
-  if (!info.url || typeof info.url !== 'string' || !info.url.startsWith('http')) {
+  if (
+    !info.url ||
+    typeof info.url !== 'string' ||
+    !info.url.startsWith('http')
+  ) {
     info.url = 'https://usamoguide.com/';
   }
 

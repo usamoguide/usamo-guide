@@ -103,6 +103,60 @@
       "solutionMetadata": {
         "kind": "none"
       }
+    },
+    {
+      "uniqueId": "amc8-2012-7",
+      "name": "Problem 7 (2012 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2012_AMC_8_Problems/Problem_7",
+      "source": "AMC 8",
+      "difficulty": "Very Easy",
+      "isStarred": false,
+      "tags": [
+        "Averages",
+        "Inequalities"
+      ],
+      "statement": "Isabella must take four $100$-point tests in her math class. Her goal is to achieve an average grade of $95$ on the tests. Her first two test scores were $97$ and $91$. After seeing her score on the third test, she realized she can still reach her goal. What is the lowest possible score she could have made on the third test?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$90$",
+          "$92$",
+          "$95$",
+          "$96$",
+          "$97$"
+        ],
+        "correctIndex": 1
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "ajhsme-1991-14",
+      "name": "Problem 14 (1991 AJHSME)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=1991_AJHSME_Problems/Problem_14",
+      "source": "AJHSME",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "Optimization",
+        "Worst-Case Scenario"
+      ],
+      "statement": "Several students are competing in a series of three races. A student earns $5$ points for winning a race, $3$ points for finishing second and $1$ point for finishing third. There are no ties. What is the smallest number of points that a student must earn in the three races to be guaranteed of earning more points than any other student?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$9$",
+          "$10$",
+          "$11$",
+          "$13$",
+          "$15$"
+        ],
+        "correctIndex": 3
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
     }
   ]
 }

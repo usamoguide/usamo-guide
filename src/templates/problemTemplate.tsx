@@ -102,22 +102,43 @@ function templateNodeToProblemInfo(node: ProblemTemplateNode): ProblemInfo {
   };
 }
 
+/**
+ * Strip the formatting people type around an answer: whitespace, thousands
+ * separators, `$`, `\boxed{}`, and a trailing period.
+ */
+function cleanAnswer(raw: string): string {
+  return raw
+    .trim()
+    .replace(/^\$+|\$+$/g, '')
+    .replace(/^\\boxed\{([\s\S]*)\}$/, '$1')
+    .replace(/[\s,]/g, '')
+    .replace(/\.$/, '');
+}
+
+/** Parse an integer, decimal, or a/b fraction; null if it is none of those. */
+function answerValue(s: string): number | null {
+  if (/^[-+]?(\d+\.?\d*|\.\d+)$/.test(s)) return Number(s);
+  const frac = /^([-+]?\d+)\/(\d+)$/.exec(s);
+  if (frac && Number(frac[2]) !== 0) return Number(frac[1]) / Number(frac[2]);
+  return null;
+}
+
 function answersMatch(user: string, correct: string): boolean {
-  const u = user.trim();
-  const c = correct.trim();
+  const u = cleanAnswer(user);
+  const c = cleanAnswer(correct);
+  // An empty box must never match (Number('') is 0, which matched "0").
+  if (!u) return false;
   if (u === c) return true;
-  const nu = Number(u);
-  const nc = Number(c);
-  if (!Number.isNaN(nu) && !Number.isNaN(nc) && nu === nc) return true;
-  return false;
+  const nu = answerValue(u);
+  const nc = answerValue(c);
+  return nu !== null && nc !== null && Math.abs(nu - nc) < 1e-9;
 }
 
 const PAGE_BG = 'var(--bg-page)';
 const VANILLA = '#F4EDEA';
 const TEXT_SECONDARY = 'rgba(244, 237, 234, 0.74)';
-const MAUVE = '#F0C2FF';
-const PURPLE = '#70428A';
-const BORDER_STRONG = 'rgba(240, 194, 255, 0.30)';
+const MAUVE = 'var(--accent)';
+const BORDER_STRONG = 'rgba(244,237,234,0.30)';
 const DIFFICULTY_SCALE_TEXT = `Scale
 
 0.5: Easiest math competition problems, often solvable even for early middle school students without experience.
@@ -507,12 +528,17 @@ export default function ProblemTemplate(props: PageProps): JSX.Element {
         data: { user },
       } = await supabase.auth.getUser();
 
+      if (!user) {
+        setDifficultyMessage('Sign in to rate this problem.');
+        return;
+      }
+
       const { error } = await supabase
         .from('problem_difficulty_ratings')
         .upsert(
           {
             problem_id: problem.uniqueId,
-            user_id: user?.id ?? null,
+            user_id: user.id,
             rating,
           },
           { onConflict: 'problem_id,user_id' }
@@ -610,7 +636,7 @@ export default function ProblemTemplate(props: PageProps): JSX.Element {
         }}
       >
         <TopNavigationBar />
-        <main className="relative mx-auto max-w-3xl px-4 py-8 sm:px-6 lg:px-8">
+        <main className="problem-page relative mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
           <nav className="mb-6 text-sm" style={{ color: TEXT_SECONDARY }}>
             <Link
               to="/problems/"
@@ -620,162 +646,222 @@ export default function ProblemTemplate(props: PageProps): JSX.Element {
               Problems
             </Link>
             <span className="mx-2">/</span>
-            <span style={{ color: VANILLA }}>{node.name}</span>
+            <span style={{ color: VANILLA }} title={sourceTooltip ?? undefined}>
+              {node.source}
+            </span>
           </nav>
 
-          <header
-            className="mb-8 rounded-2xl pb-6"
-            style={{
-              background: 'var(--card-bg)',
-            }}
-          >
-            <div className="px-5 pt-5 sm:px-6 sm:pt-6">
+          <header className="problem-head">
+            <div>
               <h1
-                className="text-2xl font-bold sm:text-3xl"
+                className="text-3xl font-semibold tracking-tight sm:text-4xl"
                 style={{ color: VANILLA }}
               >
                 {node.name}
               </h1>
-              <div className="mt-3 flex flex-wrap items-center gap-3 text-sm">
-                <span className="font-medium" style={{ color: MAUVE }}>
-                  {sourceTooltip ? (
-                    <span title={sourceTooltip}>{node.source}</span>
-                  ) : (
-                    node.source
-                  )}
-                </span>
+              <div className="problem-head-meta">
+                <ConfettiProvider>
+                  <ProblemStatusCheckbox problem={problem} size="large" />
+                </ConfettiProvider>
+
                 {node.author ? (
                   <>
-                    <span style={{ color: TEXT_SECONDARY }}>·</span>
                     <span style={{ color: TEXT_SECONDARY }}>{node.author}</span>
                   </>
                 ) : null}
                 <DifficultyBox
                   difficulty={(node.difficulty ?? 'N/A') as ProblemDifficulty}
+                  problem={node}
                 />
-              </div>
-              {node.module?.frontmatter?.id && node.module.fields?.division ? (
-                <p className="mt-3 text-sm" style={{ color: TEXT_SECONDARY }}>
-                  From module{' '}
-                  <Link
-                    className="hover:underline"
-                    style={{ color: MAUVE }}
-                    to={`/${node.module.fields.division}/${node.module.frontmatter.id}/`}
-                  >
-                    {node.module.frontmatter.title}
-                  </Link>
-                </p>
-              ) : null}
-              <div className="mt-4">
-                <ConfettiProvider>
-                  <ProblemStatusCheckbox problem={problem} size="large" />
-                </ConfettiProvider>
-              </div>
-              <div
-                className="mt-5 rounded-2xl px-4 py-4"
-                style={{
-                  background: 'var(--card-bg)',
-                }}
-              >
-                <div className="flex flex-wrap items-center gap-3">
-                  <span
-                    className="text-sm font-semibold"
-                    style={{ color: VANILLA }}
-                  >
-                    Community difficulty
+                {node.module?.frontmatter?.id &&
+                node.module.fields?.division ? (
+                  <span style={{ color: TEXT_SECONDARY }}>
+                    From module{' '}
+                    <Link
+                      className="hover:underline"
+                      style={{ color: MAUVE }}
+                      to={`/${node.module.fields.division}/${node.module.frontmatter.id}/`}
+                    >
+                      {node.module.frontmatter.title}
+                    </Link>
                   </span>
-                  <span
-                    className="rounded-full px-3 py-1 text-sm font-medium"
-                    style={{ color: MAUVE }}
-                  >
-                    {difficultyAverage === null
-                      ? 'No ratings yet'
-                      : `${difficultyAverage.toFixed(1)} / 10`}
-                  </span>
-                  <span className="text-sm" style={{ color: TEXT_SECONDARY }}>
-                    {difficultyVoteCount === 0
-                      ? 'Be the first to rate this problem.'
-                      : `${difficultyVoteCount} ${difficultyVoteCount === 1 ? 'vote' : 'votes'}`}
-                  </span>
-                </div>
-                <form
-                  className="mt-4 flex flex-wrap items-center gap-3"
-                  onSubmit={handleDifficultySubmit}
-                >
-                  <label
-                    className="text-sm font-medium"
-                    style={{ color: TEXT_SECONDARY }}
-                  >
-                    Your rating
-                  </label>
-                  <select
-                    value={difficultyValue}
-                    onChange={event => setDifficultyValue(event.target.value)}
-                    className="rounded-md px-3 py-2 text-sm"
-                    style={{
-                      borderColor: BORDER_STRONG,
-                      background: 'rgba(14, 11, 31, 0.72)',
-                      color: VANILLA,
-                    }}
-                  >
-                    {DIFFICULTY_OPTIONS.map(option => (
-                      <option
-                        key={option}
-                        value={option}
-                        style={{ color: '#0A0818' }}
-                      >
-                        {option.toFixed(1)}
-                      </option>
-                    ))}
-                  </select>
-                  <button
-                    type="submit"
-                    disabled={isSubmittingDifficulty}
-                    className="rounded-full px-4 py-2 text-sm font-semibold transition hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-70"
-                    style={{
-                      border: `1px solid ${BORDER_STRONG}`,
-                      background: '#6D3B9F',
-                      color: VANILLA,
-                    }}
-                  >
-                    {isSubmittingDifficulty ? 'Saving…' : 'Submit rating'}
-                  </button>
-                </form>
-                {difficultyMessage ? (
-                  <p className="mt-3 text-sm" style={{ color: MAUVE }}>
-                    {difficultyMessage}
-                  </p>
                 ) : null}
-                <details className="mt-4">
-                  <summary
-                    className="cursor-pointer text-sm font-medium"
-                    style={{ color: MAUVE }}
-                  >
-                    Understand the scale
-                  </summary>
-                  <div
-                    className="mt-3 text-sm leading-6 whitespace-pre-wrap"
-                    style={{ color: TEXT_SECONDARY }}
-                  >
-                    {DIFFICULTY_SCALE_TEXT}
-                  </div>
-                </details>
               </div>
             </div>
           </header>
+
+          <section className="mb-10" aria-labelledby="problem-statement">
+            <h2 id="problem-statement" className="sr-only">
+              Problem statement
+            </h2>
+            <ProblemStatementMarkdown>
+              {node.statement ?? ''}
+            </ProblemStatementMarkdown>
+          </section>
+
+          {problem.interaction.type === 'integer' && (
+            <section className="mb-10" aria-label="Submit numeric answer">
+              <label
+                className="mb-2 block text-sm font-medium"
+                style={{ color: TEXT_SECONDARY }}
+              >
+                Your answer
+              </label>
+              <div className="flex flex-wrap items-center gap-3">
+                <input
+                  type="text"
+                  inputMode="decimal"
+                  value={integerInput}
+                  onChange={e => {
+                    setIntegerInput(e.target.value);
+                    setCheckResult('idle');
+                  }}
+                  className="ui-input max-w-xs rounded-md px-3 py-2"
+                  style={{
+                    borderColor: BORDER_STRONG,
+                    background: 'rgba(14, 11, 31, 0.72)',
+                    color: VANILLA,
+                  }}
+                  placeholder="Enter a number"
+                />
+                <button
+                  type="button"
+                  onClick={runCheck}
+                  className="btn btn-primary"
+                >
+                  Check
+                </button>
+              </div>
+              {checkResult === 'correct' && (
+                <p className="mt-2 text-sm font-medium text-green-600 dark:text-green-400">
+                  Correct.
+                </p>
+              )}
+              {checkResult === 'incorrect' && (
+                <p className="mt-2 text-sm font-medium text-red-600 dark:text-red-400">
+                  Not quite — try again.
+                </p>
+              )}
+            </section>
+          )}
+
+          {problem.interaction.type === 'mcq' && (
+            <section className="mb-10" aria-label="Multiple choice">
+              <p
+                className="mb-3 text-sm font-medium"
+                style={{ color: TEXT_SECONDARY }}
+              >
+                Select an answer
+              </p>
+              <ul className="space-y-2">
+                {problem.interaction.choices.map((choice, i) => (
+                  <li key={i}>
+                    <label
+                      className="flex cursor-pointer items-start gap-2 rounded-2xl px-3 py-2"
+                      style={{
+                        border: '1px solid rgba(229, 194, 255, 0.12)',
+                        background: 'var(--card-bg)',
+                      }}
+                    >
+                      <input
+                        type="radio"
+                        name="mcq"
+                        checked={mcqIndex === i}
+                        onChange={() => {
+                          setMcqIndex(i);
+                          setCheckResult('idle');
+                        }}
+                        className="mt-1"
+                      />
+                      <span
+                        className="flex items-baseline gap-2"
+                        style={{ color: VANILLA }}
+                      >
+                        <span className="font-semibold">
+                          ({String.fromCharCode(65 + i)})
+                        </span>
+                        {/* Choices hold TeX like $10$; render it, not the raw source. */}
+                        <ProblemStatementMarkdown className="[&_p]:m-0">
+                          {choice}
+                        </ProblemStatementMarkdown>
+                      </span>
+                    </label>
+                  </li>
+                ))}
+              </ul>
+              <button
+                type="button"
+                onClick={runCheck}
+                className="btn btn-primary mt-4"
+              >
+                Check
+              </button>
+              {checkResult === 'correct' && (
+                <p className="mt-2 text-sm font-medium text-green-600 dark:text-green-400">
+                  Correct.
+                </p>
+              )}
+              {checkResult === 'incorrect' && (
+                <p className="mt-2 text-sm font-medium text-red-600 dark:text-red-400">
+                  Not quite — try again.
+                </p>
+              )}
+            </section>
+          )}
+
+          <section className="mb-10" aria-label="Solution">
+            {problem.solutionReveal.mode === 'external' &&
+            problem.solutionReveal.url ? (
+              <a
+                href={problem.solutionReveal.url}
+                target="_blank"
+                rel="nofollow noopener noreferrer"
+                className="btn btn-primary"
+              >
+                Show me the solution
+                <svg
+                  className="ml-2 h-4 w-4"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z" />
+                  <path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z" />
+                </svg>
+              </a>
+            ) : problem.solutionReveal.mode === 'inline' ? (
+              <>
+                <button
+                  type="button"
+                  onClick={() => setSolutionOpen(o => !o)}
+                  className="btn btn-primary"
+                >
+                  {solutionOpen ? 'Hide solution' : 'Show me the solution'}
+                </button>
+                {solutionOpen && (
+                  <div
+                    className="mt-6 rounded-2xl p-4"
+                    style={{
+                      background: 'var(--card-bg)',
+                    }}
+                  >
+                    <ProblemStatementMarkdown>
+                      {problem.solutionReveal.markdown}
+                    </ProblemStatementMarkdown>
+                  </div>
+                )}
+              </>
+            ) : (
+              <p className="text-sm" style={{ color: TEXT_SECONDARY }}>
+                No solution is configured for this problem yet.
+              </p>
+            )}
+          </section>
 
           {visibleTags.length > 0 ? (
             <section className="mb-8" aria-label="Problem tags">
               <div className="flex flex-wrap gap-2">
                 {visibleTags.map(tag => (
-                  <span
-                    key={tag}
-                    className="rounded-full px-3 py-1 text-sm font-medium"
-                    style={{
-                      background: 'rgba(14, 11, 31, 0.72)',
-                      color: MAUVE,
-                    }}
-                  >
+                  <span key={tag} className="problem-chip">
                     {tag}
                   </span>
                 ))}
@@ -822,16 +908,7 @@ export default function ProblemTemplate(props: PageProps): JSX.Element {
                   <button
                     type="submit"
                     disabled={isSubmittingTags}
-                    className="purple-motion-effect inline-flex items-center justify-center rounded-full px-5 py-2 font-mono text-sm leading-tight font-bold disabled:cursor-not-allowed disabled:opacity-70"
-                    style={
-                      {
-                        border: '1px solid rgba(240, 194, 255, 0.34)',
-                        background: '#6D3B9F',
-                        '--pme-color': '#F4EDEA',
-                        '--pme-hover-color': '#201C36',
-                        '--pme-wipe-bg': '#F0C2FF',
-                      } as React.CSSProperties
-                    }
+                    className="btn btn-primary"
                   >
                     {isSubmittingTags ? 'Submitting…' : 'Submit tags'}
                   </button>
@@ -845,196 +922,91 @@ export default function ProblemTemplate(props: PageProps): JSX.Element {
             </section>
           ) : null}
 
-          <section className="mb-10" aria-labelledby="problem-statement">
-            <h2
-              id="problem-statement"
-              className="mb-4 text-lg font-semibold"
-              style={{ color: VANILLA }}
+          <section className="problem-feedback" aria-label="Rate this problem">
+            <div
+              className="mt-5 rounded-2xl px-4 py-4"
+              style={{
+                background: 'var(--card-bg)',
+              }}
             >
-              Problem
-            </h2>
-            <ProblemStatementMarkdown>
-              {node.statement ?? ''}
-            </ProblemStatementMarkdown>
-          </section>
-
-          {problem.interaction.type === 'integer' && (
-            <section className="mb-10" aria-label="Submit numeric answer">
-              <label
-                className="mb-2 block text-sm font-medium"
-                style={{ color: TEXT_SECONDARY }}
-              >
-                Your answer
-              </label>
               <div className="flex flex-wrap items-center gap-3">
-                <input
-                  type="text"
-                  inputMode="decimal"
-                  value={integerInput}
-                  onChange={e => {
-                    setIntegerInput(e.target.value);
-                    setCheckResult('idle');
-                  }}
-                  className="ui-input max-w-xs rounded-md px-3 py-2"
+                <span
+                  className="text-sm font-semibold"
+                  style={{ color: VANILLA }}
+                >
+                  Community difficulty
+                </span>
+                <span className="problem-chip" data-tone="rating">
+                  {difficultyAverage === null
+                    ? 'No ratings yet'
+                    : `${difficultyAverage.toFixed(1)} / 10`}
+                </span>
+                <span className="text-sm" style={{ color: TEXT_SECONDARY }}>
+                  {difficultyVoteCount === 0
+                    ? 'Be the first to rate this problem.'
+                    : `${difficultyVoteCount} ${difficultyVoteCount === 1 ? 'vote' : 'votes'}`}
+                </span>
+              </div>
+              <form
+                className="mt-4 flex flex-wrap items-center gap-3"
+                onSubmit={handleDifficultySubmit}
+              >
+                <label
+                  htmlFor="difficulty-rating"
+                  className="text-sm font-medium"
+                  style={{ color: TEXT_SECONDARY }}
+                >
+                  Your rating
+                </label>
+                <select
+                  id="difficulty-rating"
+                  value={difficultyValue}
+                  onChange={event => setDifficultyValue(event.target.value)}
+                  className="rounded-md px-3 py-2 text-sm"
                   style={{
                     borderColor: BORDER_STRONG,
                     background: 'rgba(14, 11, 31, 0.72)',
                     color: VANILLA,
                   }}
-                  placeholder="Enter a number"
-                />
-                <button
-                  type="button"
-                  onClick={runCheck}
-                  className="purple-motion-effect inline-flex items-center justify-center rounded-full px-6 py-2 font-mono text-sm leading-tight font-bold"
-                  style={
-                    {
-                      border: '1px solid rgba(240, 194, 255, 0.34)',
-                      background: '#6D3B9F',
-                      '--pme-color': '#F4EDEA',
-                      '--pme-hover-color': '#201C36',
-                      '--pme-wipe-bg': '#F0C2FF',
-                    } as React.CSSProperties
-                  }
                 >
-                  Check
-                </button>
-              </div>
-              {checkResult === 'correct' && (
-                <p className="mt-2 text-sm font-medium text-green-600 dark:text-green-400">
-                  Correct.
-                </p>
-              )}
-              {checkResult === 'incorrect' && (
-                <p className="mt-2 text-sm font-medium text-red-600 dark:text-red-400">
-                  Not quite — try again.
-                </p>
-              )}
-            </section>
-          )}
-
-          {problem.interaction.type === 'mcq' && (
-            <section className="mb-10" aria-label="Multiple choice">
-              <p
-                className="mb-3 text-sm font-medium"
-                style={{ color: TEXT_SECONDARY }}
-              >
-                Select an answer
-              </p>
-              <ul className="space-y-2">
-                {problem.interaction.choices.map((choice, i) => (
-                  <li key={i}>
-                    <label
-                      className="flex cursor-pointer items-start gap-2 rounded-2xl px-3 py-2"
-                      style={{
-                        border: '1px solid rgba(229, 194, 255, 0.12)',
-                        background: 'var(--card-bg)',
-                      }}
+                  {DIFFICULTY_OPTIONS.map(option => (
+                    <option
+                      key={option}
+                      value={option}
+                      style={{ color: '#0A0818' }}
                     >
-                      <input
-                        type="radio"
-                        name="mcq"
-                        checked={mcqIndex === i}
-                        onChange={() => {
-                          setMcqIndex(i);
-                          setCheckResult('idle');
-                        }}
-                        className="mt-1"
-                      />
-                      <span style={{ color: VANILLA }}>{choice}</span>
-                    </label>
-                  </li>
-                ))}
-              </ul>
-              <button
-                type="button"
-                onClick={runCheck}
-                className="mt-4 rounded-md px-4 py-2 text-sm font-medium transition hover:opacity-95"
-                style={{
-                  backgroundColor: PURPLE,
-                  color: VANILLA,
-                  border: `1px solid ${BORDER_STRONG}`,
-                }}
-              >
-                Check
-              </button>
-              {checkResult === 'correct' && (
-                <p className="mt-2 text-sm font-medium text-green-600 dark:text-green-400">
-                  Correct.
-                </p>
-              )}
-              {checkResult === 'incorrect' && (
-                <p className="mt-2 text-sm font-medium text-red-600 dark:text-red-400">
-                  Not quite — try again.
-                </p>
-              )}
-            </section>
-          )}
-
-          <section className="mb-10" aria-label="Solution">
-            {problem.solutionReveal.mode === 'external' &&
-            problem.solutionReveal.url ? (
-              <a
-                href={problem.solutionReveal.url}
-                target="_blank"
-                rel="nofollow noopener noreferrer"
-                className="purple-motion-effect inline-flex items-center justify-center rounded-full px-6 py-2.5 font-mono text-sm leading-tight font-bold"
-                style={
-                  {
-                    border: '1px solid rgba(240, 194, 255, 0.34)',
-                    background: '#6D3B9F',
-                    '--pme-color': '#F4EDEA',
-                    '--pme-hover-color': '#201C36',
-                    '--pme-wipe-bg': '#F0C2FF',
-                  } as React.CSSProperties
-                }
-              >
-                Show me the solution
-                <svg
-                  className="ml-2 h-4 w-4"
-                  fill="currentColor"
-                  viewBox="0 0 20 20"
-                >
-                  <path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z" />
-                  <path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z" />
-                </svg>
-              </a>
-            ) : problem.solutionReveal.mode === 'inline' ? (
-              <>
+                      {option.toFixed(1)}
+                    </option>
+                  ))}
+                </select>
                 <button
-                  type="button"
-                  onClick={() => setSolutionOpen(o => !o)}
-                  className="purple-motion-effect inline-flex items-center justify-center rounded-full px-6 py-2.5 font-mono text-sm leading-tight font-bold"
-                  style={
-                    {
-                      border: '1px solid rgba(240, 194, 255, 0.34)',
-                      background: '#6D3B9F',
-                      '--pme-color': '#F4EDEA',
-                      '--pme-hover-color': '#201C36',
-                      '--pme-wipe-bg': '#F0C2FF',
-                    } as React.CSSProperties
-                  }
+                  type="submit"
+                  disabled={isSubmittingDifficulty}
+                  className="btn btn-primary"
                 >
-                  {solutionOpen ? 'Hide solution' : 'Show me the solution'}
+                  {isSubmittingDifficulty ? 'Saving…' : 'Submit rating'}
                 </button>
-                {solutionOpen && (
-                  <div
-                    className="mt-6 rounded-2xl p-4"
-                    style={{
-                      background: 'var(--card-bg)',
-                    }}
-                  >
-                    <ProblemStatementMarkdown>
-                      {problem.solutionReveal.markdown}
-                    </ProblemStatementMarkdown>
-                  </div>
-                )}
-              </>
-            ) : (
-              <p className="text-sm" style={{ color: TEXT_SECONDARY }}>
-                No solution is configured for this problem yet.
-              </p>
-            )}
+              </form>
+              {difficultyMessage ? (
+                <p className="mt-3 text-sm" style={{ color: MAUVE }}>
+                  {difficultyMessage}
+                </p>
+              ) : null}
+              <details className="mt-4">
+                <summary
+                  className="cursor-pointer text-sm font-medium"
+                  style={{ color: MAUVE }}
+                >
+                  Understand the scale
+                </summary>
+                <div
+                  className="mt-3 text-sm leading-6 whitespace-pre-wrap"
+                  style={{ color: TEXT_SECONDARY }}
+                >
+                  {DIFFICULTY_SCALE_TEXT}
+                </div>
+              </details>
+            </div>
           </section>
 
           <p className="text-sm" style={{ color: TEXT_SECONDARY }}>

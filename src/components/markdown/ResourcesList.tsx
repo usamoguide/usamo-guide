@@ -17,10 +17,7 @@ export function ResourcesList({
       header={
         <>
           <tr>
-            <th
-              colSpan={6}
-              className={`border-b border-gray-200 bg-purple-50 px-4 py-3 text-left text-sm font-medium text-purple-500 uppercase sm:px-6 dark:border-transparent dark:bg-purple-700/25 dark:text-purple-200`}
-            >
+            <th colSpan={6} className="list-table-caption">
               Resources{title ? `: ${title}` : ''}
             </th>
           </tr>
@@ -55,21 +52,28 @@ const moduleSources = {
   WP: ['https://en.wikipedia.org/wiki/', 'Wikipedia'],
 };
 
-export function Resource({
-  source,
-  sourceDescription,
-  url,
-  starred,
-  title,
-  children,
-}: {
+type ResourceProps = {
   source?: string;
   sourceDescription?: string;
   url?: string;
   starred?: boolean;
   title?: string;
   children?: React.ReactNode;
-}): JSX.Element {
+};
+
+export function Resource(props: ResourceProps): JSX.Element {
+  return <ResourcesListItem resource={resolveResource(props)} />;
+}
+
+/** The resource with its source named and its URL made absolute. */
+export function resolveResource({
+  source,
+  sourceDescription,
+  url,
+  starred,
+  title,
+  children,
+}: ResourceProps): ResourceInfo {
   source = source ?? '';
   sourceDescription = sourceDescription ?? '';
   if (source in books) {
@@ -98,7 +102,7 @@ export function Resource({
       throw `URL ${url} is not valid. Did you make a typo in the source (${source}), or in the URL? Resource name: ${title}`;
     }
   }
-  const resource: ResourceInfo = {
+  return {
     source,
     sourceDescription,
     url,
@@ -106,5 +110,4 @@ export function Resource({
     title,
     children,
   };
-  return <ResourcesListItem resource={resource} />;
 }

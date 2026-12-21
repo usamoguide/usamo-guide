@@ -8,6 +8,7 @@ import { ModuleProgress } from '../../models/module';
 import { ProblemProgress } from '../../models/problem';
 import { ResourceProgress } from '../../models/resource';
 import runMigration from './migration';
+import { EMPTY_GOALS, Goals } from './properties/goalTypes';
 import { Theme } from './properties/simpleProperties';
 import { UserPermissionsContextProvider } from './UserPermissionsContext';
 
@@ -43,7 +44,8 @@ const buildAppUser = (
   const user = session.user;
   const displayName =
     profile?.display_name ?? user.user_metadata?.full_name ?? null;
-  const photoURL = profile?.avatar_url ?? user.user_metadata?.avatar_url ?? null;
+  const photoURL =
+    profile?.avatar_url ?? user.user_metadata?.avatar_url ?? null;
   return {
     id: user.id,
     uid: user.id,
@@ -99,6 +101,8 @@ export type UserData = {
     problemsRated: number;
     ratedProblemIds: string[];
   };
+  /** what the student is training for, set in onboarding (properties/goals.ts) */
+  goals: Goals;
 };
 
 // What's exposed in the context
@@ -150,6 +154,7 @@ export const assignDefaultsToUserData = (data: object): UserData => {
       problemsRated: 0,
       ratedProblemIds: [],
     },
+    goals: EMPTY_GOALS,
     ...rest,
   };
 };
@@ -231,12 +236,22 @@ export const UserDataProvider = ({
     () => debounce(data => setUserData(data), 100),
     []
   );
+  // Data that arrives with isLoaded must land in the same render: through the
+  // debounce, pages saw isLoaded with the empty defaults for 100ms (and, for
+  // one, sent a returning student back to onboarding on every refresh).
+  const setLoadedUserData = React.useCallback(
+    (data: UserData) => {
+      debouncedSetUserData.cancel();
+      setUserData(data);
+    },
+    [debouncedSetUserData]
+  );
 
   // Initialize from localstorage
   React.useEffect(() => {
     runMigration();
     const initialData = loadLocalUserData();
-    debouncedSetUserData(initialData);
+    setLoadedUserData(initialData);
     // todo: does this actually run before isLoaded is set to true?
   }, []);
 
@@ -333,11 +348,11 @@ export const UserDataProvider = ({
           data: localData,
         });
         localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(localData));
-        debouncedSetUserData(localData);
+        setLoadedUserData(localData);
       } else {
         const newUserData = assignDefaultsToUserData(userDataRow.data);
         localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(newUserData));
-        debouncedSetUserData(newUserData);
+        setLoadedUserData(newUserData);
       }
       setIsLoaded(true);
     };

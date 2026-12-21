@@ -1,12 +1,11 @@
 ---
 id: symmetric-polynomials
 title: Symmetric Polynomials
+frequency: 3
 author: USAMO Guide Team
 description: symmetric polynomials constructions, even symmetric polynomials, and their application.
 prerequisites: ["vieta-formulas", "newton-sums"]
 ---
-
-## Overview
 
 A polynomial in several variables is **symmetric** if it is unchanged under any permutation of its variables. For example, $r^2 + s^2$ is symmetric (swapping gives $s^2 + r^2$, which is identical), but $r + 2s$ is not (swapping gives $s + 2r \neq r + 2s$). Symmetric polynomials arise naturally from polynomial roots: every expression Vieta's formulas produce is symmetric in the roots by construction. The basic idea is that since we are able to switch up various variables without changing it, we can use various constructions to our advantage
 
@@ -92,7 +91,7 @@ $$
 
 **Example 3.** Let $a, b, c$ be roots of $f(x) = x^3 + 8x + 5 = 0$. Find $(1+a)(1+b)(1+c)$.
 
-Do not use $S_k$ directly — instead construct a polynomial with roots $1+a, 1+b, 1+c$. Substitute $x = y - 1$:
+Do not use $S_k$ directly; instead construct a polynomial with roots $1+a, 1+b, 1+c$. Substitute $x = y - 1$:
 
 $$
 g(y) = (y-1)^3 + 8(y-1) + 5 = y^3 - 3y^2 + 3y - 1 + 8y - 8 + 5 = y^3 - 3y^2 + 11y - 4
@@ -118,7 +117,7 @@ For each value of $u$, solve $x + x^{-1} = u$, i.e., $x^2 - ux + 1 = 0$, giving 
 
 **Example 5 (Discriminant).** Determine whether a polynomial has a repeated root using only its coefficients.
 
-A polynomial $f(x)$ with roots $x_1, \ldots, x_n$ has a repeated root iff $\Delta = \prod_{i < j}(x_i - x_j)^2 = 0$. Since $\Delta$ is symmetric in the roots, the Fundamental Theorem guarantees it is a polynomial in $S_1, \ldots, S_n$. By Vieta's, each $S_k$ is a coefficient of $f$ up to sign. Therefore $\Delta$ — the **discriminant** — is computable purely from the coefficients of $f$ using arithmetic operations.
+A polynomial $f(x)$ with roots $x_1, \ldots, x_n$ has a repeated root iff $\Delta = \prod_{i < j}(x_i - x_j)^2 = 0$. Since $\Delta$ is symmetric in the roots, the Fundamental Theorem guarantees it is a polynomial in $S_1, \ldots, S_n$. By Vieta's, each $S_k$ is a coefficient of $f$ up to sign. Therefore $\Delta$, the **discriminant**, is computable purely from the coefficients of $f$ using arithmetic operations.
 
 ## Common Pitfalls
 

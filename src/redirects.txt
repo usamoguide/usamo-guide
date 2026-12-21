@@ -1,3 +1,4 @@
 # FROM-URL	TO-URL
 /liveupdate	/editor
-/other-useful-resources	/general/other-resources
+/other-useful-resources	/resources
+/general/other-resources	/resources

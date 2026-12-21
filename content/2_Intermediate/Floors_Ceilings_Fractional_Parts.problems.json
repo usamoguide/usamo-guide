@@ -8,9 +8,13 @@
       "source": "AIME",
       "difficulty": "Medium",
       "isStarred": true,
-      "tags": ["Floors and ceilings"],
+      "tags": [
+        "Floors and ceilings"
+      ],
       "statement": "Suppose $r$ is a real number for which $\\left\\lfloor r + \\frac{19}{100} \\right\\rfloor + \\left\\lfloor r + \\frac{20}{100} \\right\\rfloor + \\cdots + \\left\\lfloor r + \\frac{91}{100} \\right\\rfloor = 546$. Find $\\lfloor 100r \\rfloor$.",
-      "solutionMetadata": { "kind": "none" }
+      "solutionMetadata": {
+        "kind": "none"
+      }
     },
     {
       "uniqueId": "aime-1985-10",
@@ -19,9 +23,13 @@
       "source": "AIME",
       "difficulty": "Medium",
       "isStarred": false,
-      "tags": ["Floors and ceilings"],
+      "tags": [
+        "Floors and ceilings"
+      ],
       "statement": "How many of the first $1000$ positive integers can be expressed in the form $\\lfloor 2x \\rfloor + \\lfloor 4x \\rfloor + \\lfloor 6x \\rfloor + \\lfloor 8x \\rfloor$, where $x$ is a real number?",
-      "solutionMetadata": { "kind": "none" }
+      "solutionMetadata": {
+        "kind": "none"
+      }
     },
     {
       "uniqueId": "usamo-1981-5",
@@ -30,9 +38,245 @@
       "source": "USAMO",
       "difficulty": "Hard",
       "isStarred": false,
-      "tags": ["Floors and ceilings"],
+      "tags": [
+        "Floors and ceilings"
+      ],
       "statement": "If $x$ is a positive real number and $n$ is a positive integer, prove that $\\lfloor nx \\rfloor \\ge \\frac{\\lfloor x \\rfloor}{1} + \\frac{\\lfloor 2x \\rfloor}{2} + \\frac{\\lfloor 3x \\rfloor}{3} + \\cdots + \\frac{\\lfloor nx \\rfloor}{n}$.",
-      "solutionMetadata": { "kind": "none" }
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "berkeley-math-circle-monthly-contest-5-0krj",
+      "name": "Berkeley Math Circle: Monthly Contest 5 #0krj",
+      "url": "https://usamoguide.com/",
+      "source": "Berkeley Math Circle: Monthly Contest 5",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Diophantine Equations",
+        "Floors and ceilings",
+        "Number Theory"
+      ],
+      "statement": "Problem:\n\nHow many solutions does $26 = $ twelve $+$ eleven $+$ two $+$ one have over the positive integers? (Each letter is a variable, and letters in the same word are multiplied.)",
+      "interaction": {
+        "type": "integer",
+        "correct": "70"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nFactoring, we get $26 = $ twelve $+$ eleven $+$ two $+$ one $= (elve + o)(tw + ne)$.\n\nBoth factors are at least $1 + 1 = 2$, so there are two cases: either $elve + o = 2$ and $tw + ne = 13$, or $elve + o = 13$ and $tw + ne = 2$.\n\nIn the first case, $elve = o = 1$, so $e = l = v = o = 1$. We are then left with $tw + ne = 13$.\n\nIn the second case, $tw = ne = 1$, so $t = w = e = n = 1$. We are then left with $lv + o = 13$.\n\nEach case has the same number of solutions as $ab + c = 13$. For each $a$, there are $\\left\\lfloor \\frac{12}{a} \\right\\rfloor$ multiples of $a$ under $13$. Thus the number of solutions to this equation is\n$$\n\\sum_{a=1}^{12} \\left\\lfloor \\frac{12}{a} \\right\\rfloor = 12 + 6 + 4 + 3 + 2 + 2 + 1 + 1 + 1 + 1 + 1 + 1 = 35\n$$\nso the number of solutions to the original problem is $2 \\cdot 35 = 70$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-2014-0jl6",
+      "name": "HMMT 2014 #0jl6",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT 2014",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Floors and ceilings",
+        "Sequences and Series",
+        "Sums and products"
+      ],
+      "statement": "Problem:\n\n$$\n\\sum_{k=0}^{100}\\left\\lfloor\\frac{2^{100}}{2^{50}+2^{k}}\\right\\rfloor\n$$\n\n(Here, if $x$ is a real number, then $\\lfloor x\\rfloor$ denotes the largest integer less than or equal to $x$.)",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nLet $a_{k}=\\frac{2^{100}}{2^{50}+2^{k}}$. Notice that, for $k=0,1, \\ldots, 49$,\n\n$$\na_{k}+a_{100-k}=\\frac{2^{100}}{2^{50}+2^{k}}+\\frac{2^{100}}{2^{50}+2^{100-k}}=\\frac{2^{100}}{2^{50}+2^{k}}+\\frac{2^{50+k}}{2^{k}+2^{50}}=2^{50}\n$$\n\nIt is clear that for $k=0,1, \\ldots, 49$, $a_{k}, a_{100-k} \\notin \\mathbb{Z}$, so $\\left\\lfloor a_{k}\\right\\rfloor+\\left\\lfloor a_{100-k}\\right\\rfloor=2^{50}-1$ (since the sum of floors is an integer less than $a_{k}+a_{100-k}$ but greater than $a_{k}-1+a_{100-k}-1$). Thus,\n\n$$\n\\sum_{k=0}^{100}\\left\\lfloor a_{k}\\right\\rfloor=50 \\cdot\\left(2^{50}-1\\right)+2^{49}=101 \\cdot 2^{49}-50\n$$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-february-2019-0kad",
+      "name": "HMMT February 2019 #0kad",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT February 2019",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Combinatorics",
+        "Counting two ways",
+        "Floors and ceilings"
+      ],
+      "statement": "Problem:\n\nLet $A=\\left\\lceil 1 / H_{3}\\right\\rceil$, $B=\\left\\lceil H_{5} / 2\\right\\rceil$. How many ways are there to partition the set $\\{1,2, \\ldots, A+B\\}$ into two sets $U$ and $V$ with size $A$ and $B$ respectively such that the probability that a number chosen from $U$ uniformly at random is greater than a number chosen from $V$ uniformly at random is exactly $\\frac{1}{2}$?",
+      "interaction": {
+        "type": "integer",
+        "correct": "24"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\n$A=4$, $B=7$. There are $28$ total ways of choosing an element from $U$ and $V$, so there must be $14$ ways where $U$'s is larger. If we relabel the elements to be $0,1, \\cdots, 10$, then element $i$ is greater than exactly $i$ elements in the set. However, we overcount other elements in $U$, so the four elements in $U=\\{a, b, c, d\\}$ must satisfy\n$$\n(a-0)+(b-1)+(c-2)+(d-3)=14 \\Rightarrow a+b+c+d=20\n$$\nTo remove the uniqueness condition, we subtract $1$ from $b$, $2$ from $c$, and $3$ from $d$, so we wish to find solutions $a \\leq b \\leq c \\leq d \\leq 7$ to $a+b+c+d=14$. From here, we do casework. If $a=0$, $b=0,1,2,3,4$ give $1,1,2,2,3$ solutions, respectively. If $a=1$, $b=1,2,3,4$ give $2,2,3,1$ solutions, respectively. If $a=2$, $b=2,3,4$ give $3,2,1$ solutions, respectively. If $a=3$, the only solution is $3,3,4,4$. Thus, the answer is $(1+1+2+2+3)+(2+2+3+1)+(3+2+1)+1=24$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-spring-2021-guts-round-0kj3",
+      "name": "HMMT Spring 2021 Guts Round #0kj3",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT Spring 2021 Guts Round",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Floors and ceilings",
+        "Number Theory",
+        "Number-Theoretic Functions"
+      ],
+      "statement": "Problem:\nLet $f(x) = x^{3} - 3x$. Compute the number of positive divisors of\n$$\n\\left\\lfloor f\\left(f\\left(f\\left(f\\left(f\\left(f\\left(f\\left(f\\left(\\frac{5}{2}\\right)\\right)\\right)\\right)\\right)\\right)\\right)\\right)\\right\\rfloor\n$$\nwhere $f$ is applied 8 times.",
+      "interaction": {
+        "type": "integer",
+        "correct": "6562"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nNote that $f\\left(y + \\frac{1}{y}\\right) = \\left(y + \\frac{1}{y}\\right)^{3} - 3\\left(y + \\frac{1}{y}\\right) = y^{3} + \\frac{1}{y^{3}}$.\n\nThus, $f\\left(2 + \\frac{1}{2}\\right) = 2^{3} + \\frac{1}{2^{3}}$, and in general $f^{k}\\left(2 + \\frac{1}{2}\\right) = 2^{3^{k}} + \\frac{1}{2^{3^{k}}}$, where $f$ is applied $k$ times.\n\nIt follows that we just need to find the number of divisors of $\\left\\lfloor 2^{3^{8}} + \\frac{1}{2^{3^{8}}} \\right\\rfloor = 2^{3^{8}}$, which is just $3^{8} + 1 = 6562$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "harvard-mit-mathematics-tournament-0ied",
+      "name": "Harvard-MIT Mathematics Tournament #0ied",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Mathematics Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Floors and ceilings",
+        "Sequences and Series",
+        "Sums and products"
+      ],
+      "statement": "Problem:\n\nLet $\\lfloor x\\rfloor$ denote the greatest integer less than or equal to $x$. How many positive integers less than $2005$ can be expressed in the form $\\lfloor x\\lfloor x\\rfloor\\rfloor$ for some positive real $x$?",
+      "interaction": {
+        "type": "integer",
+        "correct": "990"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nLet $\\{x\\} = x - \\lfloor x\\rfloor$ be the fractional part of $x$. Note that\n$$\n\\lfloor x\\lfloor x\\rfloor\\rfloor = \\lfloor (\\lfloor x\\rfloor + \\{x\\})\\lfloor x\\rfloor \\rfloor = \\lfloor x\\rfloor^{2} + \\lfloor \\{x\\}\\lfloor x\\rfloor \\rfloor.\n$$\nBecause $\\{x\\}$ may take on any value in the half-open interval $[0,1)$, the quantity $\\lfloor \\{x\\}\\lfloor x\\rfloor \\rfloor$ can take on any integer value between $0$ and $\\lfloor x\\rfloor - 1$, inclusive.\n\nIf $\\lfloor x\\rfloor = n$, then $\\lfloor x\\lfloor x\\rfloor\\rfloor$ can be any of the numbers $n^{2}, n^{2} + 1, \\ldots, n^{2} + n - 1$. In other words, there are precisely $n$ possible values that $\\lfloor x\\lfloor x\\rfloor\\rfloor$ can take, and moreover, all of them are less than $(n+1)^{2}$.\n\nBecause $44^{2} + 43 = 1979 < 2005$ and $45^{2} = 2025 > 2005$, $n$ can range between $1$ and $44$, inclusive. Therefore, the answer is\n$$\n\\sum_{n=1}^{44} n = \\frac{44 \\cdot 45}{2} = 990\n$$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "harvard-mit-mathematics-tournament-0jbp",
+      "name": "Harvard-MIT Mathematics Tournament #0jbp",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Mathematics Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Floors and ceilings",
+        "Integers",
+        "Prealgebra / Basic Algebra"
+      ],
+      "statement": "Problem:\n\nFind all ordered triples $(a, b, c)$ of positive reals that satisfy: $\\lfloor a\\rfloor b c=3$, $a\\lfloor b\\rfloor c=4$, and $a b\\lfloor c\\rfloor=5$, where $\\lfloor x\\rfloor$ denotes the greatest integer less than or equal to $x$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nAnswer: $\\left(\\frac{\\sqrt{30}}{3}, \\frac{\\sqrt{30}}{4}, \\frac{2 \\sqrt{30}}{5}\\right),\\left(\\frac{\\sqrt{30}}{3}, \\frac{\\sqrt{30}}{2}, \\frac{\\sqrt{30}}{5}\\right)$\n\nWrite $p=a b c$, $q=\\lfloor a\\rfloor\\lfloor b\\rfloor\\lfloor c\\rfloor$. Note that $q$ is an integer.\n\nMultiplying the three equations gives:\n$$\np=\\sqrt{\\frac{60}{q}}\n$$\nSubstitution into the first equation,\n$$\np=3 \\frac{a}{\\lfloor a\\rfloor}<3 \\frac{\\lfloor a\\rfloor+1}{\\lfloor a\\rfloor} \\leq 6\n$$\nLooking at the last equation:\n$$\np=5 \\frac{c}{\\lfloor c\\rfloor} \\geq 5 \\frac{\\lfloor c\\rfloor}{\\lfloor c\\rfloor} \\geq 5\n$$\nHere we've used $\\lfloor x\\rfloor \\leq x<\\lfloor x\\rfloor+1$, and also the apparent fact that $\\lfloor a\\rfloor \\geq 1$. Now:\n$$\n\\begin{aligned}\n& 5 \\leq \\sqrt{\\frac{60}{q}} \\leq 6 \\\\\n& \\frac{12}{5} \\geq q \\geq \\frac{5}{3}\n\\end{aligned}\n$$\nSince $q$ is an integer, we must have $q=2$. Since $q$ is a product of 3 positive integers, we must have those be 1, 1, and 2 in some order, so there are three cases:\n\nCase 1: $\\lfloor a\\rfloor=2$. By the equations, we'd need $a=\\frac{2}{3} \\sqrt{30}=\\sqrt{120 / 9}>3$, a contradiction, so there are no solutions in this case.\n\nCase 2: $\\lfloor b\\rfloor=2$. We have the solution\n$$\n\\left(\\frac{\\sqrt{30}}{3}, \\frac{\\sqrt{30}}{2}, \\frac{\\sqrt{30}}{5}\\right)\n$$\n\nCase 3: $\\lfloor c\\rfloor=2$. We have the solution\n$$\n\\left(\\frac{\\sqrt{30}}{3}, \\frac{\\sqrt{30}}{4}, \\frac{2 \\sqrt{30}}{5}\\right)\n$$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-february-0l6h",
+      "name": "HMMT February #0l6h",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT February",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Divisibility / Factorization",
+        "Factorization techniques",
+        "Floors and ceilings"
+      ],
+      "statement": "Problem:\nLet $\\lfloor z\\rfloor$ denote the greatest integer less than or equal to $z$. Compute\n$$\n\\sum_{j = -1000}^{1000} \\left\\lfloor \\frac{2025}{j + 0.5} \\right\\rfloor.\n$$",
+      "interaction": {
+        "type": "integer",
+        "correct": "-984"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nThe key idea is to pair up the terms $\\left\\lfloor \\frac{2025}{x} \\right\\rfloor$ and $\\left\\lfloor \\frac{2025}{x} \\right\\rfloor$. There are 1000 such pairs and one lone term, $\\left\\lfloor \\frac{2025}{1000.5} \\right\\rfloor = 2$. Thus,\n$$\n\\sum_{j = -1000}^{1000} \\left\\lfloor \\frac{2025}{j + 0.5} \\right\\rfloor = 2 + \\sum_{x \\in \\{0.5,1.5, \\ldots , 999.5\\}} \\left(\\left\\lfloor \\frac{2025}{x} \\right\\rfloor + \\left\\lfloor \\frac{2025}{-x} \\right\\rfloor \\right).\n$$\nWe note that\nTherefore,\nAs $x$ ranges in the set $\\{0.5, 1.5, 2.5, \\ldots , 999.5\\}$, $2x$ ranges in the set $\\{1, 3, 5, \\ldots , 1999\\}$. This set includes all 15 odd divisors of 4050 except for 2025. Thus, there are 14 values of $x$ for which $\\left\\lfloor \\frac{2025}{x} \\right\\rfloor + \\left\\lfloor \\frac{2025}{- x} \\right\\rfloor$ evaluates to 0, and the remaining $1000 - 14 = 986$ values of $x$ make it evaluate to $-1$. Therefore,\n$$\n\\sum_{j = -1000}^{1000} \\left\\lfloor \\frac{2025}{j + 0.5} \\right\\rfloor = 2 + \\sum_{x \\in \\{0.5,1.5, \\ldots , 999.5\\}} \\left(\\left\\lfloor \\frac{2025}{x} \\right\\rfloor + \\left\\lfloor \\frac{2025}{-x} \\right\\rfloor \\right) = 2 + 986 \\cdot (-1) = \\boxed{-984}.\n$$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-november-2019-0k8u",
+      "name": "HMMT November 2019 #0k8u",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT November 2019",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Floors and ceilings",
+        "Sequences and Series",
+        "Sums and products"
+      ],
+      "statement": "Problem:\nCompute the sum of all positive real numbers $x \\leq 5$ satisfying\n$$\nx=\\frac{\\left\\lceil x^{2}\\right\\rceil+\\lceil x\\rceil \\cdot\\lfloor x\\rfloor}{\\lceil x\\rceil+\\lfloor x\\rfloor} .\n$$",
+      "interaction": {
+        "type": "integer",
+        "correct": "85"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nNote that all integer $x$ work. If $x$ is not an integer then suppose $n < x < n+1$. Then $x = n + \\frac{k}{2n+1}$, where $n$ is an integer and $1 \\leq k \\leq 2n$ is also an integer, since the denominator of the fraction on the right hand side is $2n+1$. We now show that all $x$ of this form work.\n\nNote that\n$$\nx^{2} = n^{2} + \\frac{2nk}{2n+1} + \\left(\\frac{k}{2n+1}\\right)^{2} = n^{2} + k - \\frac{k}{2n+1} + \\left(\\frac{k}{2n+1}\\right)^{2}\n$$\nFor $\\frac{k}{2n+1}$ between $0$ and $1$, $-\\frac{k}{2n+1} + \\left(\\frac{k}{2n+1}\\right)^{2}$ is between $-\\frac{1}{4}$ and $0$, so we have $n^{2} + k - 1 < x^{2} \\leq n^{2} + k$, and $\\left\\lceil x^{2} \\right\\rceil = n^{2} + k$.\n\nThen,\n$$\n\\frac{\\left\\lceil x^{2} \\right\\rceil + \\lceil x \\rceil \\cdot \\lfloor x \\rfloor}{\\lceil x \\rceil + \\lfloor x \\rfloor} = \\frac{n^{2} + k + n \\cdot (n+1)}{2n+1} = n + \\frac{k}{2n+1} = x\n$$\nso all $x$ of this form work.\n\nNow, note that the $2n$ solutions in the interval $(n, n+1)$, together with the solution $n+1$, form an arithmetic progression with $2n+1$ terms and average value $n + \\frac{n+1}{2n+1}$. Thus, the sum of the solutions in the interval $(n, n+1]$ is $2n^{2} + 2n + 1 = n^{2} + (n+1)^{2}$. Summing this for $n$ from $0$ to $4$, we get that the answer is\n$$\n0^{2} + 2\\left(1^{2} + 2^{2} + 3^{2} + 4^{2}\\right) + 5^{2} = 85\n$$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-spring-2021-0km5",
+      "name": "HMMT Spring 2021 #0km5",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT Spring 2021",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Chinese remainder theorem",
+        "Equations and Inequalities",
+        "Floors and ceilings"
+      ],
+      "statement": "Problem:\nSuppose that $m$ and $n$ are positive integers with $m < n$ such that the interval $[m, n)$ contains more multiples of $2021$ than multiples of $2000$. Compute the maximum possible value of $n - m$.",
+      "interaction": {
+        "type": "integer",
+        "correct": "191999"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nLet $a = 2021$ and $b = 2000$. It is clear that we may increase $y - x$ unless both $x - 1$ and $y + 1$ are multiples of $b$, so we may assume that our interval is of length $b(k + 1) - 1$, where there are $k$ multiples of $b$ in our interval. There are at least $k + 1$ multiples of $a$, and so it is of length at least $a k + 1$. We thus have that\n$$\na k + 1 \\leq b(k + 1) - 1 \\Longrightarrow (a - b)k \\leq b - 2 \\Longrightarrow k \\leq \\left\\lfloor \\frac{b - 2}{a - b} \\right\\rfloor\n$$\nSo, the highest possible value of $k$ is $95$, and this is achievable by the Chinese remainder theorem, giving us an answer of $191999$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
     }
   ]
 }

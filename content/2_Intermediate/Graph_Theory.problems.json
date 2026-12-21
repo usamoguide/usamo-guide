@@ -1,4 +1,304 @@
 {
   "MODULE_ID": "graph-theory",
-  "practice": []
+  "practice": [
+    {
+      "uniqueId": "hmmt-february-0l6s",
+      "name": "HMMT February #0l6s",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT February",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Coloring schemes, extremal arguments",
+        "Combinatorics",
+        "Graph Theory",
+        "Invariants / monovariants"
+      ],
+      "statement": "Problem:\nIn an $11 \\times 11$ grid of cells, each pair of edge-adjacent cells is connected by a door. Karthik wants to walk a path in this grid. He can start in any cell, but he must end in the same cell he started in, and he cannot go through any door more than once (not even in opposite directions). Compute the maximum number of doors he can go through in such a path.",
+      "interaction": {
+        "type": "integer",
+        "correct": "200"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n![](images/hmmt-february-0l6s_1.png)\nThis is simply asking for the longest circuit in the adjacency graph of this grid. Note that this grid has $4 \\cdot 9 = 36$ cells of odd degree, 9 along each side. If we color the cells with checkerboard colors so that the corners are black, then 20 of these 36 cells are white. An Eulerian circuit uses an even number of doors from each cell, so at least one door from each of these cells goes unused. No door connects two white cells, so at least 20 doors are unused, leaving at most $2 \\cdot 10 \\cdot 11 - 20 = \\lfloor 200 \\rfloor$ doors crossed.\nTo see this is achievable, we first delete the bottom-right cell and its 2 doors, as well as the top-left cell and its 2 doors. This leaves 8 odd-degree cells along each side of the grid; we can delete 4 doors along each to cover all remaining odd-degree cells, for 20 total doors deleted. The resulting graph is connected and has no odd-degree cells, so it must have an Eulerian circuit. This circuit is our desired path."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "berkeley-math-circle-monthly-contest-2-0k1v",
+      "name": "Berkeley Math Circle: Monthly Contest 2 #0k1v",
+      "url": "https://usamoguide.com/",
+      "source": "Berkeley Math Circle: Monthly Contest 2",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Graph Theory"
+      ],
+      "statement": "Problem:\n\nLet $n$ be a positive integer. There are $n$ islands, and you want to build some number of bridges so that there is a path between any two islands. (Each bridge joins a pair of islands, and can be traveled in both directions.) At least how many bridges must you build?",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nYou need to build at least $n-1$ bridges. Imagine you start at one island and are only building bridges that start from islands you can already reach. Then, each new bridge connects you to only one new island, so to be connected to all of them, you need $n-1$ bridges. Conversely, $n-1$ bridges is enough, since you can go from island 1 to island 2, then from island 2 to island 3 and so on in one path until you have reached all the islands."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "harvard-mit-mathematics-tournament-0id5",
+      "name": "Harvard-MIT Mathematics Tournament #0id5",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Mathematics Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Combinatorics",
+        "Enumeration with symmetry",
+        "Graph Theory",
+        "Matchings, Marriage Lemma, Tutte's theorem"
+      ],
+      "statement": "Problem:\nEight strangers are preparing to play bridge. How many ways can they be grouped into two bridge games - that is, into unordered pairs of unordered pairs of people?",
+      "interaction": {
+        "type": "integer",
+        "correct": "315"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n315\nPutting 8 people into 4 pairs and putting those 4 pairs into 2 pairs of pairs are independent. If the people are numbered from 1 to 8, there are 7 ways to choose the person to pair with person 1. Then there are 5 ways to choose the person to pair with the person who has the lowest remaining number, 3 ways to choose the next, and 1 way to choose the last (because there are only 2 people remaining). Thus, there are $7 \\cdot 5 \\cdot 3 \\cdot 1$ ways to assign 8 people to pairs and similarly there are $3 \\cdot 1$ ways to assign 4 pairs to 2 pairs of pairs, so there are $7 \\cdot 5 \\cdot 3 \\cdot 3=315$ ways."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "2025-aime-i-0l87",
+      "name": "2025 AIME I #0l87",
+      "url": "https://usamoguide.com/",
+      "source": "2025 AIME I",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Graph Theory",
+        "Matchings, Marriage Lemma, Tutte's theorem"
+      ],
+      "statement": "The twelve letters A, B, C, D, E, F, G, H, I, J, K, and L are randomly grouped into six pairs of letters. The two letters in each pair are placed next to each other in alphabetical order to form six two-letter words, and then those six words are listed alphabetically. For example, a possible result is AB, CJ, DG, EK, FL, HI. The probability that the last word listed contains G is $\\frac{m}{n}$, where $m$ and $n$ are relatively prime positive integers. Find $m+n$.",
+      "interaction": {
+        "type": "integer",
+        "correct": "821"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nThere are $11 \\cdot 9 \\cdot 7 \\cdot 5 \\cdot 3 \\cdot 1$ equally likely ways for the letters to be paired. This can be seen by considering the successive choices of a partner for the unpaired letter that comes first alphabetically. The letter $G$ is the first letter in its pair, and its pair is listed last if $G$ is paired with $H$, $I$, $J$, $K$, or $L$ (5 choices), two of $A$, $B$, $C$, $D$, $E$, and $F$ are paired with each other ($\\binom{6}{2} = 15$ choices), and the 4 remaining early letters are paired with the 4 remaining late letters ($4! = 24$ choices). The letter $G$ is the second letter in its pair, and its pair is listed last if $G$ is paired with $F$ and each of $A$ through $E$ is paired with one of $H$ through $L$. This can happen in $5! = 120$ ways. Therefore\n$$\n\\frac{m}{n} = \\frac{5 \\cdot 15 \\cdot 24 + 120}{11 \\cdot 9 \\cdot 7 \\cdot 5 \\cdot 3 \\cdot 1} = \\frac{15 \\cdot 8 + 8}{11 \\cdot 9 \\cdot 7} = \\frac{128}{693}.\n$$\nThe requested sum is $128 + 693 = 821$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-november-2014-0jlp",
+      "name": "HMMT November 2014 #0jlp",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT November 2014",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Coloring schemes, extremal arguments",
+        "Combinatorics",
+        "Graph Theory"
+      ],
+      "statement": "Problem:\nLet $A, B, C, D, E$ be five points on a circle; some segments are drawn between the points so that each of the $\\binom{5}{2}=10$ pairs of points is connected by either zero or one segments. Determine the number of sets of segments that can be drawn such that:\n- It is possible to travel from any of the five points to any other of the five points along drawn segments.\n- It is possible to divide the five points into two nonempty sets $S$ and $T$ such that each segment has one endpoint in $S$ and the other endpoint in $T$.",
+      "interaction": {
+        "type": "integer",
+        "correct": "195"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nAnswer: 195\n\nFirst we show that we can divide the five points into sets $S$ and $T$ according to the second condition in only one way. Assume that we can divide the five points into $S \\cup T$ and $S' \\cup T'$. Then, let $A = S' \\cap S$, $B = S' \\cap T$, $C = T' \\cap S$, and $D = T' \\cap T$. Since $S, T$ and $S', T'$ partition the set of five points, $A, B, C, D$ also partition the set of five points.\n\nNow, according to the second condition, there can only be segments between $S$ and $T$ and between $S'$ and $T'$. Therefore, the only possible segments are between points in $A$ and $D$, or between points in $B$ and $C$. Since, according to the first condition, the points are all connected via segments, it must be that $A = D = \\varnothing$ or $B = C = \\varnothing$. If $A = D = \\varnothing$, then it follows that $S' = T$ and $T' = S$. Otherwise, if $B = C = \\varnothing$, then $S' = S$ and $T' = T$. In either case, $S, T$ and $S', T'$ are the same partition of the five points, as desired.\n\nWe now determine the possible sets of segments with regard to the sets $S$ and $T$.\n\nCase 1: the two sets contain 4 points and 1 point. Then, there are $\\binom{5}{1} = 5$ ways to partition the points in this manner. Moreover, the 1 point (in its own set) must be connected to each of the other 4 points, and these are the only possible segments. Therefore, there is only 1 possible set of segments, which, combining with the 5 ways of choosing the sets, gives 5 possible sets of segments.\n\nCase 2: the two sets contain 3 points and 2 points. Then, there are $\\binom{5}{2} = 10$ ways to partition the points in this manner. Let $S$ be the set containing 3 points and $T$ the set containing 2 points. We consider the possible degrees of the points in $T$.\n\n- If both points have degree 3, then each point must connect to all points in $S$, and the five points are connected via segments. So the number of possible sets of segments is 1.\n\n- If the points have degree 3 and 2. Then, we can swap the points in 2 ways, and, for the point with degree 2, we can choose the elements of $S$ it connects to in $\\binom{3}{2} = 3$ ways. In each case, the five points are guaranteed to be connected via segments. Hence 6 ways.\n\n- If the points have degree 3 and 1. Similarly, we can swap the points in 2 ways and connect the point with degree 1 to the elements of $S$ in $\\binom{3}{1} = 3$ ways. Since all five points are connected in all cases, we have 6 ways.\n\n- If both points have degree 2. Then, in order for the five points to be connected, the two points must connect to a common element of $S$. Call this common element $A$. Then, for the other two elements of $S$, each one must be connected to exactly one element of $T$. We can choose $A$ in 3 ways, and swap the correspondence between the other two elements of $S$ with the elements of $T$ in 2 ways. Hence 6 ways.\n\n- If the points have degree 2 and 1. Then, in order to cover $S$, the point with degree 2 must connect to 2 points in $S$, and the point with degree 1 to the remaining point in $S$. But then, the five points will not be connected via segments, an impossibility.\n\n- If both points have degree 1. Then, similar to the previous case, it is impossible to cover all the 3 points in $S$ with only 2 segments, a contradiction.\n\nCombining the subcases, we have $1 + 6 + 6 + 6 = 19$ possible sets of segments with regard to a partition. With 10 possible partitions, we have a total of $19 \\cdot 10 = 190$ possible sets of segments.\n\nFinally, combining this number with the 5 possibilities from case 1, we have a total of $5 + 190 = 195$ possibilities, as desired."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-november-2018-0k4w",
+      "name": "HMMT November 2018 #0k4w",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT November 2018",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Graph Theory",
+        "Linear Algebra",
+        "Linear transformations"
+      ],
+      "statement": "Problem:\n\nTessa has a unit cube, on which each vertex is labeled by a distinct integer between $1$ and $8$ inclusive. She also has a deck of $8$ cards, $4$ of which are black and $4$ of which are white. At each step she draws a card from the deck, and\n- if the card is black, she simultaneously replaces the number on each vertex by the sum of the three numbers on vertices that are distance $1$ away from this vertex;\n- if the card is white, she simultaneously replaces the number on each vertex by the sum of the three numbers on vertices that are distance $\\sqrt{2}$ away from this vertex.\nWhen Tessa finishes drawing all cards of the deck, what is the maximum possible value of a number that is on the cube?",
+      "interaction": {
+        "type": "integer",
+        "correct": "42648"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nAnswer: $42648$\nThe order of the deck does not matter as black cards and white cards commute, therefore we can assume that the cards are alternating black and white, and only worry about the arrangement of the numbers. After each pair of black and white cards, each number is replaced by the sum of two times the edge neighbors and three times the diagonally opposite number. We can compute that after four pairs of operations, the number at vertex $V$ will be $1641 v + 1640 (d_{1} + d_{2} + d_{3})$, where $v$ is the number originally at $v$ and $d_{1}, d_{2}, d_{3}$ are the numbers at diagonally adjacent vertices. Set $v = 8$ and $d_{1}, d_{2}, d_{3} = 5, 6, 7$ in any order to obtain the maximum number $42648$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "harvard-mit-math-tournament-0ixh",
+      "name": "Harvard-MIT Math Tournament #0ixh",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Math Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Graph Theory"
+      ],
+      "statement": "Problem:\n\nA $k$-clique of a graph is a set of $k$ vertices such that all pairs of vertices in the clique are adjacent. The clique number of a graph is the size of the largest clique in the graph. Does there exist a graph which has a clique number smaller than its chromatic number?",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nConsider a graph with 5 vertices arranged in a circle, with each vertex connected to its two neighbors. If only two colors are used, it is impossible to alternate colors to avoid using the same color on two adjacent vertices, so the chromatic number is 3. Its clique number is 2, so we have found such a graph."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-february-2019-0k6z",
+      "name": "HMMT February 2019 #0k6z",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT February 2019",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Coloring schemes, extremal arguments",
+        "Combinatorics",
+        "Equations and Inequalities",
+        "Graph Theory"
+      ],
+      "statement": "Problem:\n\nThere are 100 people in a room with ages $1, 2, \\ldots, 100$. A pair of people is called cute if each of them is at least seven years older than half the age of the other person in the pair. At most how many pairwise disjoint cute pairs can be formed in this room?",
+      "interaction": {
+        "type": "integer",
+        "correct": "43"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nFor a cute pair $(a, b)$ we would have\n$$\na \\geq \\frac{b}{2} + 7, \\quad b \\geq \\frac{a}{2} + 7\n$$\nSolving the system, we get that $a$ and $b$ must both be at least $14$. However, $14$ could only be paired with itself or a smaller number; therefore, only people with age $15$ or above can be paired with someone of different age. Pairing consecutive numbers $(15,16), (17,18), \\ldots, (99,100)$ works, giving $\\frac{100-14}{2} = 43$ pairs."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-november-0kvt",
+      "name": "HMMT November #0kvt",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT November",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Combinatorics",
+        "Games / greedy algorithms",
+        "Graph Theory",
+        "Matchings, Marriage Lemma, Tutte's theorem"
+      ],
+      "statement": "Problem:\n\nThere are 17 people at a party, and each has a reputation that is either $1, 2, 3, 4$, or $5$. Some of them split into pairs under the condition that within each pair, the two people's reputations differ by at most $1$. Compute the largest value of $k$ such that no matter what the reputations of these people are, they are able to form $k$ pairs.\n\nProposed by: Albert Wang",
+      "interaction": {
+        "type": "integer",
+        "correct": "7"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nFirst, note that $k=8$ fails when there are $15, 0, 1, 0, 1$ people of reputation $1, 2, 3, 4, 5$, respectively. This is because the two people with reputation $3$ and $5$ cannot pair with anyone, and there can only be at maximum $\\left\\lfloor\\frac{15}{2}\\right\\rfloor = 7$ pairs of people with reputation $1$.\n\nNow, we show that $k=7$ works. Suppose that we keep pairing people until we cannot make a pair anymore. Consider that moment. If there are two people with the same reputation, then these two people can pair up. Thus, there is at most one person for each reputation. Furthermore, if there are at least $4$ people, then there must exist two people of consecutive reputations, so they can pair up. Thus, there are at most $3$ people left, so we have formed at least $\\frac{17-3}{2} = 7$ pairs."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-november-2018-0k56",
+      "name": "HMMT November 2018 #0k56",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT November 2018",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Combinatorics",
+        "Expected values",
+        "Graph Theory",
+        "Matchings, Marriage Lemma, Tutte's theorem"
+      ],
+      "statement": "Problem:\n\n20 players are playing in a Super Smash Bros. Melee tournament. They are ranked $1-20$, and player $n$ will always beat player $m$ if $n < m$. Out of all possible tournaments where each player plays 18 distinct other players exactly once, one is chosen uniformly at random. Find the expected number of pairs of players that win the same number of games.\n\nProposed by: Anders Olsen",
+      "interaction": {
+        "type": "integer",
+        "correct": "4"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nConsider instead the complement of the tournament: The 10 possible matches that are not played. In order for each player to play 18 games in the tournament, each must appear once in these 10 unplayed matches. Players $n$ and $n+1$ will win the same number of games if, in the matching, they are matched with each other, or $n$ plays a player $a > n+1$ and $n+1$ plays a player $b < n$. (Note no other pairs of players can possibly win the same number of games.) The first happens with probability $\\frac{1}{19}$ (as there are 19 players for player $n$ to be paired with), and the second happens with probability $\\frac{(n-1)(20-n-1)}{19 \\cdot 17}$.\n\nBy linearity of expectation, the expected number of pairs of players winning the same number of games is the sum of these probabilities. We compute\n$$\n\\sum_{n=1}^{19}\\left(\\frac{1}{19}+\\frac{(n-1)(20-n-1)}{323}\\right)=\\sum_{n=0}^{18}\\left(\\frac{1}{19}+\\frac{n(18-n)}{323}\\right)=1+\\frac{\\binom{19}{3}}{323}=4\n$$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "13th-annual-harvard-mit-mathematics-tournament-0j0k",
+      "name": "13th Annual Harvard-MIT Mathematics Tournament #0j0k",
+      "url": "https://usamoguide.com/",
+      "source": "13th Annual Harvard-MIT Mathematics Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Combinatorics",
+        "Counting two ways",
+        "Graph Theory"
+      ],
+      "statement": "Problem:\n\nIn the country of Francisca, there are $2010$ cities, some of which are connected by roads. Between any two cities, there is a unique path which runs along the roads and which does not pass through any city twice. What is the maximum possible number of cities in Francisca which have at least $3$ roads running out of them?",
+      "interaction": {
+        "type": "integer",
+        "correct": "1004"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nAnswer: $1004$\n\nThe restrictions on how roads connect cities directly imply that the graph of the cities of Francisca with the roads as edges is a tree. Therefore the sum of the degrees of all the vertices is $2009 \\cdot 2 = 4018$.\n\nSuppose that $b$ vertices have degree $\\geq 3$. The other $2010-b$ vertices must have a degree of at least $1$, so $3b + (2010-b) \\leq 4018$ or $2b \\leq 2008$. So $b$ is at most $1004$.\n\nWe can achieve $b=1004$ with the following graph:\n\n![](images/13th-annual-harvard-mit-mathematics-tournament-0j0k_1.png)"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-november-2015-0jpd",
+      "name": "HMMT November 2015 #0jpd",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT November 2015",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Constructions and loci",
+        "Graph Theory",
+        "Plane Geometry",
+        "Rotation"
+      ],
+      "statement": "Problem:\nFind the largest integer $n$ such that the following holds: there exists a set of $n$ points in the plane such that, for any choice of three of them, some two are unit distance apart.",
+      "interaction": {
+        "type": "integer",
+        "correct": "7"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nAnswer: $7$\n\nWe can obtain $n=7$ in the following way: Consider a rhombus $ABCD$ made up of two equilateral triangles of side length $1$, where $\\angle DAB=60^{\\circ}$. Rotate the rhombus clockwise about $A$ to obtain a new rhombus $AB' C' D'$ such that $DD'=1$. Then one can verify that the seven points $A, B, C, D, B', C', D'$ satisfy the problem condition.\n\nTo prove that $n=8$ points is unobtainable, one interprets the problem in terms of graph theory. Consider a graph on $8$ vertices, with an edge drawn between two vertices if and only if the vertices are at distance $1$ apart. Assume for the sake of contradiction that this graph has no three points, no two of which are at distance $1$ apart (in terms of graph theory, this means the graph has no independent set of size $3$).\n\nFirst, note that this graph cannot contain a complete graph of size $4$ (it's clear that there can't exist four points in the plane with any two having the same pairwise distance).\n\nI claim that every vertex has degree $4$. It is easy to see that if a vertex has degree $5$ or higher, then there exists an independent set of size $3$ among its neighbors, contradiction (one can see this by drawing the $5$ neighbors on a circle of radius $1$ centered at our initial vertex and considering their pairwise distances). Moreover, if a vertex has degree $3$ or lower then there are at least four vertices that are not at distance $1$ from that vertex, and since not all four of these vertices can be at distance $1$ from one another, there exists an independent set of size $3$, contradiction.\n\nNow, we consider the complement of our graph. Every vertex of this new graph has degree $3$ and by our observations, contains no independent set of size $4$. Moreover, by assumption this graph contains no triangle (a complete graph on three vertices). But we can check by hand that there are only six distinct graphs on eight vertices with each vertex having degree $3$ (up to isomorphism), and five of these graphs contain a triangle, and the remaining graph contains an independent set of size $4$, contradiction!\n\nHence the answer is $n=7$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    }
+  ]
 }

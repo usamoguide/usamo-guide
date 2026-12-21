@@ -1,19 +1,18 @@
 ---
 id: telescoping
 title: Telescoping Sums and Products
+frequency: 3
 author: Siddhant Arora
 description: Use cancellation after algebraic rewriting.
 prerequisites: []
 ---
-
-## Overview
 
 Many competition problems ask you to evaluate a sum or product whose closed
 form is not immediately obvious. A powerful strategy is **telescoping**:
 rewriting each term so that most of it cancels with a neighboring term,
 leaving only a handful of boundary terms.
 
-The name comes from a collapsible spyglass — you start with something long
+The name comes from a collapsible spyglass; you start with something long
 and it collapses down to something short. The workflow is always:
 
 1. **Decompose** the general term into a difference (for sums) or ratio (for products).
@@ -119,7 +118,7 @@ $$
 
 - **Factor the denominator** and look for consecutive integer factors.
 - **Apply partial fractions** to express each term as a difference.
-- **Write out 4–5 terms** explicitly — do not skip this.
+- **Write out 4–5 terms** explicitly; do not skip this.
 - **Identify the gap** $d$ and track $d$ boundary terms at each end.
 - **For products**, rewrite each factor as $\frac{a_{k+1}}{a_k}$.
 - **For infinite sums**, verify the tail terms vanish.

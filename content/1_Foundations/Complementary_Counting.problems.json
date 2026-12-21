@@ -135,6 +135,88 @@
       "solutionMetadata": {
         "kind": "none"
       }
+    },
+    {
+      "uniqueId": "amc8-2020-8",
+      "name": "Problem 8 (2020 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2020_AMC_8_Problems/Problem_8",
+      "source": "AMC 8",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Optimization",
+        "Coins"
+      ],
+      "statement": "Ricardo has $2020$ coins, some of which are pennies ($1$-cent coins) and the rest of which are nickels ($5$-cent coins). He has at least one penny and at least one nickel. What is the difference in cents between the greatest possible and least possible amounts of money that Ricardo can have?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$8062$",
+          "$8068$",
+          "$8072$",
+          "$8076$",
+          "$8082$"
+        ],
+        "correctIndex": 2
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2003-17",
+      "name": "Problem 17 (2003 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2003_AMC_8_Problems/Problem_17",
+      "source": "AMC 8",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "Logic",
+        "Deduction"
+      ],
+      "statement": "The six children listed below are from two families of three siblings each. Each child has blue or brown eyes and black or blond hair. Children from the same family have at least one of these characteristics in common. Which two children are Jim's siblings?\n\nChild: Benjamin, Eye Color: Blue, Hair Color: Black\nChild: Jim, Eye Color: Brown, Hair Color: Blonde\nChild: Nadeen, Eye Color: Brown, Hair Color: Black\nChild: Austin, Eye Color: Blue, Hair Color: Blonde\nChild: Tevyn, Eye Color: Blue, Hair Color: Black\nChild: Sue, Eye Color: Blue, Hair Color: Blonde",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "Nadeen and Austin",
+          "Benjamin and Sue",
+          "Benjamin and Austin",
+          "Nadeen and Tevyn",
+          "Austin and Sue"
+        ],
+        "correctIndex": 4
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "ajhsme-1987-7",
+      "name": "Problem 7 (1987 AJHSME)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=1987_AJHSME_Problems/Problem_7",
+      "source": "AJHSME",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "3D Geometry",
+        "Cubes",
+        "Counting"
+      ],
+      "statement": "The large cube shown is made up of $27$ identical sized smaller cubes. For each face of the large cube, the opposite face is shaded the same way. The total number of smaller cubes that must have at least one face shaded is [See figure in original PDF]",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$10$",
+          "$16$",
+          "$20$",
+          "$22$",
+          "$24$"
+        ],
+        "correctIndex": 2
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
     }
   ]
 }

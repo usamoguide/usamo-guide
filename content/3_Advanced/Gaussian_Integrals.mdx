@@ -1,18 +1,17 @@
 ---
 id: gaussian-integrals
 title: Gaussian Integrals
+frequency: 0
 author: Pranav Ramesh
-description: A guide to Gaussian integrals — motivation from probability distributions, the polar coordinate trick, expectation values, and related higher-order Gaussian integrals with worked examples.
+description: "A guide to Gaussian integrals: motivation from probability distributions, the polar coordinate trick, expectation values, and related higher-order Gaussian integrals with worked examples."
 prerequisites: ["intuition-behind-integrals", "substitutions", "integration-by-parts"]
 ---
-
-## Overview
 
 This handout examines methods for computing Gaussian integrals and presents several practice problems relevant to physics Olympiads.
 
 ## 1. Motivation: Probability Distributions
 
-To motivate the importance of Gaussian integrals, consider their most important application to probability theory used in thermodynamics. Thermodynamics considers macroscopic systems involving a large number (on the order of $10^{23}$) of atomic or molecular particles — too many to individually describe the mechanics of each particle. Fortunately, thermodynamics is often interested in "average" quantities of an entire system, rather than the specifics of individual molecules. With this in mind, the specifics of individual particles can be ignored, and instead the *distribution* of quantities over the entire system is considered.
+To motivate the importance of Gaussian integrals, consider their most important application to probability theory used in thermodynamics. Thermodynamics considers macroscopic systems involving a large number (on the order of $10^{23}$) of atomic or molecular particles: too many to individually describe the mechanics of each particle. Fortunately, thermodynamics is often interested in "average" quantities of an entire system, rather than the specifics of individual molecules. With this in mind, the specifics of individual particles can be ignored, and instead the *distribution* of quantities over the entire system is considered.
 
 The distribution of a quantity can be described with a **probability density function**, or PDF. For a PDF $f(x)$, the value $f(a)\,dx$ equals the probability of measuring $x$ between $a$ and $a + dx$:
 
@@ -198,7 +197,7 @@ $$
 I_2 = \int_{-\infty}^{\infty} x^2 e^{-x^2}\,dx \tag{4.3}
 $$
 
-Direct $u$-substitution will not work here — the standard approach is to separate the product of $x$ and $e^{-x^2}$ using **integration by parts**:
+Direct $u$-substitution will not work here, the standard approach is to separate the product of $x$ and $e^{-x^2}$ using **integration by parts**:
 
 $$
 I_2 = -\frac{x e^{-x^2}}{2}\Bigg|_{-\infty}^{\infty} + \int_{-\infty}^{\infty} \frac{e^{-x^2}}{2}\,dx \tag{4.5}

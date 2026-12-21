@@ -1,4 +1,222 @@
 {
   "MODULE_ID": "units-digit-periodicity",
-  "practice": []
+  "practice": [
+    {
+      "uniqueId": "amc8-2013-13",
+      "name": "Problem 13 (2013 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2013_AMC_8_Problems/Problem_13",
+      "source": "AMC 8",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Digit Manipulation",
+        "Divisibility by 9"
+      ],
+      "statement": "When Clara totaled her scores, she inadvertently reversed the units digit and the tens digit of one score. By which of the following might her incorrect sum have differed from the correct one?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$45$",
+          "$46$",
+          "$47$",
+          "$48$",
+          "$49$"
+        ],
+        "correctIndex": 0
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2010-22",
+      "name": "Problem 22 (2010 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2010_AMC_8_Problems/Problem_22",
+      "source": "AMC 8",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "Digit Manipulation",
+        "Place Value"
+      ],
+      "statement": "The hundreds digit of a three-digit number is $2$ more than the units digit. The digits of the three-digit number are reversed, and the result is subtracted from the original three-digit number. What is the units digit of the result?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$0$",
+          "$2$",
+          "$4$",
+          "$6$",
+          "$8$"
+        ],
+        "correctIndex": 4
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "ajhsme-1997-25",
+      "name": "Problem 25 (1997 AJHSME)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=1997_AJHSME_Problems/Problem_25",
+      "source": "AJHSME",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Units Digit",
+        "Modular Arithmetic"
+      ],
+      "statement": "All of the even numbers from $2$ to $98$ inclusive, excluding those ending in $0$, are multiplied together. What is the rightmost digit (the units digit) of the product?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$0$",
+          "$2$",
+          "$4$",
+          "$6$",
+          "$8$"
+        ],
+        "correctIndex": 3
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2007-18",
+      "name": "Problem 18 (2007 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2007_AMC_8_Problems/Problem_18",
+      "source": "AMC 8",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Multiplication",
+        "Digit Analysis"
+      ],
+      "statement": "The product of the two $99$-digit numbers $$303,030,303,\\dots,030,303$$and$$505,050,505,\\dots,050,505$$ has thousands digit $A$ and units digit $B$. What is the sum of $A$ and $B$?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$3$",
+          "$5$",
+          "$6$",
+          "$8$",
+          "$10$"
+        ],
+        "correctIndex": 3
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2014-22",
+      "name": "Problem 22 (2014 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2014_AMC_8_Problems/Problem_22",
+      "source": "AMC 8",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Digit Manipulation",
+        "Number Theory"
+      ],
+      "statement": "A $2$-digit number is such that the product of the digits plus the sum of the digits is equal to the number. What is the units digit of the number?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$1$",
+          "$3$",
+          "$5$",
+          "$7$",
+          "$9$"
+        ],
+        "correctIndex": 4
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2011-22",
+      "name": "Problem 22 (2011 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2011_AMC_8_Problems/Problem_22",
+      "source": "AMC 8",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "Modular Arithmetic",
+        "Patterns"
+      ],
+      "statement": "What is the tens digit of $7^{2011}$?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "0",
+          "1",
+          "3",
+          "4",
+          "7"
+        ],
+        "correctIndex": 3
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2012-12",
+      "name": "Problem 12 (2012 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2012_AMC_8_Problems/Problem_12",
+      "source": "AMC 8",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Modular Arithmetic",
+        "Units Digit",
+        "Patterns"
+      ],
+      "statement": "What is the units digit of $13^{2012}$?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$1$",
+          "$3$",
+          "$5$",
+          "$7$",
+          "$9$"
+        ],
+        "correctIndex": 0
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2024-1",
+      "name": "Problem 1 (2024 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2024_AMC_8_Problems/Problem_1",
+      "source": "AMC 8",
+      "difficulty": "Very Easy",
+      "isStarred": false,
+      "tags": [
+        "Units Digit",
+        "Subtraction"
+      ],
+      "statement": "What is the ones digit of $222,222 - 22,222 - 2,222 - 222 - 22 - 2$?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$0$",
+          "$2$",
+          "$4$",
+          "$6$",
+          "$8$"
+        ],
+        "correctIndex": 1
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    }
+  ]
 }

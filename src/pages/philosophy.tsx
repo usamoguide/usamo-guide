@@ -1,45 +1,40 @@
 import { Link, PageProps } from 'gatsby';
+import { ArrowRight } from 'lucide-react';
 import * as React from 'react';
 import Layout from '../components/layout';
 import SEO from '../components/seo';
 import TopNavigationBar from '../components/TopNavigationBar/TopNavigationBar';
+import { DISCORD_URL } from '../constants/links';
 
 type Principle = {
   title: string;
   body: string;
-  accent: string;
 };
 
 const principles: Principle[] = [
   {
     title: 'The door should be open.',
     body: 'Olympiad mathematics should not depend on knowing the right person, finding the right paywall, or starting with the right vocabulary. We collect the map, explain the landmarks, and keep the route free.',
-    accent: '#ec3750',
   },
   {
     title: 'A path beats a pile.',
     body: 'A thousand problems are not a plan. Our tracks connect foundations to deeper ideas so every topic has a reason to be there and every next step feels possible.',
-    accent: '#cf2de4',
   },
   {
     title: 'Struggle is part of the proof.',
     body: 'Hints, solutions, and worked examples are here to make effort productive, not to make every problem instant. The goal is a stronger solver, not a longer answer key.',
-    accent: '#732de4',
   },
   {
     title: 'Students know the route.',
     body: 'USAMO Guide is shaped by people who have recently lived this preparation: the dead ends, the breakthroughs, and the difference one clear explanation can make.',
-    accent: '#338eda',
   },
   {
     title: 'Competition can stay human.',
     body: 'Contests are useful when they create focus and community, not when they turn curiosity into a scoreboard. We make room for ambition and for learning at your own pace.',
-    accent: '#5bc0de',
   },
   {
     title: 'Progress compounds quietly.',
     body: 'A new lemma, a cleaner proof, or one more attempt is real progress. We build tools and resources for the long arc from first ideas to confident mathematical writing.',
-    accent: '#33d6a6',
   },
 ];
 
@@ -59,18 +54,20 @@ export default function PhilosophyPage(props: PageProps): JSX.Element {
           </div>
 
           <div className="philosophy-shell philosophy-hero__inner">
-            <h1 className="ultraline">MAKE</h1>
-            <h1 className="ultraline ultraline--indent">THE HARD</h1>
-            <h1 className="ultraline ultraline--center">THING</h1>
-            <h1 className="ultraline ultraline--highlight">FINDABLE.</h1>
+            <h1 className="philosophy-title">
+              <span className="ultraline">MAKE</span>{' '}
+              <span className="ultraline ultraline--indent">THE HARD</span>{' '}
+              <span className="ultraline ultraline--center">THING</span>{' '}
+              <span className="ultraline ultraline--highlight">
+                <span className="ultraline__mark">FINDABLE</span>.
+              </span>
+            </h1>
           </div>
 
           <div className="philosophy-seal">
             <span>USAMO GUIDE</span>
             <strong>AMC 8 → USAMO</strong>
           </div>
-
-          <div className="philosophy-hero__grain" aria-hidden="true" />
         </section>
 
         <section className="philosophy-shell philosophy-content">
@@ -79,20 +76,17 @@ export default function PhilosophyPage(props: PageProps): JSX.Element {
             <h2>Preparation is more than getting answers right.</h2>
           </div>
 
-          <div className="philosophy-grid">
-            {principles.map((principle, index) => (
-              <article className="philosophy-card" key={principle.title}>
-                <span
-                  className="philosophy-card__num"
-                  style={{ color: principle.accent }}
-                >
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                <h3 style={{ color: principle.accent }}>{principle.title}</h3>
+          <ol className="philosophy-list">
+            {principles.map(principle => (
+              <li className="philosophy-item" key={principle.title}>
+                <h3>
+                  {principle.title.slice(0, -1)}
+                  <span className="philosophy-stop">.</span>
+                </h3>
                 <p>{principle.body}</p>
-              </article>
+              </li>
             ))}
-          </div>
+          </ol>
 
           <div className="philosophy-cta">
             <div className="philosophy-cta__copy">
@@ -108,15 +102,16 @@ export default function PhilosophyPage(props: PageProps): JSX.Element {
             <div className="philosophy-cta__actions">
               <Link
                 to="/foundations"
-                className="philosophy-btn philosophy-btn--red"
+                className="btn btn-primary btn-lg btn-arrow philosophy-btn"
               >
                 Explore the tracks
+                <ArrowRight aria-hidden="true" strokeWidth={2.25} />
               </Link>
               <a
-                href="https://discord.gg/WZge4DWUuy"
+                href={DISCORD_URL}
                 target="_blank"
                 rel="noreferrer"
-                className="philosophy-btn philosophy-btn--ghost"
+                className="btn btn-secondary btn-lg philosophy-btn"
               >
                 Join the Discord
               </a>
@@ -125,17 +120,19 @@ export default function PhilosophyPage(props: PageProps): JSX.Element {
         </section>
       </main>
 
-      <style>{`
+      <style
+        // Injected raw: React would escape the quotes in `content: ""` on the
+        // server, which broke the CSS and caused a hydration mismatch.
+        dangerouslySetInnerHTML={{
+          __html: `
         .philosophy-page {
           background:
-            radial-gradient(circle at 5% 8%, rgba(236, 55, 80, 0.12), transparent 34%),
-            radial-gradient(circle at 95% 0%, rgba(255, 140, 55, 0.18), transparent 32%),
             var(--bg-page);
           color: var(--text-primary);
         }
 
         .philosophy-shell {
-          width: min(960px, calc(100vw - 48px));
+          width: min(1120px, calc(100vw - 48px));
           margin: 0 auto;
         }
 
@@ -144,11 +141,10 @@ export default function PhilosophyPage(props: PageProps): JSX.Element {
           overflow: hidden;
           color: #f4edea;
           background:
-            radial-gradient(circle at 10% 8%, rgba(255, 255, 255, 0.22), transparent 34%),
-            radial-gradient(circle at 90% 0%, rgba(255, 140, 55, 0.3), transparent 35%),
-            linear-gradient(140deg, #17131b 0%, #201c36 55%, #ff3764 100%);
+            radial-gradient(120% 90% at 100% 100%, rgba(255, 55, 100, 0.55), transparent 60%),
+            #0b0a10;
           clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 92%);
-          padding: 122px 0 118px;
+          padding: 176px 0 118px;
         }
 
         .philosophy-navigation {
@@ -164,25 +160,16 @@ export default function PhilosophyPage(props: PageProps): JSX.Element {
           z-index: 2;
         }
 
-        .philosophy-hero__grain {
-          position: absolute;
-          inset: 0;
-          background-image: repeating-linear-gradient(
-            0deg,
-            rgba(255, 255, 255, 0.05) 0,
-            rgba(255, 255, 255, 0.05) 1px,
-            transparent 1px,
-            transparent 3px
-          );
-          opacity: 0.35;
-          pointer-events: none;
+        .philosophy-title {
+          margin: 0;
         }
 
         .ultraline {
+          display: block;
           margin: 0;
-          font-family: var(--font-phantom);
+          font-family: var(--font-display);
           font-size: clamp(3.15rem, 7vw, 5rem);
-          font-weight: 400;
+          font-weight: 600;
           line-height: 0.9;
           letter-spacing: 0.015em;
           text-transform: uppercase;
@@ -201,30 +188,36 @@ export default function PhilosophyPage(props: PageProps): JSX.Element {
         }
 
         .ultraline--highlight {
-          position: relative;
-          z-index: 1;
           padding-right: 0.2rem;
           text-align: right;
         }
 
-        .ultraline--highlight::before {
+        /* The red bar is drawn on the word itself, so it always spans it. */
+        .ultraline__mark {
+          position: relative;
+          z-index: 1;
+          display: inline-block;
+        }
+
+        .ultraline__mark::before {
           content: "";
           position: absolute;
           top: 52%;
-          right: -0.3rem;
+          right: -0.22em;
+          left: -0.32em;
           z-index: -1;
-          width: clamp(11.5rem, 30vw, 25rem);
-          height: clamp(2.8rem, 6vw, 7.2rem);
-          background: rgba(252, 252, 252, 0.34);
-          clip-path: polygon(8% 0%, 100% 0%, 92% 100%, 0% 100%);
-          mix-blend-mode: screen;
+          height: 0.95em;
+          background: var(--brand-red);
+          clip-path: polygon(0.32em 0%, 100% 0%, calc(100% - 0.32em) 100%, 0% 100%);
           transform: translateY(-50%);
         }
 
+        /* Sits on the page's left content edge; its centre lies on the
+           hero's slanted bottom, so it rises out of the cut as a half disc. */
         .philosophy-seal {
           position: absolute;
-          bottom: calc(8% - 120px);
-          left: 0;
+          bottom: calc(7.1% - 110px);
+          left: max(24px, calc((100vw - 1120px) / 2));
           z-index: 3;
           display: flex;
           width: 220px;
@@ -252,7 +245,7 @@ export default function PhilosophyPage(props: PageProps): JSX.Element {
         .philosophy-seal strong {
           margin-top: 0.38rem;
           font-size: 1.3rem;
-          font-weight: 800;
+          font-weight: 600;
           line-height: 0.9;
         }
 
@@ -266,7 +259,7 @@ export default function PhilosophyPage(props: PageProps): JSX.Element {
           color: var(--text-muted);
           font-size: 0.8rem;
           font-weight: 700;
-          letter-spacing: 0.28em;
+          letter-spacing: 0.12em;
           text-transform: uppercase;
         }
 
@@ -277,42 +270,45 @@ export default function PhilosophyPage(props: PageProps): JSX.Element {
         .philosophy-section__header h2,
         .philosophy-cta__copy h3 {
           margin: 0;
+          color: var(--brand-cream);
+          font-family: var(--font-display);
           font-size: clamp(2rem, 4vw, 3.2rem);
-          font-weight: 400;
-          line-height: 0.96;
+          font-weight: 600;
+          letter-spacing: -0.02em;
+          line-height: 1;
         }
 
-        .philosophy-grid {
-          display: grid;
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 18px;
-        }
-
-        .philosophy-card {
-          display: grid;
-          gap: 14px;
-          align-content: start;
-          padding: 28px;
-          border: 1px solid var(--border);
-          border-radius: 24px;
-          background: var(--bg-surface);
-          box-shadow: 0 18px 38px rgba(91, 52, 18, 0.1);
-        }
-
-        .philosophy-card__num {
-          font-size: 0.95rem;
-          font-weight: 700;
-          letter-spacing: 0.2em;
-        }
-
-        .philosophy-card h3 {
+        /* The principles: a ruled list, title beside its reasoning. */
+        .philosophy-list {
           margin: 0;
-          font-size: clamp(1.9rem, 2.6vw, 2.5rem);
-          font-weight: 400;
-          line-height: 0.98;
+          padding: 0;
+          list-style: none;
+          border-bottom: 1px solid var(--border);
         }
 
-        .philosophy-card p,
+        .philosophy-item {
+          display: grid;
+          grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+          gap: 40px;
+          padding: 32px 0;
+          border-top: 1px solid var(--border);
+        }
+
+        .philosophy-item h3 {
+          margin: 0;
+          color: var(--brand-cream);
+          font-family: var(--font-display);
+          font-size: clamp(1.5rem, 2.2vw, 1.9rem);
+          font-weight: 700;
+          letter-spacing: -0.015em;
+          line-height: 1.1;
+        }
+
+        .philosophy-stop {
+          color: var(--brand-red);
+        }
+
+        .philosophy-item p,
         .philosophy-cta__copy p {
           margin: 0;
           color: var(--text-muted);
@@ -325,12 +321,11 @@ export default function PhilosophyPage(props: PageProps): JSX.Element {
           grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
           gap: 32px;
           align-items: center;
-          margin-top: 18px;
+          margin-top: 56px;
           padding: 32px;
           border: 1px solid var(--border);
-          border-radius: 32px;
-          background: var(--bg-surface);
-          box-shadow: 0 24px 60px rgba(91, 52, 18, 0.12);
+          border-radius: 24px;
+          background: rgba(244, 237, 234, 0.035);
         }
 
         .philosophy-cta__copy h3 {
@@ -343,37 +338,13 @@ export default function PhilosophyPage(props: PageProps): JSX.Element {
           gap: 12px;
         }
 
-        .philosophy-btn {
-          display: inline-flex;
-          min-height: 50px;
-          align-items: center;
-          justify-content: center;
-          padding: 0 22px;
-          border-radius: 999px;
-          font-size: 1.05rem;
-          font-weight: 700;
-          text-decoration: none;
-          transition: transform 0.15s ease;
-        }
-
-        .philosophy-btn:hover {
-          transform: translateY(-2px);
-        }
-
-        .philosophy-btn--red {
-          background: #ff3764;
-          color: #f4edea;
-        }
-
-        .philosophy-btn--ghost {
-          border: 1px solid var(--border);
-          background: transparent;
-          color: var(--text-primary);
-        }
-
         @media (max-width: 899px) {
+          .philosophy-seal {
+            display: none;
+          }
+
           .philosophy-hero {
-            padding: 108px 0 96px;
+            padding: 196px 0 104px;
           }
 
           .philosophy-shell {
@@ -401,8 +372,10 @@ export default function PhilosophyPage(props: PageProps): JSX.Element {
             padding: 58px 0 72px;
           }
 
-          .philosophy-grid {
+          .philosophy-item {
             grid-template-columns: 1fr;
+            gap: 10px;
+            padding: 24px 0;
           }
 
           .philosophy-cta {
@@ -412,9 +385,6 @@ export default function PhilosophyPage(props: PageProps): JSX.Element {
             border-radius: 24px;
           }
 
-          .philosophy-card {
-            padding: 22px;
-          }
         }
 
         @media (max-width: 640px) {
@@ -430,7 +400,9 @@ export default function PhilosophyPage(props: PageProps): JSX.Element {
             width: 100%;
           }
         }
-      `}</style>
+      `,
+        }}
+      />
     </Layout>
   );
 }

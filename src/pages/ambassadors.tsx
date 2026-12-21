@@ -51,7 +51,7 @@ export default function AmbassadorsPage(props: PageProps) {
         <main className="mx-auto max-w-3xl px-4 pt-10 pb-20 sm:px-6 lg:px-8">
           <header className="mb-10">
             <h1
-              className="text-4xl font-extrabold"
+              className="text-4xl font-semibold"
               style={{ color: TEXT_PRIMARY }}
             >
               International Ambassador Program
@@ -93,7 +93,7 @@ export default function AmbassadorsPage(props: PageProps) {
                   key={country}
                   className="rounded-full px-4 py-1.5 text-base"
                   style={{
-                    border: '1px solid rgba(240, 194, 255, 0.28)',
+                    border: '1px solid rgba(244,237,234,0.28)',
                     color: TEXT_SECONDARY,
                   }}
                 >
@@ -112,7 +112,7 @@ export default function AmbassadorsPage(props: PageProps) {
               <a
                 href={APPLY_MAILTO}
                 className="underline"
-                style={{ color: '#F0C2FF' }}
+                style={{ color: 'var(--accent)' }}
               >
                 {APPLY_EMAIL}
               </a>{' '}

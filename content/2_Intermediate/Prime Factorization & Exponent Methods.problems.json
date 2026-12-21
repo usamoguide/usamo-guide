@@ -1,0 +1,310 @@
+{
+  "MODULE_ID": "prime-factorization-exponent-methods",
+  "practice": [
+    {
+      "uniqueId": "second-round-09wm",
+      "name": "Second Round #09wm",
+      "url": "https://usamoguide.com/",
+      "source": "Second Round",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Diophantine Equations",
+        "Divisibility / Factorization",
+        "Factorization techniques",
+        "Integers"
+      ],
+      "statement": "Given a positive integer $n$, we denote by $n!$ (‘n factorial’) the number we get if we multiply all integers from $1$ to $n$. For example: $5! = 1 \\cdot 2 \\cdot 3 \\cdot 4 \\cdot 5 = 120$.\n\na. Determine all integers $n$ with $1 \\le n \\le 100$ for which $n! \\cdot (n+1)!$ is a perfect square. Also, prove that you have found all solutions $n$.\n\nb. Prove that no positive integer $n$ exists such that $n! \\cdot (n+1)! \\cdot (n+2)! \\cdot (n+3)!$ is a perfect square.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\na. We observe that $(n+1)! = (n+1) \\cdot n!$, and therefore that $n! \\cdot (n+1)! = (n!)^2 \\cdot (n+1)$. That product is a perfect square if and only if $n+1$ is a perfect square, since $(n!)^2$ is a perfect square. For $1 \\le n \\le 100$ this is the case for $n = 3, 8, 15, 24, 35, 48, 63, 80, 99$ (perfect squares minus one that are below $100$). $\\square$\n\nb. We rewrite the product $n! \\cdot (n+1)! \\cdot (n+2)! \\cdot (n+3)!$ as follows:\n$$ (n!)^2 \\cdot (n+1) \\cdot (n+2)! \\cdot (n+3)! = (n!)^2 \\cdot (n+1) \\cdot ((n+2)!)^2 \\cdot (n+3). $$\nSince $(n!)^2$ and $((n+2)!)^2$ are both perfect squares, the above product is a perfect square if and only if $(n+1)(n+3)$ is a perfect square. However, $(n+1)(n+3)$ cannot be a perfect square. Indeed, suppose that $(n+1)(n+3) = k^2$ were a perfect square. Since $(n+1)^2 < (n+1)(n+3) < (n+3)^2$ we would have $n+1 < k < n+3$, so $k = n+2$. This is impossible because $(n+1)(n+3) = (n+2)^2 - 1$, which is not equal to $(n+2)^2$. $\\square$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "5th-bay-area-mathematical-olympiad-0i7f",
+      "name": "5th Bay Area Mathematical Olympiad #0i7f",
+      "url": "https://usamoguide.com/",
+      "source": "5th Bay Area Mathematical Olympiad",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Divisibility / Factorization",
+        "Factorization techniques",
+        "Number Theory",
+        "Number-Theoretic Functions"
+      ],
+      "statement": "Problem:\n\nAn integer is a perfect number if and only if it is equal to the sum of all of its divisors except itself. For example, $28$ is a perfect number since $28 = 1 + 2 + 4 + 7 + 14$.\n\nLet $n!$ denote the product $1 \\cdot 2 \\cdot 3 \\cdots n$, where $n$ is a positive integer. An integer is a factorial if and only if it is equal to $n!$ for some positive integer $n$. For example, $24$ is a factorial number since $24 = 4! = 1 \\cdot 2 \\cdot 3 \\cdot 4$.\n\nFind all perfect numbers greater than $1$ that are also factorials.",
+      "interaction": {
+        "type": "integer",
+        "correct": "6"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nThe only perfect factorial is $6 = 3!$. Certainly, $2! = 2$ is not perfect. For $n > 3$, note that $n! = 6k$, where $k > 1$, and thus the factors of $n!$ will include $1, k, 2k, 3k$. This sums to $6k + 1$, showing that $n!$ is not perfect."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "harvard-mit-mathematics-tournament-0ibn",
+      "name": "Harvard-MIT Mathematics Tournament #0ibn",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Mathematics Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Divisibility / Factorization",
+        "Number Theory"
+      ],
+      "statement": "Problem:\nFind the largest number $n$ such that $(2004!)!$ is divisible by $((n!)!)!$.",
+      "interaction": {
+        "type": "integer",
+        "correct": "6"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nFor positive integers $a, b$, we have\n$$\na!\\mid b!\\quad \\Leftrightarrow \\quad a!\\leq b!\\quad \\Leftrightarrow \\quad a \\leq b .\n$$\nThus,\n$$\n((n!)!)!\\mid(2004!)!\\Leftrightarrow(n!)!\\leq 2004!\\Leftrightarrow n!\\leq 2004 \\quad \\Leftrightarrow \\quad n \\leq 6 .\n$$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "bmo-short-list-00t4",
+      "name": "BMO Short List #00t4",
+      "url": "https://usamoguide.com/",
+      "source": "BMO Short List",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Divisibility / Factorization",
+        "Fermat / Euler / Wilson theorems",
+        "Modular Arithmetic",
+        "Number Theory"
+      ],
+      "statement": "Given an integer $k \\ge 2$, determine all functions $f$ from the positive integers into themselves such that $f(x_1)! + f(x_2)! + \\dots + f(x_k)!$ is divisible by $x_1! + x_2! + \\dots + x_k!$ for all positive integers $x_1, x_2, \\dots, x_k$.\nAlbania",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nThe identity is the only function satisfying the condition in the statement. Begin by letting the $x$'s be all equal to $n$ to infer that $f(n)!$ is divisible by $n!$, so $f(n) \\ge n$ for all positive integers $n$.\n\n**Claim.** $f(p-1) = p-1$ for all but finitely many primes $p$.\n\nAssume the Claim for the moment to proceed as follows: Fix any positive integer $n$, and let $p$ be a large enough prime, e.g., $p > f(n)! - n!$. Then let one of the $x$'s be equal to $n$ and the remaining $k-1$ be all equal to $p-1$, and use the Claim to infer that the number\n$$\n(f(n)! - n!) + (n! + (k-1)(p-1)!) = f(n)! + (k-1)f(p-1)!\n$$\nis divisible by $n! + (k-1)(p-1)!$, and hence so is $f(n)! - n!$. Since $p$ is large enough, this forces $f(n)! = n!$, and since $f(n) \\ge n$, it follows that $f(n) = n$, as desired.\n\n**Proof of the Claim.** If $k$ is even, let $p > f(1)$, and let half of the $x$'s be all equal to $1$ and the other half be all equal to $p-1$, to infer that $f(p-1)! + f(1)!$ is divisible by $(p-1)! + 1$. By Wilson's theorem, the latter is divisible by $p$, and hence so is the former. Since $p > f(1)$, the number $f(1)!$ is not divisible by $p$, so $f(p-1)!$ is not divisible by $p$ either, forcing $f(p-1) \\le p-1$. Recall now that $f(p-1) \\ge p-1$, to conclude that $f(p-1) = p-1$.\n\nIf $k$ is odd, let $p > f(2) + \\frac{1}{2}(k-3)f(1)$, let $\\frac{1}{2}(k+1)$ of the $x$'s be all equal to $p-1$, let one of the $x$'s be equal to $2$, and let the remaining ones (if any) be all equal to $1$, to infer that $\\frac{1}{2}(k+1)f(p-1) + f(2) + \\frac{1}{2}(k-3)f(1)$ is divisible by $\\frac{1}{2}(k+1)(p-1)! + 2 + \\frac{1}{2}(k-3) = \\frac{1}{2}(k+1)((p-1)! + 1)$. By Wilson's theorem, the latter is divisible by $p$, and hence so is the former. Since $p > f(2) + \\frac{1}{2}(k-3)f(1)$, the number $f(2) + \\frac{1}{2}(k-3)f(1)$ is not divisible by $p$, so $\\frac{1}{2}(k+1)f(p-1)$ is not divisible by $p$ either, forcing $f(p-1) \\le p-1$. Recall again that $f(p-1) \\ge p-1$, to conclude that $f(p-1) = p-1$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-february-2016-0jvm",
+      "name": "HMMT February 2016 #0jvm",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT February 2016",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Chinese remainder theorem",
+        "Divisibility / Factorization",
+        "Inverses mod n",
+        "Modular Arithmetic"
+      ],
+      "statement": "Problem:\n\nDefine $\\phi^{!}(n)$ as the product of all positive integers less than or equal to $n$ and relatively prime to $n$. Compute the number of integers $2 \\leq n \\leq 50$ such that $n$ divides $\\phi^{!}(n)+1$.",
+      "interaction": {
+        "type": "integer",
+        "correct": "30"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nNote that, if $k$ is relatively prime to $n$, there exists a unique $0 < k^{-1} < n$ such that $k k^{-1} \\equiv 1 \\pmod{n}$. Hence, if $k^{2} \\not\\equiv 1 \\pmod{n}$, we can pair $k$ with its inverse to get a product of $1$.\n\nIf $k^{2} \\equiv 1 \\pmod{n}$, then $(n-k)^{2} \\equiv 1 \\pmod{n}$ as well, and $k(n-k) \\equiv -k^{2} \\equiv -1 \\pmod{n}$. Hence these $k$ can be paired up as well, giving products of $-1$. When $n \\neq 2$, there is no $k$ such that $k^{2} \\equiv 1 \\pmod{n}$ and $k \\equiv n-k \\pmod{n}$, so the total product $\\pmod{n}$ is $(-1)^{\\frac{m}{2}}$, where $m$ is the number of $k$ such that $k^{2} \\equiv 1 \\pmod{n}$.\n\nFor prime $p$ and positive integer $i$, the number of solutions to $k^{2} \\equiv 1 \\pmod{p^{i}}$ is $2$ if $p$ is odd, $4$ if $p=2$ and $i \\geq 3$, and $2$ if $p=i=2$. So, by Chinese remainder theorem, if we want the product to be $-1$, we need $n = p^{k}$, $2p^{k}$, or $4$. We can also manually check the $n=2$ case to work.\n\nCounting the number of integers in the allowed range that are of one of these forms (or, easier, doing complementary counting), we get an answer of $30$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "60th-ukrainian-national-mathematical-olympiad-0hf7",
+      "name": "60th Ukrainian National Mathematical Olympiad #0hf7",
+      "url": "https://usamoguide.com/",
+      "source": "60th Ukrainian National Mathematical Olympiad",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Divisibility / Factorization",
+        "Number Theory",
+        "Sequences and Series"
+      ],
+      "statement": "For which values of $n > 1$ is there a set of pairwise distinct natural numbers $(a_1, a_2, ..., a_n)$ such that the following condition is satisfied:\n$$\n(a_1+1)!+(a_2+1)!+...+(a_n+1)! : a_1!+a_2!+...+a_n!\n$$",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\n$a_1, a_2, ..., a_n$ Without the loss of generality, let us assume that $a_1 < a_2 < ... < a_n$. Then $(a_i + 1)! \\le a_i!(a_n + 1)$, and equality is reached only when $i = n$.\n\nLet $(a_1 + 1)! + (a_2 + 1)! + ... + (a_n + 1)! = N(a_1! + a_2! + ... + a_n!)$ for some natural number $N$. Then the condition above yields $N \\le a_n + 1$, moreover, if $n > 1$, then $N < a_n + 1$.\n\nLet now $n > 1$, then we have that $N \\le a_n$. Let us prove that it is impossible by showing that:\n$$\n(a_1+1)!+(a_2+1)!+...+(a_n+1)! > a_n(a_1!+a_2!+...+a_n!)\n$$\n\nLet's consider the following expression:\n$$\n(a_1+1)!+(a_2+1)!+...+(a_n+1)! - a_n(a_1!+a_2!+...+a_n!) = \\sum_{i=1}^{n} a_i!(a_i+1-a_n).\n$$\nThe last term is equal to $a_n!$. If $a_{n-1} = a_n - 1$, then the penultimate term is zero. It is enough to consider the following:\n$$\n\\begin{aligned}\n\\sum_{i=1}^{n} a_i!(a_i+1-a_n) &\\le \\sum_{i=1}^{a_n-1} a_i!(a_n-1-i) = \\sum_{i=1}^{a_n-2} a_i!(a_n-1-i) \\\n&\\le \\sum_{i=1}^{a_n-2} i!a_n = a_n \\sum_{i=1}^{a_n-2} i! \\le \\\\\na_n(a_n-2)(a_n-2)! < a_n! \\Rightarrow \\\\\n(a_1+1)!+(a_2+1)!+...+(a_n+1)! - a_n(a_1!+a_2!+...+a_n!) > 0,\n\\end{aligned}\n$$\nwhich yields the desired result. Hence, there are no such sets for $n > 1$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-november-2022-0kth",
+      "name": "HMMT November 2022 #0kth",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT November 2022",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Divisibility / Factorization",
+        "Fermat / Euler / Wilson theorems",
+        "Modular Arithmetic",
+        "Number Theory"
+      ],
+      "statement": "Problem:\n\nCall an ordered pair $(a, b)$ of positive integers fantastic if and only if $a, b \\leq 10^{4}$ and\n$$\n\\operatorname{gcd}(a \\cdot n!-1, a \\cdot(n+1)!+b)>1\n$$\nfor infinitely many positive integers $n$. Find the sum of $a+b$ across all fantastic pairs $(a, b)$.",
+      "interaction": {
+        "type": "integer",
+        "correct": "5183"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nWe first prove the following lemma, which will be useful later.\n\nLemma: Let $p$ be a prime and $1 \\leq n \\leq p-1$ be an integer. Then, $n!(p-1-n)!\\equiv(-1)^{n-1}(\\bmod p)$.\n\nProof. Write\n$$\n\\begin{aligned}\nn!(p-n-1)! & =(1 \\cdot 2 \\cdots n)((p-n-1) \\cdots 2 \\cdot 1) \\\\\n& \\equiv(-1)^{p-n-1}(1 \\cdot 2 \\cdots n)((n+1) \\cdots(p-2)(p-1)) \\quad(\\bmod p) \\\\\n& =(-1)^{n}(p-1)! \\\\\n& \\equiv(-1)^{n-1} \\quad(\\bmod p)\n\\end{aligned}\n$$\n(where we have used Wilson's theorem). This implies the result.\n\nNow, we begin the solution. Suppose that a prime $p$ divides both $a \\cdot n!-1$ and $a \\cdot(n+1)!+b$. Then, since\n$$\n-b \\equiv a \\cdot(n+1)!\\equiv(n+1) \\cdot(a \\cdot n!) \\equiv(n+1) \\quad(\\bmod p)\n$$\nwe get that $p \\mid n+b+1$. Since we must have $n<p$ (or else $p \\mid n!$ ), we get that, for large enough $n$, $n=p-b-1$. However, by the lemma,\n$$\na(-1)^{b-1} \\equiv a \\cdot b!(p-1-b)!=a \\cdot b!n!\\equiv b!\\quad(\\bmod p)\n$$\nThis must hold for infinitely many $p$, so $a=(-1)^{b-1} b!$. This forces all fantastic pairs to be in form $((2 k-1)!, 2 k-1)$.\n\nNow, we prove that these pairs all work. Take $n=p-2 k$ for all large primes $p$. Then, we have\n$$\n\\begin{aligned}\na \\cdot n! & \\equiv(2 k-1)!(p-2 k)! \\\\\n& \\equiv(-1)^{2 k} \\equiv 1 \\quad(\\bmod p) \\\\\na \\cdot(n+1)! & \\equiv(n+1) \\cdot(a \\cdot n!) \\\\\n& \\equiv(p-2 k+1) \\cdot 1 \\equiv-(2 k-1) \\quad(\\bmod p)\n\\end{aligned}\n$$\nso $p$ divides the gcd.\n\nThe answer is $(1+1)+(6+3)+(120+5)+(5040+7)=5183$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-february-2022-0kol",
+      "name": "HMMT February 2022 #0kol",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT February 2022",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Divisibility / Factorization",
+        "Factorization techniques",
+        "Number Theory"
+      ],
+      "statement": "Problem:\n\nCompute the smallest positive integer $n$ for which there are at least two odd primes $p$ such that\n$$\n\\sum_{k=1}^{n}(-1)^{\\nu_{p}(k!)}<0\n$$\nNote: for a prime $p$ and a positive integer $m$, $\\nu_{p}(m)$ is the exponent of the largest power of $p$ that divides $m$; for example, $\\nu_{3}(18)=2$.\nProposed by: Krit Boonsiriseth",
+      "interaction": {
+        "type": "integer",
+        "correct": "229"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nSay $n$ is $p$-good if $\\sum_{k=1}^{n}(-1)^{\\nu_{p}(k!)}<0$, where $p$ is an odd prime.\n\nClaim. $n$ is $p$-good iff\n$$\nn+1=\\sum_{i=0}^{k} a_{i} p^{2 i+1}\n$$\nwhere $a_{i}$ is an even integer with $\\left|a_{i}\\right|<p$.\n\nThe proof of this claim will be deferred to the end of the solution as it is rather technical, and we believe that it would be more illuminating for the reader to graph the function $n \\mapsto \\sum_{k=1}^{n}(-1)^{\\nu_{p}(k!)}$ and examine its properties, instead of focusing on the formal proof.\n\nA consequence of the claim is that if $n$ is $p$-good then $p$ divides $n+1$, and $p^{2 k-1}<n+1<p^{2 k}$ for some $k \\in \\mathbb{Z}^{+}$.\n\nNow suppose $n$ is $p$-good and $q$-good for distinct odd primes $p<q$. Then $n+1 \\geq p q>p^{2}$, so we must have $n+1>p^{3}$.\n\nChecking $p=3$, the smallest potential $n+1$ 's are\n- $2 \\cdot 3^{3}-2 \\cdot 3=48$, which does not have a prime factor $q>3$.\n- $2 \\cdot 3^{3}=54$, which does not have a prime factor $q>3$.\n- $2 \\cdot 3^{3}+2 \\cdot 3=60$, which does not work because 60 is the wrong size for $q=5$.\nThe next value $2 \\cdot 3^{5}-2 \\cdot 3^{3}-2 \\cdot 3$ is already bigger than 230.\n\nChecking $p=5$, the smallest potential $n+1$ 's are\n- $2 \\cdot 5^{3}-4 \\cdot 5=230$, which works for $q=23$.\n\nFor $p \\geq 7, n+1 \\geq p^{3}>230$, so 229 is the smallest value of $n$.\n\nIt suffices to prove the claim. We argue via a series of lemmas. We introduce the notation of $S(a, b)=\\sum_{k=a}^{b-1}(-1)^{\\nu_{p}(k!)}$. Note that $n$ is $p$-good if and only if $S(0, n+1) \\leq 0$.\n\nLemma 1. If $n \\leq p^{2}, S(0, n)$ is the distance to the nearest even multiple of $p$.\n\nProof. This follows straightforwardly from the fact that $\\nu_{p}(k!)=\\lfloor k / p\\rfloor$ for $n \\leq p^{2}$.\n\nLemma 2. If $a$ and $b$ are positive integers so that $b \\leq p^{\\nu_{p}(a)}$, then $S(a, a+b)=(-1)^{\\nu_{p}(a!)} S(0, b)$.\n\nProof. Note that for $0<k<b, \\nu_{p}(a+k)=\\nu_{p}(k)$, so it follows that $\\nu_{p}((a+k)!)=\\nu_{p}(a!)+\\nu_{p}(k!)$. The result follows.\n\nLemma 3. For any nonnegative integer $a, \\nu_{p}\\left(\\left(a p^{2}\\right)!\\right)$ is the same parity as $\\nu_{p}(a!)$.\n\nProof. Note that $\\nu_{p}\\left(\\left(a p^{2}\\right)!\\right)-\\nu_{p}(a!)=a p+a=a(p+1)$, which is even as $p$ is odd.\n\nLemma 4. For a nonnegative integer $a, S\\left(a p^{2},(a+1) p^{2}\\right)=p(-1)^{\\nu_{p}(a!)}$.\n\nProof. Combine Lemmas 1, 2, and 3.\n\nLemma 5. For a nonnegative integer $a, S\\left(0, a p^{2}\\right)=p S(0, a)$.\n\nProof. Apply Lemma 4 and sum.\n\nLemma 6. If $a, b$ are nonnegative integers with $b<p^{2}$, then $S\\left(0, a p^{2}+b\\right)=p S(0, a)+(-1)^{\\nu_{p}(a!)} S(0, b)$.\n\nProof. Combine Lemmas 2, 3, and 5.\n\nWe are now ready to prove the claim. Call a nonnegative integer neat if it can be written as $\\sum_{i=0}^{k} a_{i} p^{2 i+1}$ for integers $a_{i}$ with $\\left|a_{i}\\right|<p$. For a nonnegative integer $n$, let $P(n)$ be the following statements:\n- $S(0, n) \\geq 0$.\n- $S(0, n)=0$ if and only if $n$ is neat. In this case, $\\nu_{p}(n!)$ is even.\n- $S(0, n)=1$ if and only if $n+1$ is neat or $n-1$ is neat. If $n+1$ is neat, then $\\nu_{p}(n!)$ is odd. If $n-1$ is neat, then $\\nu_{p}(n!)$ is even.\n\nIt suffices to show $P(n)$ for all $n$, which we will prove by induction on $n$. The base case of $n=0$ is obvious.\n\nNow take some $n>0$ and suppose $n=a p^{2}+b$ for $0 \\leq b<p^{2}$. Lemma 6 tells us that $S(0, n)=p S(0, a)+(-1)^{\\nu_{p}(a)} S(0, b)$. Since $0 \\leq S(0, b) \\leq p$ (by Lemma 1), the only way for $S(0, n)$ to be less than 0 is if $S(0, a)=0$ and $(-1)^{\\nu_{p}(a)}=-1$, which is impossible since $P(a)$ holds.\n\nThere are two ways for $S(0, n)=0$ to be true. The first case is that $S(0, a)=S(0, b)=0$, which implies by $P(a)$ and Lemma 1 that $a$ is neat and $b$ is a multiple of $2 p$. This captures the neat numbers with $a_{0} \\geq 0$. Note that in this case $\\nu_{p}(n!)=\\nu_{p}\\left(\\left(a p^{2}\\right)!\\right)+\\nu_{p}(b!)$ (by the same logic as Lemma 2), which is even as $\\nu_{p}\\left(\\left(a p^{2}\\right)!\\right)$ is even by $P(a)$ and Lemma 3 and $\\nu_{p}(b!)=b / p$ which is even.\n\nThe second way for $S(0, n)$ to be 0 is if $S(0, a)=1, S(0, b)=p$, and $(-1)^{\\nu_{p}(a!)}=-1$. By the inductive hypothesis, this is equivalent to $a+1$ being neat and $b$ being an odd multiple of $p$. This captures exactly the neat numbers with $a_{0}<0$. Also, $\\nu_{p}(n!)=\\nu_{p}\\left(\\left(a p^{2}\\right)!\\right)+\\nu_{p}(b!)$, which is even as $\\nu_{p}(a!)$ is odd and $\\nu_{p}(b!)$ is odd.\n\nAnalyzing the possibilities where $S(0, n)=1$ is almost exactly the same as the above, so we will omit it here. We encourage the reader to fill in the details."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-february-2019-0k8r",
+      "name": "HMMT February 2019 #0k8r",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT February 2019",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Divisibility / Factorization",
+        "Factorization techniques",
+        "Number Theory",
+        "Prime numbers"
+      ],
+      "statement": "Problem:\n\nCall a positive integer $n$ weird if $n$ does not divide $(n-2)!$. Determine the number of weird numbers between 2 and 100 inclusive.",
+      "interaction": {
+        "type": "integer",
+        "correct": "26"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nWe claim that all the weird numbers are all the prime numbers and $4$.\n\nSince no numbers between $1$ and $p-2$ divide prime $p$, $(p-2)!$ will not be divisible by $p$. We also have $2! = 2$ not being a multiple of $4$.\n\nNow we show that all other numbers are not weird. If $n = pq$ where $p \\neq q$ and $p, q \\geq 2$, then since $p$ and $q$ both appear in $1, 2, \\ldots, n-2$ and are distinct, we have $pq \\mid (n-2)!$. This leaves the only case of $n = p^2$ for prime $p \\geq 3$. In this case, we can note that $p$ and $2p$ are both less than $p^2 - 2$, so $2p^2 \\mid (n-2)!$ and we are similarly done.\n\nSince there are $25$ prime numbers not exceeding $100$, there are $25 + 1 = 26$ weird numbers."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "unknown-0fs8",
+      "name": "Unknown #0fs8",
+      "url": "https://usamoguide.com/",
+      "source": "Unknown",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Diophantine Equations",
+        "Divisibility / Factorization",
+        "Factorization techniques",
+        "Greatest common divisors (gcd)"
+      ],
+      "statement": "Problem:\nFind all the positive integers $a, b, c$ such that\n$$\na!\\cdot b! = a! + b! + c!\n$$",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n(Valentin and Tanish) Without loss of generality we assume $a \\leq b$. We now divide the entire expression by $b!$ and get\n$$\na! = \\frac{a!}{b!} + \\frac{c!}{b!} + 1\n$$\nIf $a < b$ then also $c < b$ since the right hand side should be an integer. But then\n$$\n\\frac{a!}{b!} + \\frac{c!}{b!} + 1 < 3\n$$\nand we get $a = 1$ or $2$, both leading to a contradiction. We conclude that $a = b$. The problem is therefore reduced to\n$$\na! = \\frac{c!}{a!} + 2 > 2\n$$\nwhich implies $c \\geq a \\geq 3$. If $c \\geq a + 3$ then the right side is not divisible by $3$ while the left side is. Otherwise if $a \\leq c \\leq a + 2$ we either have $c = a$ which does not lead to a solution, $c = a + 1 \\Longrightarrow a! = a + 3$ and leads to the solution $(3,3,4)$, or $c = a + 2$ which leads to\n$$\na! = (a+1)(a+2) + 2 = a^{2} + 3a + 4\n$$\nHere, the left side is strictly bigger than the right side for $a \\geq 5$ and smaller values do not lead to any solutions.\n\n## Solution 2\n\nSolution:\n(Louis)\nOn regroupe tous les termes contenant $a$ ou $b$ au côté gauche de l'équation pour obtenir\n$$\na!b! - a! - b! = c!\n$$\nOn suppose sans perte de généralité que $a \\leq b$ et donc le côté gauche est divisible par $a!$. Il s'ensuit que le côté droit est également divisible par $a!$, donc $c \\geq a$. Après division par $a!$ on obtient l'équation\n$$\nb! - 1 - (a+1) \\cdots b = (a+1) \\cdots c.\n$$\nSi $b$ et $c$ sont tous les deux strictement plus grands que $a$ on devrait alors avoir que $a+1$ divise $1$ (car $a+1$ divise tous les autres termes), ce qui est impossible car $a$ est positif. Ainsi, on a soit $a = b$, soit $a = c$.\n- Si $a = c$, l'équation originale peut être réécrite $(a! - 1) \\cdot b! = 2a!$. Ainsi $(a! - 1)$ divise $2a!$, mais $\\operatorname{gcd}(a! - 1, 2a!) = 2$, donc la seule solution est $a = 2$, qui implique alors $b! = 4$, et cette équation n'admet aucune solution. Ainsi l'équation originelle n'admet aucune solution si $a = c$.\n- Si $a = b$, on obtient $a! - 2 = (a+1) \\cdots c$ et on termine comme dans la solution précédente."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-november-2013-0je4",
+      "name": "HMMT November 2013 #0je4",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT November 2013",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Divisibility / Factorization",
+        "Factorization techniques",
+        "Number Theory"
+      ],
+      "statement": "Problem:\nThe rightmost nonzero digit in the decimal expansion of $101!$ is the same as the rightmost nonzero digit of $n!$, where $n$ is an integer greater than $101$. Find the smallest possible value of $n$.",
+      "interaction": {
+        "type": "integer",
+        "correct": "103"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n$101!$ has more factors of $2$ than $5$, so its rightmost nonzero digit is one of $2, 4, 6, 8$. Notice that if the rightmost nonzero digit of $101!$ is $2k$ ($1 \\leq k \\leq 4$), then $102!$ has rightmost nonzero digit $102(2k) \\equiv 4k \\pmod{10}$, and $103!$ has rightmost nonzero digit $103(4k) \\equiv 2k \\pmod{10}$. Hence $n = 103$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-november-2014-0jl0",
+      "name": "HMMT November 2014 #0jl0",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT November 2014",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Divisibility / Factorization",
+        "Factorization techniques",
+        "Intermediate Algebra"
+      ],
+      "statement": "Problem:\n\nLet $M$ denote the number of positive integers which divide $2014!$, and let $N$ be the integer closest to $\\ln (M)$. Estimate the value of $N$. If your answer is a positive integer $A$, your score on this problem will be the larger of $0$ and $\\left\\lfloor 20-\\frac{1}{8}|A-N|\\right\\rfloor$. Otherwise, your score will be zero.",
+      "interaction": {
+        "type": "integer",
+        "correct": "439"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nAnswer: 439 Combining Legendre's Formula and the standard prime approximations, the answer is\n$$\n\\prod_{p}\\left(1+\\frac{2014-s_{p}(2014)}{p-1}\\right)\n$$\nwhere $s_{p}(n)$ denotes the sum of the base $p$-digits of $n$.\n\nEstimate $\\ln 1000 \\approx 8$, and $\\ln 2014 \\approx 9$. Using the Prime Number Theorem or otherwise, one might estimate about $150$ primes less than $1007$ and $100$ primes between $1008$ and $2014$. Each prime between $1008$ and $2014$ contributes exactly $\\ln 2$. For the other $150$ primes we estimate $\\ln 2014 / p$ as their contribution, which gives $\\sum_{p<1000}(\\ln 2014-\\ln p)$. Estimating the average $\\ln p$ for $p<1000$ to be $\\ln 1000-1 \\approx 7$ (i.e. an average prime less than $1000$ might be around $1000 / e$ ), this becomes $150 \\cdot 2=300$. So these wildly vague estimates give $300+150 \\ln 2 \\approx 400$, which is not far from the actual answer.\n\nThe following program in Common Lisp then gives the precise answer of $438.50943$.\n\n```\n;;;; First, generate a list of all the primes\n(defconstant +MAXP+ 2500)\n(defun is-prime (p)\n(loop for k from 2 to (isqrt p) never (zerop (mod p k))))\n(defparameter *primes* (loop for p from 2 to +MAXP+\nif (is-prime p) collect p))\n;;;; Define NT functions\n```\n```\n(defconstant +MAXDIGITS+ 15)\n(defun base-p-digit (p i n)\n(mod (truncate n (expt p i)) p))\n(defun sum-base-p-digit (p n)\n(loop for i from 0 to +MAXDIGITS+ sum (base-p-digit p i n)))\n(defun vp-n-factorial (p n)\n(/ (- n (sum-base-p-digit p n)) (1- p)))\n;;;; Compute product\n(princ (loop for p in *primes*\nsum (log (1+ (vp-n-factorial p 2014)))))\n```"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    }
+  ]
+}

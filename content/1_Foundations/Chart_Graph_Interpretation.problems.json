@@ -1,0 +1,330 @@
+{
+  "MODULE_ID": "chart-graph-interpretation-p1",
+  "practice": [
+    {
+      "uniqueId": "ajhsme-1992-21",
+      "name": "Problem 21 (1992 AJHSME)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=1992_AJHSME_Problems/Problem_21",
+      "source": "AJHSME",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "Bar Graphs",
+        "Percentages"
+      ],
+      "statement": "Northside's Drum and Bugle Corps raised money for a trip. The drummers and bugle players kept separate sales records. According to the double bar graph, in what month did one group's sales exceed the other's by the greatest percent? [See figure in original PDF]",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$\\text{Jan}$",
+          "$\\text{Feb}$",
+          "$\\text{Mar}$",
+          "$\\text{Apr}$",
+          "$\\text{May}$"
+        ],
+        "correctIndex": 1
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "ajhsme-1987-23",
+      "name": "Problem 23 (1987 AJHSME)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=1987_AJHSME_Problems/Problem_23",
+      "source": "AJHSME",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "Data Interpretation",
+        "Percentages"
+      ],
+      "statement": "Assume the adjoining chart shows the $1980$ U.S. population, in millions, for each region by ethnic group. To the nearest percent, what percent of the U.S. Black population lived in the South? [See figure in original PDF]",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$20\\%$",
+          "$25\\%$",
+          "$40\\%$",
+          "$56\\%$",
+          "$80\\%$"
+        ],
+        "correctIndex": 3
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "ajhsme-1989-19",
+      "name": "Problem 19 (1989 AJHSME)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=1989_AJHSME_Problems/Problem_19",
+      "source": "AJHSME",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Graph Reading",
+        "Data Interpretation"
+      ],
+      "statement": "The graph below shows the total accumulated dollars (in millions) spent by the Surf City government during $1988$. For example, about $.5$ million had been spent by the beginning of February and approximately $2$ million by the end of April. Approximately how many millions of dollars were spent during the summer months of June, July, and August? [See figure in original PDF]",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$1.5$",
+          "$2.5$",
+          "$3.5$",
+          "$4.5$",
+          "$5.5$"
+        ],
+        "correctIndex": 1
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "ajhsme-1995-19",
+      "name": "Problem 19 (1995 AJHSME)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=1995_AJHSME_Problems/Problem_19",
+      "source": "AJHSME",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "Statistics",
+        "Median"
+      ],
+      "statement": "The graph shows the distribution of the number of children in the families of the students in Ms. Jordan's English class. The median number of children in the family for this distribution is [See figure in original PDF]",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$1$",
+          "$2$",
+          "$3$",
+          "$4$",
+          "$5$"
+        ],
+        "correctIndex": 3
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2009-3",
+      "name": "Problem 3 (2009 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2009_AMC_8_Problems/Problem_3",
+      "source": "AMC 8",
+      "difficulty": "Very Easy",
+      "isStarred": false,
+      "tags": [
+        "Rate",
+        "Graph Interpretation"
+      ],
+      "statement": "The graph shows the constant rate at which Suzanna rides her bike. If she rides a total of a half an hour at the same speed, how many miles would she have ridden? [See figure in original PDF]",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$5$",
+          "$5.5$",
+          "$6$",
+          "$6.5$",
+          "$7$"
+        ],
+        "correctIndex": 2
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "ajhsme-1995-17",
+      "name": "Problem 17 (1995 AJHSME)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=1995_AJHSME_Problems/Problem_17",
+      "source": "AJHSME",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "Weighted Averages",
+        "Percentages"
+      ],
+      "statement": "The table below gives the percent of students in each grade at Annville and Cleona elementary schools: \nAnnville: $16\\%$ (K), $15\\%$ (1), $15\\%$ (2), $14\\%$ (3), $13\\%$ (4), $16\\%$ (5), $11\\%$ (6)\nCleona: $12\\%$ (K), $15\\%$ (1), $14\\%$ (2), $13\\%$ (3), $15\\%$ (4), $14\\%$ (5), $17\\%$ (6)\nAnnville has $100$ students and Cleona has $200$ students. In the two schools combined, what percent of the students are in grade $6$?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$12\\%$",
+          "$13\\%$",
+          "$14\\%$",
+          "$15\\%$",
+          "$28\\%$"
+        ],
+        "correctIndex": 3
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2018-8",
+      "name": "Problem 8 (2018 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2018_AMC_8_Problems/Problem_8",
+      "source": "AMC 8",
+      "difficulty": "Very Easy",
+      "isStarred": false,
+      "tags": [
+        "Weighted Average",
+        "Bar Graph"
+      ],
+      "statement": "Mr. Garcia asked the members of his health class how many days last week they exercised for at least $30$ minutes. The results are summarized in the following bar graph, where the heights of the bars represent the number of students. What was the mean number of days of exercise last week, rounded to the nearest hundredth, reported by the students in Mr. Garcia's class? [See figure in original PDF]",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$3.50$",
+          "$3.57$",
+          "$4.36$",
+          "$4.50$",
+          "$5.00$"
+        ],
+        "correctIndex": 2
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2006-8",
+      "name": "Problem 8 (2006 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2006_AMC_8_Problems/Problem_8",
+      "source": "AMC 8",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Percentages",
+        "Tables",
+        "Data Interpretation"
+      ],
+      "statement": "The table shows some of the results of a survey by radiostation KAMC. What percentage of the males surveyed listen to the station?\n\nListen | Don't Listen | Total\nMales | ? | 26 | ?\nFemales | 58 | ? | 96\nTotal | 136 | 64 | 200",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$39$",
+          "$48$",
+          "$52$",
+          "$55$",
+          "$75$"
+        ],
+        "correctIndex": 4
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "ajhsme-1993-10",
+      "name": "Problem 10 (1993 AJHSME)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=1993_AJHSME_Problems/Problem_10",
+      "source": "AJHSME",
+      "difficulty": "Very Easy",
+      "isStarred": false,
+      "tags": [
+        "Data Interpretation",
+        "Line Graphs"
+      ],
+      "statement": "This line graph represents the price of a trading card during the first $6$ months of $1993$. The greatest monthly drop in price occurred during [See figure in original PDF]",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$\\text{January}$",
+          "$\\text{March}$",
+          "$\\text{April}$",
+          "$\\text{May}$",
+          "$\\text{June}$"
+        ],
+        "correctIndex": 1
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "ajhsme-1992-11",
+      "name": "Problem 11 (1992 AJHSME)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=1992_AJHSME_Problems/Problem_11",
+      "source": "AJHSME",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Bar Graphs",
+        "Percentages"
+      ],
+      "statement": "The bar graph shows the results of a survey on color preferences. What percent preferred blue? [See figure in original PDF]",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$20\\%$",
+          "$24\\%$",
+          "$30\\%$",
+          "$36\\%$",
+          "$42\\%$"
+        ],
+        "correctIndex": 1
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2002-7",
+      "name": "Problem 7 (2002 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php/2002_AMC_8_Problems/Problem_7",
+      "source": "AMC 8",
+      "difficulty": "Very Easy",
+      "isStarred": false,
+      "tags": [
+        "Percentages",
+        "Data Interpretation"
+      ],
+      "statement": "The students in Mrs. Sawyer's class were asked to do a taste test of five kinds of candy. Each student chose one kind of candy. A bar graph of their preferences is shown. What percent of her class chose candy E?\n[See figure in original PDF]",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$5\\%$",
+          "$12\\%$",
+          "$15\\%$",
+          "$16\\%$",
+          "$20\\%$"
+        ],
+        "correctIndex": 4
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2001-13",
+      "name": "Problem 13 (2001 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2001_AMC_8_Problems/Problem_13",
+      "source": "AMC 8",
+      "difficulty": "Very Easy",
+      "isStarred": false,
+      "tags": [
+        "Pie Charts",
+        "Angles"
+      ],
+      "statement": "Of the $36$ students in Richelle's class, $12$ prefer chocolate pie, $8$ prefer apple, and $6$ prefer blueberry. Half of the remaining students prefer cherry pie and half prefer lemon. For Richelle's pie graph showing this data, how many degrees should she use for cherry pie?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$10$",
+          "$20$",
+          "$30$",
+          "$50$",
+          "$72$"
+        ],
+        "correctIndex": 3
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    }
+  ]
+}

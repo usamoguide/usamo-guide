@@ -98,7 +98,7 @@ export default function ModuleHeaders({
           )}
         <div className="mb-4 sm:flex sm:items-center sm:justify-between">
           <div className="min-w-0 flex-1">
-            <h1 className="dark:text-dark-high-emphasis text-4xl font-bold text-gray-900 sm:text-6xl">
+            <h1 className="text-4xl font-semibold tracking-[-0.035em] text-[var(--text-primary)] sm:text-6xl">
               {markdownData.title}
             </h1>
             {markdownData.author && (
@@ -143,20 +143,33 @@ export default function ModuleHeaders({
         {/*)}*/}
 
         {markdownData instanceof ModuleInfo && markdownData.description && (
-          <p className="mb-4 text-xl leading-relaxed italic">
+          <p className="mb-5 max-w-[40rem] text-[1.0625rem] leading-relaxed text-[var(--text-secondary)] italic">
             {markdownData.description}
           </p>
         )}
 
-        {moduleHeaderLinks?.length > 0 || problem ? (
-          <div className="mb-4 rounded-md bg-gray-50 px-4 py-5 sm:p-6 dark:bg-gray-900">
+        {markdownData instanceof ModuleInfo && moduleHeaderLinks?.length > 0 ? (
+          <p className="module-prereqs">
+            <span className="module-prereqs-label">Prerequisites</span>
+            {moduleHeaderLinks.map(link =>
+              link.url ? (
+                <a key={link.url} href={link.url}>
+                  {link.label}
+                </a>
+              ) : (
+                <span key={link.label}>{link.label}</span>
+              )
+            )}
+          </p>
+        ) : moduleHeaderLinks?.length > 0 || problem ? (
+          <div className="mb-4 rounded-md border border-transparent bg-gray-50 px-4 py-5 sm:p-6 dark:border-[var(--border)] dark:bg-white/[0.03]">
             {moduleHeaderLinks?.length > 0 && (
               <div>
-                <h3 className="my-0 text-sm leading-5 font-medium text-gray-800 dark:text-gray-200">
+                <h2 className="my-0 text-sm leading-5 font-medium text-gray-800 dark:text-gray-200">
                   {markdownData instanceof ModuleInfo
                     ? 'Prerequisites'
                     : 'Appears In'}
-                </h3>
+                </h2>
                 <div className="no-y-margin mt-1 text-sm leading-5 text-gray-700 dark:text-gray-300">
                   <ul className="list-inside list-disc space-y-1 pl-3">
                     {moduleHeaderLinks.map(link => (

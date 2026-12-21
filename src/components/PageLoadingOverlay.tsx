@@ -66,11 +66,11 @@ export default function PageLoadingOverlay({
     return null;
   }
 
-  const spinnerColor = tone === 'dark' ? '#F0C2FF' : '#120F24';
+  const spinnerColor = tone === 'dark' ? '#FF3764' : '#120F24';
   const shellBackground =
     tone === 'dark' ? 'rgba(244, 237, 234, 0.10)' : 'rgba(18, 15, 36, 0.08)';
   const shellBorder =
-    tone === 'dark' ? 'rgba(240, 194, 255, 0.28)' : 'rgba(18, 15, 36, 0.12)';
+    tone === 'dark' ? 'rgba(244,237,234,0.28)' : 'rgba(18, 15, 36, 0.12)';
   const backdrop =
     tone === 'dark' ? 'rgba(5, 4, 13, 0.18)' : 'rgba(244, 237, 234, 0.32)';
 

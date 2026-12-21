@@ -1,0 +1,305 @@
+{
+  "MODULE_ID": "binomial-theorem-p1",
+  "practice": [
+    {
+      "uniqueId": "harvard-mit-mathematics-tournament-0iay",
+      "name": "Harvard-MIT Mathematics Tournament #0iay",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Mathematics Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Algebraic properties of binomial coefficients",
+        "Combinatorics",
+        "Polynomial operations"
+      ],
+      "statement": "Problem:\nFind the value of\n$$\n\\binom{6}{1} 2^{1}+\\binom{6}{2} 2^{2}+\\binom{6}{3} 2^{3}+\\binom{6}{4} 2^{4}+\\binom{6}{5} 2^{5}+\\binom{6}{6} 2^{6} .\n$$",
+      "interaction": {
+        "type": "integer",
+        "correct": "728"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nThis sum is the binomial expansion of $(1+2)^{6}$, except that it is missing the first term, $\\binom{6}{0} 2^{0}=1$. So we get $3^{6}-1=728$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmo-2020-0kbo",
+      "name": "HMMO 2020 #0kbo",
+      "url": "https://usamoguide.com/",
+      "source": "HMMO 2020",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic properties of binomial coefficients",
+        "Combinatorics",
+        "Divisibility / Factorization",
+        "Factorization techniques"
+      ],
+      "statement": "Problem:\nThe number $3003$ is the only number known to appear eight times in Pascal's triangle, at positions\n$$\n\\binom{3003}{1},\\binom{3003}{3002},\\binom{a}{2},\\binom{a}{a-2},\\binom{15}{b},\\binom{15}{15-b},\\binom{14}{6},\\binom{14}{8}\n$$\nCompute $a+b(15-b)$.",
+      "interaction": {
+        "type": "integer",
+        "correct": "128"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nWe first solve for $a$. Note that $3003=3 \\cdot 7 \\cdot 11 \\cdot 13$. We have $3003=\\binom{a}{2}=\\frac{a(a-1)}{2} \\approx \\frac{a^{2}}{2}$. This means we can estimate $a \\approx \\sqrt{3003 \\cdot 2}$, so $a$ is a little less than $80$. Furthermore, $11 \\mid 2 \\cdot 3003=a(a-1)$, meaning one of $a$ or $a-1$ must be divisible by $11$. Thus, either $a=77$ or $a=78$. Conveniently, $13 \\mid 78$, so we get $a=78$ and we can verify that $\\binom{78}{2}=3003$.\n\nWe solve for $b<15-b$ satisfying $\\binom{15}{b}=3003$. Because $\\binom{15}{b}=\\frac{15!}{b!(15-b)!}$ is divisible by $11$, we must have $b \\geq 5$. But we're given $\\binom{14}{6}=3003$, so $b<6$. We conclude that $b=5$, and it follows that $a+b(15-b)=128$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "berkeley-math-circle-monthly-contest-4-0hu2",
+      "name": "Berkeley Math Circle Monthly Contest 4 #0hu2",
+      "url": "https://usamoguide.com/",
+      "source": "Berkeley Math Circle Monthly Contest 4",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic properties of binomial coefficients",
+        "Combinatorics",
+        "Intermediate Algebra",
+        "Quadratic functions"
+      ],
+      "statement": "Problem:\nDetermine all pairs $(n, k)$ of integers such that $0 < k < n$ and\n$$\n\\binom{n}{k-1} + \\binom{n}{k+1} = 2 \\binom{n}{k}\n$$",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nIn the factorial form,\n$$\n\\frac{n!}{(k-1)!(n-k+1)!} + \\frac{n!}{(k+1)!(n-k-1)!} = \\frac{2 \\cdot n!}{k!(n-k)!}\n$$\nwe multiply through by $(k+1)!(n-k+1)!$ to clear the fractions and then divide through by $n!$:\n$$\nk(k+1) + (n-k)(n-k+1) = 2(k+1)(n-k+1)\n$$\nTo decrease the number of terms, we let $k+1 = a$ and $n-k+1 = b$:\n$$\n\\begin{gathered}\n(a-1)a + (b-1)b = 2ab \\\\\na^2 - 2ab + b^2 = a + b \\\\\n(a-b)^2 = a + b\n\\end{gathered}\n$$\nIf we let $a-b = c$, then $a + b = c^2$ and we get\n$$\na = \\frac{c^2 + c}{2} \\quad \\text{and} \\quad b = \\frac{c^2 - c}{2}\n$$\nHere any integer value of $c$ will yield nonnegative integer values of $a$ and $b$; however, the condition $0 < k < n$ requires that $a = k+1$ and $b = n-k+1$ are each at least $2$. Hence the values $c = -2, -1, 0, 1, 2$ are excluded, while every $c \\leq -3$ and every $c \\geq 3$ will yield permissible values for\n$$\nk = a - 1 = \\frac{c^2 + c - 2}{2}\n$$\nand\n$$\nn = a + b - 2 = c^2 - 2\n$$\nwhich satisfy the equation."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "algebra-algebraic-expressions-sequences-and-series-telescoping-series-auto-1794",
+      "name": "Harvard-MIT November Tournament #0iwi",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT November Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Telescoping series",
+        "Algebraic properties of binomial coefficients"
+      ],
+      "statement": "Problem:\n\n$$\n\\sum_{n=2009}^{\\infty} \\frac{1}{\\binom{n}{2009}}\n$$\n\nNote that $\\binom{n}{k}$ is defined as $\\frac{n!}{k!(n-k)!}$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "Solution:\n\nAnswer: $\\frac{2009}{2008}$\n\nObserve that\n$$\n\\begin{aligned}\n\\frac{k+1}{k}\\left(\\frac{1}{\\binom{n-1}{k}}-\\frac{1}{\\binom{n}{k}}\\right) & = \\frac{k+1}{k} \\frac{\\binom{n}{k}-\\binom{n-1}{k}}{\\binom{n}{k}\\binom{n-1}{k}} \\\\\n& = \\frac{k+1}{k} \\frac{\\binom{n-1}{k-1}}{\\binom{n}{k}\\binom{n-1}{k}} \\\\\n& = \\frac{k+1}{k} \\frac{(n-1)!k!k!(n-k-1)!(n-k)!}{n!(n-1)!(k-1)!(n-k)!} \\\\\n& = \\frac{k+1}{k} \\frac{k \\cdot k!(n-k-1)!}{n!} \\\\\n& = \\frac{(k+1)!(n-k-1)!}{n!} \\\\\n& = \\frac{1}{\\binom{n}{k+1}}\n\\end{aligned}\n$$\n\nNow apply this with $k=2008$ and sum across all $n$ from $2009$ to $\\infty$. We get\n$$\n\\sum_{n=2009}^{\\infty} \\frac{1}{\\binom{n}{2009}} = \\frac{2009}{2008} \\sum_{n=2009}^{\\infty} \\left( \\frac{1}{\\binom{n-1}{2008}} - \\frac{1}{\\binom{n}{2008}} \\right)\n$$\nAll terms from the sum on the right-hand side cancel, except for the initial $\\frac{1}{\\binom{2008}{2008}}$, which is equal to $1$, so we get\n$$\n\\sum_{n=2009}^{\\infty} \\frac{1}{\\binom{n}{2009}} = \\frac{2009}{2008}.\n$$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "berkeley-math-circle-0hlu",
+      "name": "Berkeley Math Circle #0hlu",
+      "url": "https://usamoguide.com/",
+      "source": "Berkeley Math Circle",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic properties of binomial coefficients",
+        "Combinatorics"
+      ],
+      "statement": "Problem:\nSuppose that $k$ and $n$ are integers with $0 \\leq k \\leq n-3$. Prove that\n$$\n\\binom{n}{k},\\ \\binom{n}{k+1},\\ \\binom{n}{k+2},\\ \\binom{n}{k+3}\n$$\ncannot form an arithmetic progression.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nSuppose otherwise. The common difference $d$ satisfies $\\binom{n}{k+1} - \\binom{n}{k} = d = \\binom{n}{k+2} - \\binom{n}{k+1}$, giving $2\\binom{n}{k+1} = \\binom{n}{k} + \\binom{n}{k+2}$. Expanding the binomial coefficients in terms of factorials gives\n$$\n2 \\frac{n!}{(k+1)! (n-k-1)!} = \\frac{n!}{k! (n-k)!} + \\frac{n!}{(k+2)! (n-k-2)!}\n$$\nor, multiplying through by $(k+2)! (n-k)! / n!$,\n$$\n2(k+2)(n-k) = (k+2)(k+1) + (n-k)(n-k-1).\n$$\nA completely analogous analysis gives $2\\binom{n}{k+2} = \\binom{n}{k+1} + \\binom{n}{k+3}$ and\n$$\n2(k+3)(n-k-1) = (k+2)(k+3) + (n-k-2)(n-k-1).\n$$\nSubtracting (1) from (2) gives\n$$\n2(k+3)(n-k-1) - 2(k+2)(n-k) = 2(k+2) - 2(n-k-1).\n$$\nIf we divide by 2, this becomes $-n + 2k + 3 = (k+3)(n-k-1) - (k+2)(n-k) = n - 2k - 3$, which yields $n = 2k + 3$. Plugging this back into (1) gives us $2(k+2)(k+3) = (k+2)(k+1) + (k+3)(k+2)$; since $k \\geq 0$, we can divide by $k+2$ to get $2k + 6 = 2k + 4$, which yields $6 = 4$. This is nonsense, so our assumption - that the numbers form an arithmetic progression - must be false."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "harvard-mit-mathematics-tournament-0ic7",
+      "name": "Harvard-MIT Mathematics Tournament #0ic7",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Mathematics Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic properties of binomial coefficients",
+        "Combinatorics",
+        "Induction / smoothing",
+        "Recursion, bijection"
+      ],
+      "statement": "Problem:\nLet\n$$\nS(n, r)=\\binom{n-1}{r-1}+\\binom{n-1}{r}+\\binom{n-1}{r+1}+\\cdots+\\binom{n-1}{n-1}\n$$\nfor all $n, r>0$, and in particular $S(n, r)=0$ if $r>n>0$. Prove that the number in row $n$ of the table, $r$ columns to the left of the 1 in the top row, is at most $S(n, r)$. (Hint: First prove that $S(n-1, r-1)+S(n-1, r)=S(n, r)$.)",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nFirst, we prove the statement in the hint: adding the $i$th term of the sum for $S(n-1, r-1)$ to the $i$th term for $S(n-1, r)$, for each $i$, we get that $S(n-1, r-1)+S(n-1, r)$ equals\n$$\n\\begin{gathered}\n\\left(\\binom{n-2}{r-2}+\\binom{n-2}{r-1}\\right)+\\left(\\binom{n-2}{r-1}+\\binom{n-2}{r}\\right)+\\cdots \\\\\n\\cdots+\\left(\\binom{n-2}{n-3}+\\binom{n-2}{n-2}\\right)+\\binom{n-2}{n-2} \\\\\n=\\binom{n-1}{r-1}+\\binom{n-1}{r}+\\cdots+\\binom{n-1}{n-1}=S(n, r) .\n\\end{gathered}\n$$\nNow we can prove the main statement by induction on $n$. The base case $n=1$ is clear. If the statement holds for $n-1$, then first suppose $r>1$. Then the number in row $n$, $r$ columns to the left, is the sum of two of the three numbers above it, which, by the induction hypothesis, are at most $S(n-1, r-1), S(n-1, r), S(n-1, r+1)$ respectively. Since the first two of these are greater than the last (because the summation formula gives $S(n-1, r-1)=S(n-1, r)+\\binom{n-1}{r-2}$ and $S(n-1, r)=S(n-1, r+1)+\\binom{n-1}{r-1}$), we have an upper bound of $S(n-1, r-1)+S(n-1, r)=S(n, r)$ by the above. So the result follows by induction. Finally, in the case $r=1$, the quantity in question is just $2^{n-1}$, and the result holds by Problem 1."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-february-0jsq",
+      "name": "HMMT February #0jsq",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT February",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Algebraic properties of binomial coefficients",
+        "Combinatorics",
+        "Sequences and Series"
+      ],
+      "statement": "Problem:\nLet\n$$\nA = \\lim_{n \\rightarrow \\infty} \\sum_{i=0}^{2016} (-1)^i \\cdot \\frac{\\binom{n}{i} \\binom{n}{i+2}}{\\binom{n}{i+1}^2}\n$$\nFind the largest integer less than or equal to $\\frac{1}{A}$.\nThe following decimal approximation might be useful: $0.6931 < \\ln(2) < 0.6932$, where $\\ln$ denotes the natural logarithm function.",
+      "interaction": {
+        "type": "integer",
+        "correct": "1"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nNote\n$$\n\\sum_{i=0}^{2016} (-1)^i \\cdot \\frac{\\binom{n}{i} \\binom{n}{i+2}}{\\binom{n}{i+1}^2} = \\sum_{i=0}^{2016} (-1)^i \\cdot \\frac{(i+1)(n-i-1)}{(i+2)(n-i)}\n$$\nSo\n$$\n\\lim_{n \\rightarrow \\infty} \\sum_{i=0}^{2016} (-1)^i \\cdot \\frac{\\binom{n}{i} \\binom{n}{i+2}}{\\binom{n}{i+1}^2} = \\sum_{i=0}^{2016} (-1)^i \\cdot \\frac{(i+1)}{(i+2)} = 1 - \\sum_{i=2}^{2016} \\frac{(-1)^i}{i} \\approx \\ln(2)\n$$\nThen $\\frac{1}{A} \\approx \\frac{1}{\\ln(2)} \\approx 1.44$, so the answer is $1$ ."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "brazilian-math-olympiad-02ny",
+      "name": "Brazilian Math Olympiad #02ny",
+      "url": "https://usamoguide.com/",
+      "source": "Brazilian Math Olympiad",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Algebraic properties of binomial coefficients",
+        "Combinatorics",
+        "Polynomial interpolation: Newton, Lagrange"
+      ],
+      "statement": "Define the polynomials $\\binom{x}{j} = \\frac{x(x-1)(x-2)\\cdots(x-j+1)}{j!}$ for $j$ positive integer and $\\binom{x}{0} = 1$.\n\na. Prove that all non-nil polynomials can be written uniquely as a linear combination of such polynomials $\\binom{x}{n}$.\n\nb. Let $c(n,k)$ be the coefficient of $\\binom{x}{k}$ in $x^n$ (as described in the previous item). Compute\n$$\n\\frac{c(n, k) + c(n, k + 1)}{c(n + 1, k + 1)}.\n$$",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\na. Induct on the degree $n$ of the polynomial $P(x) = \\sum_{k=0}^{n} a_k x^k$. It is immediate if $n=0$. Since the degree of $(x^k)$, $k < n$, is $k$, the coefficient on $(x^n)$ on $P(x)$ is $a_n \\cdot n!$. Now consider the polynomial $P(x) - a_n \\cdot n! (x^n)$. This is a polynomial with degree less than $n$, so $P(x) - a_n \\cdot n! (x^n)$ can be uniquely represented as a linear combination of the polynomials $(x^k)$, and the result follows.\n\nb. We have $x^n = \\sum_{k=0}^{n} c(n, k) \\binom{x}{k}$, so\n$$\n\\begin{align*} \nx^{n+1} &= \\sum_{k=0}^{n} c(n,k) \\binom{x}{k} x \\\n&= \\sum_{k=0}^{n} c(n,k) \\binom{x}{k} (x+1) - \\sum_{k=0}^{n} c(n,k) \\binom{x}{k} \\\n&= \\sum_{k=0}^{n} c(n,k) (k+1) \\binom{x+1}{k+1} - \\sum_{k=0}^{n} c(n,k) \\binom{x}{k} \\\n&= \\sum_{k=0}^{n} c(n,k) (k+1) \\left( \\binom{x}{k+1} + \\binom{x}{k} \\right) - \\sum_{k=0}^{n} c(n,k) \\binom{x}{k} \\\n&= \\sum_{k=0}^{n} (c(n,k-1)k + (k+1-1)c(n,k)) \\binom{x}{k} \\\n&= \\sum_{k=0}^{n} k(c(n,k-1) + c(n,k)) \\binom{x}{k} \n\\end{align*}\n$$\nin which we consider $c(n, -1) = 0$.\nThus $c(n+1, k) = k(c(n, k-1) + c(n, k)) \\iff \\frac{c(n,k)+c(n,k-1)}{c(n+1,k)} = \\frac{1}{k}$, and\n$\\frac{c(n,k+1)+c(n,k)}{c(n+1,k+1)} = \\frac{1}{k+1}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "samc-2015-0d5u",
+      "name": "SAMC 2015 #0d5u",
+      "url": "https://usamoguide.com/",
+      "source": "SAMC 2015",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic properties of binomial coefficients",
+        "Combinatorics",
+        "Modular Arithmetic",
+        "Number Theory"
+      ],
+      "statement": "For each positive integer $n$, define $s(n) = \\sum_{k=0}^{n} r_{k}$, where $r_{k}$ is the remainder when $\\binom{n}{k}$ is divided by $3$. Find all positive integers $n$ such that $s(n) \\geq n$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nLet $0 \\leq k \\leq n$ be two integers written in base $3$ as\n$$\nn = ^{(3)} \\overline{n_{m} n_{m-1} \\cdots n_{1} n_{0}}, \\quad k = ^{(3)} \\overline{k_{m} k_{m-1} \\cdots k_{1} k_{0}}\n$$\nsuch that $n_{m} \\neq 0$. We know from Lucas's theorem that\n$$\nr_{k} \\equiv \\binom{n}{k} \\equiv \\prod_{i=0}^{m} \\binom{n_{i}}{k_{i}} \\quad (\\bmod 3)\n$$\nIf there exists $0 \\leq i \\leq m$ such that $k_{i} > n_{i}$ then $\\binom{n_{i}}{k_{i}} = 0$ and therefore $r_{k} = 0$. Therefore, from now on we will restrict to $0 \\leq k \\leq n$ with $k_{i} \\leq n_{i}$ for all $0 \\leq i \\leq m$.\nLet $0 \\leq i \\leq m$. If $n_{i} = 0$ then $k_{i} = 0$. If $n_{i} = 1$ then $k_{i} \\in \\{0, 1\\}$. In all these cases $\\binom{n_{i}}{k_{i}} = 1$. If $n_{i} = 2$ then $k_{i} \\in \\{0, 1, 2\\}$ and $\\binom{n_{i}}{k_{i}} = 1$ if $k_{i} \\neq 1$ and $\\binom{n_{i}}{k_{i}} = 2$ if $k_{i} = 1$. Therefore, if the number $a$ of pairs $(n_{i}, k_{i}) = (2, 1)$, when $0 \\leq i \\leq m$, is odd then $\\binom{n}{k} \\equiv 2^{a} \\equiv 2 \\pmod{3}$, otherwise $\\binom{n}{k} \\equiv 1 \\pmod{3}$. We deduce that\n$$\ns(n) = 2A(n) + B(n),\n$$\nwhere $A(n)$ is the number of pairs of integers $(n, k)$ such that $0 \\leq k_{i} \\leq n_{i}$ for all $0 \\leq i \\leq m$ and the number of pairs $(n_{i}, k_{i}) = (2, 1)$, when $0 \\leq i \\leq m$, is odd, while $B(n)$ is the number of pairs of integers $(n, k)$ such that $0 \\leq k_{i} \\leq n_{i}$ for all $0 \\leq i \\leq m$ and the number of pairs $(n_{i}, k_{i}) = (2, 1)$, when $0 \\leq i \\leq m$, is even.\nDenote by $r$ the number of $0$'s in $n_{0}, n_{1}, n_{2}, \\ldots, n_{m}$, by $s$ the number of $1$'s and by $t$ the number of $2$'s. We have\n$$\nA(n) = 2^{s} \\left( \\binom{t}{1} 2^{t-1} + \\binom{t}{3} 2^{t-3} + \\binom{t}{5} 2^{t-5} + \\cdots \\right)\n$$\nand\n$$\nB(n) = 2^{s} \\left( \\binom{t}{0} 2^{t} + \\binom{t}{2} 2^{t-2} + \\binom{t}{4} 2^{t-4} + \\cdots \\right).\n$$\nWe deduce that\n$$\n\\begin{aligned}\ns(n) & = 2^{s} \\left( (\\binom{t}{0} + \\binom{t}{1}) 2^{t} + (\\binom{t}{2} + \\binom{t}{3}) 2^{t-2} + \\cdots \\right) \\\\\n& = 2^{s} \\left( \\binom{t+1}{1} 2^{t} + \\binom{t+1}{3} 2^{t-2} + \\cdots \\right) \\\\\n& = 2^{s} \\cdot \\frac{(2+1)^{t+1} - (2-1)^{t+1}}{2} = 2^{s-1} (3^{t+1} - 1).\n\\end{aligned}\n$$\n\na. If the first digit on the left of $n$ is $2$ then\n$$\n\\begin{aligned}\nn \\geq \\overline{2 \\underbrace{00 \\cdots 0}_{r} \\underbrace{11 \\cdots 1}_{s} \\underbrace{22 \\cdots 2}_{t-1}} & = 2 \\cdot 3^{r+s+t-1} + \\frac{3^{s} - 1}{2} \\cdot 3^{t-1} + 2 \\cdot \\frac{3^{t-1} - 1}{2} \\\\\n& = \\frac{4 \\cdot 3^{r+s} + 3^{s} + 1}{2} \\cdot 3^{t-1} - 1\n\\end{aligned}\n$$\nTherefore\n$$\nn - s(n) \\geq \\frac{(4 \\cdot 3^{r} + 1) \\cdot 3^{s} - 9 \\cdot 2^{s} + 1}{2} \\cdot 3^{t-1} - 1 + 2^{s-1}.\n$$\n- If $r \\geq 1$ then $n - s(n) \\geq \\frac{13 - 9 + 1}{2} \\cdot \\frac{1}{3} - 1 + \\frac{1}{2} > 0$\n- If $r = 0$ and $s \\geq 2$ then\n$$\nn - s(n) \\geq \\frac{45 \\cdot 3^{s-2} - 36 \\cdot 2^{s-2} + 1}{2} \\cdot 3^{t-1} - 1 + 2 > 0.\n$$\n- If $r = 0$ and $s = 1$ then $n \\leq \\overline{22 \\cdots 2 1}_{t} = 3^{t+1} - 2 < 3^{t+1} - 1 = s(n)$.\n- If $r = s = 0$ then $n = \\overline{22 \\cdots 2}_{t} = 3^{t} - 1 < \\frac{3^{t+1} - 1}{2} = s(n)$.\n\nb. If the first digit on the left of $n$ is $1$ then $s \\geq 1$ and\n$$\n\\begin{aligned}\nn \\geq \\overline{1 \\underbrace{00 \\cdots 0}_{r} \\underbrace{11 \\cdots 1}_{s-1} \\underbrace{22 \\cdots 2}_{t}} & = 3^{r+s+t-1} + \\frac{3^{s-1} - 1}{2} \\cdot 3^{t} + 2 \\cdot \\frac{3^{t} - 1}{2} \\\\\n& = \\frac{2 \\cdot 3^{r+s-1} + 3^{s-1} + 1}{2} \\cdot 3^{t} - 1\n\\end{aligned}\n$$\nTherefore\n$$\nn - s(n) \\geq \\frac{(2 \\cdot 3^{r} + 1) \\cdot 3^{s-1} - 6 \\cdot 2^{s-1} + 1}{2} \\cdot 3^{t} + 2^{s-1} - 1.\n$$\n- If $r \\geq 1$ and because $s \\geq 1$ we have\n$$\nn - s(n) \\geq \\frac{7 \\cdot 3^{s-1} - 6 \\cdot 2^{s-1} + 1}{2} \\cdot 3^{t} + 2^{s-1} - 1 \\geq 1 + 1 - 1 > 0.\n$$\n- If $r = 0$ and $s \\geq 3$ then\n$$\nn - s(n) \\geq \\frac{3 \\cdot (3^{s-1} - 2^{s}) + 1}{2} \\cdot 3^{t} + 2^{s-1} - 1 \\geq 2 + 4 - 1 > 0.\n$$\n- If $r = 0$ and $s = 2$ then $n \\leq \\overline{1 \\underbrace{22 \\cdots 2}_{t} 1} = 2(3^{t+1} - 1) = s(n)$, and the equality is satisfied precisely when $n = \\overline{1 \\underbrace{22 \\cdots 2}_{t} 1}$.\n- If $r = 0$ and $s = 1$ then\n$$\nn = \\overline{1 \\underbrace{22 \\cdots 2}_{t}} = 3^{t+1} - 3^{t} - 1 < 3^{t+1} - 1 = s(n).\n$$\n\nFinally, we deduce that if in the digits of $n$ written in base $3$,\n(a) there is at least one $0$, or three $1$'s, or no $0$'s and two $1$'s with the digit on the left is $2$, then $s(n) < n$;\n(b) $n = \\overline{122 \\cdots 21}$, then $s(n) = n$;\n(c) there are no $0$'s and two $1$'s with the digit on the left is $1$ and the digit on the right is $2$, or there are no $0$'s and at most one $1$, then $s(n) > n$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-november-2023-0kvd",
+      "name": "HMMT November 2023 #0kvd",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT November 2023",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic properties of binomial coefficients",
+        "Combinatorics",
+        "Divisibility / Factorization",
+        "Factorization techniques"
+      ],
+      "statement": "Problem:\n\nCompute the smallest positive integer $k$ such that $49$ divides $\\binom{2k}{k}$.",
+      "interaction": {
+        "type": "integer",
+        "correct": "25"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nThe largest $a$ such that $7^{a}$ divides $\\binom{2k}{k}$ is equal to the number of carries when you add $k + k$ in base $7$, by Kummer's Theorem. Thus, we need two carries, so $2k$ must have at least $3$ digits in base $7$. Hence, $2k \\geq 49$, so $k \\geq 25$. We know $k = 25$ works because $25 + 25 = 34_{7} + 34_{7} = 101_{7}$ has two carries."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "harvard-mit-mathematics-tournament-0j2g",
+      "name": "Harvard-MIT Mathematics Tournament #0j2g",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Mathematics Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Algebraic properties of binomial coefficients",
+        "Combinatorics",
+        "Polynomial operations"
+      ],
+      "statement": "Problem:\nShow that, for every positive integer $n$, there exists a monic polynomial of degree $n$ with integer coefficients such that the coefficients are decreasing and the roots of the polynomial are all integers.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nWe claim we can find values $a$ and $b$ such that $p(x) = (x - a)(x + b)^n$ is a polynomial of degree $n+1$ that satisfies these constraints. We show that its coefficients are decreasing by finding a general formula for the coefficient of $x^k$.\n\nThe coefficient of $x^k$ is $b^k \\binom{n}{k} - a b^{k-1} \\binom{n}{k-1}$, which can be seen by expanding out $(x + b)^n$ and then multiplying by $(x - a)$. Then we must prove that\n$$\nb^{k+1} \\binom{n}{k+1} - a b^k \\binom{n}{k} < b^k \\binom{n}{k} - a b^{k-1} \\binom{n}{k-1}\n$$\nor\n$$\na b^{k-1} \\left(b \\binom{n}{k} - \\binom{n}{k-1}\\right) > b^k \\left(b \\binom{n}{k+1} - \\binom{n}{k}\\right) .\n$$\nChoose $b > \\max \\left(\\frac{\\binom{n}{k}}{\\binom{n}{k-1}}\\right)$ in order to make sure the right-hand term in each product on each side of the inequality sign is positive (we'll be dividing by it, so this makes things much easier), and choose $a > \\max \\left(\\frac{b\\left(b \\binom{n}{k+1} - \\binom{n}{k}\\right)}{b \\binom{n}{k} - \\binom{n}{k-1}}\\right)$ to make sure the inequality always holds. Since there are only finite values that $k$ can take on given a fixed $n$ (namely, integers between 0 and $n$ inclusive), we can always find values of $a$ and $b$ that satisfy these constraints."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "south-african-mathematics-olympiad-third-round-0esf",
+      "name": "South African Mathematics Olympiad Third Round #0esf",
+      "url": "https://usamoguide.com/",
+      "source": "South African Mathematics Olympiad Third Round",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic properties of binomial coefficients",
+        "Combinatorics",
+        "Divisibility / Factorization",
+        "Induction / smoothing"
+      ],
+      "statement": "Let $k$ and $m$ be integers with $1 < k < m$. For a positive integer $i$, let $L_i$ be the least common multiple of $1, 2, \\dots, i$. Prove that $k$ is a divisor of $L_i \\cdot \\left[\\binom{m}{i} - \\binom{m-k}{i}\\right]$ for all $i \\ge 1$. [Here, $\\binom{n}{i} = \\frac{n!}{i!(n-i)!}$ denotes a binomial coefficient. Note that $\\binom{n}{i} = 0$ if $n < i$.]",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nWe prove the statement by induction on $m$. When $m = k$, we have\n$$\nL_i \\left[ \\binom{k}{i} - \\binom{0}{i} \\right] = L_i \\binom{k}{i} = L_i \\cdot \\frac{k!}{i!(k-i)!} = k \\cdot \\frac{L_i}{i} \\cdot \\frac{(k-1)!}{(i-1)!(k-i)!} = k \\cdot \\frac{L_i}{i} \\cdot \\binom{k-1}{i-1}.\n$$\nSince $\\frac{L_i}{i}$ is an integer (by definition of $L_i$), and $\\binom{k-1}{i-1}$ is a binomial coefficient and thus also an integer, we see that $k$ is indeed a divisor.\n\nFor the induction step, assume that the statement holds for a specific value of $m$. We use the recursion $\\binom{m+1}{i} = \\binom{m}{i} + \\binom{m}{i-1}$ to show that it holds for $m+1$ as well:\n$$\n\\begin{aligned}\nL_i \\left[ \\binom{m+1}{i} - \\binom{m+1-k}{i} \\right] &= L_i \\left[ \\binom{m}{i} - \\binom{m-k}{i} \\right] + L_i \\left[ \\binom{m}{i-1} - \\binom{m-k}{i-1} \\right] \\\\\n&= L_i \\left[ \\binom{m}{i} - \\binom{m-k}{i} \\right] + \\frac{L_i}{L_{i-1}} \\cdot L_{i-1} \\left[ \\binom{m}{i-1} - \\binom{m-k}{i-1} \\right].\n\\end{aligned}\n$$\nNote that $k$ divides both $L_i[\\binom{m}{i} - \\binom{m-k}{i}]$ and $L_{i-1}[\\binom{m}{i-1} - \\binom{m-k}{i-1}]$ by the induction hypothesis (if $i=1$, the latter term is simply zero), and $L_{i-1}$ (the least common multiple of $1, 2, \\dots, i-1$) divides $L_i$ (the least common multiple of $1, 2, \\dots, i$, or equivalently the least common multiple of $L_{i-1}$ and $i$). It follows that $k$ is also a divisor of $L_i[\\binom{m+1}{i} - \\binom{m+1-k}{i}]$, which completes the proof."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    }
+  ]
+}

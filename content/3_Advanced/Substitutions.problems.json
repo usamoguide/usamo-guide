@@ -16,6 +16,106 @@
       "solutionMetadata": {
         "kind": "none"
       }
+    },
+    {
+      "uniqueId": "harvard-mit-mathematics-tournament-0j70",
+      "name": "Harvard-MIT Mathematics Tournament #0j70",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Mathematics Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Applications",
+        "Calculus",
+        "Derivatives",
+        "Differential Calculus"
+      ],
+      "statement": "Problem:\n\nLet $f: \\mathbb{R} \\rightarrow \\mathbb{R}$ be a differentiable function such that $f(0)=0$, $f(1)=1$, and $\\left|f^{\\prime}(x)\\right| \\leq 2$ for all real numbers $x$. If $a$ and $b$ are real numbers such that the set of possible values of $\\int_{0}^{1} f(x) d x$ is the open interval $(a, b)$, determine $b-a$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nAnswer: $\\frac{3}{4}$\n\nDraw lines of slope $\\pm 2$ passing through $(0,0)$ and $(1,1)$. These form a parallelogram with vertices $(0,0)$, $(.75,1.5)$, $(1,1)$, $(.25,-.5)$. By the mean value theorem, no point of $(x, f(x))$ lies outside this parallelogram, but we can construct functions arbitrarily close to the top or the bottom of the parallelogram while satisfying the condition of the problem. So $(b-a)$ is the area of this parallelogram, which is $\\frac{3}{4}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "the-68th-romanian-mathematical-olympiad-0bz1",
+      "name": "THE 68th ROMANIAN MATHEMATICAL OLYMPIAD #0bz1",
+      "url": "https://usamoguide.com/",
+      "source": "THE 68th ROMANIAN MATHEMATICAL OLYMPIAD",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Calculus",
+        "Integral Calculus",
+        "Limits",
+        "Precalculus"
+      ],
+      "statement": "a) Exhibit a continuous function $f: (0, \\infty) \\to \\mathbb{R}$ such that\n$$\n\\lim_{x \\to \\infty} \\frac{1}{x^2} \\int_0^x f(t) \\, dt = 1,\n$$\nbut $f(x)/x$ has not a limit as $x \\to \\infty$.\nb) Let $f: (0, \\infty) \\to \\mathbb{R}$ be an increasing function such that\n$$\n\\lim_{x \\to \\infty} \\frac{1}{x^2} \\int_0^x f(t) \\, dt = 1.\n$$",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\na) The function $f: (0, \\infty) \\to \\mathbb{R}$, $f(x) = 2x + 2x \\cos x^2$, is clearly continuous,\n$$\n\\lim_{x \\to \\infty} \\frac{1}{x^2} \\int_0^x f(t) \\, dt = \\lim_{x \\to \\infty} \\left( 1 + \\frac{\\sin x^2}{x^2} \\right) = 1,\n$$\nbut $f(x)/x$ has obviously not a limit as $x \\to \\infty$. Another example is the function $x \\mapsto 4x(\\cos x)^2$, $x > 0$; verifications are routine, and hence omitted.\n\nb) Let $g: (0, \\infty) \\to \\mathbb{R}$, $g(x) = x^{-2} \\int_0^x f(t) \\, dt - 1$, so $g(x) \\to 0$ as $x \\to \\infty$. Fix a small enough $\\varepsilon > 0$. Since $g(x) \\to 0$ as $x \\to \\infty$, if $x$ is large enough, then\n$$\n|g(x - \\varepsilon x)| < \\varepsilon^2, \\quad |g(x)| < \\varepsilon^2 \\quad \\text{and} \\quad |g(x + \\varepsilon x)| < \\varepsilon^2. \\quad (*)\n$$\nConsider such an $x$; since $f$ is increasing,\n$$\n\\frac{1}{\\varepsilon x} \\int_{x-\\varepsilon x}^{x} f(t) \\, dt \\le f(x) \\le \\frac{1}{\\varepsilon x} \\int_{x}^{x+\\varepsilon x} f(t) \\, dt.\n$$\nAlternatively, but equivalently, in terms of $g$,\n$$\n2 - \\varepsilon + \\frac{g(x)}{\\varepsilon} - (1 - \\varepsilon)^2 \\cdot \\frac{g(x - \\varepsilon x)}{\\varepsilon} \\le \\frac{f(x)}{x} \\le 2 + \\varepsilon + (1 + \\varepsilon)^2 \\cdot \\frac{g(x + \\varepsilon x)}{\\varepsilon} - \\frac{g(x)}{\\varepsilon},\n$$\nso, by (*),\n$$\n2 - 2\\varepsilon - \\varepsilon(1 - \\varepsilon)^2 < f(x)/x < 2 + 2\\varepsilon + \\varepsilon(1 + \\varepsilon)^2.\n$$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "74th-romanian-mathematical-olympiad-0chz",
+      "name": "74th Romanian Mathematical Olympiad #0chz",
+      "url": "https://usamoguide.com/",
+      "source": "74th Romanian Mathematical Olympiad",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Applications",
+        "Calculus",
+        "Differential Calculus",
+        "Integral Calculus"
+      ],
+      "statement": "Let $f : [0, \\infty) \\to \\mathbb{R}$ be a differentiable function, with continuous derivative, such that $f(0) = 0$, and $0 \\le f'(x) \\le 1$, for any $x > 0$. Prove that\n$$\n\\int_{0}^{a} f(t)^{2n+1} dt \\le (n+1) \\cdot \\left( \\int_{0}^{a} f(t)^{n} dt \\right)^{2},\n$$\nfor any $a > 0$ and $n \\in \\mathbb{N}^*$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nBecause $f'(x) \\ge 0$ for any $x \\ge 0$, the function $f$ is monotonically increasing, so that $f(x) \\ge f(0) = 0$, for any $x \\ge 0$.\n\nConsider an arbitrary fixed $n \\in \\mathbb{N}^*$ and the function $F : [0, \\infty) \\to \\mathbb{R}$ defined for any $x \\ge 0$ by\n$$\nF(x) = (n + 1) \\cdot \\left( \\int_{0}^{x} f(t)^{n} dt \\right)^{2} - \\int_{0}^{x} f(t)^{2n+1} dt.\n$$\nWe will show that $F$ is monotonically increasing, which, since $F(0) = 0$, will prove the stated inequality.\n\nThe function $f$ being continuous, $F$ is differentiable and\n$$\n\\begin{aligned}\nF'(x) &= 2(n + 1) \\cdot \\left( \\int_{0}^{x} f(t)^{n} dt \\right) \\cdot f(x)^{n} - f(x)^{2n+1} \\\\\n&= f(x)^{n} \\cdot \\left( 2(n + 1) \\cdot \\left( \\int_{0}^{x} f(t)^{n} dt \\right) - f(x)^{n+1} \\right).\n\\end{aligned}\n$$\nBecause $f'(x) \\le 1$, for any $x \\ge 0$, we have that $f(x)^n \\ge f(x)^n \\cdot f'(x)$, $\\forall x \\ge 0$, hence\n$$\n(n + 1) \\cdot \\left( \\int_{0}^{x} f(t)^{n} dt \\right) \\ge \\int_{0}^{x} (n + 1) \\cdot f(t)^{n} \\cdot f'(t) dt = f(x)^{n+1}.\n$$\nIt follows that\n$$\n\\begin{aligned}\nF'(x) &= f(x)^n \\cdot \\left( 2(n + 1) \\cdot \\left( \\int_{0}^{x} f(t)^n dt \\right) - f(x)^{n+1} \\right) \\ge \\\\\n&\\ge f(x)^n \\cdot \\left( 2 \\cdot f(x)^{n+1} - f(x)^{n+1} \\right) = f(x)^{2n+1} \\ge 0,\n\\end{aligned}\n$$\nfor any $x \\ge 0$. Thus, $F$ is increasing, and so $F(x) \\ge F(0) = 0$, for any $x \\ge 0$. We obtain the stated inequality."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "62nd-romanian-mathematical-olympiad-0bbl",
+      "name": "62nd ROMANIAN MATHEMATICAL OLYMPIAD #0bbl",
+      "url": "https://usamoguide.com/",
+      "source": "62nd ROMANIAN MATHEMATICAL OLYMPIAD",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Calculus",
+        "Derivatives",
+        "Differential Calculus",
+        "Integral Calculus"
+      ],
+      "statement": "Let $f : \\mathbb{R} \\to \\mathbb{R}$ be a non-decreasing function and $F : \\mathbb{R} \\to \\mathbb{R}$ a function having right and left finite derivatives at any point in $\\mathbb{R}$ and $F(0) = 0$. Suppose that $\\lim_{x \\uparrow x_0} f(x) \\le F'_s(x_0)$ and $\\lim_{x \\downarrow x_0} f(x) \\ge F'_d(x_0)$, for any $x_0 \\in \\mathbb{R}$. Prove that $F(x) = \\int_0^x f(t) \\, dt$, $x \\in \\mathbb{R}$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nConsider the function $G : \\mathbb{R} \\to \\mathbb{R}$, given by $G(x) = F(x) - \\int_0^x f(t) \\, dt$. Let $x_0 \\in \\mathbb{R}$, $x \\ne x_0$. Then\n$$\nF(x) = \\frac{F(x) - F(x_0)}{x - x_0} \\cdot (x - x_0) + F(x_0).\n$$\nAs $F$ has right and left finite derivatives in $x_0$, the function $x \\mapsto \\frac{F(x)-F(x_0)}{x-x_0}$, $x \\ne x_0$, is bounded around $x_0$, so $\\lim_{x \\to x_0} F(x) = F(x_0)$. So $G$ is continuous.\n\nLet us show that $G$ has finite right and left derivatives in $x_0 \\in \\mathbb{R}$, $G'_s(x_0) \\ge 0$ and $G'_d(x_0) \\le 0$. Let $x > x_0$. Because $\\lim_{x \\downarrow x_0} f(x) \\le f(t) \\le f(x)$, $x_0 < t \\le x$, we get\n$$\n\\lim_{x \\downarrow x_0} f(x) \\le \\frac{1}{x-x_0} \\int_{x_0}^{x} f(t) \\, dt \\le f(x),\n$$\nso\n$$\n\\lim_{x \\downarrow x_0} \\frac{1}{x-x_0} \\int_{x_0}^{x} f(t) \\, dt = \\lim_{x \\downarrow x_0} f(x).\n$$\n\nConsequently\n$$\n\\begin{aligned}\n\\lim_{x \\downarrow x_0} \\frac{G(x) - G(x_0)}{x - x_0} &= \\lim_{x \\downarrow x_0} \\left( \\frac{F(x) - F(x_0)}{x - x_0} - \\frac{1}{x - x_0} \\int_{x_0}^{x} f(t) \\, dt \\right) \\\\\n&= F'_d(x_0) - \\lim_{x \\downarrow x_0} f(x) \\le 0.\n\\end{aligned}\n$$\n\nAnalogously, $\\lim_{x \\uparrow x_0} \\frac{G(x) - G(x_0)}{x - x_0} = F'_s(x_0) - \\lim_{x \\uparrow x_0} f(x) \\ge 0$.\nIn conclusion, $0 \\le G'_s(x) < \\infty$ and $-\\infty < G'_d(x) \\le 0$, for any real $x$, therefore\n$$\n\\lim_{\\epsilon \\downarrow 0} \\frac{G(x - \\epsilon) - G(x - \\epsilon/2)}{\\epsilon} = -\\frac{1}{2} G'_s(x) \\le 0, \\quad x \\in \\mathbb{R},\n$$\nand\n$$\n\\lim_{\\epsilon \\downarrow 0} \\frac{G(x + \\epsilon) - G(x + \\epsilon/2)}{\\epsilon} = \\frac{1}{2} G'_d(x) \\le 0, \\quad x \\in \\mathbb{R}.\n$$\n\nLet us show that $G$ is constant. Consider $a < b$, such that $G(a) \\ne G(b)$.\nIf $G(a) < G(b)$, consider $\\lambda > (G(a) - G(b))/(b - a)$. The function $H : [a, b] \\to \\mathbb{R}$, $H(x) = G(x) + \\lambda x$, is continuous, $H(a) < H(b)$ and\n$$\n\\lim_{\\epsilon \\downarrow 0} \\frac{H(x + \\epsilon) - H(x + \\epsilon/2)}{\\epsilon} = \\frac{1}{2} G'_d(x) + \\frac{\\lambda}{2} \\le \\frac{\\lambda}{2} < 0, \\quad x \\in \\mathbb{R}.\n$$\nSo, for any real $x$, there is $\\delta(x) > 0$, such that $H(x + \\epsilon) < H(x + \\epsilon/2)$, $0 < \\epsilon < \\delta(x)$. Let $c \\in [a, b]$, such that $H(c) = \\min\\{H(x) : a \\le x \\le b\\}$. Because $H(a) < H(b)$, we have $a \\le c < b$. Consider a number $\\epsilon < \\min(b - c, \\delta(c))$. Then\n$$\nH(c) \\le H(c + \\epsilon) < H(c + \\epsilon/2) < \\dots < H(c + \\epsilon/2^n) < \\dots \\le H(c),\n$$\n(the last inequality is a consequence of the continuity of $H$), which is a contradiction.\nIf $G(a) > G(b)$, proceed analogously: consider $\\lambda < (G(a) - G(b))/(b - a)$. In this case the corresponding continuous function $H(x) = G(x) + \\lambda x$ satisfies $H(a) > H(b)$ and\n$$\n\\lim_{\\epsilon \\downarrow 0} \\frac{H(x - \\epsilon) - H(x - \\epsilon/2)}{\\epsilon} = -\\frac{1}{2} G'_s(x) - \\frac{\\lambda}{2} \\le -\\frac{\\lambda}{2} < 0, \\quad x \\in \\mathbb{R}.\n$$\nThat is, for any real $x$, there exists $\\delta(x) > 0$, such that $H(x - \\epsilon) < H(x - \\epsilon/2)$, $0 < \\epsilon < \\delta(x)$. Let $c \\in [a, b]$, such that $H(c) = \\min\\{H(x) : a \\le x \\le b\\}$. Because $H(a) > H(b)$, we get $a < c \\le b$. Fix a real positive number $\\epsilon < \\min(c - a, \\delta(c))$. Then\n$$\nH(c) \\le H(c - \\epsilon) < H(c - \\epsilon/2) < \\dots < H(c - \\epsilon/2^n) < \\dots \\le H(c),\n$$\nwhich is a contradiction.\n\nWe thus proved that $G$ is constant. Taking into account $G(0) = 0$, we get $G(x) = 0$, for any real $x$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
     }
   ]
 }

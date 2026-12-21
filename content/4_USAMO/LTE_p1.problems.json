@@ -1,0 +1,304 @@
+{
+  "MODULE_ID": "lifting-the-exponent-lemma-p1",
+  "practice": [
+    {
+      "uniqueId": "balkan-mathematical-olympiad-00tq",
+      "name": "Balkan Mathematical Olympiad #00tq",
+      "url": "https://usamoguide.com/",
+      "source": "Balkan Mathematical Olympiad",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Divisibility / Factorization",
+        "Floors and ceilings",
+        "Modular Arithmetic"
+      ],
+      "statement": "A natural number $n$ is given. Determine all $(n-1)$-tuples of nonnegative integers $a_1, a_2, \\dots, a_{n-1}$ such that\n$$\n\\left[ \\frac{m}{2^n - 1} \\right] + \\left[ \\frac{2m + a_1}{2^n - 1} \\right] + \\left[ \\frac{2^2m + a_2}{2^n - 1} \\right] + \\left[ \\frac{2^3m + a_3}{2^n - 1} \\right] + \\dots + \\left[ \\frac{2^{n-1}m + a_{n-1}}{2^n - 1} \\right] = m\n$$\nholds for all $m \\in \\mathbb{Z}$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\n**Solution 1.** We will show that there is a unique such $n$-tuple: $a_k = 2^{n-1} + 2^{k-1} - 1$ for $k = 1, \\dots, n-1$.\nWrite $N = 2^n - 1$ and $f_k(x) = \\left[ \\frac{2^k x + a_k}{N} \\right]$ for $k = 0, 1, \\dots, n-1$, where $a_0 = 0$. Since\n$$\n\\sum_{k=0}^{n-1} f_k(m) - \\sum_{k=0}^{n-1} f_k(m-1) = 1,\n$$\nfor each $m \\in \\mathbb{Z}$, there is exactly one $k$ for which $f_k(m) = f_k(m-1) + 1$. We work modulo $N$. The last equality holds if and only if $2^k m + a_k \\in \\{0, 1, \\dots, 2^k - 1\\}$. I.e. if and only if\n$$\n2^k m \\in \\{-a_k, 1-a_k, \\dots, 2^k-1-a_k\\}.\n$$\nMultiplying with $2^{n-k}$, and noting that $2^n \\equiv 1 \\bmod N$, we get the following:\nFor each $m \\in \\mathbb{Z}$ there is a unique $k \\in \\{0, 1, \\dots, n-1\\}$ such that $m \\in B_k$ (modulo $N$) where\n$$\nB_k = \\{b_k, b_k + 2^{n-k}, \\dots, b_k + (2^k - 1)2^{n-k}\\}\n$$\nwith $b_k = -2^{n-k}a_k$. Therefore the problem condition is equivalent to $\\bigcup_{k=0}^{n-1} B_k$ being a partition of $\\{0, 1, \\dots, N-1\\}$.\nFor a number $b$ and set a $A \\subseteq \\mathbb{Z}$ we write $b + A = \\{b + a : a \\in A\\}$. With this notation, $B_{n-1} = b_{n-1} + \\{0, 2, 4, \\dots, 2^n - 2\\}$. The set $B_{n-2} = b_{n-2} + \\{0, 4, 8, \\dots, 2^n - 4\\}$ is contained in $\\overline{B_{n-1}} = b_{n-1} + \\{1, 3, \\dots, 2^n - 3\\}$, implying $b_{n-2}, b_{n-2} + 2^n - 4 \\in \\overline{B_{n-1}}$, which holds only if $b_{n-2} \\equiv b_{n-1} + 1$. Further, the set $B_{n-3} = b_{n-3} + \\{0, 8, 16, \\dots, 2^n - 8\\}$ is contained in $\\overline{B_{n-1}} \\cup \\overline{B_{n-2}} = b_{n-1} + \\{3, 7, \\dots, 2^n - 5\\}$, so we must have $b_{n-3} \\equiv b_{n-1} + 3$. Similarly, $b_{n-4} \\equiv b_{n-1} + 7$ etc. In general, $b_{n-k} \\equiv b_{n-1} + 2^{k-1} - 1$ for $k = 1, \\dots, n-1$. It follows that $b_0 \\equiv b_{n-1} + 2^{n-1} - 1$. On the other hand, we have $b_0 = 0$, which gives $b_{n-1} \\equiv 1 - 2^{n-1}$ and therefore $b_k \\equiv 2^{n-1-k} - 2^{n-1}$. Thus $a_k \\equiv -2^k b_k \\equiv 2^{n+k-1} - 2^{n-1} \\equiv 2^{n-1} + 2^{k-1} - 1$ for $k = 1, \\dots, n-1$.\nFinally, $\\sum_k f_k(0) = 0$ implies $a_k < N$ for all $k$, so we conclude that $a_k = 2^{n-1} + 2^{k-1} - 1$ for each $k = 1, 2, \\dots, n-1$.\n\n\n**Solution 2.** We will use the identity\n$$\n[x] + \\left\\lfloor x + \\frac{1}{N} \\right\\rfloor + \\left\\lfloor x + \\frac{2}{N} \\right\\rfloor + \\dots + \\left\\lfloor x + \\frac{N-1}{N} \\right\\rfloor = [Nx]\n$$\nwhich holds for every $x \\in \\mathbb{R}$ and every $N \\in \\mathbb{N}$. (One can check this by noting that the difference between the two sides of the identity is periodic with period $1/N$ and that the identity clearly holds for $x \\in [0, \\frac{1}{N})$.)\nWriting $a_0 = 0$ and $N = 2^n - 1$ we observe that\n$$\nm = \\sum_{k=0}^{n-1} \\left\\lfloor \\frac{2^k m + a_k}{N} \\right\\rfloor = \\sum_{r=0}^{2^k-1} \\sum_{r=0}^{2^k-1} \\left\\lfloor \\frac{m + \\frac{a_k}{2^k}}{N} + \\frac{r}{2^k} \\right\\rfloor = \\sum_{k=0}^{n-1} \\sum_{r=0}^{2^k-1} \\left\\lfloor \\frac{m + \\frac{a_k + rN}{2^k}}{N} \\right\\rfloor . \\quad (1)\n$$\nIt follows that $c_{r,k} = \\left\\lceil \\frac{a_k+rN}{2^k} \\right\\rceil$ are all distinct modulo $N$ for $k = 0, 1, \\dots, n-1$ and $r = 0, 1, \\dots, 2^k - 1$. Indeed if two (or more) of them are congruent to $t$, then writing $f(t)$ for the right hand side of (1) we get $1 = f(-t) - f(-t-1) \\ge 2$, a contradiction.\nSince $N = 2^n - 1$, then $c_{r,k} = r2^{n-k} + d_{r,k}$, where $d_{r,k} = \\left\\lceil \\frac{a_k-r}{2^k} \\right\\rceil$. Because $c_{0,0} = 0$, then $c_{0,k} \\ne 0$ for each $k \\ne 0$ giving $a_k \\ge 2^k$ for each $k \\ge 1$. Setting $m = 0$ in the original equation gives $a_k < N$ for each $k$ and so $d_{0,k} \\le 2^{n-k} - 1$ for each $k$. Furthermore\n$$\n2^{n-k} - 1 \\ge d_{0,k} \\ge d_{1,k} \\ge \\dots \\ge d_{2^k-1,k} \\ge d_{2^k,k} = d_{0,k} - 1 \\ge 0. \\quad (2)\n$$\nIn particular $0 \\le c_{r,k} = r2^{n-k} + d_{r,k} \\le (2^n - 2^{n-k}) + (2^{n-k} - 1) = N$. For $k = 0, 1, 2, \\dots, n-1$ define $A_k = \\{c_{r,k} : r = 0, 1, \\dots, 2^k - 1\\}$. From the above, since $A_0 = \\{0\\}$, we must have that $A_1 \\cup A_2 \\cup \\dots \\cup A_{n-1} = \\{1, 2, \\dots, N-1\\}$.\nFor a natural number $t$ let $v_2(t)$ be as usual the largest exponent such that $2^{v_2(t)}|t$. Let\n$$\nf(t) = n - v_2(t) - 1, \\quad g(t) = \\frac{t - 2^{v_2(t)}}{2^{1+v_2(t)}} , \\quad \\text{and} \\quad h(t) = 2^{f(t)} - 1 - g(t).\n$$\nNote that $f(t)$ uniquely determines $v_2(t)$ and together with $g(t)$ they uniquely determine $t$. Similarly $h(t)$ and $g(t)$ uniquely determine $t$.\n**Claim.** For each $t \\in \\{1, 2, \\dots, 2^{n-1} - 1\\}$ we have:\n(i) $d_{g(t),f(t)} = 2^{v_2(t)}$,\n(ii) $d_{h(t),f(t)} = 2^{v_2(t)} - 1$,\n(iii) $c_{g(t),f(t)} = t$,\n(iv) $c_{h(t),f(t)} = N - t$.\n**Proof of Claim.** We proceed by induction on $t$. For $t = 1$ we have $v_2(1) = 0, f(1) = n-1, g(1) = 0$ and $h(1) = 2^{n-1} - 1$. From (2) we have $1 \\ge d_{0,n-1}$ and $d_{0,n-1} - 1 \\ge 0$ proving (i). Also, $c_{g(1),f(1)} = c_{0,n-1} = d_{0,n-1} = 1$ proving (iii). From (2) we have $1 \\ge d_{2^{n-1}-1,n-1} \\ge 0$. But $c_{2^{n-1}-1,n-1} = 2^n - 2 + d_{2^{n-1}-1,n-1} = N - 1 + d_{2^{n-1}-1,n-1}$. Since $c_{2^{n-1}-1,n-1} \\le N-1$ we deduce both (ii) and (iv).\nAssume now that the result is true for $t = s - 1$. We will prove the result for $t = s$.\n**Case 1:** If $s - 1 = 2u$ is even, then $v_2(s) = 0$, so $f(s) = n-1, g(s) = u$ and $h(s) = 2^{n-1} - 1 - u$.\nBy the induction hypothesis, since all the $c_{r,k}$'s are distinct, we must have\n$$\ns \\le c_{g(s),f(s)} = 2u + d_{g(s),f(s)} = s - 1 + d_{g(s),f(s)}\n$$\nand\n$$\nN - s \\ge c_{h(s),f(s)} = 2^n - 2 - 2u + d_{h(s),f(s)} = N - s + d_{h(s),f(s)}.\n$$\nFrom the above we must have $d_{g(s),f(s)} \\ge 1$ and $d_{h(s),f(s)} \\le 0$. But from (2) any two $d_{r,k}$'s for fixed $k$ differ by at most 1. This can only be achieved if we have equalities everywhere proving (i)-(iv).\n**Case 2:** If $s - 1 = 2u + 1$ is odd, then we write $s = 2u + 2 = 2^v w$ for some odd $w$. Then $v_2(s) = v$ and so $k = f(s) = n - 1 - v$ and $r = g(s) = (w - 1)/2$. Also $h(s) = 2^k - 1 - r$. By the induction hypothesis we must have\n$$\ns \\le c_{r,k} = r2^{n-k} + d_{r,k} = 2^v(w-1) + d_{r,k} = s - 2^v + d_{r,k}\n$$\nand\n$$\n\\begin{align*}\nN - s \\ge c_{h(s),k} &= (2^k - 1 - r)2^{n-k} + d_{h(s),k} \\\\\n&= 2^n - 2^{v+1} - s + 2^v + d_{h(s),k} \\\\\n&= N + 1 - s - 2^v + d_{h(s),k}.\n\\end{align*}\n$$\nFrom the above we must have $d_{r,k} \\ge 2^v$ and $d_{h(s),k} \\le 2^v - 1$. As in Case 1 we must have equalities everywhere proving (i)-(iv). $\\square$\nFor $t = 2^{n-1} - 2^{n-k-1}$ we have $v_2(t) = n-k-1, f(t) = k, g(t) = 2^{k-1}-1$ and $h(t) = 2^k - 1 - (2^{k-1}-1) = 2^{k-1}$. Thus from (ii) and (iv) we get\n$$\n\\left[ \\frac{a_k - (2^{k-1} - 1)}{2^k} \\right] = 2^{n-k-1} \\quad \\text{and} \\quad \\left[ \\frac{a_k - 2^{k-1}}{2^k} \\right] = 2^{n-k-1} - 1.\n$$\nThis is only possible if $a^k = 2^k \\cdot 2^{n-k-1} + (2^{k-1}-1) = 2^{n-1} + 2^{k-1} - 1$ as required."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "balkan-mathematical-olympiad-00r8",
+      "name": "Balkan Mathematical Olympiad #00r8",
+      "url": "https://usamoguide.com/",
+      "source": "Balkan Mathematical Olympiad",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic properties of binomial coefficients",
+        "Combinatorics",
+        "Divisibility / Factorization",
+        "Enumeration with symmetry"
+      ],
+      "statement": "For an arbitrary positive integer $s$, we denote by $v_2(s)$ the exponent of the biggest power of $2$ which divides $s$, i.e. $2^{v_2(s)}$ is a divisor of $s$, but $2^{v_2(s)+1}$ is not. Show that for every positive integer $m$ the following equality holds:\n$$\nv_2\\left(\\prod_{n=1}^{2^m} \\binom{2n}{n}\\right) = m2^{m-1} + 1.\n$$",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nFirst we will prove the following auxiliary lemma:\n\n**Lemma.** For $n$ positive integer, the number of ones in its binary representation is exactly $v_2\\left(\\binom{2n}{n}\\right)$.\n\n**Proof of the Lemma.** Let $n_{(2)} = \\overline{b_k b_{k-1} \\dots b_1 b_0}$ be the binary representation of $n$. Then $n = \\sum_{i=0}^{k} b_i 2^i$ and using the formula $v_2(n) = \\sum_{i \\ge 1} \\lfloor \\frac{n}{2^i} \\rfloor$ we obtain:\n$$\n\\begin{aligned}\nv_2\\left(\\binom{2n}{n}\\right) &= v_2((2n)!) - 2v_2(n!) \\\\\n&= \\sum_{i \\ge 1} \\left(\\lfloor \\frac{2n}{2^i} \\rfloor - 2\\lfloor \\frac{n}{2^i} \\rfloor\\right) \\\\\n&= \\sum_{j=0}^{k} \\left(\\lfloor \\frac{n}{2^j} \\rfloor - 2\\lfloor \\frac{n}{2^{j+1}} \\rfloor\\right).\n\\end{aligned}\n$$\nNow the result follows noticing that $\\lfloor \\frac{n}{2^j} \\rfloor - 2 \\lfloor \\frac{n}{2^{j+1}} \\rfloor = b_j$ for every $j = 0, 1, \\dots, k$. $\\square$\n\nUsing the lemma, we have to find the total number of ones in the binary representation of all numbers smaller or equal to $2^m = \\overline{100\\dots0_2}$, where the number of zeros is equal to $m$. But the numbers with exactly $k$ zeros are $\\binom{m}{k}$ in total, so they contribute $k \\binom{m}{k} = m \\binom{m-1}{k-1}$ in the total sum. Using all these facts we conclude that:\n$$\nv_2\\left(\\prod_{n=1}^{2^m} \\binom{2n}{n}\\right) = \\sum_{n=1}^{2^m} v_2\\left(\\binom{2n}{n}\\right) = 1 + \\sum_{k=1}^{m} m \\binom{m-1}{k-1} = 1 + m2^{m-1}.\n$$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "final-round-of-national-olympiad-056q",
+      "name": "Final Round of National Olympiad #056q",
+      "url": "https://usamoguide.com/",
+      "source": "Final Round of National Olympiad",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Divisibility / Factorization",
+        "Factorization techniques",
+        "Number Theory"
+      ],
+      "statement": "Prove that, for any natural number $n$, either $3^{2n} - 3^{n+1} + 3^n - 3$ or $3^{2n} - 3^{n+1} + 3^n + 1$ is divisible by 32.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nNote that $3^{2n} - 3^{n+1} + 3^n - 3 = (3^n - 3)(3^n + 1)$.\n\nIf $n$ is odd then $3^n - 3 = 3(3^{n-1} - 1) = 3\\left(3^{\\frac{n-1}{2}} - 1\\right)\\left(3^{\\frac{n-1}{2}} + 1\\right)$.\n\nAs all powers of $3$ are odd, $3^{\\frac{n-1}{2}} - 1$ and $3^{\\frac{n-1}{2}} + 1$ are consecutive even numbers. One of these numbers must be divisible by $4$, whence their product is divisible by $8$. Thus $8 \\mid 3^n - 3$, implying that $4 \\mid 3^n + 1$. Consequently, $32 \\mid 3^{2n} - 3^{n+1} + 3^n - 3$.\n\nAssume now $n$ being even. Note that\n$$\n3^{2n} - 3^{n+1} + 3^n + 1 = 3^{2n} - 3 \\cdot 3^n + 3^n + 1 = (3^n)^2 - 2 \\cdot 3^n + 1 = (3^n - 1)^2.\n$$\nSimilarly to the previous case, $3^n - 1 = (3^{\\frac{n}{2}} - 1)(3^{\\frac{n}{2}} + 1)$ where factors in the r.h.s. are consecutive even numbers. Hence $8 \\mid 3^n - 1$, implying that $64 \\mid 3^{2n} - 3^{n+1} + 3^n + 1$. Consequently, $32 \\mid 3^{2n} - 3^{n+1} + 3^n + 1$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "48th-international-mathematical-olympiad-vietnam-2007-shortlisted-problems-with-solutions-06pu",
+      "name": "48th International Mathematical Olympiad Vietnam 2007 Shortlisted Problems with Solutions #06pu",
+      "url": "https://usamoguide.com/",
+      "source": "48th International Mathematical Olympiad Vietnam 2007 Shortlisted Problems with Solutions",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Combinatorics",
+        "Divisibility / Factorization",
+        "Number Theory",
+        "Pigeonhole principle"
+      ],
+      "statement": "For a prime $p$ and a positive integer $n$, denote by $\\nu_{p}(n)$ the exponent of $p$ in the prime factorization of $n!$. Given a positive integer $d$ and a finite set $\\{p_{1}, \\ldots, p_{k}\\}$ of primes. Show that there are infinitely many positive integers $n$ such that $d \\mid \\nu_{p_{i}}(n)$ for all $1 \\leq i \\leq k$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nFor arbitrary prime $p$ and positive integer $n$, denote by $\\operatorname{ord}_{p}(n)$ the exponent of $p$ in $n$. Thus,\n$$\n\\nu_{p}(n)=\\operatorname{ord}_{p}(n!)=\\sum_{i=1}^{n} \\operatorname{ord}_{p}(i)\n$$\nLemma. Let $p$ be a prime number, $q$ be a positive integer, $k$ and $r$ be positive integers such that $p^{k}>r$. Then $\\nu_{p}\\left(q p^{k}+r\\right)=\\nu_{p}\\left(q p^{k}\\right)+\\nu_{p}(r)$.\nProof. We claim that $\\operatorname{ord}_{p}\\left(q p^{k}+i\\right)=\\operatorname{ord}_{p}(i)$ for all $0<i<p^{k}$. Actually, if $d=\\operatorname{ord}_{p}(i)$ then $d<k$, so $q p^{k}+i$ is divisible by $p^{d}$, but only the first term is divisible by $p^{d+1}$; hence the sum is not.\nUsing this claim, we obtain\n$$\n\\nu_{p}\\left(q p^{k}+r\\right)=\\sum_{i=1}^{q p^{k}} \\operatorname{ord}_{p}(i)+\\sum_{i=q p^{k}+1}^{q p^{k}+r} \\operatorname{ord}_{p}(i)=\\sum_{i=1}^{q p^{k}} \\operatorname{ord}_{p}(i)+\\sum_{i=1}^{r} \\operatorname{ord}_{p}(i)=\\nu_{p}\\left(q p^{k}\\right)+\\nu_{p}(r)\n$$\nFor any integer $a$, denote by $\\bar{a}$ its residue modulo $d$. The addition of residues will also be performed modulo $d$, i.e. $\\bar{a}+\\bar{b}=\\overline{a+b}$. For any positive integer $n$, let $f(n)=(f_{1}(n), \\ldots, f_{k}(n))$, where $f_{i}(n)=\\overline{\\nu_{p_{i}}(n)}$.\nDefine the sequence $n_{1}=1, n_{\\ell+1}=(p_{1} p_{2} \\ldots p_{k})^{n_{\\ell}}$. We claim that\n$$\nf\\left(n_{\\ell_{1}}+n_{\\ell_{2}}+\\ldots+n_{\\ell_{m}}\\right)=f\\left(n_{\\ell_{1}}\\right)+f\\left(n_{\\ell_{2}}\\right)+\\ldots+f\\left(n_{\\ell_{m}}\\right)\n$$\nfor any $\\ell_{1}<\\ell_{2}<\\ldots<\\ell_{m}$. (The addition of $k$-tuples is componentwise.) The base case $m=1$ is trivial.\nSuppose that $m>1$. By the construction of the sequence, $p_{i}^{n_{\\ell_{1}}}$ divides $n_{\\ell_{2}}+\\ldots+n_{\\ell_{m}}$; clearly, $p_{i}^{n_{\\ell_{1}}}>n_{\\ell_{1}}$ for all $1 \\leq i \\leq k$. Therefore the Lemma can be applied for $p=p_{i}, k=r=n_{\\ell_{1}}$ and $q p^{k}=n_{\\ell_{2}}+\\ldots+n_{\\ell_{m}}$ to obtain\n$$\nf_{i}\\left(n_{\\ell_{1}}+n_{\\ell_{2}}+\\ldots+n_{\\ell_{m}}\\right)=f_{i}\\left(n_{\\ell_{1}}\\right)+f_{i}\\left(n_{\\ell_{2}}+\\ldots+n_{\\ell_{m}}\\right) \\quad \\text{ for all } 1 \\leq i \\leq k\n$$\nand hence\n$$\nf\\left(n_{\\ell_{1}}+n_{\\ell_{2}}+\\ldots+n_{\\ell_{m}}\\right)=f\\left(n_{\\ell_{1}}\\right)+f\\left(n_{\\ell_{2}}+\\ldots+n_{\\ell_{m}}\\right)=f\\left(n_{\\ell_{1}}\\right)+f\\left(n_{\\ell_{2}}\\right)+\\ldots+f\\left(n_{\\ell_{m}}\\right)\n$$\nby the induction hypothesis.\nNow consider the values $f\\left(n_{1}\\right), f\\left(n_{2}\\right), \\ldots$ There exist finitely many possible values of $f$. Hence, there exists an infinite sequence of indices $\\ell_{1}<\\ell_{2}<\\ldots$ such that $f\\left(n_{\\ell_{1}}\\right)=f\\left(n_{\\ell_{2}}\\right)=\\ldots$. and thus\n$$\nf\\left(n_{\\ell_{m+1}}+n_{\\ell_{m+2}}+\\ldots+n_{\\ell_{m+d}}\\right)=f\\left(n_{\\ell_{m+1}}\\right)+\\ldots+f\\left(n_{\\ell_{m+d}}\\right)=d \\cdot f\\left(n_{\\ell_{1}}\\right)=(\\overline{0}, \\ldots, \\overline{0})\n$$\nfor all $m$. We have found infinitely many suitable numbers.\n\n## Solution 2\n\nWe use the same Lemma and definition of the function $f$.\nLet $S=\\{f(n): n \\in \\mathbb{N}\\}$. Obviously, set $S$ is finite. For every $s \\in S$ choose the minimal $n_{s}$ such that $f\\left(n_{s}\\right)=s$. Denote $N=\\max_{s \\in S} n_{s}$. Moreover, let $g$ be an integer such that $p_{i}^{g}>N$ for each $i=1,2, \\ldots, k$. Let $P=(p_{1} p_{2} \\ldots p_{k})^{g}$.\nWe claim that\n$$\n\\{f(n) \\mid n \\in[m P, m P+N]\\}=S \\tag{1}\n$$\nfor every positive integer $m$. In particular, since $(\\overline{0}, \\ldots, \\overline{0})=f(1) \\in S$, it follows that for an arbitrary $m$ there exists $n \\in[m P, m P+N]$ such that $f(n)=(\\overline{0}, \\ldots, \\overline{0})$. So there are infinitely many suitable numbers.\nTo prove (1), let $a_{i}=f_{i}(m P)$. Consider all numbers of the form $n_{m, s}=m P+n_{s}$ with $s=(s_{1}, \\ldots, s_{k}) \\in S$ (clearly, all $n_{m, s}$ belong to $[m P, m P+N]$ ). Since $n_{s} \\leq N<p_{i}^{g}$ and $p_{i}^{g} \\mid m P$, we can apply the Lemma for the values $p=p_{i}, r=n_{s}, k=g, q p^{k}=m P$ to obtain\n$$\nf_{i}\\left(n_{m, s}\\right)=f_{i}(m P)+f_{i}\\left(n_{s}\\right)=a_{i}+s_{i} ;\n$$\nhence for distinct $s, t \\in S$ we have $f\\left(n_{m, s}\\right) \\neq f\\left(n_{m, t}\\right)$.\nThus, the function $f$ attains at least $|S|$ distinct values in $[m P, m P+N]$. Since all these values belong to $S, f$ should attain all possible values in $[m P, m P+N]$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "baltic-way-00z6",
+      "name": "Baltic Way #00z6",
+      "url": "https://usamoguide.com/",
+      "source": "Baltic Way",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Divisibility / Factorization",
+        "Factorization techniques",
+        "Number Theory"
+      ],
+      "statement": "Problem:\n\nDenote by $d(n)$ the number of distinct positive divisors of a positive integer $n$ (including $1$ and $n$). Let $a > 1$ and $n > 0$ be integers such that $a^{n} + 1$ is a prime. Prove that\n$$\nd\\left(a^{n} - 1\\right) \\geq n.\n$$",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nFirst we show that $n = 2^{s}$ for some integer $s \\geq 0$. Indeed, if $n = m p$ where $p$ is an odd prime, then $a^{n} + 1 = a^{m p} + 1 = \\left(a^{m} + 1\\right)\\left(a^{m(p-1)} - a^{m(p-2)} + \\cdots - a + 1\\right)$, a contradiction.\n\nNow we use induction on $s$ to prove that $d\\left(a^{2^{s}} - 1\\right) \\geq 2^{s}$. The case $s = 0$ is obvious. As $a^{2^{s}} - 1 = \\left(a^{2^{s-1}} - 1\\right)\\left(a^{2^{s-1}} + 1\\right)$, then for any divisor $q$ of $a^{2^{s-1}} - 1$, both $q$ and $q\\left(a^{2^{s-1}} + 1\\right)$ are divisors of $a^{2^{s}} - 1$. Since the divisors of the form $q\\left(a^{2^{s-1}} + 1\\right)$ are all larger than $a^{2^{s-1}} - 1$ we have $d\\left(a^{2^{s}} - 1\\right) \\geq 2 \\cdot d\\left(a^{2^{s-1}} - 1\\right) = 2^{s}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "imo-2021-shortlisted-problems-06wq",
+      "name": "IMO 2021 Shortlisted Problems #06wq",
+      "url": "https://usamoguide.com/",
+      "source": "IMO 2021 Shortlisted Problems",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Diophantine Equations",
+        "Divisibility / Factorization",
+        "Equations and Inequalities",
+        "Factorization techniques"
+      ],
+      "statement": "Prove that there are only finitely many quadruples $(a, b, c, n)$ of positive integers such that\n$$\nn! = a^{n-1} + b^{n-1} + c^{n-1}\n$$",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nFor fixed $n$ there are clearly finitely many solutions; we will show that there is no solution with $n > 100$. So, assume $n > 100$. By the AM-GM inequality,\n$$\n\\begin{aligned}\nn! & = 2 n(n-1)(n-2)(n-3) \\cdot (3 \\cdot 4 \\cdots (n-4)) \\\\\n& \\leqslant 2(n-1)^{4}\\left(\\frac{3+\\cdots+(n-4)}{n-6}\\right)^{n-6} = 2(n-1)^{4}\\left(\\frac{n-1}{2}\\right)^{n-6} < \\left(\\frac{n-1}{2}\\right)^{n-1}\n\\end{aligned}\n$$\nthus $a, b, c < (n-1)/2$.\n\nFor every prime $p$ and integer $m \\neq 0$, let $\\nu_{p}(m)$ denote the $p$-adic valuation of $m$; that is, the greatest non-negative integer $k$ for which $p^{k}$ divides $m$. Legendre's formula states that\n$$\n\\nu_{p}(n!) = \\sum_{s=1}^{\\infty} \\left\\lfloor \\frac{n}{p^{s}} \\right\\rfloor\n$$\nand a well-known corollary of this formula is that\n$$\n\\begin{equation*}\n\\nu_{p}(n!) < \\sum_{s=1}^{\\infty} \\frac{n}{p^{s}} = \\frac{n}{p-1} . \\tag{$\\ominus$}\n\\end{equation*}\n$$\nIf $n$ is odd then $a^{n-1}, b^{n-1}, c^{n-1}$ are squares, and by considering them modulo $4$ we conclude that $a, b$ and $c$ must be even. Hence, $2^{n-1} \\mid n!$ but that is impossible for odd $n$ because $\\nu_{2}(n!) = \\nu_{2}((n-1)!) < n-1$ by $(\\ominus)$.\n\nFrom now on we assume that $n$ is even. If all three numbers $a+b, b+c, c+a$ are powers of $2$ then $a, b, c$ have the same parity. If they all are odd, then $n! = a^{n-1} + b^{n-1} + c^{n-1}$ is also odd which is absurd. If all $a, b, c$ are divisible by $4$, this contradicts $\\nu_{2}(n!) \\leqslant n-1$. If, say, $a$ is not divisible by $4$, then $2a = (a+b) + (a+c) - (b+c)$ is not divisible by $8$, and since all $a+b, b+c, c+a$ are powers of $2$, we get that one of these sums equals $4$, so two of the numbers of $a, b, c$ are equal to $2$. Say, $a = b = 2$, then $c = 2^{r} - 2$ and, since $c \\mid n!$, we must have $c \\mid a^{n-1} + b^{n-1} = 2^{n}$ implying $r = 2$, and so $c = 2$, which is impossible because $n! \\equiv 0 \\not\\equiv 3 \\cdot 2^{n-1} (\\bmod 5)$.\n\nSo now we assume that the sum of two numbers among $a, b, c$, say $a+b$, is not a power of $2$, so it is divisible by some odd prime $p$. Then $p \\leqslant a+b < n$ and so $c^{n-1} = n! - (a^{n-1} + b^{n-1})$ is divisible by $p$. If $p$ divides $a$ and $b$, we get $p^{n-1} \\mid n!$, contradicting $(\\ominus)$. Next, using $(\\ominus)$ and the Lifting the Exponent Lemma we get\n$$\n\\begin{equation*}\n\\nu_{p}(1) + \\nu_{p}(2) + \\cdots + \\nu_{p}(n) = \\nu_{p}(n!) = \\nu_{p}(n! - c^{n-1}) = \\nu_{p}(a^{n-1} + b^{n-1}) = \\nu_{p}(a+b) + \\nu_{p}(n-1) . \\tag{$\\diamond$}\n\\end{equation*}\n$$\nIn view of $(\\diamond)$, no number of $1, 2, \\ldots, n$ can be divisible by $p$, except $a+b$ and $n-1 > a+b$. On the other hand, $p \\mid c$ implies that $p < n/2$ and so there must be at least two such numbers. Hence, there are two multiples of $p$ among $1, 2, \\ldots, n$, namely $a+b = p$ and $n-1 = 2p$. But this is another contradiction because $n-1$ is odd. This final contradiction shows that there is no solution of the equation for $n > 100$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "saudi-arabian-imo-booklet-0dh6",
+      "name": "Saudi Arabian IMO Booklet #0dh6",
+      "url": "https://usamoguide.com/",
+      "source": "Saudi Arabian IMO Booklet",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Divisibility / Factorization",
+        "Greatest common divisors (gcd)",
+        "Number Theory"
+      ],
+      "statement": "Find all positive integers $n$ such that\n$$\n3^{n-1} + 5^{n-1} \\mid 3^n + 5^n.\n$$",
+      "interaction": {
+        "type": "integer",
+        "correct": "1"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nLet $d = 3^{n-1} + 5^{n-1}$. We want $d \\mid 3^n + 5^n$.\n\nNote that:\n$$\n3^n + 5^n = 3 \\cdot 3^{n-1} + 5 \\cdot 5^{n-1} = 3d - 2 \\cdot 3^{n-1} + 5d - 4 \\cdot 5^{n-1} = (3+5)d - 2 \\cdot 3^{n-1} - 4 \\cdot 5^{n-1} = 8d - (2 \\cdot 3^{n-1} + 4 \\cdot 5^{n-1})\n$$\n\nSo $d \\mid 3^n + 5^n$ if and only if $d \\mid 2 \\cdot 3^{n-1} + 4 \\cdot 5^{n-1}$.\n\nBut $d = 3^{n-1} + 5^{n-1}$, so $d \\mid 2 \\cdot 3^{n-1} + 4 \\cdot 5^{n-1}$.\n\nLet us check small values of $n$:\n\nFor $n = 1$:\n$d = 3^0 + 5^0 = 1 + 1 = 2$\n$3^1 + 5^1 = 3 + 5 = 8$\n$2 \\mid 8$ is true.\n\nFor $n = 2$:\n$d = 3^1 + 5^1 = 3 + 5 = 8$\n$3^2 + 5^2 = 9 + 25 = 34$\n$8 \\mid 34$? $34/8 = 4.25$, so no.\n\nFor $n = 3$:\n$d = 3^2 + 5^2 = 9 + 25 = 34$\n$3^3 + 5^3 = 27 + 125 = 152$\n$34 \\mid 152$? $152/34 = 4.470...$, so no.\n\nFor $n = 4$:\n$d = 3^3 + 5^3 = 27 + 125 = 152$\n$3^4 + 5^4 = 81 + 625 = 706$\n$152 \\mid 706$? $706/152 \\approx 4.64$, so no.\n\nIt seems only $n = 1$ works.\n\nLet us prove that $n = 1$ is the only solution.\n\nSuppose $n > 1$.\nLet $d = 3^{n-1} + 5^{n-1}$.\nWe want $d \\mid 3^n + 5^n = 3 \\cdot 3^{n-1} + 5 \\cdot 5^{n-1}$.\nSo $d \\mid 3 \\cdot 3^{n-1} + 5 \\cdot 5^{n-1}$.\nBut $d = 3^{n-1} + 5^{n-1}$, so $d \\mid 3 \\cdot 3^{n-1} + 5 \\cdot 5^{n-1} - k(3^{n-1} + 5^{n-1})$ for any integer $k$.\n\nLet $k = 3$:\n$3 \\cdot 3^{n-1} + 5 \\cdot 5^{n-1} - 3(3^{n-1} + 5^{n-1}) = 3 \\cdot 3^{n-1} + 5 \\cdot 5^{n-1} - 3 \\cdot 3^{n-1} - 3 \\cdot 5^{n-1} = (5 - 3) \\cdot 5^{n-1} = 2 \\cdot 5^{n-1}$\nSo $d \\mid 2 \\cdot 5^{n-1}$.\n\nSimilarly, let $k = 5$:\n$3 \\cdot 3^{n-1} + 5 \\cdot 5^{n-1} - 5(3^{n-1} + 5^{n-1}) = 3 \\cdot 3^{n-1} + 5 \\cdot 5^{n-1} - 5 \\cdot 3^{n-1} - 5 \\cdot 5^{n-1} = (3 - 5) \\cdot 3^{n-1} = -2 \\cdot 3^{n-1}$\nSo $d \\mid 2 \\cdot 3^{n-1}$.\n\nTherefore, $d \\mid \\gcd(2 \\cdot 3^{n-1}, 2 \\cdot 5^{n-1}) = 2$ (since $3^{n-1}$ and $5^{n-1}$ are coprime).\n\nBut $d = 3^{n-1} + 5^{n-1} \\geq 3^{n-1} + 1 > 2$ for $n > 1$.\n\nTherefore, the only solution is $n = 1$.\n\n**Answer:** $n = 1$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "imo-2019-shortlisted-problems-06vq",
+      "name": "IMO 2019 Shortlisted Problems #06vq",
+      "url": "https://usamoguide.com/",
+      "source": "IMO 2019 Shortlisted Problems",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Diophantine Equations",
+        "Divisibility / Factorization",
+        "Factorization techniques"
+      ],
+      "statement": "Find all pairs $(m, n)$ of positive integers satisfying the equation\n$$\n\\left(2^{n}-1\\right)\\left(2^{n}-2\\right)\\left(2^{n}-4\\right) \\cdots\\left(2^{n}-2^{n-1}\\right)=m!\n$$",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nWe will get an upper bound on $n$ from the speed at which $v_{2}\\left(L_{n}\\right)$ grows.\nFrom\n$$\nL_{n}=\\left(2^{n}-1\\right)\\left(2^{n}-2\\right) \\cdots\\left(2^{n}-2^{n-1}\\right)=2^{1+2+\\cdots+(n-1)}\\left(2^{n}-1\\right)\\left(2^{n-1}-1\\right) \\cdots\\left(2^{1}-1\\right)\n$$\nwe read\n$$\nv_{2}\\left(L_{n}\\right)=1+2+\\cdots+(n-1)=\\frac{n(n-1)}{2} .\n$$\nOn the other hand, $v_{2}(m!)$ is expressed by the Legendre formula as\n$$\nv_{2}(m!)=\\sum_{i=1}^{\\infty}\\left\\lfloor\\frac{m}{2^{i}}\\right\\rfloor\n$$\nAs usual, by omitting the floor functions,\n$$\nv_{2}(m!)<\\sum_{i=1}^{\\infty} \\frac{m}{2^{i}}=m .\n$$\nThus, $L_{n}=m!$ implies the inequality\n$$\n\\begin{equation*}\n\\frac{n(n-1)}{2}<m . \\tag{2}\n\\end{equation*}\n$$\nIn order to obtain an opposite estimate, observe that\n$$\nL_{n}=\\left(2^{n}-1\\right)\\left(2^{n}-2\\right) \\cdots\\left(2^{n}-2^{n-1}\\right)<\\left(2^{n}\\right)^{n}=2^{n^{2}} .\n$$\nWe claim that\n$$\n\\begin{equation*}\n2^{n^{2}}<\\left(\\frac{n(n-1)}{2}\\right)!\\text{ for } n \\geqslant 6 . \\tag{3}\n\\end{equation*}\n$$\nFor $n=6$ the estimate (3) is true because $2^{6^{2}}<6.9 \\cdot 10^{10}$ and $\\left(\\frac{n(n-1)}{2}\\right)!=15!>1.3 \\cdot 10^{12}$.\nFor $n \\geqslant 7$ we prove (3) by the following inequalities:\n$$\n\\begin{aligned}\n\\left(\\frac{n(n-1)}{2}\\right)! & =15!\\cdot 16 \\cdot 17 \\cdots \\frac{n(n-1)}{2}>2^{36} \\cdot 16^{\\frac{n(n-1)}{2}-15} \\\\\n& =2^{2 n(n-1)-24}=2^{n^{2}} \\cdot 2^{n(n-2)-24}>2^{n^{2}} .\n\\end{aligned}\n$$\nPutting together (2) and (3), for $n \\geqslant 6$ we get a contradiction, since\n$$\nL_{n}<2^{n^{2}}<\\left(\\frac{n(n-1)}{2}\\right)!<m!=L_{n}\n$$\nHence $n \\geqslant 6$ is not possible.\nChecking manually the cases $n \\leqslant 5$ we find\n$$\n\\begin{gathered}\nL_{1}=1=1!, \\quad L_{2}=6=3!, \\quad 5!<L_{3}=168<6!, \\\\\n7!<L_{4}=20160<8!\\quad \\text{ and } \\quad 10!<L_{5}=9999360<11!.\n\\end{gathered}\n$$\nSo, there are two solutions:\n$$\n(m, n) \\in\\{(1,1),(3,2)\\} .\n$$\n\n## Solution 2\n\nLike in the previous solution, the cases $n=1,2,3,4$ are checked manually. We will exclude $n \\geqslant 5$ by considering the exponents of 3 and 31 in (1).\nFor odd primes $p$ and distinct integers $a, b$, coprime to $p$, with $p \\mid a-b$, the Lifting The Exponent lemma asserts that\n$$\nv_{p}\\left(a^{k}-b^{k}\\right)=v_{p}(a-b)+v_{p}(k) \\text{.}\n$$\nNotice that 3 divides $2^{k}-1$ if only if $k$ is even; moreover, by the Lifting The Exponent lemma we have\n$$\nv_{3}\\left(2^{2 k}-1\\right)=v_{3}\\left(4^{k}-1\\right)=1+v_{3}(k)=v_{3}(3 k)\n$$\nHence,\n$$\nv_{3}\\left(L_{n}\\right)=\\sum_{2 k \\leqslant n} v_{3}\\left(4^{k}-1\\right)=\\sum_{k \\leqslant\\left\\lfloor\\frac{n}{2}\\right\\rfloor} v_{3}(3 k) .\n$$\nNotice that the last expression is precisely the exponent of 3 in the prime factorisation of $\\left(3\\left\\lfloor\\frac{n}{2}\\right\\rfloor\\right)!$. Therefore\n$$\n\\begin{align*}\nv_{3}(m!)=v_{3}\\left(L_{n}\\right) & =v_{3}\\left(\\left(3\\left\\lfloor\\frac{n}{2}\\right\\rfloor\\right)!\\right) \\\\\n3\\left\\lfloor\\frac{n}{2}\\right\\rfloor & \\leqslant m \\leqslant 3\\left\\lfloor\\frac{n}{2}\\right\\rfloor+2 \\tag{4}\n\\end{align*}\n$$\nSuppose that $n \\geqslant 5$. Note that every fifth factor in $L_{n}$ is divisible by $31=2^{5}-1$, and hence we have $v_{31}\\left(L_{n}\\right) \\geqslant\\left\\lfloor\\frac{n}{5}\\right\\rfloor$. Then\n$$\n\\begin{equation*}\n\\frac{n}{10} \\leqslant\\left\\lfloor\\frac{n}{5}\\right\\rfloor \\leqslant v_{31}\\left(L_{n}\\right)=v_{31}(m!)=\\sum_{k=1}^{\\infty}\\left\\lfloor\\frac{m}{31^{k}}\\right\\rfloor<\\sum_{k=1}^{\\infty} \\frac{m}{31^{k}}=\\frac{m}{30} \\tag{5}\n\\end{equation*}\n$$\nBy combining (4) and (5),\n$$\n3 n<m \\leqslant \\frac{3 n}{2}+2\n$$\nso $n<\\frac{4}{3}$ which is inconsistent with the inequality $n \\geqslant 5$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "1997-2023-imo-hk-tst-06bj",
+      "name": "1997-2023 IMO HK TST #06bj",
+      "url": "https://usamoguide.com/",
+      "source": "1997-2023 IMO HK TST",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Chinese remainder theorem",
+        "Divisibility / Factorization",
+        "Factorization techniques",
+        "Greatest common divisors (gcd)"
+      ],
+      "statement": "Let $n$ be a positive integer with the following property: $2^n - 1$ divides a number of the form $m^2 + 81$, where $m$ is a positive integer. Find all possible $n$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\n$n$ can be any nonnegative integral power of $2$.\n\nIf $n$ has an odd divisor $d \\ge 3$, then $2^d - 1 \\mid 2^n - 1 \\mid m^2 + 81$. Since $2^d - 1 \\equiv 3 \\pmod{4}$ and $3 \\nmid 2^d - 1$, there exists an odd prime $p > 3$ such that $p \\equiv 3 \\pmod{4}$ and $p \\mid 2^d - 1$. This implies $p \\mid m^2 + 81$. However, this means $m^2 \\equiv -9^2 \\pmod{p}$, and hence $(9^{-1}m)^2 \\equiv -1 \\pmod{p}$. This is impossible as $p \\equiv 3 \\pmod{4}$. Therefore, $n$ has no odd divisor greater than $1$. Thus, $n = 2^k$ for some nonnegative integer $k$.\n\nIt remains to find an $m$ such that $2^{2^k} - 1 \\mid m^2 + 81$. Firstly, note that\n$$\n2^{2^k} - 1 = (2 + 1)(2^2 + 1)\\cdots(2^{2^{k-1}} + 1).\n$$\nThe factors on the right are pairwise relatively prime. Indeed, if $r < s$, then $2^{2^r} + 1 \\mid 2^{2^s} - 1$, and $(2^{2^s} - 1, 2^{2^s} + 1) = (2^{2^s} - 1, 2) = 1$, so that $(2^{2^r} + 1, 2^{2^s} + 1) = 1$. Now, by the Chinese remainder theorem, there exists $m \\in \\mathbb{Z}^+$ such that $3 \\mid m$ and\n$$\nm \\equiv 9 \\cdot 2^{2^{j-1}} \\pmod{2^{2^j} + 1}\n$$\nfor $j = 1, 2, \\dots, k - 1$. For this $m$, we have $3 \\mid m^2 + 81$ and\n$$\nm^2 + 81 \\equiv 81(2^{2^j} + 1) \\equiv 0 \\pmod{2^{2^j} + 1}.\n$$\nHence, $2^{2^k} - 1 \\mid m^2 + 81$ as desired."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "team-selection-test-for-imo-2019-0gsg",
+      "name": "Team Selection Test for IMO 2019 #0gsg",
+      "url": "https://usamoguide.com/",
+      "source": "Team Selection Test for IMO 2019",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Divisibility / Factorization",
+        "Factorization techniques",
+        "Greatest common divisors (gcd)",
+        "Number Theory"
+      ],
+      "statement": "Let $p$ be an odd prime number, $m > 1$ and $n$ be positive integers such that $\\frac{m^{pn} - 1}{m^n - 1}$ is a prime number. Show that\n$$\npn \\mid (p-1)^n + 1.\n$$",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nWe first show that $n$ is a power of $p$. Let $n = p^k t$ where $k \\ge 0$ and $t \\ge 1$ are integers and $p \\nmid t$. Let $M = m^{p^k}$. By the assumption in the problem $M^{p t}-1 = (M^t-1)q$ for some prime number $q$. Recall that $(M^a-1, M^b-1) = M^{(a,b)} - 1$ for all positive integers $a$ and $b$, and therefore we get $(M^p-1, M^t-1) = M-1$. Since both $M^p-1$ and $M^t-1$ divide $M^{pt}-1$ we see that $\\frac{(M^p-1)(M^t-1)}{M-1}$ divides $M^{pt}-1$.\nIn other words, $\\frac{M^p-1}{M-1}$ divides $\\frac{M^{pt}-1}{M^t-1} = q$. Then, $\\frac{M^p-1}{M-1}$ is either $1$ or $q$. Clearly it is not $1$, and hence it is $q$ so we get $t=1$. Now since $p$ is an odd prime number, the statement $p^{k+1}|(p-1)^{p^k}+1$ readily follows from the binomial expansion of $(p-1)^{p^k}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "37th-iranian-mathematical-olympiad-07fr",
+      "name": "37th Iranian Mathematical Olympiad #07fr",
+      "url": "https://usamoguide.com/",
+      "source": "37th Iranian Mathematical Olympiad",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Chinese remainder theorem",
+        "Divisibility / Factorization",
+        "Greatest common divisors (gcd)"
+      ],
+      "statement": "$$\nP(x) = a_n x^n + a_{n-1} x^{n-1} + \\dots + a_1 x + a_0\n$$\nwith integer coefficients *primitive* if and only if $\\text{gcd}(a_n, a_{n-1}, \\dots, a_1, a_0) = 1$.\na) Let $P(x)$ be a primitive polynomial with degree less than $1398$ and $S$ be a subset of primes greater than $1398$. Prove that there is a positive integer $n$ so that $P(n)$ is not divisible by any prime in $S$.\nb) Prove that there exists a primitive polynomial $P(x)$ with degree less than $1398$ such that for each *natural* number $n$, $P(n)$ is divisible by every prime less than $1398$.\n$$",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\na) We know that for every polynomial $P(x)$ with degree $n$, the equation $P(x) \\equiv 0 \\pmod{p}$ has at most $n$ distinct roots modulo $p$, for every prime number $p$. Then for every $p_i \\in S$ we have some $t_i \\in \\{1, 2, \\dots, p\\}$ where $p_i \\nmid P(t_i)$. Now choose $t$ by Chinese Remainder Theorem such that $t \\equiv t_i \\pmod{p_i}$. Then for every $p_i \\in S$ we have $p_i \\nmid P(t)$.\n\nb) Put\n$$\nP(x) = x(x - 1) \\dots (x - 1396) + 1398!\n$$\nNote that $1397$ and $1398$ are composite numbers. Then obviously for any $p \\le 1398$ and $n \\in \\mathbb{N}$ there exists an $a_i$ such that $1 \\le a_i \\le 1398$ and $n \\equiv a_i \\pmod{p_i}$. Therefore $p_i \\mid P(n)$ and since $P(x)$ is monic it satisfies our desired conditions."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "59th-ukrainian-national-mathematical-olympiad-0hc5",
+      "name": "59th Ukrainian National Mathematical Olympiad #0hc5",
+      "url": "https://usamoguide.com/",
+      "source": "59th Ukrainian National Mathematical Olympiad",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Diophantine Equations",
+        "Divisibility / Factorization",
+        "Equations and Inequalities",
+        "Number Theory"
+      ],
+      "statement": "Find all pairs of positive integers $(m, n)$ that satisfy the equation\n$$\nm! + n! = m^n + 1.\n$$",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\n**Answer:** $(1, 1)$, $(2, 1)$, $(5, 3)$.\n\nBy checking trivial cases $m = 1$, $n = 1$ and $n = 2$, we find the first two of the solutions listed. From now on, we assume $m \\ge 2$ and $n \\ge 3$.\n\n**Step 1.** We prove that $m > n$.\nSuppose $n \\ge m$. Then, numbers $m!$, $n!$ and $m^n$ are divisible by $m$, hence, $m$ also divides $m! + n! - m^n = 1$ – contradiction. In particular, it follows that $m \\ge 4$.\n\n**Step 2.** Now, we show that $n > \\frac{1}{2}m$.\nFrom well-known inequality $m! > m^{\\frac{1}{2}m}$, which follows from the Root-Mean Square-Arithmetic-Mean-Geometric-Mean-Harmonic-Mean Inequality, we obtain $m^n + 1 = m! + n! > m^{\\frac{1}{2}n} + 1$.\n\n**Step 3.** We prove that $m$ is prime.\nOtherwise, $m$ has a prime factor $p$ not larger than $\\frac{1}{2}m$ and $n$. In that case, $p$ is a factor of $m! + n! - m^n = 1$ – contradiction.\n\n**Step 4.** We prove that $m-1$ is either prime or a square of a prime. Suppose the contrary. Then, $m-1$ can be represented as a product of two factors $a \\ne b$, both smaller than $\\frac{1}{2}m$ and $n$. Therefore, $m!$ and $n!$ are divisible by $n-1 = ab$, since $n!$ contains both these factors. $m^n + 1 = ((m-1) + 1)^n + 1$ gives a remainder of 2 when divided by $m-1$. Hence, $m-1$ is a factor of 2, which is impossible, since $m \\ge 4$.\n\nFrom the results of Steps 3 and 4 and from parity, we get that the only possible case is $m = 5$. Indeed, since $m \\ge 4$ is prime, it is odd, hence, $m-1$ is even and can be a square of a prime, if that prime is 2. From the results of Steps 1 and 2, we get that possible solutions are only $(5, 3)$ and $(5, 4)$. By checking, we see that only the first pair satisfies the initial equation."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    }
+  ]
+}

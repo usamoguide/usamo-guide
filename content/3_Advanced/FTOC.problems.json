@@ -16,6 +16,131 @@
       "solutionMetadata": {
         "kind": "none"
       }
+    },
+    {
+      "uniqueId": "harvard-mit-mathematics-tournament-0ifk",
+      "name": "Harvard-MIT Mathematics Tournament #0ifk",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Mathematics Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Calculus",
+        "Integral Calculus",
+        "Single-variable",
+        "Techniques"
+      ],
+      "statement": "Problem:\n\nLet $f: \\mathbf{R} \\rightarrow \\mathbf{R}$ be a continuous function with $\\int_{0}^{1} f(x) f^{\\prime}(x) d x=0$ and $\\int_{0}^{1} f(x)^{2} f^{\\prime}(x) d x=18$. What is $\\int_{0}^{1} f(x)^{4} f^{\\prime}(x) d x$?",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\n$0=\\int_{0}^{1} f(x) f^{\\prime}(x) d x=\\int_{f(0)}^{f(1)} u d u=\\frac{1}{2}\\left(f(1)^{2}-f(0)^{2}\\right)$, and\n\n$18=\\int_{0}^{1} f(x)^{2} f^{\\prime}(x) d x=\\int_{f(0)}^{f(1)} u^{2} d u=\\frac{1}{3}\\left(f(1)^{3}-f(0)^{3}\\right)$.\n\nThe first equation implies $f(0)= \\pm f(1)$. The second equation shows that $f(0) \\neq f(1)$, and in fact $54=f(1)^{3}-f(0)^{3}=2 f(1)^{3}$, so $f(1)=3$ and $f(0)=-3$. Then\n\n$\\int_{0}^{1} f(x)^{4} f^{\\prime}(x) d x=\\int_{f(0)}^{f(1)} u^{4} d u=\\frac{1}{5}\\left(f(1)^{5}-f(0)^{5}\\right)=\\frac{1}{5}(243+243)=\\frac{486}{5}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "harvard-mit-mathematics-tournament-0ir4",
+      "name": "Harvard-MIT Mathematics Tournament #0ir4",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Mathematics Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Calculus",
+        "Integral Calculus",
+        "Single-variable",
+        "Techniques"
+      ],
+      "statement": "Problem:\n\nFind all $y > 1$ satisfying\n$$\n\\int_{1}^{y} x \\ln x \\, dx = \\frac{1}{4}.\n$$",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nApplying integration by parts with $u = \\ln x$ and $dv = x \\, dx$, we get\n$$\n\\int_{1}^{y} x \\ln x \\, dx = \\left.\\frac{1}{2} x^{2} \\ln x\\right|_{1}^{y} - \\frac{1}{2} \\int_{1}^{y} x \\, dx = \\frac{1}{2} y^{2} \\ln y - \\frac{1}{4} y^{2} + \\frac{1}{4}\n$$\nSo $y^{2} \\ln y = \\frac{1}{2} y^{2}$. Since $y > 1$, we obtain $\\ln y = \\frac{1}{2}$, and thus $y = \\sqrt{e}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "the-73rd-romanian-mathematical-olympiad-district-round-0ccp",
+      "name": "THE 73rd ROMANIAN MATHEMATICAL OLYMPIAD - DISTRICT ROUND #0ccp",
+      "url": "https://usamoguide.com/",
+      "source": "THE 73rd ROMANIAN MATHEMATICAL OLYMPIAD - DISTRICT ROUND",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Calculus",
+        "Derivatives",
+        "Differential Calculus",
+        "Functions"
+      ],
+      "statement": "Let $f : [0, 1] \\to \\mathbb{R}$ be a continuous function.\n\na) Show that\n$$\n\\lim_{n \\to \\infty} \\int_{0}^{1} f(x^n) dx = f(0).\n$$\n\nb) If $f(0) = 0$ and $f$ is differentiable at the right in $0$, show that the limits exist, are finite and equal.\n$$\n\\lim_{\\varepsilon \\to 0} \\int_{\\varepsilon}^{1} \\frac{f(x)}{x} dx \\quad \\text{and} \\quad \\lim_{n \\to \\infty} \\left( n \\cdot \\int_{0}^{1} f(x^n) dx \\right)\n$$",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\na) Since $f$ is continuous, $f$ is bounded, with $\\text{Im}(f) \\subseteq [-M, M]$, where $M > 1$, and, for any $\\varepsilon > 0$, there is a $\\delta > 0$, such that $|f(x) - f(0)| < \\frac{\\varepsilon}{2}$, $\\forall x \\in [0, \\delta]$, and, for any $x \\in [0, 1 - \\frac{\\varepsilon}{4M}]$, there is a positive integer $n_0 \\in \\mathbb{N}^*$ such that $x^n \\in [0, \\delta]$, $\\forall n \\ge n_0$. Then\n$$\n\\begin{aligned}\n\\left| \\int_{0}^{1} f(x^n) dx - f(0) \\right| & \\le \\int_{0}^{1} |f(x^n) - f(0)| dx \\\\\n& = \\int_{0}^{1-\\frac{\\varepsilon}{4M}} |f(x^n) - f(0)| dx + \\int_{1-\\frac{\\varepsilon}{4M}}^{1} |f(x^n) - f(0)| dx \\\\\n& < \\frac{\\varepsilon}{2} \\left(1 - \\frac{\\varepsilon}{4M}\\right) + \\frac{\\varepsilon}{4M} \\cdot 2M < \\varepsilon,\n\\end{aligned}\n$$\nfor any $n \\ge n_0$. It follows that\n$$\n\\lim_{n \\to \\infty} \\int_{0}^{1} f(x^n) dx = f(0).\n$$\n\nb) Because $f$ is differentiable at $0$, the function $g : [0, 1] \\to \\mathbb{R}$, defined by\n$$\ng(x) = \\begin{cases} \\frac{f(x)}{x}, & \\text{if } x > 0, \\\\ f'(0), & \\text{if } x = 0, \\end{cases}\n$$\nis continuous.\nLet $G$ be a primitive of $g$. Then\n$$\n\\int_{\\varepsilon}^{1} \\frac{f(x)}{x} dx = \\int_{\\varepsilon}^{1} g(x) dx = G(1) - G(\\varepsilon),\n$$\nand\n$$\n\\lim_{\\varepsilon \\to 0} \\int_{\\varepsilon}^{1} \\frac{f(x)}{x} dx = G(1) - G(0).\n$$\n\n$$\n\\begin{aligned}\nn \\cdot \\int_{0}^{1} f(x^n) \\, dx &= n \\cdot \\int_{0}^{1} x^n g(x^n) \\, dx = \\int_{0}^{1} x \\cdot (n x^{n-1}) g(x^n) \\, dx \\\\\n&= x \\cdot G(x^n) \\Big|_{0}^{1} - \\int_{0}^{1} G(x^n) \\, dx = G(1) - \\int_{0}^{1} G(x^n) \\, dx.\n\\end{aligned}\n$$\nAccording to part a) it follows that\n$$\n\\lim_{n \\to \\infty} \\left( n \\cdot \\int_{0}^{1} f(x^n) \\, dx \\right) = G(1) - G(0),\n$$\nand the required statement is proven."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "67th-romanian-mathematical-olympiad-0bt2",
+      "name": "67th Romanian Mathematical Olympiad #0bt2",
+      "url": "https://usamoguide.com/",
+      "source": "67th Romanian Mathematical Olympiad",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Applications",
+        "Calculus",
+        "Derivatives",
+        "Differential Calculus"
+      ],
+      "statement": "Let $f : \\mathbb{R} \\to \\mathbb{R}$ be an increasing function, and let $a$ be a real number. Prove that $f$ is continuous at $a$ if and only if there exists a sequence $(a_n)_{n \\ge 1}$ of positive real numbers such that\n$$\n\\int_a^{a+a_n} f(x) \\, dx + \\int_a^{a-a_n} f(x) \\, dx \\le \\frac{a_n}{n}, \\quad n = 1, 2, 3, \\dots\n$$",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nLet $F : \\mathbb{R} \\to \\mathbb{R}$, $F(x) = \\int_a^x f(t) \\, dt$. If $f$ is continuous at $a$, then $F$ is differentiable at $a$ and $F'(a) = f(a)$. For every positive integer $n$, there exists a positive real number $\\delta_n$ such that $|F(x)/(x-a) - f(a)| \\le 1/(2n)$ for all $x$ in the $\\delta_n$-neighbourhood of $a$. Let $a_n = \\delta_n/2$, $n = 1, 2, 3, \\dots$, to get $F(a+a_n)/a_n - f(a) \\le 1/(2n)$ and $f(a) - F(a-a_n)/(-a_n) \\le 1/(2n)$, so $F(a+a_n) + F(a-a_n) \\le a_n/n$, by addition of the two.\n\nConversely, since $f$ is increasing, so is $g : \\mathbb{R} \\setminus \\{a\\} \\to \\mathbb{R}$, $g(x) = F(x)/(x-a)$. Indeed, let $x, y \\in \\mathbb{R} \\setminus \\{a\\}$, $a < x < y$; the cases $x < y < a$ and $x < a < y$ are dealt with similarly. Since $(x-a)F(y) = (x-a) \\int_a^x f(t) \\, dt + (x-a) \\int_x^y f(t) \\, dt \\ge (x-a) \\int_a^x f(t) \\, dt + (x-a)(y-x)f(x) \\ge (x-a) \\int_a^x f(t) \\, dt + (y-x) \\int_a^x f(t) \\, dt = (y-a)F(x)$, it follows that $g(y) \\ge g(x)$.\n\nFor every positive integer $n$, choose $x_n$ in the open interval $(0, a_n)$ so that $x_n \\xrightarrow{n \\to \\infty} 0$. Since $g$ is increasing, it follows that $g(a+x_n)-g(a-x_n) \\le g(a+a_n)-g(a-a_n) \\le 1/n$, $n = 1, 2, 3, \\dots$, so $g(a+0) \\le g(a-0)$. On the other hand, $g(a-0) \\le g(a+0)$ for $g$ is increasing, so $g(a+0) = g(a-0)$ is finite, and $F$ is differentiable at $a$. The conclusion follows."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "shortlisted-problems-for-the-68th-nmo-0bwd",
+      "name": "SHORTLISTED PROBLEMS FOR THE 68th NMO #0bwd",
+      "url": "https://usamoguide.com/",
+      "source": "SHORTLISTED PROBLEMS FOR THE 68th NMO",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Applications",
+        "Calculus",
+        "Integral Calculus",
+        "Single-variable"
+      ],
+      "statement": "Show that, if $f: [0, 1] \\to [0, 1]$ is an integrable function, then\n$$\n\\lim_{n \\to \\infty} n \\int_{0}^{1} (f(x))^{n} (1 - f(x)) \\, dx = 0.\n$$",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nLet $f: [0, 1] \\to [0, 1]$ be integrable. For each $n \\in \\mathbb{N}$, consider\n$$\nI_n = n \\int_{0}^{1} (f(x))^{n} (1 - f(x)) \\, dx.\n$$\n\nLet $\\varepsilon > 0$. Define $A = \\{x \\in [0, 1] : f(x) > 1 - \\varepsilon\\}$ and $B = [0, 1] \\setminus A = \\{x \\in [0, 1] : f(x) \\le 1 - \\varepsilon\\}$.\n\nThen\n$$\nI_n = n \\int_{A} (f(x))^{n} (1 - f(x)) \\, dx + n \\int_{B} (f(x))^{n} (1 - f(x)) \\, dx.\n$$\n\nFor $x \\in B$, $f(x) \\le 1 - \\varepsilon$, so $(f(x))^{n} \\le (1 - \\varepsilon)^{n}$ and $1 - f(x) \\le 1$:\n$$\nn \\int_{B} (f(x))^{n} (1 - f(x)) \\, dx \\le n (1 - \\varepsilon)^{n} \\cdot m(B),\n$$\nwhere $m(B)$ is the Lebesgue measure of $B$ (at most $1$). Since $0 < 1 - \\varepsilon < 1$, $n (1 - \\varepsilon)^{n} \\to 0$ as $n \\to \\infty$.\n\nFor $x \\in A$, $0 < 1 - f(x) < \\varepsilon$, and $(f(x))^{n} \\le 1$:\n$$\nn \\int_{A} (f(x))^{n} (1 - f(x)) \\, dx \\le n \\varepsilon \\cdot m(A).\n$$\nBut also, for $x \\in A$, $(f(x))^{n} \\le (1)^{n} = 1$, so\n$$\nn \\int_{A} (f(x))^{n} (1 - f(x)) \\, dx \\le n \\varepsilon \\cdot m(A).\n$$\nBut $m(A) \\le 1$, so $n \\varepsilon \\cdot m(A) \\le n \\varepsilon$.\n\nHowever, for fixed $\\varepsilon$, as $n \\to \\infty$, the integral over $A$ can be made small as follows. For $x \\in A$, $f(x) > 1 - \\varepsilon$, so $(f(x))^{n} > (1 - \\varepsilon)^{n}$, but $1 - f(x) < \\varepsilon$.\n\nAlternatively, note that for all $x \\in [0, 1]$, $0 \\le f(x) \\le 1$, so $(f(x))^{n} \\le 1$, and $1 - f(x) \\le 1$.\n\nBut for $f(x) < 1$, $(f(x))^{n} \\to 0$ as $n \\to \\infty$.\n\nLet $E = \\{x \\in [0, 1] : f(x) = 1\\}$. Then for $x \\in E$, $(f(x))^{n} = 1$, but $1 - f(x) = 0$, so the integrand is $0$.\n\nFor $x \\notin E$, $f(x) < 1$, so $(f(x))^{n} \\to 0$ as $n \\to \\infty$.\n\nTherefore, for any $\\delta > 0$, there exists $N$ such that for all $n > N$, $(f(x))^{n} < \\delta$ for all $x \\notin E$.\n\nThus,\n$$\nI_n = n \\int_{[0, 1] \\setminus E} (f(x))^{n} (1 - f(x)) \\, dx.\n$$\nBut $0 \\le (f(x))^{n} (1 - f(x)) \\le \\delta$ for $x \\notin E$, and the measure of $[0, 1]$ is $1$.\n\nTherefore,\n$$\nI_n \\le n \\delta.\n$$\nBut as $n \\to \\infty$, $\\delta$ can be made arbitrarily small, and $n \\delta \\to 0$ as $n \\to \\infty$ for fixed $\\delta$ only if $\\delta$ decays faster than $1/n$.\n\nBut more precisely, for any $\\varepsilon > 0$, choose $0 < \\eta < 1$ such that $f(x) \\le 1 - \\eta$ except on a set of measure less than $\\varepsilon$.\n\nThen\n$$\nI_n \\le n (1 - \\eta)^{n} + n \\int_{A} (f(x))^{n} (1 - f(x)) \\, dx,\n$$\nwhere $A = \\{x : f(x) > 1 - \\eta\\}$ and $m(A) < \\varepsilon$.\n\nOn $A$, $1 - f(x) < \\eta$, so\n$$\nn \\int_{A} (f(x))^{n} (1 - f(x)) \\, dx \\le n \\eta \\cdot m(A) \\le n \\eta \\varepsilon.\n$$\nThus,\n$$\nI_n \\le n (1 - \\eta)^{n} + n \\eta \\varepsilon.\n$$\nAs $n \\to \\infty$, $n (1 - \\eta)^{n} \\to 0$, so for large $n$, $I_n < 2 n \\eta \\varepsilon$.\n\nSince $\\varepsilon$ is arbitrary, $I_n \\to 0$ as $n \\to \\infty$.\n\nTherefore,\n$$\n\\lim_{n \\to \\infty} n \\int_{0}^{1} (f(x))^{n} (1 - f(x)) \\, dx = 0.\n$$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
     }
   ]
 }

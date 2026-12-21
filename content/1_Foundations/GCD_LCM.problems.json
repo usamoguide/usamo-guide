@@ -30,6 +30,61 @@
       "solutionMetadata": {
         "kind": "none"
       }
+    },
+    {
+      "uniqueId": "amc8-2016-20",
+      "name": "Problem 20 (2016 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2016_AMC_8_Problems/Problem_20",
+      "source": "AMC 8",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "Least Common Multiple",
+        "Prime Factorization"
+      ],
+      "statement": "The least common multiple of $a$ and $b$ is $12$, and the least common multiple of $b$ and $c$ is $15$. What is the least possible value of the least common multiple of $a$ and $c$?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$20$",
+          "$30$",
+          "$60$",
+          "$120$",
+          "$180$"
+        ],
+        "correctIndex": 0
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2013-10",
+      "name": "Problem 10 (2013 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2013_AMC_8_Problems/Problem_10",
+      "source": "AMC 8",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "LCM",
+        "GCD",
+        "Prime Factorization"
+      ],
+      "statement": "What is the ratio of the least common multiple of $180$ and $594$ to the greatest common factor of $180$ and $594$?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$110$",
+          "$165$",
+          "$330$",
+          "$625$",
+          "$660$"
+        ],
+        "correctIndex": 2
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
     }
   ]
 }

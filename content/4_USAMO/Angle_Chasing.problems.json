@@ -1,5 +1,303 @@
 {
   "MODULE_ID": "olympiad-angle-chasing",
   "practice": [
+    {
+      "uniqueId": "geometry-plane-geometry-miscellaneous-angle-chasing-auto-2923",
+      "name": "Berkeley Math Circle: Monthly Contest 1 #0jrv",
+      "url": "https://usamoguide.com/",
+      "source": "Berkeley Math Circle: Monthly Contest 1",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Angle chasing",
+        "Sums and products"
+      ],
+      "statement": "Problem:\n\nRachel measures the angles of a certain pentagon $ABCD E$ in degrees. She finds that $\\angle A < \\angle B < \\angle C < \\angle D < \\angle E$, and also that the angle measures form an arithmetic progression, meaning that $\\angle B - \\angle A = \\angle C - \\angle B = \\angle D - \\angle C = \\angle E - \\angle D$.\nWhat was the measure of $\\angle C$?",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "Solution:\n\nThe answer is $108$ degrees. Indeed, in a pentagon the sum of the angles is $180 \\cdot 3 = 540$ degrees. Also, in an arithmetic progression the middle term is the average, which is $\\frac{1}{5} \\cdot 540 = 108$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "geometry-plane-geometry-miscellaneous-angle-chasing-auto-4804",
+      "name": "USA TST Selection Test for 67th IMO and 15th EGMO #0l84",
+      "url": "https://usamoguide.com/",
+      "source": "USA TST Selection Test for 67th IMO and 15th EGMO",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Other 3D problems",
+        "Triangle trigonometry",
+        "Angle chasing"
+      ],
+      "statement": "A tetrahedron $ABCD$ is said to be *angelic* if it has nonzero volume and satisfies\n$$\n\\angle BAC + \\angle CAD + \\angle DAB = \\angle ABC + \\angle CBD + \\angle DBA, \\\\\n\\angle ACB + \\angle BCD + \\angle DCA = \\angle ADB + \\angle BDC + \\angle CDA.\n$$\nAcross all angelic tetrahedrons, what's the maximum number of distinct lengths that could appear in the set $\\{AB, AC, AD, BC, BD, CD\\}$?",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": ""
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "geometry-plane-geometry-miscellaneous-angle-chasing-auto-0580",
+      "name": "BAMO #0hys",
+      "url": "https://usamoguide.com/",
+      "source": "BAMO",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Triangle centers: centroid, incenter, circumcenter, orthocenter, Euler line, nine-point circle",
+        "Cyclic quadrilaterals",
+        "Concurrency and Collinearity",
+        "Angle chasing"
+      ],
+      "statement": "Problem:\n\n$\\triangle ABC$ is inscribed in a circle $k$ with center $O$ so that $\\angle ACB = 120^\\circ$.\n\na. If $H$ is the orthocenter of $\\triangle ABC$, prove that $A, B, O, H$ lie on a circle with center the midpoint of the arc $ACB$. (The orthocenter of $\\triangle ABC$ is the intersection point of its three altitudes.)\n\nb. If $G$ is the centroid of $\\triangle ABC$, and $I$ is the incenter of $\\triangle ABH$, prove that the points $O, G, I, H$ lie on a line. (The centroid of $\\triangle ABC$ is the intersection point of its three medians: a median connects a vertex of $\\triangle ABC$ with the midpoint of the opposite side; the incenter of $\\triangle ABC$ is the intersection of its three angle bisectors.)",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "Solution:\n\nLet $O_1$ be the midpoint of the arc $ACB$ and let $R$ be the radius of $k$.\n\n$\\triangle AOO_1$ and $\\triangle BOO_1$ are equilateral ($\\angle ACB = 120^\\circ \\Rightarrow \\angle AOB = 120^\\circ$). The segments $AB$ and $OO_1$ intersect each other in their midpoint, $D$. If line $AO$ intersects $k$ in point $P$, then $\\angle ABP = \\angle ACP = 90^\\circ$, i.e. $PB \\parallel CH$ and $PC \\parallel BH$, and thus $PBHC$ is a parallelogram. From here, $CH = PB$. Since $OD$ is a midsegment in $\\triangle ABP$, then $PB = 2OD = OO_1$ and $CH = OO_1 = R$. Again, $OCHO_1$ is a parallelogram; moreover, it is a rhombus for $OC = R$. Thus, $O_1H = R$ and the points $A, B, O, H$ lie on a circle $k_1$ with center $O_1$ and radius $R$.\n\nLook at the quadrilateral $CMHN$: it contains two right angles (at $M$ and $N$), and the angle at $C$ is $120^\\circ$, so the angle at $H$ is $60^\\circ$: $\\angle AHB = 60^\\circ$. But $\\angle AOB = 120^\\circ$ (as above), so $AHBO$ do lie on the same circle. Since $A, O, B$ lie on a circle with center $O_1$ (as above), $H$ is forced to lie on the same circle.\n\nb.\n\nIn $k_1$, $\\angle BO_1H$ is central, and $\\angle BAH$ is inscribed, so that $\\angle BO_1H = 2\\angle BAH$ and $\\angle BHO_1 = 90^\\circ - \\angle BAH = \\angle AHC$. In the rhombus $OCHO_1$ the diagonal $OH$ is the bisector of $\\angle CHO_1$. Hence, $\\angle AHO = \\angle AHC + \\angle CHO = \\angle BHO_1 + \\angle OHO_1 = \\angle BHO \\Rightarrow OH$ is the angle bisector also of $\\angle AHB$. This means that point $I$ lies on $OH$.\n\nLet $OH$ intersect the median $CD$ in point $G$. We will show that $G$ is the centroid of $\\triangle ABC$ by showing first that $CG = 2GD$. Indeed, if $E$ and $F$ are the midpoints of $CG$ and $HG$, then $EF$ is a midsegment in $\\triangle CHG$ with $EF = CH/2 = OD$ and $EF \\parallel OD$ (from (a)). Then $\\triangle EFG \\cong \\triangle DOG$, and $EG = GD$, $CG = 2EG = 2GD$. Thus, $G$ is the centroid of $\\triangle ABC$, and the points $I$ and $G$ lie on the line $OH$.\n\nFor those who know about the Euler line: points $O, G, H$ lie on the Euler line of $\\triangle ABC$ (we even know the ratio $OG : GH = 1 : 2$). Thus, it remains to show that $I$ lies on the line $OH$, or equivalently, that $OH$ is the angle bisector of $\\angle AHB$. Recall that $k_1$ was the circle described around $AHBO$ from part (a). Since $OA = OB$, the corresponding arcs $OA$ and $OB$ on $k_1$ are equal, and hence the inscribed angles are equal: $\\angle AHO = \\angle BHO$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "geometry-plane-geometry-miscellaneous-angle-chasing-auto-2621",
+      "name": "HMMT 2014 #0jjh",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT 2014",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Quadrilaterals",
+        "Angle chasing",
+        "Homothety"
+      ],
+      "statement": "Problem:\n\nLet $ABCD$ be a trapezoid with $AB \\parallel CD$. The bisectors of $\\angle CDA$ and $\\angle DAB$ meet at $E$, the bisectors of $\\angle ABC$ and $\\angle BCD$ meet at $F$, the bisectors of $\\angle BCD$ and $\\angle CDA$ meet at $G$, and the bisectors of $\\angle DAB$ and $\\angle ABC$ meet at $H$. Quadrilaterals $EABF$ and $EDCF$ have areas $24$ and $36$, respectively, and triangle $ABH$ has area $25$. Find the area of triangle $CDG$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "Solution:\n\nAnswer: $\\boxed{\\dfrac{256}{7}}$\n\nLet $M, N$ be the midpoints of $AD, BC$ respectively. Since $AE$ and $DE$ are bisectors of supplementary angles, the triangle $AED$ is right with right angle $E$. Then $EM$ is the median of a right triangle from the right angle, so triangles $EMA$ and $EMD$ are isosceles with vertex $M$. But then $\\angle MEA = \\angle EAM = \\angle EAB$, so $EM \\parallel AB$. Similarly, $FN \\parallel BA$. Thus, both $E$ and $F$ are on the midline of this trapezoid. Let the length of $EF$ be $x$. Triangle $EFH$ has area $1$ and is similar to triangle $ABH$, which has area $25$, so $AB = 5x$. Then, letting the heights of trapezoids $EABF$ and $EDCF$ be $h$ (they are equal since $EF$ is on the midline), the area of trapezoid $EABF$ is $\\dfrac{6xh}{2} = 24$. So the area of trapezoid $EDCF$ is $36 = \\dfrac{9xh}{2}$. Thus $DC = 8x$. Then, triangle $GEF$ is similar to and has $\\dfrac{1}{64}$ times the area of triangle $CDG$. So the area of triangle $CDG$ is $\\dfrac{64}{63}$ times the area of quadrilateral $EDCF$, or $\\dfrac{256}{7}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "geometry-plane-geometry-miscellaneous-angle-chasing-auto-3384",
+      "name": "Bay Area Mathematical Olympiad #0k4o",
+      "url": "https://usamoguide.com/",
+      "source": "Bay Area Mathematical Olympiad",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Trigonometry",
+        "Angle chasing",
+        "Triangle trigonometry",
+        "Irreducibility: Rational Root Theorem, Gauss's Lemma, Eisenstein"
+      ],
+      "statement": "Problem:\n\nTo dissect a polygon means to divide it into several regions by cutting along finitely many line segments. For example, the diagram below shows a dissection of a hexagon into two triangles and two quadrilaterals:\n\n![](attached_image_1.png)\n\nAn integer-ratio right triangle is a right triangle whose side lengths are in an integer ratio. For example, a triangle with sides $3, 4, 5$ is an integer-ratio right triangle, and so is a triangle with sides $\\frac{5}{2} \\sqrt{3}, 6 \\sqrt{3}, \\frac{13}{2} \\sqrt{3}$. On the other hand, the right triangle with sides $\\sqrt{2}, \\sqrt{5}, \\sqrt{7}$ is not an integer-ratio right triangle.\n\nDetermine, with proof, all integers $n$ for which it is possible to completely dissect a regular $n$-sided polygon into integer-ratio right triangles.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "Solution:\n\nAbbreviate integer-ratio right triangle by IRRT.\n\nThe square $(n=4)$ has such a decomposition. For example, a $12 \\times 12$ square can be cut into twenty-four 3-4-5 triangles as shown below:\n\n![](attached_image_2.png)\n\nNow we show that $n=4$ is the only solution. The proof is by contradiction. Suppose an $n$-gon with $n \\neq 4$ (and $n \\geq 3$) has a dissection into IRRTs. Choose an arbitrary vertex $P$ of the $n$-gon. One or more IRRTs meet at $P$; let their internal angles at $P$ be $\\theta_{1}, \\theta_{2}, \\ldots, \\theta_{k}$, where we have\n$$\n\\theta_{1}+\\theta_{2}+\\cdots+\\theta_{k}=\\frac{n-2}{n} \\cdot \\pi .\n$$\nObserve that $\\sin \\theta_{i}$ and $\\cos \\theta_{i}$ are rational for each $i=1, \\ldots, k$. By applying angle-sum identities, we may infer that the sine and cosine of $\\frac{n-2}{n} \\cdot \\pi$, and thus of $2 \\pi / n$, are rational as well. Applying angle-sum identities again, it follows that for any divisor $m$ of $n$, the sine and cosine of $2 \\pi / m$ are also rational. Since $n \\neq 4$ and $n \\geq 3, n$ has a divisor which is either 8 or an odd prime. So, we can restrict our attention to these two cases.\n\nFor $n=8$, we have $\\sin (2 \\pi / 8)=\\sqrt{2} / 2$. This is irrational, so we have our contradiction.\n\nNow we consider the case $n=p$ where $p$ is an odd prime. Let $t=\\tan (2 \\pi / p)$, which must be rational. By the multiple-angle identity for tangents, $t$ satisfies\n$$\np t-\\left(\\begin{array}{l}\np \\\\\n3\n\\end{array}\\right) t^{3}+\\left(\\begin{array}{c}\np \\\\\n5\n\\end{array}\\right) t^{5}-\\cdots \\pm t^{p}=0\n$$\nBy the Rational Root Theorem, the only possible rational values of $t$ are $t= \\pm 1$ and $t= \\pm p$. But $t \\neq \\pm 1$, because $\\frac{2 \\pi}{p} \\neq \\frac{\\pi}{4}, \\frac{3 \\pi}{4}, \\frac{5 \\pi}{4}, \\frac{7 \\pi}{4}$. If $t= \\pm p$, then the left-hand side of (2) is congruent to $p^{2}\\left(\\bmod p^{3}\\right)$ and thus cannot equal 0. Again, we have a contradiction.\n\nIt follows that no $n$-gon with $n \\neq 4$ has a dissection into IRRTs."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "geometry-plane-geometry-miscellaneous-angle-chasing-auto-0292",
+      "name": "Berkeley Math Circle Monthly Contest 8 #0hqs",
+      "url": "https://usamoguide.com/",
+      "source": "Berkeley Math Circle Monthly Contest 8",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Triangle centers: centroid, incenter, circumcenter, orthocenter, Euler line, nine-point circle",
+        "Homothety",
+        "Angle chasing"
+      ],
+      "statement": "Problem:\n\nLet $X$, $Y$, and $Z$ be the points on the sides $BC$, $CA$, and $AB$ of the triangle $ABC$, such that $\\triangle XYZ \\sim \\triangle ABC$ ($\\angle X = \\angle A$, $\\angle Y = \\angle B$). Prove that the orthocenter of $\\triangle XYZ$ coincides with the circumcenter of $\\triangle ABC$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "Solution:\n\nLet $x$, $y$, and $z$ be the points passing through $X$, $Y$, and $Z$, parallel to $YZ$, $ZX$, and $XY$. Let $P$, $Q$, and $R$ be the intersection point of the lines $y$ and $z$; $z$ and $x$; $x$ and $y$, respectively. Then we have $\\triangle PQR \\sim \\triangle XYZ$. The points $X$, $Y$, and $Z$ are respectively the midpoints of $RQ$, $QP$, and $PR$. Let $M$ be the orthocenter of $\\triangle XYZ$. Obviously, $M$ is the circumcenter of $\\triangle PQR$ and $\\angle ZMY = 180^{\\circ} - \\angle X = 180^{\\circ} - \\angle P = 180^{\\circ} - \\angle A$. Hence the points $P$, $A$, $Z$, $M$, and $Y$ belong to a circle. In a similar way we prove that the points $Z$, $B$, $R$, $X$ and $M$ belong to a circle. Then $\\angle PMA = \\angle PZA = \\angle BZR = \\angle BMR$. Since $MR = MP$ and $\\angle PAM = \\angle BRM = 90^{\\circ}$, we conclude that $MA = MB$. Analogously we conclude that $MA = MC$ implying that $M$ is the circumcenter of $\\triangle ABC$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "geometry-plane-geometry-miscellaneous-angle-chasing-auto-0481",
+      "name": "Berkeley Math Circle #0hw1",
+      "url": "https://usamoguide.com/",
+      "source": "Berkeley Math Circle",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Napoleon and Fermat points",
+        "Cyclic quadrilaterals",
+        "Radical axis theorem",
+        "Rotation",
+        "Angle chasing"
+      ],
+      "statement": "Problem:\n\nEquilateral triangles $\\triangle ABD$, $\\triangle ACE$, and $\\triangle BCF$ are drawn outside $\\triangle ABC$ on each of its sides, with centers $G$, $H$, and $I$, respectively.\n\na) Prove that $\\triangle GHI$ is equilateral.\n\nb) Let $G'$, $H'$, and $I'$ be the reflections of $G$, $H$, and $I$ across $AB$, $BC$, and $CA$, respectively. Prove that $\\triangle GHI$ and $\\triangle G'H'I'$ have the same circumcenter.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "Solution:\n\n![](attached_image_1.png)\n\na) Let $O$ be the intersection of circles $ABD$ and $ACE$ (besides $A$). Since opposite angles in a cyclic quadrilateral sum to $180^\\circ$, $\\angle AOB = \\angle AOC = 120^\\circ$, so $\\angle BOC = 120^\\circ$ as well. Thus, quadrilateral $BOCF$ is also cyclic. Since $A$ and $O$ are the two intersection points of circles with centers $G$ and $H$, $AO \\perp GH$. Similarly, $BO \\perp GI$. Since $\\angle AOB = 120^\\circ$, $\\angle GHI = 60^\\circ$. Similarly, $\\angle HGI = \\angle HIG = 60^\\circ$, so $\\triangle GHI$ is equilateral.\n\nb) We can use similar logic to show that $\\triangle G'H'I'$ is equilateral as well (since $G'$, $H'$, and $I'$ are the centers of equilateral triangles drawn in the opposite direction on each side of $\\triangle ABC$).\n\nNext, we claim that\n$$\n\\triangle CHI' \\cong \\triangle CH'I \\sim \\triangle ABC.\n$$\nWe can see that $CH'$ is a $60^\\circ$ rotation of $CH$ about point $C$, and $CI$ is a $60^\\circ$ rotation of $CI'$ about $C$ in the same direction. Also, $\\triangle ACH$ and $\\triangle BCI$ are isosceles triangles with base angle $30^\\circ$. Thus,\n$$\n\\begin{array}{r}\nCH = CH' = AC / \\sqrt{3}, \\\\\nCI' = CI = BC / \\sqrt{3}, \\\\\n\\angle HCI' = \\angle ACB = \\angle H'CI.\n\\end{array}\n$$\nThe desired similarity and congruence follows by SAS, and we conclude that\n$$\nIH' = I'H = AB / \\sqrt{3} = GG'.\n$$\nBy similar logic,\n$$\nHH' = IG' = G'I.\n$$\nThus by SSS,\n$$\n\\triangle IHH' \\cong \\triangle HI'G \\cong \\triangle GG'I.\n$$\nThus, the vertices of $\\triangle G'H'I'$ are positioned symmetrically with respect to the sides of $\\triangle GHI$, and it follows that the two equilateral triangles have the same center."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "geometry-plane-geometry-miscellaneous-angle-chasing-auto-2141",
+      "name": "Harvard-MIT Mathematics Tournament #0j65",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Mathematics Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Inscribed/circumscribed quadrilaterals",
+        "Triangle centers: centroid, incenter, circumcenter, orthocenter, Euler line, nine-point circle",
+        "Cyclic quadrilaterals",
+        "Angle chasing",
+        "Tangents"
+      ],
+      "statement": "Problem:\n\nLet $ABCD$ be a quadrilateral circumscribed about a circle with center $O$. Let $O_{1}, O_{2}, O_{3}$, and $O_{4}$ denote the circumcenters of $\\triangle AOB$, $\\triangle BOC$, $\\triangle COD$, and $\\triangle DOA$. If $\\angle A = 120^{\\circ}$, $\\angle B = 80^{\\circ}$, and $\\angle C = 45^{\\circ}$, what is the acute angle formed by the two lines passing through $O_{1}O_{3}$ and $O_{2}O_{4}$?",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "Solution:\n\nAnswer: $82.5$\n\nLemma: Given a triangle $\\triangle ABC$, let $I$ be the incenter, $I_{A}$ be the excenter opposite $A$, and $\\check{S}$ be the second intersection of $AI$ with the circumcircle. Then $\\check{S}$ is the center of the circle through $B, I, C$, and $I_{A}$.\n\nProof. First, note\n$$\n\\angle IBI_{A} = \\angle IBC + \\angle CBI_{A} = \\frac{\\angle ABC}{2} + \\frac{180^{\\circ} - \\angle ABC}{2} = 90^{\\circ}.\n$$\nSimilarly $\\angle ICI_{A} = 90^{\\circ}$. Therefore $BICI_{A}$ is cyclic. Now note that $A, I, \\check{S}$, and $I_{A}$ are collinear because they are all on the angle bisector of $\\angle BAC$. Hence\n$$\n\\angle CI\\check{S} = 180^{\\circ} - \\angle CIA = \\angle CAI + \\angle ACI = \\angle BC\\check{S} + \\angle ICB = \\angle IC\\check{S}\n$$\n(Note $\\angle CAI = \\angle BA\\check{S} = \\angle BC\\check{S}$ since $A, B, \\check{S}$, and $C$ are concyclic.) Hence $\\check{S}C = \\check{S}I$. Similarly $\\check{S}B = \\check{S}I$. Thus $\\check{S}$ is the center of the circle passing through $B, I$, and $C$, and therefore $I_{A}$ as well.\n\nLet $BA$ and $CD$ intersect at $E$ and $DA$ and $CB$ intersect at $F$. We first show that $F, O_{1}, O$, and $O_{3}$ are collinear.\n\nLet $O_{1}'$ and $O_{3}'$ denote the intersections of $FO$ with the circumcircles of triangles $FAB$ and $FDC$. Since $O$ is the excenter of triangle $FAB$, by the lemma $O_{1}'$ is the circumcenter of $\\triangle ABO$; since $O$ is incenter of triangle $FDC$, by the lemma $O_{3}'$ is the circumcenter of $\\triangle DOC$. Hence $O_{1}' = O_{1}$ and $O_{3}' = O_{3}$. Thus, points $F, O_{1}, O$, and $O_{3}$ are collinear, and similarly, we have $E, O_{2}, O$, and $O_{4}$ are collinear.\n\nNow $\\angle BEC = 55^{\\circ}$ and $\\angle DFC = 20^{\\circ}$ so considering quadrilateral $EOFC$, the angle between $O_{1}O_{3}$ and $O_{2}O_{4}$ is\n$$\n\\begin{aligned}\n\\angle EOF & = \\angle OEC + \\angle OFC + \\angle FCE \\\\\n& = \\frac{\\angle BEC}{2} + \\frac{\\angle DFC}{2} + \\angle FCE \\\\\n& = 27.5^{\\circ} + 10^{\\circ} + 45^{\\circ} = 82.5^{\\circ}.\n\\end{aligned}\n$$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "geometry-plane-geometry-miscellaneous-angle-chasing-auto-2197",
+      "name": "USAMO #0j7p",
+      "url": "https://usamoguide.com/",
+      "source": "USAMO",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Quadrilaterals",
+        "Angle chasing",
+        "Distance chasing",
+        "Isogonal/isotomic conjugates, barycentric coordinates"
+      ],
+      "statement": "Let $P$ be a given point inside quadrilateral $ABCD$. Points $Q_1$ and $Q_2$ are located within $ABCD$ such that\n$$\n\\angle Q_1 BC = \\angle ABP, \\quad \\angle Q_1 CB = \\angle DCP, \\quad \\angle Q_2 AD = \\angle BAP, \\quad \\angle Q_2 DA = \\angle CDP.\n$$\nProve that $\\overline{Q_1Q_2} \\parallel \\overline{AB}$ if and only if $\\overline{Q_1Q_2} \\parallel \\overline{CD}$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "We will prove that the lines $\\overline{AB}$, $\\overline{CD}$, and $\\overline{Q_1Q_2}$ are either concurrent or all parallel. Let $X$ and $Y$ denote the reflections of $P$ across the lines $\\overline{AB}$ and $\\overline{CD}$.\n\nWe first claim that $XQ_1 = YQ_1$ and $XQ_2 = YQ_2$. Indeed, let $Z$ be the reflection of $Q_1$ across $BC$. Then $XB = PB$, $BQ_1 = BZ$, and\n$$\n\\angle XBQ_1 = \\angle XBA + \\angle ABQ_1 = \\angle ABC = \\angle PBC + \\angle CBZ = \\angle PBZ,\n$$\nwhence $\\triangle XBQ_1 \\cong \\triangle PBZ$ and thus $XQ_1 = PZ$. Similarly $YQ_1 = PZ$, and so $XQ_1 = YQ_1$. In exactly the same way, we see that $XQ_2 = YQ_2$, establishing the claim. We conclude that line $\\overline{Q_1Q_2}$ is the perpendicular bisector of the segment $\\overline{XY}$.\n\nNow, if $\\overline{AB} \\parallel \\overline{CD}$, then $\\overline{XY} \\perp \\overline{AB}$ and it follows that $\\overline{Q_1Q_2} \\parallel \\overline{AB}$, as desired. If lines $\\overline{AB}$ and $\\overline{CD}$ are not parallel, then let $R$ denote their intersection. Since $RX = RP = RY$, $R$ lies on the perpendicular bisector of $\\overline{XY}$ and thus $R, Q_1$, and $Q_2$ are collinear, as desired.\n\nWe approach the problem using isogonal conjugates. Recall that two points $S$ and $T$ are isogonal conjugates with respect to $ABC$ if $\\angle SAB = \\angle CAT$, $\\angle SBC = \\angle ABT$, and $\\angle SCA = \\angle BCT$, with any two of these equalities implying the third.\n\nIf $\\overline{AB} \\parallel \\overline{CD}$, then there is nothing to prove; thus we assume $\\overline{AB}$ intersects $\\overline{CD}$ in a point $R$. Then $Q_1$ and $P$ are isogonal conjugates with respect to $RBC$, whence $\\angle Q_1RB = \\angle CRP$. Similarly, $Q_2$ and $P$ are isogonal conjugates with respect to $RAD$, whence $\\angle Q_2RA = \\angle DRP$. Therefore $\\angle Q_1RB = \\angle Q_2RA = \\angle Q_2RB$ and the lines $\\overline{AB}$, $\\overline{CD}$, $\\overline{Q_1Q_2}$ all intersect at $R$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "geometry-plane-geometry-miscellaneous-angle-chasing-auto-4465",
+      "name": "HMMT February 2024 #0kyp",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT February 2024",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Tangents",
+        "Radical axis theorem",
+        "Reflection",
+        "Translation",
+        "Cyclic quadrilaterals",
+        "Angle chasing",
+        "Trigonometry"
+      ],
+      "statement": "Problem:\n\nSuppose point $P$ is inside quadrilateral $A B C D$ such that\n$$\n\\begin{aligned}\n& \\angle P A B = \\angle P D A \\\\\n& \\angle P A D = \\angle P D C, \\\\\n& \\angle P B A = \\angle P C B, \\text{ and } \\\\\n& \\angle P B C = \\angle P C D\n\\end{aligned}\n$$\n\nIf $P A = 4$, $P B = 5$, and $P C = 10$, compute the perimeter of $A B C D$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "Solution:\n\n![](attached_image_1.png)\n\nFirst of all, note that the angle conditions imply that $\\angle B A D + \\angle A B C = 180^{\\circ}$, so the quadrilateral is a trapezoid with $A D \\parallel B C$. Moreover, they imply $A B$ and $C D$ are both tangent to $(P A D)$ and $(P B C)$; in particular $A B = C D$ or $A B C D$ is isosceles trapezoid. Since the midpoints of $A D$ and $B C$ clearly lie on the radical axis of the two circles, $P$ is on the midline of the trapezoid.\n\nReflect $\\triangle P A B$ over the midline and translate it so that $D = B'$ and $C = A'$. Note that $P'$ is still on the midline. The angle conditions now imply $P D P' C$ is cyclic, and $P P'$ bisects $C D$. This means $10 \\cdot 4 = P C \\cdot C P' = P D \\cdot D P' = 5 \\cdot P D$, so $P D = 8$.\n\nNow $P D P' C$ is a cyclic quadrilateral with side lengths $10, 8, 5, 4$ in that order. Using standard cyclic quadrilateral facts (either law of cosines or three applications on Ptolemy on the three possible quadrilaterals formed with these side lengths) we get $C D = \\frac{2 \\sqrt{410}}{5}$ and $P P' = \\frac{\\sqrt{410}}{2}$. Finally, note that $P P'$ is equal to the midline of the trapezoid, so the final answer is\n$$\n2 \\cdot C D + 2 \\cdot P P' = \\frac{9 \\sqrt{410}}{5}\n$$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "geometry-plane-geometry-miscellaneous-angle-chasing-auto-3710",
+      "name": "HMMO 2020 #0kdq",
+      "url": "https://usamoguide.com/",
+      "source": "HMMO 2020",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Cyclic quadrilaterals",
+        "Angle chasing",
+        "Distance chasing",
+        "Triangle trigonometry"
+      ],
+      "statement": "Problem:\n\nIn quadrilateral $A B C D$, there exists a point $E$ on segment $A D$ such that $\\frac{A E}{E D}=\\frac{1}{9}$ and $\\angle B E C$ is a right angle. Additionally, the area of triangle $C E D$ is 27 times more than the area of triangle $A E B$. If $\\angle E B C=\\angle E A B$, $\\angle E C B=\\angle E D C$, and $B C=6$, compute the value of $A D^{2}$.\n\nProposed by: Akash Das",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "Solution:\n\n![](attached_image_1.png)\n\nExtend sides $A B$ and $C D$ to intersect at point $F$. The angle conditions yield $\\triangle B E C \\sim \\triangle A F D$, so $\\angle A F D=90^{\\circ}$. Therefore, since $\\angle B F C$ and $\\angle B E C$ are both right angles, quadrilateral $E B F C$ is cyclic and\n$$\n\\angle E F C=\\angle E B C=90^{\\circ}-\\angle E C B=90^{\\circ}-\\angle E D F\n$$\nimplying that $E F \\perp A D$.\nSince $A F D$ is a right triangle, we have $\\left(\\frac{F A}{F D}\\right)^{2}=\\frac{A E}{E D}=\\frac{1}{9}$, so $\\frac{F A}{F D}=\\frac{1}{3}$. Therefore $\\frac{E B}{E C}=\\frac{1}{3}$. Since the area of $C E D$ is 27 times more than the area of $A E B, E D=9 \\cdot E A$, and $E C=3 \\cdot E B$, we get that $\\angle D E C=\\angle A E B=45^{\\circ}$. Since $B E C F$ is cyclic, we obtain $\\angle F B C=\\angle F C B=45^{\\circ}$, so $F B=F C$.\nSince $B C=6$, we get $F B=F C=3 \\sqrt{2}$. From $\\triangle E A B \\sim \\triangle E F C$ we find $A B=\\frac{1}{3} F C=\\sqrt{2}$, so $F A=4 \\sqrt{2}$. Similarly, $F D=12 \\sqrt{2}$. It follows that $A D^{2}=F A^{2}+F D^{2}=320$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "geometry-plane-geometry-miscellaneous-angle-chasing-auto-3870",
+      "name": "HMMT November 2021 #0ki6",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT November 2021",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Angle chasing",
+        "Triangle trigonometry"
+      ],
+      "statement": "Problem:\n\nLet $ABCDEFGH$ be an equilateral octagon with $\\angle A \\cong \\angle C \\cong \\angle E \\cong \\angle G$ and $\\angle B \\cong \\angle D \\cong \\angle F \\cong \\angle H$. If the area of $ABCDEFGH$ is three times the area of $ACEG$, then $\\sin B$ can be written as $\\frac{m}{n}$, where $m, n$ are positive integers and $\\operatorname{gcd}(m, n)=1$. Find $100m+n$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "Solution:\n\nAssume $AC=1$. Note that from symmetry, it can be seen that all angles in $ACEG$ must be equal. Further, by similar logic all sides must be equal which means that $ACEG$ is a square. Additionally, as $AB=BC$, $ABC$ is an isosceles triangle, which means the octagon consists of a unit square with four isosceles triangles of area $1/2$ attached.\n\nNow, if the side length of the octagon is $s$, and $\\angle B=2\\theta$, then we obtain that\n$$\n\\frac{1}{2} s^{2} \\sin (2 \\theta)=\\frac{1}{2} \\Longrightarrow 2 s^{2} \\cos (\\theta) \\sin (\\theta)=1\n$$\nFurther, since the length $AC$ is equal to $1$, this means that $s \\sin (\\theta)=\\frac{1}{2}$. From this, we compute\n$$\n2 s \\cos (\\theta)=\\frac{2 s^{2} \\sin (\\theta) \\cos (\\theta)}{s \\sin (\\theta)}=\\frac{1}{\\frac{1}{2}}=2\n$$\nSo $\\tan (\\theta)=\\frac{s \\sin (\\theta)}{s \\cos (\\theta)}=\\frac{1}{2}$. From this, $\\sin (\\theta)=\\frac{1}{\\sqrt{5}}$ and $\\cos (\\theta)=\\frac{2}{\\sqrt{5}}$, which means $\\sin (B)=\\sin (2 \\theta)=2 \\cdot \\frac{1}{\\sqrt{5}} \\cdot \\frac{2}{\\sqrt{5}}=\\frac{4}{5}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    }
   ]
 }

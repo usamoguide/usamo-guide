@@ -18,7 +18,7 @@ const moduleProgressToIcon = (status: ModuleProgress): JSX.Element => {
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 20 20"
           fill="currentColor"
-          className="h-5 w-5 text-yellow-300"
+          className="h-5 w-5 text-[var(--status-reading)]"
         >
           <path d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z" />
         </svg>
@@ -29,7 +29,7 @@ const moduleProgressToIcon = (status: ModuleProgress): JSX.Element => {
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 20 20"
           fill="currentColor"
-          className="h-5 w-5 text-orange-500"
+          className="h-5 w-5 text-[var(--status-practicing)]"
         >
           <path d="M12.316 3.051a1 1 0 01.633 1.265l-4 12a1 1 0 11-1.898-.632l4-12a1 1 0 011.265-.633zM5.707 6.293a1 1 0 010 1.414L3.414 10l2.293 2.293a1 1 0 11-1.414 1.414l-3-3a1 1 0 010-1.414l3-3a1 1 0 011.414 0zm8.586 0a1 1 0 011.414 0l3 3a1 1 0 010 1.414l-3 3a1 1 0 11-1.414-1.414L16.586 10l-2.293-2.293a1 1 0 010-1.414z" />
         </svg>
@@ -40,7 +40,7 @@ const moduleProgressToIcon = (status: ModuleProgress): JSX.Element => {
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 20 20"
           fill="currentColor"
-          className="h-5 w-5 text-green-400"
+          className="h-5 w-5 text-[var(--status-complete)]"
         >
           <path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" />
         </svg>
@@ -51,7 +51,7 @@ const moduleProgressToIcon = (status: ModuleProgress): JSX.Element => {
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 20 20"
           fill="currentColor"
-          className="h-5 w-5 text-blue-400"
+          className="h-5 w-5 text-[var(--status-skipped)]"
         >
           <path
             fillRule="evenodd"
@@ -71,7 +71,7 @@ const moduleProgressToIcon = (status: ModuleProgress): JSX.Element => {
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 20 20"
           fill="currentColor"
-          className="h-5 w-5 text-purple-400"
+          className="h-5 w-5 text-[var(--status-ignored)]"
         >
           <path
             fillRule="evenodd"
@@ -106,11 +106,11 @@ const MarkCompleteButton = ({
               id={menuId}
               className={`inline-flex w-full justify-center rounded-full pr-4 ${
                 state === 'Not Started' ? 'pl-4' : 'pl-3'
-              } py-2 font-mono text-sm leading-5 font-bold focus:outline-hidden`}
+              } py-2 text-sm leading-5 font-semibold transition-colors hover:bg-[rgba(244,237,234,0.14)] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--focus)]`}
               style={{
-                background: '#6D3B9F',
-                border: '1px solid rgba(240, 194, 255, 0.34)',
-                color: '#F4EDEA',
+                background: 'rgba(244, 237, 234, 0.08)',
+                border: '1px solid var(--border-strong)',
+                color: 'var(--brand-cream)',
               }}
             >
               {moduleProgressToIcon(state as ModuleProgress)}
@@ -155,7 +155,7 @@ const MarkCompleteButton = ({
                       <button
                         onClick={() => onChange(option)}
                         className={classNames(
-                          'flex w-full items-center px-3 py-2 text-left font-mono text-sm',
+                          'flex w-full items-center px-3 py-2 text-left text-sm',
                           active
                             ? 'bg-white/10 text-[#F4EDEA]'
                             : 'text-[rgba(244,237,234,0.8)]'

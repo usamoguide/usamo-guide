@@ -8,7 +8,11 @@
       "source": "AMC 10",
       "difficulty": "Easy",
       "isStarred": false,
-      "tags": ["Number Theory", "Modular Arithmetic", "Fermat's Little Theorem"],
+      "tags": [
+        "Number Theory",
+        "Modular Arithmetic",
+        "Fermat's Little Theorem"
+      ],
       "solutionMetadata": {
         "kind": "none"
       }
@@ -20,7 +24,12 @@
       "source": "AMC 12",
       "difficulty": "Normal",
       "isStarred": true,
-      "tags": ["Number Theory", "Modular Arithmetic", "Fermat's Little Theorem", "Units Digit"],
+      "tags": [
+        "Number Theory",
+        "Modular Arithmetic",
+        "Fermat's Little Theorem",
+        "Units Digit"
+      ],
       "solutionMetadata": {
         "kind": "none"
       }
@@ -32,7 +41,11 @@
       "source": "AMC 10",
       "difficulty": "Normal",
       "isStarred": false,
-      "tags": ["Number Theory", "Modular Arithmetic", "Wilson's Theorem"],
+      "tags": [
+        "Number Theory",
+        "Modular Arithmetic",
+        "Wilson's Theorem"
+      ],
       "solutionMetadata": {
         "kind": "none"
       }
@@ -44,7 +57,12 @@
       "source": "AIME",
       "difficulty": "Hard",
       "isStarred": true,
-      "tags": ["Number Theory", "Modular Arithmetic", "Fermat's Little Theorem", "Order of an Element"],
+      "tags": [
+        "Number Theory",
+        "Modular Arithmetic",
+        "Fermat's Little Theorem",
+        "Order of an Element"
+      ],
       "solutionMetadata": {
         "kind": "none"
       }
@@ -56,7 +74,11 @@
       "source": "AIME",
       "difficulty": "Hard",
       "isStarred": false,
-      "tags": ["Number Theory", "Quadratic Residues", "Diophantine Equations"],
+      "tags": [
+        "Number Theory",
+        "Quadratic Residues",
+        "Diophantine Equations"
+      ],
       "solutionMetadata": {
         "kind": "none"
       }
@@ -68,7 +90,12 @@
       "source": "AMC 12",
       "difficulty": "Very Hard",
       "isStarred": true,
-      "tags": ["Number Theory", "Modular Arithmetic", "Wilson's Theorem", "Chinese Remainder Theorem"],
+      "tags": [
+        "Number Theory",
+        "Modular Arithmetic",
+        "Wilson's Theorem",
+        "Chinese Remainder Theorem"
+      ],
       "solutionMetadata": {
         "kind": "none"
       }
@@ -80,7 +107,139 @@
       "source": "IMO",
       "difficulty": "Very Hard",
       "isStarred": false,
-      "tags": ["Number Theory", "Wilson's Theorem", "Quadratic Residues", "Proof"],
+      "tags": [
+        "Number Theory",
+        "Wilson's Theorem",
+        "Quadratic Residues",
+        "Proof"
+      ],
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "41th-iranian-mathematical-olympiad-07ik",
+      "name": "41th Iranian Mathematical Olympiad #07ik",
+      "url": "https://usamoguide.com/",
+      "source": "41th Iranian Mathematical Olympiad",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Divisibility / Factorization",
+        "Inverses mod n",
+        "Modular Arithmetic"
+      ],
+      "statement": "Given a positive integer $n$, we say two sets $A$ and $B$ of integers are congruent modulo $n$ if and only if the residues of elements of $A$ modulo $n$ are the same as the residues of elements of $B$ modulo $n$, and we write $A \\equiv B \\pmod{n}$. For example,\n$$\n\\{3, 5, 8\\} \\equiv \\{-4, 0, 9, 15\\} \\pmod{3}\n$$\nWe say that two sets $A$ and $B$ of integers are translatable modulo $n$ if there is a polynomial $f(x)$ with integer coefficients such that either $f(A) \\equiv B \\pmod{n}$ or $f(B) \\equiv A \\pmod{n}$. Here, by $f(X)$ for a subset $X$ of integers we mean: $f(X) = \\{f(x) : x \\in X\\}$.\nFind all positive integers $n > 4$ such that every two non-empty subsets of $\\{0, 1, \\dots, n-1\\}$ are translatable modulo $n$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nWe shall prove that this can only happen whenever $n$ is prime. We shall prove the following lemma;\n\n**Lemma 1.** Let $p$ be a prime number and $x_1, \\cdots, x_r$ be pair-wise distinct (mod $p$) and $y_1, \\cdots, y_r$ be distinct positive integers. Then, there is a polynomial $P(x)$ with integer coefficients such that\n$$\nP(x_i) \\equiv y_i \\pmod{p}\n$$\n*Proof.* Adopting the Lagrange Interpolation Formula and constructing the following polynomial\n$$\n\\sum a_i \\cdot \\frac{(x-x_1)\\cdots(x-x_r)}{(x-x_i)}\n$$\nwhere $a_i = y_i/((x_i-x_1)\\cdots(x_i-x_{i-1})(x_i-x_{i+1})\\cdots(x_i-x_n))$, where by fractions, we mean the *multiplicative inverses* modulo $p$. It is clear that this polynomial satisfies the condition of the lemma. This completes our proof.\n\nNotice also that if $n$ is an arbitrary integer and $\\gcd(x_i - x_j, n) = 1$ the preceding lemma remains true. Hence, if $A$ and $B$ are two arbitrary sets with pair-wise distinct elements mod $p$ such that $|A| \\ge |B|$, using the above lemma, we find that $A$ would be translatable to $B$.\nLet $n > 4$ be a composite number and $p$ be its smallest prime divisor, it follows that $n > 3p$. Now, consider $A = \\{1, p+1, 2p+1\\}$ and $B = \\{1, 2\\}$. We prove that $B$ would not be translatable to $A$. On contrary, we shall have $P(R) \\equiv 1, P(S) \\equiv 2 \\pmod{p}$, for some $R, S \\in A$. On the other hand, $R \\equiv S \\pmod{p}$ hence, $P(R) \\equiv P(S) \\pmod{p}$, contradiction. ■"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "unknown-06fp",
+      "name": "Unknown #06fp",
+      "url": "https://usamoguide.com/",
+      "source": "Unknown",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Determinants",
+        "Inverses mod n",
+        "Linear Algebra",
+        "Matrices"
+      ],
+      "statement": "Find the total number of solutions to the following system of equations:\n$$\n\\begin{cases}\na^2 + bc \\equiv a \\pmod{37}, \\\\\nb(a+d) \\equiv b \\pmod{37}, \\\\\nc(a+d) \\equiv c \\pmod{37}, \\\\\nbc + d^2 \\equiv d \\pmod{37}, \\\\\nad - bc \\equiv 1 \\pmod{37}.\n\\end{cases}\n$$",
+      "interaction": {
+        "type": "integer",
+        "correct": "1"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nThere is only 1 solution modulo $37$.\nThe first four equations can be rewritten as $\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}^2 = \\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}$, where the entries are taken modulo $37$. The last equation means $\\begin{vmatrix} a & b \\\\ c & d \\end{vmatrix} = 1$. Therefore, we need to count the number of $2 \\times 2$ matrices $A$ with entries in $\\mathbb{F}_{37}$ such that $A^2 = A$ and $\\det A = 1$.\nSince $\\det A = 1 \\ne 0$, $A$ is invertible. Thus, we multiply both sides of $A^2 = A$ by $A^{-1}$ to obtain $A = I$. Clearly, the identity matrix $I$ satisfies the conditions. So $A = I$ is the only solution. Equivalently, this means $a \\equiv d \\equiv 1 \\pmod{37}$ and $b \\equiv c \\equiv 0 \\pmod{37}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "algebra-algebraic-expressions-polynomials-roots-of-unity-auto-3635",
+      "name": "HMMT February 2020 #0kbn",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT February 2020",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Field Theory",
+        "Linear transformations",
+        "Chinese remainder theorem",
+        "Roots of unity"
+      ],
+      "statement": "Problem:\nWe define $\\mathbb{F}_{101}[x]$ as the set of all polynomials in $x$ with coefficients in $\\mathbb{F}_{101}$ (the integers modulo $101$ with usual addition and subtraction), so that two polynomials are equal if and only if the coefficients of $x^{k}$ are equal in $\\mathbb{F}_{101}$ for each nonnegative integer $k$. For example, $(x+3)(100 x+5)=100 x^{2}+2 x+15$ in $\\mathbb{F}_{101}[x]$ because the corresponding coefficients are equal modulo $101$.\nWe say that $f(x) \\in \\mathbb{F}_{101}[x]$ is lucky if it has degree at most $1000$ and there exist $g(x), h(x) \\in \\mathbb{F}_{101}[x]$ such that\n$$\nf(x)=g(x)\\left(x^{1001}-1\\right)+h(x)^{101}-h(x)\n$$\nin $\\mathbb{F}_{101}[x]$. Find the number of lucky polynomials.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "Solution:\nLet $p=101$, $m=1001$, and work in the ring $R:=\\mathbb{F}_{p}[x] /\\left(x^{m}-1\\right)$. We want to find the number of elements $a$ of this ring that are of the form $x^{p}-x$. We first solve this question for a field extension $\\mathbb{F}_{p^{d}}$ of $\\mathbb{F}_{p}$. Note that $(x+n)^{p}-(x+n)=x^{p}-x$ for any $n \\in \\mathbb{F}_{p}$, and the polynomial $t^{p}-t=b$ has at most $p$ solutions in $\\mathbb{F}_{p^{d}}$ for any $b \\in \\mathbb{F}_{p^{d}}$. Combining these implies that $t^{p}-t=b$ always has either $p$ or $0$ solutions in $\\mathbb{F}_{p^{d}}$, so there are $p^{d-1}$ elements of $\\mathbb{F}_{p^{d}}$ expressible in the form $x^{p}-x$.\n\nNow, note that we may factor $R$ into a product of field extensions of $\\mathbb{F}_{p}$, each corresponding to an irreducible factor of $x^{m}-1$ in $\\mathbb{F}_{p}$, as the polynomial $x^{m}-1$ has no double roots in $\\mathbb{F}_{p}$ as $p \\nmid m$. By the Chinese Remainder Theorem, we may multiply the number of lucky polynomials for each of the field extensions to find the final answer. A field extension of degree $d$ will yield $p^{d-1}$ lucky polynomials. Thus, the final answer is $p^{m-q}$, where $q$ is the number of fields in the factorization of $R$ into fields.\n\nTo do determine $q$, we first factor\n$$\nx^{m}-1=\\prod_{k \\mid m} \\Phi_{k}(x)\n$$\nin $\\mathbb{Z}[x]$ where $\\Phi_{k}(x)$ are the cyclotomic polynomials. Then we compute the number of irreducible divisors of the cyclotomic polynomial $\\Phi_{k}(x)$ in $\\mathbb{F}_{p}[x]$. We claim that this is equal to $\\frac{\\varphi(k)}{\\operatorname{ord}_{k}(p)}$. Indeed, note that given a root $\\omega$ of $\\Phi_{k}$ in the algebraic closure of $\\mathbb{F}_{p}$, the roots of its minimal polynomial are $\\omega, \\omega^{p}, \\omega^{p^{2}}, \\ldots$, and this will cycle after the numerator repeats modulo $k$, from which it follows that the degree of the minimal polynomial of $\\omega$ is $\\operatorname{ord}_{k}(p)$. Thus, $\\Phi_{k}(x)$ factors into $\\frac{\\varphi(k)}{\\operatorname{ord}_{k}(p)}$ irreducible polynomials.\n\nIt remains to compute orders. We have that\n$$\n\\begin{aligned}\n\\operatorname{ord}_{7}(101)=\\operatorname{ord}_{7}(3) & =6 \\\\\n\\operatorname{ord}_{11}(101)=\\operatorname{ord}_{11}(2) & =10 \\\\\n\\operatorname{ord}_{13}(101)=\\operatorname{ord}_{13}(10) & =6\n\\end{aligned}\n$$\nThus,\n$$\n\\begin{aligned}\n\\operatorname{ord}_{77}(101) & =30 \\\\\n\\operatorname{ord}_{91}(101) & =6 \\\\\n\\operatorname{ord}_{143}(101) & =30 \\\\\n\\operatorname{ord}_{1001}(101) & =30 \\\\\n\\operatorname{ord}_{1}(101) & =1\n\\end{aligned}\n$$\nThe number of factors of $x^{1001}-1$ in $\\mathbb{F}_{101}[x]$ is thus\n$$\n\\frac{1}{1}+\\frac{6}{6}+\\frac{10}{10}+\\frac{12}{6}+\\frac{60}{30}+\\frac{72}{6}+\\frac{120}{30}+\\frac{720}{30}=1+1+1+2+2+12+4+24=47\n$$\nso the total number of lucky polynomials is $101^{1001-47}=101^{954}$.\n\nSolution:\nAs in the previous solution, we work in the ring $R=\\mathbb{F}_{p} /\\left(x^{m}-1\\right)$, which we can treat as the set of polynomials in $\\mathbb{F}_{p}[x]$ with degree less than $m$. The problem is asking us for the number of elements of the map $\\alpha: h \\mapsto h^{p}-h$ in $R$. Note that this map is linear because $(a+b)^{p}=a^{p}+b^{p}$ in any field where $p=0$ (which $R$ is an example of). Hence it suffices to determine the size of the kernel of $\\alpha$.\n\nWe can directly compute that if\n$$\nh(x)=a_{m-1} x^{m-1}+a_{m-2} x^{m-2}+\\cdots+a_{1} x+a_{0}\n$$\nthen\n$$\nh(x)^{p}=a_{m-1} x^{p(m-1)}+a_{m-2} x^{p(m-2)}+\\cdots+a_{1} x^{p}+a_{0}\n$$\nwhere exponents are taken modulo $m$. Therefore $h$ is in the kernel if and only if $a_{k}=a_{p k}$ for all $k$ where indices are taken modulo $m$. Letting $q$ denote the number of orbits of the map $x \\mapsto p x$ in $\\mathbb{Z} / m \\mathbb{Z}$, the size of the kernel is then $p^{q}$ so the size of the image is $p^{m-q}$. It remains to compute $q$, which will end up being the same computation as in the previous solution."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-november-2015-0jnd",
+      "name": "HMMT November 2015 #0jnd",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT November 2015",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Chinese remainder theorem",
+        "Divisibility / Factorization",
+        "Fermat / Euler / Wilson theorems",
+        "Greatest common divisors (gcd)"
+      ],
+      "statement": "Problem:\nA number $n$ is bad if there exists some integer $c$ for which $x^{x} \\equiv c \\pmod{n}$ has no integer solutions for $x$. Find the number of bad integers between $2$ and $42$ inclusive.",
+      "interaction": {
+        "type": "integer",
+        "correct": "25"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nCall a number good if it is not bad. We claim all good numbers are products of distinct primes, none of which are equivalent to $1$ modulo another.\n\nWe first show that all such numbers are good. Consider $n = p_{1} p_{2} \\ldots p_{k}$, and let $x$ be a number satisfying $x \\equiv c \\pmod{p_{1} p_{2} \\ldots p_{k}}$ and $x \\equiv 1 \\pmod{(p_{1}-1)(p_{2}-1) \\ldots (p_{k}-1)}$. Since, by assumption, $p_{1} p_{2} \\ldots p_{k}$ and $(p_{1}-1)(p_{2}-1) \\ldots (p_{k}-1)$ are relatively prime, such an $x$ must exist by CRT. Then $x^{x} \\equiv c^{1} = c \\pmod{n}$, for any $c$, as desired.\n\nWe now show that all other numbers are bad. Suppose that there exist some $p_{1}, p_{2} \\mid n$ such that $\\gcd(p_{1}, p_{2}-1) \\neq 1$ (which must hold for some two primes by assumption), and hence $\\gcd(p_{1}, p_{2}-1) = p_{1}$. Consider some $c$ for which $p_{1} c$ is not a $p_{1}$th power modulo $p_{2}$, which must exist as $p_{1} c$ can take any value modulo $p_{2}$ (as $p_{1}, p_{2}$ are relatively prime). We then claim that $x^{x} \\equiv p_{1} c \\pmod{n}$ is not solvable.\n\nSince $p_{1} p_{2} \\mid n$, we have $x^{x} \\equiv p_{1} c \\pmod{p_{1} p_{2}}$, hence $p_{1} \\mid x$. But then $x^{x} \\equiv p_{1} c$ is a $p_{1}$th power modulo $p_{2}$ as $p_{1} \\mid x$, contradicting our choice of $c$. As a result, all such numbers are bad.\n\nFinally, it is easy to see that $n$ is bad if it is not squarefree. If $p_{1}$ divides $n$ twice, then letting $c = p_{1}$ makes the given equivalence unsolvable.\n\nHence, there are $16$ numbers (13 primes: $2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41$; and 3 semiprimes: $3 \\cdot 5 = 15$, $3 \\cdot 11 = 33$, $5 \\cdot 7 = 35$) that are good, which means that $41 - 16 = 25$ numbers are bad."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "harvard-mit-mathematics-tournament-0j75",
+      "name": "Harvard-MIT Mathematics Tournament #0j75",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Mathematics Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Combinatorics",
+        "Counting two ways",
+        "Modular Arithmetic"
+      ],
+      "statement": "Problem:\n\nLet $p$ be a prime positive integer. Define a mod-$p$ recurrence of degree $n$ to be a sequence $\\{a_k\\}_{k \\geq 0}$ of numbers modulo $p$ satisfying a relation of the form $a_{i+n} = c_{n-1} a_{i+n-1} + \\ldots + c_1 a_{i+1} + c_0 a_i$ for all $i \\geq 0$, where $c_0, c_1, \\ldots, c_{n-1}$ are integers and $c_0 \\not\\equiv 0 \\pmod{p}$. Compute the number of distinct linear recurrences of degree at most $n$ in terms of $p$ and $n$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nAnswer: $1 - n \\frac{p-1}{p+1} + \\frac{p^{2}(p^{2n}-1)}{(p+1)^{2}}$\n\nIn the solution all polynomials are taken modulo $p$. Call a polynomial nice if it is monic with nonzero constant coefficient. We can associate each recurrence relation with a polynomial: associate\n$$\nc_{n} a_{i+n} + c_{n-1} a_{i+n-1} + \\ldots + c_{1} a_{i+1} + c_{0} a_{i} = 0\n$$\nwith\n$$\nc_{n} x^{n} + c_{n-1} x^{n-1} + \\ldots + c_{1} x + c_{0}.\n$$\nLet $D_{i}$ be the set of mod-$p$ recurrences $\\{a_{k}\\}_{k \\geq 0}$ where $i$ is the least integer so that $\\{a_{k}\\}_{k \\geq 0}$ has degree $i$, and let $d_{i} = |D_{i}|$.\nLet $S_{n}$ be the set of pairs $\\left(\\{a_{k}\\}_{k \\geq 0}, P\\right)$ where $\\{a_{k}\\}_{k \\geq 0}$ is a mod-$p$ recurrence, and $P$ is a nice polynomial associated to a recurrence relation of degree at most $n$ satisfied by $\\{a_{k}\\}_{k \\geq 0}$. To find $d_{n}$ generally, we count the number of elements in $S_{n}$ in two ways.\n\nOn the one hand, for each sequence $\\{a_{k}\\}_{k \\geq 0}$ in $D_{i}$, there exist $p^{n-i}$ polynomials $P$ such that $\\left(\\{a_{k}\\}_{k \\geq 0}, P\\right) \\in S$. Indeed, $\\{a_{k}\\}_{k \\geq 0}$ satisfies any recurrence relation associated with a polynomial multiple of $P$. When $j = i$ there is just one nice degree $j$ polynomial that is a multiple of $P$, $P$ itself. For $j > i$, there are $(p-1) p^{j-i-1}$ nice polynomials of degree $j$ that are multiples of $P$, namely $Q P$ where $Q$ is a nice polynomial of degree $j-i$. (There are $p$ choices for the coefficients of $x, \\ldots, x^{j-i-1}$ and $p-1$ choices for the constant term.) So the number of nice polynomial multiples of degree at most $n$ is\n$$\n1 + \\sum_{j=i+1}^{n} (p-1) p^{j-i-1} = 1 + (p-1)\\left(\\frac{p^{n-i}-1}{p-1}\\right) = p^{n-i}\n$$\nHence\n$$\n|S_{n}| = \\sum_{i=0}^{n} d_{i} p^{n-i}\n$$\n\nOn the other hand, given a monic polynomial $P$ of degree $i$, there are $p^{i}$ recurrences $\\{a_{k}\\}_{k \\geq 0}$ such that $\\left(\\{a_{k}\\}_{k \\geq 0}, P\\right) \\in S$, since $a_{0}, \\ldots, a_{i-1}$ can be chosen arbitrarily and the rest of the terms are determined. Since there are $(p-1) p^{i-1}$ nice polynomials of degree $i \\neq 0$ (and 1 nice polynomial for $i=0$), summing over $i$ gives\n$$\n|S_{n}| = 1 + \\sum_{i=1}^{n} (p-1) p^{2i-1}\n$$\n\nNow clearly $d_{0} = 1$. Setting (1) and (2) equal for $n$ and $n+1$ give\n$$\n\\begin{aligned}\n\\sum_{i=0}^{n+1} d_{i} p^{n+1-i} & = 1 + (p-1) \\sum_{i=1}^{n+1} p^{2i-1} \\\\\n\\sum_{i=0}^{n} d_{i} p^{n-i} & = 1 + (p-1) \\sum_{i=1}^{n} p^{2i-1} \\\\\n\\Longrightarrow \\sum_{i=0}^{n} d_{i} p^{n+1-i} & = p + (p-1) \\sum_{i=1}^{n} p^{2i}\n\\end{aligned}\n$$\nSubtracting (4) from (3) yields:\n$$\n\\begin{aligned}\nd_{n+1} & = 1 - p + (p-1) \\sum_{i=1}^{2n+1} (-1)^{i+1} p^{i} \\\\\n& = (p-1) \\sum_{i=0}^{2n+1} (-1)^{i+1} p^{i} \\\\\n& = (p-1)^{2} \\sum_{i=0}^{n} p^{2m} \\\\\n& = (p-1)^{2}\\left(\\frac{p^{2n+2}-1}{p^{2}-1}\\right) \\\\\n& = \\frac{(p-1)(p^{2n+2}-1)}{p+1}\n\\end{aligned}\n$$\nThus the answer is\n$$\n\\begin{aligned}\n\\sum_{i=0}^{n} d_{i} & = 1 + \\frac{p-1}{p+1} \\sum_{i=1}^{n} (p^{2i} - 1) \\\\\n& = 1 + \\frac{p-1}{p+1}(-n + p^{2} \\cdot \\frac{p^{2n}-1}{p^{2}-1}) \\\\\n& = 1 - n \\frac{p-1}{p+1} + \\frac{p^{2}(p^{2n}-1)}{(p+1)^{2}}\n\\end{aligned}\n$$"
+      },
       "solutionMetadata": {
         "kind": "none"
       }

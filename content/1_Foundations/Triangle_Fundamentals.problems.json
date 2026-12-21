@@ -135,6 +135,116 @@
       "solutionMetadata": {
         "kind": "none"
       }
+    },
+    {
+      "uniqueId": "amc8-2001-24",
+      "name": "Problem 24 (2001 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2001_AMC_8_Problems/Problem_24",
+      "source": "AMC 8",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "Symmetry",
+        "Inclusion-Exclusion"
+      ],
+      "statement": "Each half of this figure is composed of $3$ red triangles, $5$ blue triangles and $8$ white triangles. When the upper half is folded down over the centerline, $2$ pairs of red triangles coincide, as do $3$ pairs of blue triangles. There are $2$ red-white pairs. How many white pairs coincide? [See figure in original PDF]",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$4$",
+          "$5$",
+          "$6$",
+          "$7$",
+          "$9$"
+        ],
+        "correctIndex": 1
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2024-20",
+      "name": "Problem 20 (2024 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2024_AMC_8_Problems/Problem_20",
+      "source": "AMC 8",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "3D Geometry",
+        "Cubes",
+        "Equilateral Triangles"
+      ],
+      "statement": "Any three vertices of the cube $PQRSTUVW$, shown in the figure below, can be connected to form a triangle. (For example, vertices $P$, $Q$, and $R$ can be connected to form $\\triangle PQR$.) How many of these triangles are equilateral and contain $P$ as a vertex? [See figure in original PDF]",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$0$",
+          "$1$",
+          "$2$",
+          "$3$",
+          "$6$"
+        ],
+        "correctIndex": 3
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2022-23",
+      "name": "Problem 23 (2022 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_23",
+      "source": "AMC 8",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Casework",
+        "Combinatorics",
+        "Grid Patterns"
+      ],
+      "statement": "A $\\triangle$ or $\\bigcirc$ is placed in each of the nine squares in a $3$-by-$3$ grid. Shown below is a sample configuration with three $\\triangle$'s in a line. How many configurations will have three $\\triangle$'s in a line and three $\\bigcirc$'s in a line? [See figure in original PDF]",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$39$",
+          "$42$",
+          "$78$",
+          "$84$",
+          "$96$"
+        ],
+        "correctIndex": 3
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "ajhsme-1998-4",
+      "name": "Problem 4 (1998 AJHSME)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=1998_AJHSME_Problems/Problem_4",
+      "source": "AJHSME",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Counting Triangles",
+        "Visual Puzzles"
+      ],
+      "statement": "How many triangles are in this figure? (Some triangles may overlap other triangles.) [See figure in original PDF]",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$9$",
+          "$8$",
+          "$7$",
+          "$6$",
+          "$5$"
+        ],
+        "correctIndex": 4
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
     }
   ]
 }

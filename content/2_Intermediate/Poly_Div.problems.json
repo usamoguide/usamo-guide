@@ -1,4 +1,307 @@
 {
   "MODULE_ID": "polynomial-division-and-remainders",
-  "practice": []
+  "practice": [
+    {
+      "uniqueId": "hmmt-february-0jnz",
+      "name": "HMMT February #0jnz",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT February",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Complex numbers",
+        "Intermediate Algebra",
+        "Modular Arithmetic"
+      ],
+      "statement": "Problem:\nFind the smallest positive integer $n$ such that the polynomial $(x+1)^{n}-1$ is \"divisible by $x^{2}+1$ modulo 3\", or more precisely, either of the following equivalent conditions holds:\n- there exist polynomials $P, Q$ with integer coefficients such that $(x+1)^{n}-1=\\left(x^{2}+1\\right) P(x)+3 Q(x)$;\n- or more conceptually, the remainder when (the polynomial) $(x+1)^{n}-1$ is divided by (the polynomial) $x^{2}+1$ is a polynomial with (integer) coefficients all divisible by 3.",
+      "interaction": {
+        "type": "integer",
+        "correct": "8"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nAnswer: 8\n\nSolution 1. We have $(x+1)^{2}=x^{2}+2x+1 \\equiv 2x$, $(x+1)^{4} \\equiv (2x)^{2} \\equiv -4 \\equiv -1$, and $(x+1)^{8} \\equiv (-1)^{2}=1$. So the order $n$ divides 8, as $x+1$ and $x^{2}+1$ are relatively prime polynomials modulo 3 (or more conceptually, in $\\mathbb{F}_{3}[x]$), but cannot be smaller by our computations of the 2nd and 4th powers.\n\n\nSolution 2. Here's a solution avoiding the terminology of groups and fields. Let $R(x)=(x+1)^{n}-1-P(x)(x^{2}+1)=3Q(x)$ be the remainder (here $P$ is the quotient), whose coefficients (upon expansion) must all be divisible by 3. Now consider $R(i)$. The coefficients of the even and odd powers of $x$ are divisible by 3, so $R(i)$ must have real and imaginary parts divisible by 3. Notice that $(1+i)^{2}=2i$, $(1+i)^{4}=-4$, $(1+i)^{6}=-8i$, $(1+i)^{8}=16$, and that $(1+i)^{8}-1=15$, which has real and imaginary parts divisible by 3. Since any even power of $(1+i)$ (for $n \\leq 6$) yields a purely real or purely imaginary number with a coefficient not divisible by 3, multiplying it by $1+i$ will yield an imaginary part not divisible by 3. To see that $n=8$ works, notice that, when taken modulo 3,\n$$\n\\begin{aligned}\n(x+1)^{8}-1 & = x^{8} + 8x^{7} + 28x^{6} + 56x^{5} + 70x^{4} + 56x^{3} + 28x^{2} + 8x \\\\\n& \\equiv x^{8} - x^{7} + x^{6} - x^{5} + x^{4} - x^{3} + x^{2} - x \\\\\n& = (x^{2}+1)(x^{6} - x^{5} + x^{2} - x) \\quad (\\bmod 3),\n\\end{aligned}\n$$\nas desired."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-february-2023-0kw3",
+      "name": "HMMT February 2023 #0kw3",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT February 2023",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Abstract Algebra",
+        "Algebraic Expressions",
+        "Field Theory",
+        "Modular Arithmetic"
+      ],
+      "statement": "Problem:\nLet\n$$\nP=\\prod_{i=0}^{2016}\\left(i^{3}-i-1\\right)^{2}\n$$\nThe remainder when $P$ is divided by the prime $2017$ is not zero. Compute this remainder.",
+      "interaction": {
+        "type": "integer",
+        "correct": "1994"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nLet $Q(x)=x^{3}-x-1=(x-a)(x-b)(x-c)$, for $a, b, c \\in \\mathbb{F}_{p^{3}}$. Then, we can write\n$$\nP=\\prod_{i=0}^{2016}(i-a)(i-b)(i-c)\n$$\nIf we consider each root separately, then\n$$\nP=-\\left(a^{2017}-a\\right)\\left(b^{2017}-b\\right)\\left(c^{2017}-c\\right)\n$$\nThe key observation is that $a^{2017}, b^{2017}, c^{2017}$ is some nontrivial cycle of $a, b, c$. This is because by Frobenius' identity, $(a+b)^{p}=a^{p}+b^{p}$. So, if $P(x)=0, P\\left(x^{2017}\\right)=0$. But, $x^{2017} \\neq x$, since $x \\notin \\mathbb{F}_{p}$. This implies the claim. So, in the end, we wish to compute\n$$\n(b-a)^{2}(c-b)^{2}(a-c)^{2}\n$$\nNote that $P^{\\prime}(x)=3 x^{2}-1=(x-b)(x-c)+(x-a)(x-b)+(x-c)(x-a)$. So it suffices to compute\n$$\n\\left(1-3 a^{2}\\right)\\left(1-3 b^{2}\\right)\\left(1-3 c^{2}\\right)=-27 P\\left(\\frac{1}{\\sqrt{3}}\\right) P\\left(-\\frac{1}{\\sqrt{3}}\\right)\n$$\nWe can compute this is equal to $-27\\left(1-\\frac{2}{3 \\sqrt{3}}\\right)\\left(1+\\frac{2}{3 \\sqrt{3}}\\right)=-23$.\n\nAlternatively, this is the discriminant of $P(x)$. We utilize the well-known formula that the discriminant of $x^{3}+a x+b$ is $-4 a^{3}-27 b^{2}=-23$. So, the answer is $1994$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "national-math-olympiad-0e06",
+      "name": "National Math Olympiad #0e06",
+      "url": "https://usamoguide.com/",
+      "source": "National Math Olympiad",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Polynomial operations",
+        "Polynomials"
+      ],
+      "statement": "Consider all polynomials with the leading coefficient $1$ that give the remainder of $1$ when divided by $x + 1$ and the remainder $2$ when divided by $x^2 + 1$. Among these, find the polynomial of the lowest degree.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nObviously, the degree of such a polynomial must be at least $2$. If the degree were equal to $2$, this polynomial would have the form of\n$$\np(x) = x^2 + a x + b = (x^2 + 1) + a x + (b - 1).\n$$\nWhen dividing by $x^2 + 1$ the remainder is $2$, and $a x + (b - 1) = 2$ implies $a = 0$ and $b = 3$. But when we divide $p(x) = x^2 + 3 = (x - 1)(x + 1) + 4$ by $x + 1$ the remainder cannot be $1$. We can prove this by calculating $p(-1) = 4$, since $p(-1)$ is precisely the remainder obtained when dividing $p(x)$ by $x + 1$.\n\nWe conclude that the degree of our polynomial is at least $3$. Let\n$$\np(x) = x^3 + a x^2 + b x + c = (x + a)(x^2 + 1) + (b - 1)x + c - a.\n$$\nAgain, we have $(b-1)x + c - a = 2$. Hence $b = 1$, $c = a + 2$. From\n$$\np(x) = x^3 + a x^2 + x + a + 2 = (x + 1)(x^2 + (a - 1)x + 2 - a) + 2a,\n$$\nwe find $2a = 1$ (we can also deduce this from $1 = p(-1) = -1 - a - 1 + a + 2$). The polynomial is $p(x) = x^3 + \\frac{1}{2}x^2 + x + \\frac{5}{2}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "team-selection-test-0int",
+      "name": "Team Selection Test #0int",
+      "url": "https://usamoguide.com/",
+      "source": "Team Selection Test",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Combinatorics",
+        "Modular Arithmetic",
+        "Number Theory"
+      ],
+      "statement": "For a polynomial $P(x)$ with integer coefficients, $r(2i - 1)$ (for $i = 1, 2, 3, \\dots, 512$) is the remainder obtained when $P(2i - 1)$ is divided by $1024$. The sequence\n$$\n(r(1), r(3), \\dots, r(1023))\n$$\nis called the *remainder sequence* of $P(x)$. A remainder sequence is called *complete* if it is a permutation of $(1, 3, 5, \\dots, 1023)$. Prove that there are no more than $2^{35}$ different complete remainder sequences.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nDefine the polynomials\n$$\n\\begin{align*}\nQ_0(x) &= b_0, \\\\\nQ_1(x) &= b_1 (x + 1), \\\\\nQ_2(x) &= b_2 (x + 1)(x + 3), \\\\\nQ_3(x) &= b_3 (x + 1)(x + 3)(x + 5), \\\\\nQ_4(x) &= b_4 (x + 1)(x + 3)(x + 5)(x + 7), \\\\\nQ_5(x) &= b_5 (x + 1)(x + 3)(x + 5)(x + 7)(x + 9), \\\\\nQ_6(x) &= b_6 (x + 1)(x + 3)(x + 5)(x + 7)(x + 9)(x + 11),\n\\end{align*}\n$$\nwhere\n$$\nb_0 = 2^{10}, \\quad b_1 = 2^9, \\quad \\dots, b_2 = 2^7, \\quad b_3 = 2^6, \\quad b_4 = 2^3, \\quad b_5 = 2^2, \\quad b_6 = 2^0.\n$$\nThe product of $i$ consecutive even integers is divisible by $2^i \\cdot i!$. Therefore, for $i = 0, 1, 2, 3, 4, 5, 6$, we obtain that the product of $i$ consecutive even integers is divisible by $2^0, 2^1, 2^3, 2^4, 2^7, 2^8, 2^{10}$, respectively. This implies that, for any odd integer $x$ and $i = 0, \\dots, 6$, $Q_i(x)$ is divisible by $2^{10}$.\nA polynomial $P(x) = a_0 + a_1x + a_2x^2 + a_3x^3 + a_4x^4 + a_5x^5$ with integer coefficients is called *reduced* if, for $i = 0, \\dots, 5$,\n$$\n0 \\le a_i < b_i. \\qquad (\\dagger)\n$$\nClearly, there are exactly $b_0b_1\\dots b_5 = 2^{10+9+7+6+3+2} = 2^{37}$ distinct reduced polynomials.\nWe show that, for every polynomial $P(x)$ with integer coefficients, there exists a reduced polynomial $\\bar{P}(x)$ such that $P(x)$ and $\\bar{P}(x)$ have the same remainder sequence.\nFirst note that, for $i = 0, \\dots, 6$, and any polynomial $R(x)$ with integer coefficients $P(x)$ and $P(x) - R(x)Q_i(x)$ have the same remainder sequence. This follows from the fact that $Q_i(x)$ is divisible by $2^{10}$, for any odd integer $x$.\n\nIf the degree $d$ of $P(x) = a_0 + \\cdots + a_d x^d$ is higher than $5$ we may replace $P(x)$ by $P(x) - a_d x^{d-6} Q_6(x)$. Indeed, the polynomial $P(x) - a_d x^{d-6} Q_6(x)$ has smaller degree than $P(x)$ and has the same remainder sequence as $P(x)$. We may continue this until we obtain a polynomial that of degree at most $5$ that has the same remainder sequence as $P(x)$.\nWe assume now that $P(x)$ has degree no higher than $5$. If $P(x)$ is reduced we are done. Otherwise, let $i$ be the highest degree of a coefficient $a_i$ of $x^i$ that does not satisfy the range condition $(\\dagger)$. If $q$ is the quotient obtained by dividing $a_i$ by $b_i$ then $P(x)$ and $P(x) - qQ_i(x)$ have the same remainder sequence and the coefficient at degree $i$ in $P(x) - qQ_i(x)$ is in the correct range $0, \\dots, b_i - 1$.\nWe repeat this procedure with the next highest degree that has a coefficient out of range until we reach a reduced polynomial that has the same remainder sequence as $P(x)$.\n\nWe now consider the $2^{37}$ reduced polynomials.\nLet $a = 2^9+1$ and $b = 1$. Then $P(a)-P(b) = (a-b)(a_1+a_2A_2+a_3A_3+a_4A_4+a_5A_5)$, where $A_2 = a+b$, $A_3 = a^2+ab+b^2$, $A_4 = a^3+a^2b+ab^2+b^3$ and $A_5 = a^4+a^3b+a^2b^2+ab^3+b^4$. Since both $a$ and $b$ are odd, $A_2$ and $A_4$ are even, $A_3$ and $A_5$ are odd, and the parity of $a_1+a_2A_2+a_3A_3+a_4A_4+a_5A_5$ is the same as the parity of $a_1+a_3+a_5$. Therefore, if $a_1+a_3+a_5$ is even $P(a)-P(b)$ is divisible by $2^{10}$ and the sequence of remainders of $P(x)$ is not a permutation.\nFor an odd integer $x$, the parity of $P(x) = a_0 + a_1x + a_2x^2 + a_3x^3 + a_4x^4 + a_5x^5$ is the same as the parity of the sum $a_0 + a_1 + \\cdots + a_5$. Thus, only polynomials with odd sum of coefficients have odd remainders.\nTherefore, there are no more remainder sequences that are permutations of $1, 3, \\dots, 1023$ than there are reduced polynomials $P(x) = a_0 + a_1x + a_2x^2 + a_3x^3 + a_4x^4 + a_5x^5$ for which both $a_1 + a_3 + a_5$ and $a_0 + a_1 + a_2 + a_3 + a_4 + a_5$ are odd.\nThere are exactly $2^{36}$ reduced polynomials for which $a_1+a_3+a_5$ is odd. This can be seen by pairing up every reduced polynomial $P(x)$ in which $a_1$ is even with the polynomial $P(x)+x$. Exactly one of the two polynomials in each such pair has odd sum $a_1+a_3+a_5$.\nThere are exactly $2^{35}$ reduced polynomials for which both $a_1+a_3+a_5$ and $a_0+a_1+a_2+a_3+a_4+a_5$ are odd. This can be seen by pairing up every reduced polynomial $P(x)$ in which $a_1+a_3+a_5$ is odd and $a_0$ is even with the polynomial $P(x)+1$. Exactly one of the two polynomials in each such pair has odd sum $a_0+a_1+a_2+a_3+a_4+a_5$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-spring-2021-team-round-0kmb",
+      "name": "HMMT Spring 2021 Team Round #0kmb",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT Spring 2021 Team Round",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Divisibility / Factorization",
+        "Factorization techniques",
+        "Number Theory"
+      ],
+      "statement": "Problem:\nLet $f(x) = x^{2} + x + 1$. Determine, with proof, all positive integers $n$ such that $f(k)$ divides $f(n)$ whenever $k$ is a positive divisor of $n$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nThe answer is $n$ can be $1$, a prime that is $1 \\bmod 3$, or the square of any prime except $3$. It is easy to verify that all of these work.\n\nFirst note that $n$ must be $1 \\bmod 3$ since $1$ divides $n$ implies $f(1)$ divides $f(n)$.\n\nNext, suppose for sake of contradiction that $n = a b$, with $a > b > 1$. We are given that $f(a)$ divides $f(n)$, which means $f(a)$ divides $f(n) - f(a)$. We can write this as\n$$\na^{2} + a + 1 \\mid n^{2} + n - a^{2} - a = (n - a)(n + a + 1)\n$$\nSince we are working $\\bmod\\ a^{2} + a + 1$, we can replace $a + 1$ with $-a^{2}$, so we have\n$$\na^{2} + a + 1 \\mid (n - a)(n - a^{2}) = a^{2}(b - 1)(b - a)\n$$\nHowever, $a^{2} + a + 1$ cannot share any factors with $a$, and $0 < |(b - 1)(b - a)| < a^{2} + a + 1$, which is a contradiction."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc-10-b-0kzx",
+      "name": "AMC 10 B #0kzx",
+      "url": "https://usamoguide.com/",
+      "source": "AMC 10 B",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Fermat / Euler / Wilson theorems",
+        "Modular Arithmetic",
+        "Number Theory"
+      ],
+      "statement": "How many different remainders can result when the 100th power of an integer is divided by 125?\n\n(A) 1   (B) 2   (C) 5   (D) 25   (E) 125",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nWrite $N = 5k + r$ for $r = 0, 1, 2, 3$, or $4$. If $r = 0$, then $N = 5k$ and $N^{100}$ is divisible by $125$, so the remainder is $0$. If $r = 1, 2, 3$, or $4$, then $N^2 = 25k^2 + 10rk + r^2 = 5m + 1$ for some integer $m$. Now use the Binomial Theorem:\n$$\n\\begin{aligned} N^{100} = (N^2)^{50} = (5m \\pm 1)^{50} = (5m)^{50} &\\pm 50(5m)^{49} + \\binom{50}{2}(5m)^{48} \\pm \\dots \\\\ &\\pm \\binom{50}{47}(5m)^3 + \\binom{50}{48}(5m)^2 \\pm 50(5m) + 1. \\end{aligned}\n$$\n\nLet $\\phi(n)$ be the number of positive integers less than $n$ that are relatively prime to $n$; this is Euler's totient function. Then $\\phi(125) = 5^3 - 5^2 = 100$. By Euler's Totient Theorem, if $a$ is not a multiple of $5$, then $a^{100} \\equiv 1 \\pmod{125}$. If $a$ is a multiple of $5$, then $a^{100} \\equiv 0 \\pmod{125}$. Therefore there are only $2$ possible remainders: $0$ and $1$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-february-2022-0kto",
+      "name": "HMMT February 2022 #0kto",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT February 2022",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Fermat / Euler / Wilson theorems",
+        "Modular Arithmetic",
+        "Number Theory"
+      ],
+      "statement": "Problem:\n\nSuppose $P(x)$ is a monic polynomial of degree $2023$ such that\n$$\nP(k) = k^{2023} P\\left(1 - \\frac{1}{k}\\right)\n$$\nfor every positive integer $1 \\leq k \\leq 2023$. Then $P(-1) = \\frac{a}{b}$, where $a$ and $b$ are relatively prime integers. Compute the unique integer $0 \\leq n < 2027$ such that $b n - a$ is divisible by the prime $2027$.",
+      "interaction": {
+        "type": "integer",
+        "correct": "406"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nLet $n = 2023$. If $P(x) = x^{n} + a_{n-1} x^{n-1} + \\cdots + a_{0}$, then let\n$$\nR(x) = x^{n} P\\left(1 - \\frac{1}{x}\\right) = (x-1)^{n} + a_{n-1}(x-1)^{n} x + \\cdots + a_{0} x^{n}\n$$\nThen, note that $Q(x) = P(x) - R(x)$ is a polynomial of degree at most $n$, and it has roots $1, 2, \\ldots, n$, so we have $Q(x) = k(x-1) \\cdots (x-n)$ for some real constant $k$. Now we determine $P(x)$ in terms of $Q(x)$. If $g(x) = 1 - 1 / x$, then $g(g(x)) = \\frac{1}{1-x}$ and $g(g(g(x))) = x$. Therefore, we have\n$$\n\\begin{aligned}\nP(x) - x^{n} P\\left(1 - \\frac{1}{x}\\right) & = Q(x) \\\\\nP\\left(1 - \\frac{1}{x}\\right) - \\left(1 - \\frac{1}{x}\\right)^{n} P\\left(\\frac{1}{1-x}\\right) & = Q\\left(1 - \\frac{1}{x}\\right) \\\\\nP\\left(\\frac{1}{1-x}\\right) - \\left(\\frac{1}{1-x}\\right)^{n} P(x) & = Q\\left(\\frac{1}{1-x}\\right) .\n\\end{aligned}\n$$\nAdding the first equation, $x^{n}$ times the second, and $(x-1)^{n}$ times the third yields\n$$\n2 P(x) = Q(x) + x^{n} Q\\left(\\frac{x-1}{x}\\right) + (x-1)^{n} Q\\left(\\frac{1}{1-x}\\right),\n$$\nso\n$$\n\\begin{aligned}\n& P(x) = \\frac{k}{2} \\big((x-1)(x-2) \\cdots (x-n) + (0 x - 1)(-1 x - 1) \\cdots (-(n-1) x - 1) \\\\\n& \\qquad + (-1 x + 0)(-2 x + 1) \\cdots (-n x + (n-1))\\big) .\n\\end{aligned}\n$$\nTherefore,\n$$\nP(-1) = \\frac{k}{2} (-(n+1)! + 0 + (2n+1)!!)\n$$\nAlso, since $P$ is monic, we know that\n$$\n1 = \\frac{k}{2} (1 + 0 - n!)\n$$\nso\n$$\nP(-1) = \\frac{(2n-1)!! - (n+1)!}{1 - n!}\n$$\nModulo $2027$, $(n+1)! = 2024! \\equiv -1$ and $n! = 2023! \\equiv 1$ (by Wilson's theorem and properties of factorials mod prime). Also, $(2n+1)!! \\equiv 0$. So our answer is\n$$\n\\frac{1/2}{1 - 1/6} = \\frac{3}{5} \\equiv \\frac{2030}{5} = 406\n$$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "berkeley-math-circle-monthly-contest-6-0jgk",
+      "name": "Berkeley Math Circle Monthly Contest 6 #0jgk",
+      "url": "https://usamoguide.com/",
+      "source": "Berkeley Math Circle Monthly Contest 6",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Combinatorics",
+        "Induction / smoothing",
+        "Polynomial operations"
+      ],
+      "statement": "Problem:\nDetermine whether there is a polynomial $f(x)$ such that\n- Every coefficient of $f$, from the leading coefficient down to the constant term, is either $1$ or $-1$.\n- $(x-1)^{2013}$ evenly divides $f(x)$ (this means that their quotient is a polynomial).",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nThe answer is yes. We replace $2013$ by a variable $n$ and prove that such a polynomial exists for all $n$. Our base case is $n=0$, for which the polynomial $f_{0}(x)=1$ clearly works.\nGiven a polynomial $f_{n}(x)$ of degree $d$ that is divisible by $(x-1)^{n}$, consider the polynomial\n$$\nf_{n+1}(x) = f_{n}(x)\\left(x^{d+1}-1\\right).\n$$\nWhen the multiplication is expanded, we get one term of each of the orders $x^{2d+1}, x^{2d}, \\ldots, x, 1$, each appearing with either a positive or a negative sign. This establishes condition (a). As for condition (b), we see that $x^{d+1}-1$ is divisible by $x-1$ (since $x=1$ is a root of it) and $f_{n}(x)$ is divisible by $(x-1)^{n}$, hence $f_{n+1}(x)$ is divisible by $(x-1)^{n+1}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "japanese-junior-mathematical-olympiad-08s3",
+      "name": "Japanese Junior Mathematical Olympiad #08s3",
+      "url": "https://usamoguide.com/",
+      "source": "Japanese Junior Mathematical Olympiad",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Polynomial operations",
+        "Polynomials"
+      ],
+      "statement": "Find one of the polynomials $f(x, y, z)$ whose degree is $3$, with real coefficients, that satisfy the following conditions.\n• $f(x, y, z) + x$ is divisible by $y + z$\n• $f(x, y, z) + y$ is divisible by $z + x$\n• $f(x, y, z) + z$ is divisible by $x + y$\nA polynomial $P(x, y, z)$ is divisible by a polynomial $Q(x, y, z)$ means that there exists a polynomial $R(x, y, z)$ that satisfies $P(x, y, z) = Q(x, y, z)R(x, y, z)$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\n$f(x, y, z) = k(x + y)(y + z)(z + x) - x - y - z$, ($k \\neq 0$) satisfies the conditions (in fact, only this form is a solution).\n\nPut $g(x, y, z) = f(x, y, z) + x + y + z$. Then the conditions are equivalent to the condition that $g(x, y, z)$ is divisible by $x + y$, $y + z$, $z + x$. And the condition that the degree of $f(x, y, z)$ is $3$ and $f$ is with real coefficients are equivalent to the condition that the degree of $g(x, y, z)$ is $3$ and $g$ is with real coefficients.\n\nNow $g(x, y, z) = k(x + y)(y + z)(z + x)$, ($k \\neq 0$) satisfies all the conditions. Then $f(x, y, z) = k(x + y)(y + z)(z + x) - x - y - z$, ($k \\neq 0$) satisfies all the conditions too."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-february-2023-0kvm",
+      "name": "HMMT February 2023 #0kvm",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT February 2023",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Combinatorics",
+        "Divisibility / Factorization",
+        "Factorization techniques"
+      ],
+      "statement": "Problem:\nLet $P_{1}(x), P_{2}(x), \\ldots, P_{k}(x)$ be monic polynomials of degree $13$ with integer coefficients. Suppose there are pairwise distinct positive integers $n_{1}, n_{2}, \\ldots, n_{k}$ for which, for all positive integers $i$ and $j$ less than or equal to $k$, the statement \"$n_{i}$ divides $P_{j}(m)$ for every integer $m$\" holds if and only if $i = j$. Compute the largest possible value of $k$.",
+      "interaction": {
+        "type": "integer",
+        "correct": "144"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nWe first consider which integers can divide a polynomial $P_{i}(x)$ for all $x$. Assume that $c \\mid P_{i}(x)$ for all $x$. Then, $c$ must also divide the finite difference $Q(x) = Q_{i}(x+1) - Q_{i}(x)$. Since $Q_{i}(x)$ is degree $13$ and monic, the leading term of $Q(x)$ is the leading term of $(x+1)^{13} - x^{13}$, which is $13 x^{12}$. Continuing this process finding finite differences, we see that $c$ must divide $R(x) = Q(x+1) - Q(x)$, which has a leading term $13 \\cdot 12 x^{11}$. At the end, we will see that $c \\mid 13!$, so these are the only possible values of $c$.\n\nTo show that all of these values of $c$ work, consider the polynomial $P_{i}(x) = x(x+1) \\cdots (x+12) + c$. It can be easily seen that the product of thirteen consecutive integers is always divisible by $13!$, so this polynomial is always divisible by $c$ and nothing more, as $P_{i}(0) = c$.\n\nNow, we find the maximum possible value of $k$. Note that if two polynomials have values of $n_{i}$ and $n_{j}$, we cannot have $n_{i} \\mid n_{j}$ since then $n_{i} \\mid P_{j}(x)$ for all $x$. Hence, we wish to find as many values of $c \\mid 13!$ as possible that do not divide each other.\n\nWe prime factorize $13! = 2^{10} \\cdot 3^{5} \\cdot 5^{2} \\cdot 7 \\cdot 11 \\cdot 13$. We claim that the maximum number of polynomials is $k = 144$. This is a maximum since there are $6 \\cdot 3 \\cdot 2 \\cdot 2 \\cdot 2 = 144$ odd factors of $13!$; and if two values $n_{i}$ and $n_{j}$ have the same odd component by the Pigeonhole Principle, then either $\\frac{n_{i}}{n_{j}}$ or $\\frac{n_{j}}{n_{i}}$ is a power of $2$. In addition, $k = 144$ is attainable by taking $2^{a} \\cdot 3^{b} \\cdot 5^{c} \\cdot 7^{d} \\cdot 11^{e} \\cdot 13^{f}$ for $a + b + c + d + e + f = 10$, in which there is exactly one solution for $a$ for each of the $144$ valid quintuples $(b, c, d, e, f)$. Hence, $k = 144$ is the maximum."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "japan-2007-08s2",
+      "name": "Japan 2007 #08s2",
+      "url": "https://usamoguide.com/",
+      "source": "Japan 2007",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Polynomial operations",
+        "Polynomials"
+      ],
+      "statement": "Find one of the polynomials $f(x, y, z)$ whose degree is $3$, with real coefficients, that satisfy the following conditions.\n• $f(x, y, z) + x$ is divisible by $y + z$\n• $f(x, y, z) + y$ is divisible by $z + x$\n• $f(x, y, z) + z$ is divisible by $x + y$\nA polynomial $P(x, y, z)$ is divisible by a polynomial $Q(x, y, z)$ means that there exists a polynomial $R(x, y, z)$ that satisfies $P(x, y, z) = Q(x, y, z)R(x, y, z)$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\n$f(x, y, z) = k(x + y)(y + z)(z + x) - x - y - z$, ($k \\neq 0$) satisfies the conditions (in fact, only this form is a solution).\n\nPut $g(x, y, z) = f(x, y, z) + x + y + z$. Then the conditions are equivalent to the condition that $g(x, y, z)$ is divisible by $x + y$, $y + z$, $z + x$. And the condition that the degree of $f(x, y, z)$ is $3$ and $f$ is with real coefficients are equivalent to the condition that the degree of $g(x, y, z)$ is $3$ and $g$ is with real coefficients.\n\nNow $g(x, y, z) = k(x + y)(y + z)(z + x)$, ($k \\neq 0$) satisfies all the conditions. Then $f(x, y, z) = k(x + y)(y + z)(z + x) - x - y - z$, ($k \\neq 0$) satisfies all the conditions too."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "harvard-mit-mathematics-tournament-0ilw",
+      "name": "Harvard-MIT Mathematics Tournament #0ilw",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Mathematics Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Divisibility / Factorization",
+        "Factorization techniques",
+        "Number Theory"
+      ],
+      "statement": "Problem:\nDetermine the largest integer $n$ such that $7^{2048}-1$ is divisible by $2^{n}$.",
+      "interaction": {
+        "type": "integer",
+        "correct": "14"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nAnswer: 14. We have\n$$\n7^{2048}-1=(7-1)(7+1)\\left(7^{2}+1\\right)\\left(7^{4}+1\\right) \\cdots\\left(7^{1024}+1\\right)\n$$\nIn the expansion, the eleven terms other than $7+1$ are divisible by $2$ exactly once, as can be checked easily with modulo $4$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    }
+  ]
 }

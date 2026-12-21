@@ -5,7 +5,6 @@ import Layout from '../components/layout';
 import SEO from '../components/seo';
 import AdminSettings from '../components/Settings/AdminSettings';
 import Authentication from '../components/Settings/Authentication';
-import DarkMode from '../components/Settings/DarkMode';
 import General from '../components/Settings/General';
 import Profile from '../components/Settings/Profile';
 import UserData from '../components/Settings/UserData';
@@ -74,7 +73,7 @@ export default function SettingsPage(props) {
         <main className="min-h-screen">
           <div className="relative mx-auto max-w-xl md:px-8 xl:px-0">
             <button
-              className="mx-4 mt-8 inline-flex items-center rounded-lg border border-[rgba(240,194,255,0.25)] bg-[rgba(112,66,138,0.20)] px-4 py-2 text-sm font-medium text-[#F4EDEA] transition-colors hover:bg-[rgba(112,66,138,0.35)] sm:mx-6 md:mx-0"
+              className="mx-4 mt-8 inline-flex items-center rounded-lg border border-[rgba(244,237,234,0.25)] bg-[rgba(112,66,138,0.20)] px-4 py-2 text-sm font-medium text-[#F4EDEA] transition-colors hover:bg-[rgba(112,66,138,0.35)] sm:mx-6 md:mx-0"
               onClick={() => navigate(-1)}
             >
               <svg
@@ -93,7 +92,7 @@ export default function SettingsPage(props) {
             </button>
             <div className="pt-4 pb-16 sm:pt-6">
               <div className="px-4 sm:px-6 md:px-0">
-                <h1 className="text-3xl font-extrabold text-[#F4EDEA]">
+                <h1 className="text-3xl font-semibold text-[#F4EDEA]">
                   Settings
                 </h1>
                 <p className="mt-2 text-[rgba(244,237,234,0.65)]">

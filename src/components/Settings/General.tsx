@@ -45,12 +45,12 @@ export default function General(): JSX.Element {
   return (
     <div>
       <div className="space-y-1">
-        <h3 className="text-lg leading-6 font-medium text-[#F4EDEA]">
+        <h2 className="text-lg leading-6 font-medium text-[#F4EDEA]">
           Options
-        </h3>
+        </h2>
       </div>
       <div>
-        <ul className="divide-y divide-[rgba(240,194,255,0.12)]">
+        <ul className="divide-y divide-[rgba(244,237,234,0.12)]">
           <li className="flex items-center justify-between py-4">
             <div className="flex flex-col">
               <p

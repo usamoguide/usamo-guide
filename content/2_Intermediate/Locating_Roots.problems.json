@@ -1,0 +1,312 @@
+{
+  "MODULE_ID": "locating-roots",
+  "practice": [
+    {
+      "uniqueId": "hmmt-february-0jop",
+      "name": "HMMT February #0jop",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT February",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Intermediate Value Theorem",
+        "Polynomial operations",
+        "Polynomials"
+      ],
+      "statement": "Problem:\nLet $r_{1}, \\ldots, r_{n}$ be the distinct real zeroes of the equation\n$$\nx^{8}-14 x^{4}-8 x^{3}-x^{2}+1=0\n$$\nEvaluate $r_{1}^{2}+\\cdots+r_{n}^{2}$.",
+      "interaction": {
+        "type": "integer",
+        "correct": "8"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nAnswer: 8\nObserve that\n$$\n\\begin{aligned}\nx^{8}-14 x^{4}-8 x^{3}-x^{2}+1 & =\\left(x^{8}+2 x^{4}+1\\right)-\\left(16 x^{4}+8 x^{3}+x^{2}\\right) \\\\\n& =\\left(x^{4}+4 x^{2}+x+1\\right)\\left(x^{4}-4 x^{2}-x+1\\right) .\n\\end{aligned}\n$$\nThe polynomial $x^{4}+4 x^{2}+x+1$ has no real roots. On the other hand, let $P(x)=x^{4}-4 x^{2}-x+1$. Observe that $P(-\\infty)=+\\infty>0, P(-1)=-1<0, P(0)=1>0$, $P(1)=-3<0, P(+\\infty)=+\\infty>0$, so by the intermediate value theorem, $P(x)=0$ has four distinct real roots, which are precisely the real roots of the original degree 8 equation. By Vieta's formula on $P(x)$,\n$$\n\\begin{aligned}\nr_{1}^{2}+r_{2}^{2}+r_{3}^{2}+r_{4}^{2} & =\\left(r_{1}+r_{2}+r_{3}+r_{4}\\right)^{2}-2 \\cdot\\left(\\sum_{i<j} r_{i} r_{j}\\right) \\\\\n& =0^{2}-2(-4)=8 .\n\\end{aligned}"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "harvard-mit-mathematics-tournament-0j2z",
+      "name": "Harvard-MIT Mathematics Tournament #0j2z",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Mathematics Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Intermediate Value Theorem",
+        "Polynomial operations",
+        "Polynomials"
+      ],
+      "statement": "Problem:\nSuppose that a polynomial of the form $p(x) = x^{2010} \\pm x^{2009} \\pm \\cdots \\pm x \\pm 1$ has no real roots. What is the maximum possible number of coefficients of $-1$ in $p$?",
+      "interaction": {
+        "type": "integer",
+        "correct": "1005"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nLet $p(x)$ be a polynomial with the maximum number of minus signs.\n\n$p(x)$ cannot have more than $1005$ minus signs, otherwise $p(1) < 0$ and $p(2) \\geq 2^{2010} - 2^{2009} - \\ldots - 2 - 1 = 1$, which implies, by the Intermediate Value Theorem, that $p$ must have a root greater than $1$.\n\nLet $p(x) = \\frac{x^{2011} + 1}{x + 1} = x^{2010} - x^{2009} + x^{2008} - \\ldots - x + 1$. $-1$ is the only real root of $x^{2011} + 1 = 0$ but $p(-1) = 2011$; therefore $p$ has no real roots. Since $p$ has $1005$ minus signs, it is the desired polynomial."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "13th-annual-harvard-mit-mathematics-tournament-0j2p",
+      "name": "13th Annual Harvard-MIT Mathematics Tournament #0j2p",
+      "url": "https://usamoguide.com/",
+      "source": "13th Annual Harvard-MIT Mathematics Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Intermediate Value Theorem",
+        "Polynomials"
+      ],
+      "statement": "Problem:\nSuppose that a polynomial of the form $p(x) = x^{2010} \\pm x^{2009} \\pm \\cdots \\pm x \\pm 1$ has no real roots. What is the maximum possible number of coefficients of $-1$ in $p$?",
+      "interaction": {
+        "type": "integer",
+        "correct": "1005"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nAnswer: $1005$\n\nLet $p(x)$ be a polynomial with the maximum number of minus signs. $p(x)$ cannot have more than $1005$ minus signs, otherwise $p(1) < 0$ and $p(2) \\geq 2^{2010} - 2^{2009} - \\ldots - 2 - 1 = 1$, which implies, by the Intermediate Value Theorem, that $p$ must have a root greater than $1$.\n\nLet $p(x) = \\frac{x^{2011} + 1}{x + 1} = x^{2010} - x^{2009} + x^{2008} - \\ldots - x + 1$. $-1$ is the only real root of $x^{2011} + 1 = 0$ but $p(-1) = 2011$; therefore $p$ has no real roots. Since $p$ has $1005$ minus signs, it is the desired polynomial."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "harvard-mit-november-tournament-0j8g",
+      "name": "Harvard-MIT November Tournament #0j8g",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT November Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Intermediate Value Theorem",
+        "Polynomials"
+      ],
+      "statement": "Problem:\nDetermine the number of angles $\\theta$ between $0$ and $2\\pi$, other than integer multiples of $\\pi/2$, such that the quantities $\\sin \\theta$, $\\cos \\theta$, and $\\tan \\theta$ form a geometric sequence in some order.",
+      "interaction": {
+        "type": "integer",
+        "correct": "4"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nIf $\\sin \\theta$, $\\cos \\theta$, and $\\tan \\theta$ are in a geometric progression, then the product of two must equal the square of the third. Using this criterion, we have 3 cases.\n\n- Case 1: $\\sin \\theta \\cdot \\tan \\theta = \\cos^{2} \\theta$. This implies that $\\left(\\sin^{2} \\theta\\right) = \\left(\\cos^{3} \\theta\\right)$. Writing $\\sin^{2} \\theta$ as $1-\\cos^{2} \\theta$ and letting $\\cos \\theta = x$, we have that $x^{3} + x^{2} - 1 = 0$. We wish to find the number of solutions of this where $|x| \\leq 1$. Clearly $-1$ is not a root. If $-1 < x \\leq 0$, we have that $x^{2} + x^{3} \\leq x^{2} < 1$ so $x^{3} + x^{2} - 1 < 0$ and there are no roots. If $0 < x \\leq 1$, then $x^{3} + x^{2} - 1$ is a strictly increasing function. Since it has value $-1$ at $x=0$ and value $1$ at $x=1$, there is exactly one root between $0$ and $1$, non-inclusive. There are 2 values of $\\theta$ such that $\\cos \\theta$ equals this root, and thus, two solutions in this case.\n\n- Case 2: $\\sin \\theta \\cdot \\cos \\theta = \\tan^{2} \\theta$. This implies that $\\cos^{3} \\theta = \\sin \\theta$. To find the number of solutions in this case, we can analyze the graphs of the functions in different ranges. Note that from $\\theta = 0$ to $\\theta = \\frac{\\pi}{2}$, $\\cos^{3} \\theta$ decreases strictly from $1$ to $0$ while $\\sin \\theta$ increases strictly from $0$ to $1$. Hence, there is one solution in this range. By a similar argument, a solution exists between $\\theta = \\pi$ and $\\theta = \\frac{3\\pi}{2}$. In the intervals $\\left[\\frac{\\pi}{2}, \\pi\\right]$ and $\\left[\\frac{3\\pi}{2}, 2\\pi\\right]$, we have that one function is negative and the other is positive, so there are no solutions. Thus, there are two solutions in this case.\n\n- Case 3: $\\cos \\theta \\cdot \\tan \\theta = \\sin^{2} \\theta$. This implies that $\\sin \\theta = \\sin^{2} \\theta$, so $\\sin \\theta = 0, 1$. Clearly the only solutions of these have $\\theta$ as an integer multiple of $\\frac{\\pi}{2}$. Thus, there are no pertinent solutions in this case.\n\nWe can see that the solutions for the first two cases are mutually exclusive. Hence, there are $4$ solutions in total."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-february-0kqw",
+      "name": "HMMT February #0kqw",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT February",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Analytic / Coordinate Methods",
+        "Plane Geometry",
+        "Polynomials"
+      ],
+      "statement": "Problem:\nLet $\\left(x_{1}, y_{1}\\right), \\ldots,\\left(x_{k}, y_{k}\\right)$ be the distinct real solutions to the equation\n$$\n\\left(x^{2}+y^{2}\\right)^{6}=\\left(x^{2}-y^{2}\\right)^{4}=\\left(2 x^{3}-6 x y^{2}\\right)^{3}\n$$\nThen $\\sum_{i=1}^{k}\\left(x_{i}+y_{i}\\right)$ can be expressed as $\\frac{a}{b}$, where $a$ and $b$ are relatively prime positive integers. Compute $100 a+b$.",
+      "interaction": {
+        "type": "integer",
+        "correct": "516"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nUsing polar coordinates, we can transform the problem to finding the intersections between $r=\\cos 2 \\theta$ and $r=2 \\cos 3 \\theta$. Drawing this out gives us a four-leaf clover and a large 3-leaf clover, which intersect at 7 points (one point being the origin). Note that since this graph is symmetric about the $x$ axis, we are only interested in finding the $x$-coordinates, which is $r \\cos \\theta=\\cos 2 \\theta \\cos \\theta=2 \\cos ^{3} \\theta-\\cos \\theta$.\nNow note that all points of intersection satisfy\n$$\n\\cos 2 \\theta=2 \\cos 3 \\theta \\Longleftrightarrow 8 \\cos ^{3} \\theta-2 \\cos ^{2} \\theta-6 \\cos \\theta+1=0 .\n$$\nNow, we want to compute the sum of $2 \\cos ^{3} \\theta-\\cos \\theta$ over all values of $\\cos \\theta$ that satisfy the above cubic. In other words, if the solutions for $\\cos \\theta$ to the above cubic are $a, b$, and $c$, we want $2 \\sum_{\\text {cyc }} 2 a^{3}-a$, since each value for $\\cos \\theta$ generates two solutions (symmetric about the $x$-axis).\nThis is\n$$\n\\sum_{\\mathrm{cyc}} 4 a^{3}-2 a=\\sum_{\\mathrm{cyc}} a^{2}+a-\\frac{1}{2}\n$$\nwhere we have used the fact that $a^{3}=a^{2}+3 a-\\frac{1}{2}$. By Vieta's formulas, $a+b+c=\\frac{1}{4}$, while\n$$\na^{2}+b^{2}+c^{2}=\\left(\\frac{1}{4}\\right)^{2}+2 \\cdot \\frac{3}{4}=\\frac{25}{16}\n$$\nThus the final answer is $\\frac{5}{16}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "harvard-mit-math-tournament-0i1o",
+      "name": "Harvard-MIT Math Tournament #0i1o",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Math Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Intermediate Algebra",
+        "Polynomial operations",
+        "Polynomials"
+      ],
+      "statement": "Problem:\nFind the real solutions of $(2x+1)(3x+1)(5x+1)(30x+1) = 10$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n$(2x+1)(3x+1)(5x+1)(30x+1) = [(2x+1)(30x+1)][(3x+1)(5x+1)] = (60x^2 + 32x + 1)(15x^2 + 8x + 1) = (4y+1)(y+1) = 10$, where $y = 15x^2 + 8x$.\n\nThe quadratic equation in $y$ yields $y = 1$ and $y = -\\frac{9}{4}$.\n\nFor $y = 1$, we have $15x^2 + 8x - 1 = 0$, so $x = \\frac{-4 \\pm \\sqrt{31}}{15}$.\n\nFor $y = -\\frac{9}{4}$, we have $15x^2 + 8x + \\frac{9}{4} = 0$, which yields only complex solutions for $x$.\n\nThus the real solutions are $\\frac{-4 \\pm \\sqrt{31}}{15}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-november-2012-0jb5",
+      "name": "HMMT November 2012 #0jb5",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT November 2012",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Equations and Inequalities",
+        "Intermediate Algebra",
+        "Linear and quadratic inequalities"
+      ],
+      "statement": "Problem:\nFind the sum of all real solutions for $x$ to the equation $$\\left(x^{2}+2x+3\right)^{\\left(x^{2}+2x+3\right)^{\\left(x^{2}+2x+3\right)}} = 2012.$$",
+      "interaction": {
+        "type": "integer",
+        "correct": "-2"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nLet $y = x^{2} + 2x + 3$. Note that there is a unique real number $y$ such that $y^{y^{y}} = 2012$ because $y^{y^{y}}$ is increasing in $y$.\n\nThe sum of the real distinct solutions of the equation $x^{2} + 2x + 3 = y$ is $-2$ by Vieta's Formula as long as $2^{2} + 4(y - 3) > 0$, which is equivalent to $y > 2$. This is easily seen to be the case; therefore, our answer is $-2$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-spring-2021-0knf",
+      "name": "HMMT Spring 2021 #0knf",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT Spring 2021",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Polynomial operations",
+        "Polynomials"
+      ],
+      "statement": "Problem:\nLet $f$ be a monic cubic polynomial satisfying $f(x)+f(-x)=0$ for all real numbers $x$. For all real numbers $y$, define $g(y)$ to be the number of distinct real solutions $x$ to the equation $f(f(x))=y$. Suppose that the set of possible values of $g(y)$ over all real numbers $y$ is exactly $\\{1,5,9\\}$. Compute the sum of all possible values of $f(10)$.",
+      "interaction": {
+        "type": "integer",
+        "correct": "970"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nWe claim that we must have $f(x)=x^{3}-3 x$.\n\nFirst, note that the condition $f(x)+f(-x)=0$ implies that $f$ is odd. Combined with $f$ being monic, we know that $f(x)=x^{3}+a x$ for some real number $a$. Note that $a$ must be negative; otherwise $f(x)$ and $f(f(x))$ would both be increasing and $1$ would be the only possible value of $g(y)$.\n\nNow, consider the condition that the set of possible values of $g(y)$ is $\\{1,5,9\\}$. The fact that we can have $g(y)=9$ means that some horizontal line crosses the graph of $f(f(x))$ $9$ times. Since $f(f(x))$ has degree $9$, this means that its graph will have $4$ local maxima and $4$ local minima.\n\nNow, suppose we start at some value of $y$ such that $g(y)=9$, and slowly increase $y$. At some point, the value of $g(y)$ will decrease. This happens when $y$ is equal to a local maximum of $f$. Since $g(y)$ must jump from $9$ down to $5$, all four local maxima must have the same value. Similarly, all four local minima must also have the same value. Since $f$ is odd, it suffices to just consider the four local maxima.\n\nThe local maximum of $f(x)$ occurs when $3 x^{2}+a=0$. For convenience, let $a=-3 b^{2}$, so $f(x)=x^{3}-3 b^{2} x$. Then, the local maximum is at $x=-b$, and has a value of $f(-b)=2 b^{3}$.\n\nWe consider the local maxima of $f(f(x))$ next. They occur either when $x=-b$ (meaning $f(x)$ is at a local maximum) or $f(x)=-b$. If $f(x)=-b$, then $f(f(x))=f(-b)=2 b^{3}$. Thus, we must have $f(f(-b))=f\\left(2 b^{3}\\right)=2 b^{3}$.\n\nThis yields the equation\n$$\nf\\left(2 b^{3}\\right)=8 b^{9}-3 b^{2} \\cdot 2 b^{3}=2 b^{3}\n$$\nwhich factors as $2 b^{3}\\left(b^{2}-1\\right)\\left(2 b^{2}+1\\right)^{2}$. The only possible value of $b^{2}$ is $1$. Thus, $f(x)=x^{3}-3 x$, and our answer is $10^{3}-3 \\cdot 10=970$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-november-2014-0jly",
+      "name": "HMMT November 2014 #0jly",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT November 2014",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Analytic / Coordinate Methods",
+        "Cartesian coordinates",
+        "Constructions and loci"
+      ],
+      "statement": "Problem:\n\nLet $\\mathcal{P}_1$, $\\mathcal{P}_2$, $\\mathcal{P}_3$ be pairwise distinct parabolas in the plane. Find the maximum possible number of intersections between two or more of the $\\mathcal{P}_i$. In other words, find the maximum number of points that can lie on two or more of the parabolas $\\mathcal{P}_1$, $\\mathcal{P}_2$, $\\mathcal{P}_3$.",
+      "interaction": {
+        "type": "integer",
+        "correct": "12"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\n12\n\nNote that two distinct parabolas intersect in at most 4 points, which is not difficult to see by drawing examples. Given three parabolas, each pair intersects in at most 4 points, for at most $4 \\cdot 3 = 12$ points of intersection in total. It is easy to draw an example achieving this maximum, for example, by slanting the parabolas at different angles."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-november-2022-0kp5",
+      "name": "HMMT November 2022 #0kp5",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT November 2022",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Intermediate Algebra",
+        "Polynomial operations",
+        "Polynomials"
+      ],
+      "statement": "Problem:\nGiven an angle $\\theta$, consider the polynomial\n$$\nP(x) = \\sin (\\theta) x^{2} + (\\cos (\\theta) + \\tan (\\theta)) x + 1\n$$\nGiven that $P$ only has one real root, find all possible values of $\\sin (\\theta)$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nNote that if $\\sin (\\theta) = 0$, then the polynomial has 1 root. Now assume this is not the case then the polynomial is a quadratic in $x$.\n\nFactor the polynomial as $(\\tan (\\theta) x + 1)(x + \\sec (\\theta))$. Then the condition is equivalent to $\\sec (\\theta) = \\frac{1}{\\tan (\\theta)}$, which is equivalent to $\\sin (\\theta) = \\cos^{2}(\\theta) = 1 - \\sin^{2}(\\theta)$. Solving now gives $\\sin (\\theta) = \\frac{\\sqrt{5} - 1}{2}$ as the only solution."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "harvard-mit-mathematics-tournament-0ig2",
+      "name": "Harvard-MIT Mathematics Tournament #0ig2",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Mathematics Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Intermediate Algebra",
+        "Polynomial operations",
+        "Polynomials"
+      ],
+      "statement": "Problem:\nFind all real solutions to $x^{3} + (x+1)^{3} + (x+2)^{3} = (x+3)^{3}$.",
+      "interaction": {
+        "type": "integer",
+        "correct": "3"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nThe equation simplifies to $3x^{3} + 9x^{2} + 15x + 9 = x^{3} + 9x^{2} + 27x + 27$, or equivalently, $2x^{3} - 12x - 18 = 2(x-3)(x^{2} + 3x + 3) = 0$. The discriminant of $x^{2} + 3x + 3$ is $-3 < 0$, so the only real solution is $x = 3$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-february-2020-0ket",
+      "name": "HMMT February 2020 #0ket",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT February 2020",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Algebraic Number Theory",
+        "Algebraic numbers",
+        "Number Theory"
+      ],
+      "statement": "Problem:\nA polynomial $P(x)$ is a base-$n$ polynomial if it is of the form $a_{d} x^{d} + a_{d-1} x^{d-1} + \\cdots + a_{1} x + a_{0}$, where each $a_{i}$ is an integer between $0$ and $n-1$ inclusive and $a_{d} > 0$. Find the largest positive integer $n$ such that for any real number $c$, there exists at most one base-$n$ polynomial $P(x)$ for which $P(\\sqrt{2} + \\sqrt{3}) = c$.\nProposed by: James Lin",
+      "interaction": {
+        "type": "integer",
+        "correct": "9"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nIt is equivalent to determine the largest $n$ such that we cannot find two distinct base-$n$ polynomials $P_{1}$ and $P_{2}$ such that $P_{1}(\\sqrt{2} + \\sqrt{3}) = P_{2}(\\sqrt{2} + \\sqrt{3})$. The difference of two base-$n$ polynomials is a polynomial with integer coefficients whose absolute values are less than $n$, and all such polynomials are the difference of two base-$n$ polynomials. We compute the minimal polynomial of $x = \\sqrt{2} + \\sqrt{3}$ first: since $x^{2} = 5 + 2\\sqrt{6}$, we have $\\left(x^{2} - 5\\right)^{2} = 24$ so $x^{4} - 10x^{2} + 1 = 0$. Therefore $\\sqrt{2} + \\sqrt{3}$ is a root of $\\left(x^{2} + 1\\right)\\left(x^{4} - 10x^{2} + 1\\right) = x^{6} - 9x^{4} - 9x^{2} + 1$. The coefficients of this polynomial have magnitude at most $9$, so $n < 10$.\n\nIn the other direction, observe that $(\\sqrt{2} + \\sqrt{3})^{k}$ is of the form $a + b\\sqrt{6}$ for integers $a$ and $b$ if $k$ is even, and $a\\sqrt{2} + b\\sqrt{3}$ if $k$ is odd. As no integer linear combination of the first expression can equal the second, we can treat these cases separately. Suppose $Q(x) = c_{d} x^{2d} + c_{d-1} x^{2d-2} + \\cdots + c_{0}$ is an even polynomial with $|c_{i}| < 9$ for all $i$ and $c_{d} \\neq 0$. Let $y = (\\sqrt{2} + \\sqrt{3})^{2} = 5 + 2\\sqrt{6}$ and observe that $y > 9$. Then\n$$\n\\begin{aligned}\n|c_{d} y^{d}| & \\geq y^{d} \\\\\n& > \\frac{8}{y-1}(y^{d} - 1) \\\\\n& = 8y^{d-1} + 8y^{d-2} + \\cdots + 8y + 8 \\\\\n& \\geq |c_{d-1} y^{d-1} + c_{d-2} y^{d-2} + \\cdots + c_{0}|\n\\end{aligned}\n$$\nTherefore $Q(\\sqrt{2} + \\sqrt{3}) = c_{d} y^{d} + c_{d-1} y^{d-1} + \\cdots + c_{0} \\neq 0$, so no two distinct base-$9$ polynomials coincide at $x = \\sqrt{2} + \\sqrt{3}$.\n\nThe same logic applies for the odd polynomial case after dividing out a factor of $\\sqrt{2} + \\sqrt{3}$, so $n = 9$ works."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    }
+  ]
+}

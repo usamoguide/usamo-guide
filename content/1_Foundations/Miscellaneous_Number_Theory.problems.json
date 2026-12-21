@@ -15,6 +15,275 @@
       "solutionMetadata": {
         "kind": "none"
       }
+    },
+    {
+      "uniqueId": "amc8-2006-11",
+      "name": "Problem 11 (2006 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2006_AMC_8_Problems/Problem_11",
+      "source": "AMC 8",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Digit Sums",
+        "Perfect Squares",
+        "Casework"
+      ],
+      "statement": "How many two-digit numbers have digits whose sum is a perfect square?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$13$",
+          "$16$",
+          "$17$",
+          "$18$",
+          "$19$"
+        ],
+        "correctIndex": 2
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2007-24",
+      "name": "Problem 24 (2007 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2007_AMC_8_Problems/Problem_24",
+      "source": "AMC 8",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "Divisibility Rules",
+        "Combinatorics"
+      ],
+      "statement": "A bag contains four pieces of paper, each labeled with one of the digits $1$, $2$, $3$ or $4$, with no repeats. Three of these pieces are drawn, one at a time without replacement, to construct a three-digit number. What is the probability that the three-digit number is a multiple of $3$?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$\\frac{1}{4}$",
+          "$\\frac{1}{3}$",
+          "$\\frac{1}{2}$",
+          "$\\frac{2}{3}$",
+          "$\\frac{3}{4}$"
+        ],
+        "correctIndex": 2
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2022-12",
+      "name": "Problem 12 (2022 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_12",
+      "source": "AMC 8",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Independent Events",
+        "Perfect Squares"
+      ],
+      "statement": "The arrows on the two spinners shown below are spun. Let the number $N$ equal $10$ times the number on Spinner A, added to the number on Spinner B. What is the probability that $N$ is a perfect square number? [See figure in original PDF]",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$\\frac{1}{16}$",
+          "$\\frac{1}{8}$",
+          "$\\frac{1}{4}$",
+          "$\\frac{3}{8}$",
+          "$\\frac{1}{2}$"
+        ],
+        "correctIndex": 1
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2001-18",
+      "name": "Problem 18 (2001 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2001_AMC_8_Problems/Problem_18",
+      "source": "AMC 8",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Dice",
+        "Multiples"
+      ],
+      "statement": "Two dice are thrown. What is the probability that the product of the two numbers is a multiple of $5$?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$\\frac{1}{36}$",
+          "$\\frac{1}{18}$",
+          "$\\frac{1}{6}$",
+          "$\\frac{11}{36}$",
+          "$\\frac{1}{3}$"
+        ],
+        "correctIndex": 3
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2001-25",
+      "name": "Problem 25 (2001 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2001_AMC_8_Problems/Problem_25",
+      "source": "AMC 8",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "Divisibility Rules",
+        "Permutations"
+      ],
+      "statement": "There are $24$ four-digit whole numbers that use each of the four digits $2$, $4$, $5$ and $7$ exactly once. Only one of these four-digit numbers is a multiple of another one. Which of the following is it?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$5724$",
+          "$7245$",
+          "$7254$",
+          "$7425$",
+          "$7542$"
+        ],
+        "correctIndex": 3
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2011-24",
+      "name": "Problem 24 (2011 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2011_AMC_8_Problems/Problem_24",
+      "source": "AMC 8",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "Prime Numbers",
+        "Parity"
+      ],
+      "statement": "In how many ways can $10001$ be written as the sum of two primes?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "correctIndex": 0
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2010-14",
+      "name": "Problem 14 (2010 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2010_AMC_8_Problems/Problem_14",
+      "source": "AMC 8",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "Prime Factorization"
+      ],
+      "statement": "What is the sum of the prime factors of $2010$?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$67$",
+          "$75$",
+          "$77$",
+          "$201$",
+          "$210$"
+        ],
+        "correctIndex": 2
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2007-3",
+      "name": "Problem 3 (2007 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2007_AMC_8_Problems/Problem_3",
+      "source": "AMC 8",
+      "difficulty": "Very Easy",
+      "isStarred": false,
+      "tags": [
+        "Prime Factorization"
+      ],
+      "statement": "What is the sum of the two smallest prime factors of $250$?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$2$",
+          "$5$",
+          "$7$",
+          "$10$",
+          "$12$"
+        ],
+        "correctIndex": 2
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "ajhsme-1989-16",
+      "name": "Problem 16 (1989 AJHSME)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=1989_AJHSME_Problems/Problem_16",
+      "source": "AJHSME",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Primes",
+        "Sum of Primes"
+      ],
+      "statement": "In how many ways can $47$ be written as the sum of two primes?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$0$",
+          "$1$",
+          "$2$",
+          "$3$",
+          "more than $3$"
+        ],
+        "correctIndex": 0
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2023-4",
+      "name": "Problem 4 (2023 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_4",
+      "source": "AMC 8",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Number Patterns",
+        "Primes"
+      ],
+      "statement": "The numbers from $1$ to $49$ are arranged in a spiral pattern on a square grid, beginning at the center. The first few numbers have been entered into the grid below. Consider the four numbers that will appear in the shaded squares, on the same diagonal as the number $7$. How many of these four numbers are prime? [See figure in original PDF]",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$0$",
+          "$1$",
+          "$2$",
+          "$3$",
+          "$4$"
+        ],
+        "correctIndex": 3
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -28,7 +28,7 @@ const ProgressDropdown = ({ onProgressSelected, currentProgress }) => {
       Solved: 'text-green-400',
       Reviewing: 'text-red-500',
       Skipped: 'text-blue-400',
-      Ignored: 'text-purple-400',
+      Ignored: 'text-gray-400',
     };
     const pathMap: { [key in ProblemProgress]: JSX.Element } = {
       'Not Attempted': <> </>,
@@ -160,7 +160,8 @@ export default function ProblemStatusCheckbox({
   const status: ProblemProgress =
     userProgressOnProblems[problem.uniqueId] || 'Not Attempted';
   const color: { [key in ProblemProgress]: string } = {
-    'Not Attempted': 'bg-gray-200 dark:bg-gray-700',
+    'Not Attempted':
+      'bg-transparent ring-[1.5px] ring-[rgba(244,237,234,0.3)] ring-inset hover:ring-[rgba(244,237,234,0.6)]',
     Solving: 'bg-orange-400 dark:bg-orange-400',
     Solved: 'bg-green-500 dark:bg-green-600',
     Reviewing: 'bg-red-500 dark:bg-red-600',
