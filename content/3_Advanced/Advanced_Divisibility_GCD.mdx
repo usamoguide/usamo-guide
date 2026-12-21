@@ -1,0 +1,295 @@
+---
+id: advanced-divisibility-gcd
+title: Advanced Divisibility & GCD
+author: Siddhant Arora
+description: Handling divisibility and GCD conditions when the numbers are expressions, exponents, or completely unknown
+prerequisites: ["gcd-and-lcm", "modular-arithmetic"]
+---
+
+## Additional Resources
+
+<Resources>
+  <Resource
+    source="DA"
+    title="Divisors and Divisibility"
+    url="https://davidaltizio.web.illinois.edu/Divisors%20and%20Divisibility%20Overview.pdf"
+    starred
+  >
+    Divisor counting and GCD/LCM problems at AIME level.
+  </Resource>
+  <Resource
+    source="AoPSWiki"
+    title="Euclidean Algorithm"
+    url="https://artofproblemsolving.com/wiki/index.php/Euclidean_algorithm"
+  >
+    A refresher on the algorithm we use on expressions throughout this module.
+  </Resource>
+  <Resource
+    source="JS"
+    title="Olympiad Number Theory Through Challenging Problems"
+    url="https://s3.amazonaws.com/aops-cdn.artofproblemsolving.com/resources/articles/olympiad-number-theory.pdf"
+  >
+    The early chapters cover divisibility and GCD, then go well past the AIME.
+  </Resource>
+  <Resource
+    source="WP"
+    title="Zsigmondy's Theorem"
+    url="https://en.wikipedia.org/wiki/Zsigmondy%27s_theorem"
+  >
+    For the curious: which primes divide $a^n - b^n$ for the first time at $n$.
+  </Resource>
+</Resources>
+
+## Overview
+
+In the [GCD and LCM](/foundations/gcd-and-lcm) module, we were usually handed actual numbers. You could prime factorize them, take a min or a max, and be done. The AIME is rarely that generous. You will instead see things like $\gcd(100 + n^2,\ 100 + (n+1)^2)$ or "$m^m$ is a multiple of $n^n$", where there is nothing to factorize because you don't know what $n$ is!
+
+Luckily, nearly all of these problems come down to one fact:
+
+> If $d \mid a$ and $d \mid b$, then $d \mid ax + by$ for all integers $x, y$.
+
+This looks almost too simple to be useful. However, *you* get to pick $x$ and $y$, and a good choice makes the unknown disappear. Most of this module is about making that choice well.
+
+## Eliminating the Variable
+
+Suppose $d$ divides two expressions in $n$. We want to combine them so that every $n$ cancels and only a constant is left. Then $d$ must divide that constant, and a constant only has finitely many divisors to check.
+
+This is just the Euclidean Algorithm, except that we are running it on expressions instead of numbers:
+
+$$
+\gcd(a, b) = \gcd(a,\ b - ka), \quad k \in \mathbb{Z}
+$$
+
+> **1985 AIME Problem 13**
+>
+> The numbers in the sequence $101, 104, 109, 116, \ldots$ are of the form $a_n = 100 + n^2$, where $n = 1, 2, 3, \ldots$. For each $n$, let $d_n$ be the greatest common divisor of $a_n$ and $a_{n+1}$. Find the maximum value of $d_n$ as $n$ ranges through the positive integers.
+
+Let $d = d_n$. Since $d$ divides both terms, it divides their difference:
+
+$$
+a_{n+1} - a_n = (n+1)^2 - n^2 = 2n + 1
+$$
+
+So $d \mid 2n + 1$ and $d \mid n^2 + 100$. The quadratic is the annoying one, so we use $2n + 1$ to get rid of it. We would like to subtract a multiple of $2n+1$ from $n^2 + 100$, but the leading coefficient is $1$ and not a multiple of $2$. The fix is to multiply by $4$ first:
+
+$$
+4(n^2 + 100) = 4n^2 + 400 = (2n+1)(2n-1) + 401
+$$
+
+$d$ divides the left side and also divides $(2n+1)(2n-1)$, so it must divide what is left over, i.e, $d \mid 401$. Hence $d \le 401$.
+
+We are not done yet! All we know is that $d$ can't be *more* than $401$. We still need an $n$ that achieves it. Since we need $401 \mid 2n + 1$, try $2n + 1 = 401$, so $n = 200$:
+
+$$
+a_{200} = 40100 = 401 \cdot 100, \qquad a_{201} = 40501 = 401 \cdot 101
+$$
+
+Both are multiples of $401$, so the answer is $\boxed{401}$.
+
+### Be Careful When You Multiply
+
+When we multiplied by $4$ above, we only used it in one direction: $d \mid n^2 + 100$ implies $d \mid 4(n^2 + 100)$. The reverse is false in general. For instance, $4 \mid 2 \cdot 6$ but $4 \nmid 6$.
+
+So whenever you multiply an expression by a constant, the values you end up with are only *candidates*. Plug each one back into the original condition. If you skip this, you will eventually include an extraneous solution, and on the AIME there are no answer choices to save you.
+
+### Dividing by a Linear Expression
+
+A very common version of this gives you a condition like "$P(n)$ is divisible by $n + c$" for some polynomial $P$. There is a shortcut here. Working mod $n + c$, we have $n \equiv -c$, so
+
+$$
+P(n) \equiv P(-c) \pmod{n + c}
+$$
+
+and therefore $n + c \mid P(n)$ exactly when $n + c \mid P(-c)$, which is a constant! (*This is the Remainder Theorem in disguise.*)
+
+> **1986 AIME Problem 5**
+>
+> What is the largest positive integer $n$ for which $n^3 + 100$ is divisible by $n + 10$?
+
+Substitute $n \equiv -10$:
+
+$$
+n^3 + 100 \equiv (-10)^3 + 100 = -900 \pmod{n + 10}
+$$
+
+So we need $n + 10 \mid 900$. The largest divisor of $900$ is $900$ itself, giving $n = \boxed{890}$.
+
+Without this, you would be stuck doing polynomial long division. With it, the problem takes about ten seconds.
+
+## Pulling Out the GCD
+
+Sometimes the problem gives you information about $\gcd(a, b)$ or $\text{lcm}(a, b)$ and asks for $a$ and $b$. The most reliable thing to do here is to let $d = \gcd(a, b)$ and write
+
+$$
+a = dx, \quad b = dy, \quad \gcd(x, y) = 1
+$$
+
+Now everything can be written in terms of $d$, $x$, and $y$. In particular:
+
+$$
+\gcd(a, b) = d, \qquad \text{lcm}(a, b) = dxy, \qquad a + b = d(x + y)
+$$
+
+The condition $\gcd(x, y) = 1$ is what makes this powerful, as coprime numbers stay coprime under a lot of operations:
+
+> If $\gcd(x, y) = 1$, then $\gcd(x + y,\ xy) = 1$.
+
+To see why, suppose a prime $p$ divides both $x + y$ and $xy$. Since $p \mid xy$, it divides one of them, say $x$. But then $p \mid (x + y) - x = y$ as well, contradicting $\gcd(x, y) = 1$.
+
+> Two positive integers have a sum of $144$ and a least common multiple of $420$. Find the two integers.
+
+Using the substitution, $d(x + y) = 144$ and $dxy = 420$. We could try every common divisor of $144$ and $420$ as $d$, but the fact above does much better. Since $x + y$ and $xy$ are coprime,
+
+$$
+\gcd(144, 420) = \gcd\big(d(x+y),\ dxy\big) = d \cdot \gcd(x + y,\ xy) = d
+$$
+
+So $d = 12$ immediately. This leaves $x + y = 12$ and $xy = 35$, so $x$ and $y$ are $5$ and $7$. The integers are $12 \cdot 5$ and $12 \cdot 7$, i.e, $\boxed{60 \text{ and } 84}$.
+
+Notice what we just showed along the way: for any $a$ and $b$, $\gcd(a + b,\ \text{lcm}(a, b)) = \gcd(a, b)$. The GCD was hiding in the given numbers the entire time.
+
+## GCDs of Exponents
+
+At the end of the GCD and LCM module, we mentioned this identity without proving it:
+
+> For integers $a > 1$ and $m, n \ge 1$: $\ \gcd(a^m - 1,\ a^n - 1) = a^{\gcd(m, n)} - 1$
+
+We now have everything we need to see why it is true. Take $m > n$ and eliminate the bigger power by subtracting a multiple of $a^n - 1$:
+
+$$
+(a^m - 1) - a^{m-n}(a^n - 1) = a^{m-n} - 1
+$$
+
+So $\gcd(a^m - 1,\ a^n - 1) = \gcd(a^{m-n} - 1,\ a^n - 1)$. Look at only the exponents: the pair $(m, n)$ became $(m - n, n)$. That is exactly one step of the Euclidean Algorithm! Repeating it, the exponents must end at $\gcd(m, n)$ and $0$, and since $a^0 - 1 = 0$, we are left with $a^{\gcd(m, n)} - 1$. $\blacksquare$
+
+One consequence is worth remembering by itself: $a^n - 1 \mid a^m - 1$ if and only if $n \mid m$.
+
+### What About Plus Signs?
+
+There is no equally clean formula for $a^m + 1$, but we don't need one. We can turn it into something we understand using a difference of squares:
+
+$$
+a^{2m} - 1 = (a^m - 1)(a^m + 1)
+$$
+
+So $a^m + 1$ always divides $a^{2m} - 1$, and we are back to minus signs.
+
+> **2021 AIME II Problem 9**
+>
+> Find the number of ordered pairs $(m, n)$ such that $m$ and $n$ are positive integers in the set $\lbrace 1, 2, \ldots, 30 \rbrace$ and the greatest common divisor of $2^m + 1$ and $2^n - 1$ is not $1$.
+
+**Setting up.** Let $d = \gcd(2^m + 1,\ 2^n - 1)$. Since $2^m + 1 \mid 2^{2m} - 1$, we know $d$ divides
+
+$$
+\gcd(2^{2m} - 1,\ 2^n - 1) = 2^{\gcd(2m,\, n)} - 1
+$$
+
+Let $g = \gcd(m, n)$. Doubling $m$ can only contribute one extra factor of $2$, so $\gcd(2m, n)$ is either $g$ or $2g$. We take these one at a time.
+
+**Case 1: $\gcd(2m, n) = g$.** Then $d \mid 2^g - 1$, and since $g \mid m$, $2^g - 1 \mid 2^m - 1$. So $d$ divides both $2^m - 1$ and $2^m + 1$, which means it divides their difference, $2$. But $2^m + 1$ is odd, so $d = 1$.
+
+**Case 2: $\gcd(2m, n) = 2g$.** Here $\frac{n}{g}$ is even, and as $\frac{m}{g}$ and $\frac{n}{g}$ are coprime, $\frac{m}{g}$ must be odd. When $k$ is odd, $x + 1 \mid x^k + 1$, so with $x = 2^g$ we get $2^g + 1 \mid 2^m + 1$. Also, $2^g + 1 \mid 2^{2g} - 1 \mid 2^n - 1$. So $d \ge 2^g + 1 > 1$.
+
+Hence the GCD is not $1$ exactly when $\gcd(2m, n) = 2g$, and this happens exactly when $n$ has **more factors of $2$** than $m$.
+
+**Counting.** Now the problem has nothing to do with exponents anymore. We sort $1$ through $30$ by how many factors of $2$ each number has:
+
+| Factors of $2$ | $0$ | $1$ | $2$ | $3$ | $4$ |
+|---|---|---|---|---|---|
+| How many numbers | $15$ | $8$ | $4$ | $2$ | $1$ |
+
+For each $m$, we count the $n$ in any column further to the right:
+
+$$
+15(8 + 4 + 2 + 1) + 8(4 + 2 + 1) + 4(2 + 1) + 2(1) = 225 + 56 + 12 + 2 = \boxed{295}
+$$
+
+## Going Prime by Prime
+
+If the unknowns are multiplied together or raised to powers, subtracting will not get you very far. This is when we go back to asking "what does each prime contribute?"
+
+Let $v_p(n)$ denote the exponent of the prime $p$ in $n$, so $v_2(24) = 3$ and $v_5(24) = 0$. Then divisibility turns into a list of inequalities, one per prime:
+
+> $a \mid b$ if and only if $v_p(a) \le v_p(b)$ for **every** prime $p$.
+
+Exponents come down as multipliers too, as $v_p(n^k) = k \cdot v_p(n)$.
+
+> **2020 AIME I Problem 10**
+>
+> Let $m$ and $n$ be positive integers satisfying the conditions
+>
+> - $\gcd(m + n,\ 210) = 1$,
+> - $m^m$ is a multiple of $n^n$, and
+> - $m$ is not a multiple of $n$.
+>
+> Find the least possible value of $m + n$.
+
+The second and third conditions seem to contradict each other at first. How can $m^m$ be a multiple of $n^n$ when $m$ isn't even a multiple of $n$? Let's translate them into exponents.
+
+**Second condition.** For every prime $p$, we need $m \cdot v_p(m) \ge n \cdot v_p(n)$. In particular, if $p$ divides $n$, then $p$ must divide $m$ too.
+
+**First condition.** Any prime $p$ dividing $n$ also divides $m$, so it divides $m + n$. Since $210 = 2 \cdot 3 \cdot 5 \cdot 7$ and $\gcd(m + n, 210) = 1$, $p$ can't be $2$, $3$, $5$, or $7$. So every prime factor of $n$ is at least $11$.
+
+**Third condition.** If $m$ is not a multiple of $n$, then some prime has $v_p(n) > v_p(m)$. We already know $v_p(m) \ge 1$, so $v_p(n) \ge 2$. In other words, $n$ is divisible by $p^2$ for some $p \ge 11$.
+
+The smallest such value is $n = 11^2 = 121$. Here $v_{11}(n) = 2$, so $v_{11}(m) = 1$, and the second condition becomes
+
+$$
+m \cdot 1 \ge 121 \cdot 2 = 242
+$$
+
+So $m = 11k$ with $k \ge 22$ and $11 \nmid k$, meaning $k \ge 23$. Now we just check the first condition in order:
+
+- $k = 23$: $m + n = 253 + 121 = 374$, which is even. ✗
+- $k = 24$: $m + n = 264 + 121 = 385$, a multiple of $5$. ✗
+- $k = 25$: $m + n = 275 + 121 = 396$, which is even. ✗
+- $k = 26$: $m + n = 286 + 121 = 407 = 11 \cdot 37$. ✓
+
+Could a larger $n$ do better? The next one is $n = 13^2 = 169$, which by the same reasoning needs $m \ge 338$, so $m + n \ge 507$. After that is $n = 17^2 = 289$. The second and third conditions together always force $m > n$, so from here on the sum is already above $578$. So the answer is $\boxed{407}$.
+
+## Splitting Up the Modulus
+
+Last, suppose you need some product to be divisible by a composite number like $99$ or $1200$. Split that number into prime powers and handle each one alone. The question then becomes *which factor* in the product each prime power divides, and once again GCDs tell us.
+
+> **2017 AIME I Problem 9**
+>
+> Let $a_{10} = 10$, and for each positive integer $n > 10$ let $a_n = 100a_{n-1} + n$. Find the least positive $n > 10$ such that $a_n$ is a multiple of $99$.
+
+Since $100 \equiv 1 \pmod{99}$, the recursion collapses to $a_n \equiv a_{n-1} + n$. So $a_n$ is just a sum:
+
+$$
+a_n \equiv 10 + 11 + \cdots + n = \frac{(n - 9)(n + 10)}{2} \pmod{99}
+$$
+
+As $99$ is odd, the $2$ in the denominator doesn't matter, and we need $99 \mid (n-9)(n+10)$. Split $99 = 9 \cdot 11$.
+
+**The $9$.** Could one factor of $3$ come from $n - 9$ and the other from $n + 10$? If $3$ divided both, it would divide their difference, $19$. It doesn't, so all of the $9$ must sit in a single factor. Hence $n \equiv 0$ or $n \equiv -10 \equiv 8 \pmod 9$.
+
+**The $11$.** This is prime, so it divides one of the two factors. Hence $n \equiv 9$ or $n \equiv -10 \equiv 1 \pmod{11}$.
+
+Listing the values above $10$ that are $1$ or $9$ mod $11$, we get $12, 20, 23, 31, 34, 42, 45, \ldots$. Their remainders mod $9$ are $3, 2, 5, 4, 7, 6, 0$, so the first to work is $n = \boxed{45}$.
+
+The step with the difference of $19$ is the important one. A prime power can be spread across two factors only if the prime divides both of them, and a prime dividing both must divide their difference. For consecutive integers like $k$ and $k + 1$, the difference is $1$, so this never happens!
+
+## When to Reach for Which Tool
+
+| Situation | Tool |
+|---|---|
+| GCD of two expressions in $n$ | Combine them until $n$ cancels |
+| $P(n)$ divisible by $n + c$ | Substitute $n \equiv -c$ |
+| Given a sum, GCD, or LCM of unknown numbers | Write $a = dx$, $b = dy$ with $\gcd(x, y) = 1$ |
+| GCDs involving $a^n - 1$ | Run the Euclidean Algorithm on the exponents |
+| GCDs involving $a^n + 1$ | Multiply up to $a^{2n} - 1$ |
+| Products and powers of unknowns | Compare $v_p$ for each prime |
+| A product divisible by a composite number | Split into prime powers, check which factor each divides |
+
+## Common Pitfalls
+
+- **Stopping at the bound.** Showing $d \mid 401$ does not show that $d = 401$ ever happens. Always find an $n$ that works.
+- **Not checking candidates.** If you multiplied by a constant to cancel something, plug your answers back in.
+- **Splitting into factors that aren't coprime.** Being divisible by $4$ and by $6$ does not mean being divisible by $24$. Use prime powers.
+- **Forgetting that $x$ and $y$ are coprime.** After writing $a = dx$ and $b = dy$, that condition usually eliminates most of the cases.
+
+## Practice Problems
+
+<Problems problems="practice" />

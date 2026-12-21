@@ -271,7 +271,7 @@ const MODULE_ORDERING: { [key in SectionID]: Chapter[] } = {
     {
       name: 'Strong Number Theory',
       description: 'Lifting the exponent, orders, and deeper divisibility arguments.',
-      items: ['number-theory-advanced'],
+      items: ['advanced-divisibility-gcd', 'number-theory-advanced'],
     },
     {
       name: 'Vectors',
@@ -282,6 +282,11 @@ const MODULE_ORDERING: { [key in SectionID]: Chapter[] } = {
       name: 'Advanced Counting',
       description: 'Generating functions, bijections, and harder combinatorial arguments.',
       items: ['counting-advanced'],
+    },
+    {
+      name: 'Advanced Probability',
+      description: 'States, random processes, and expected value.',
+      items: ['advanced-probability-expected-value'],
     },
     {
       name: 'Calculus',

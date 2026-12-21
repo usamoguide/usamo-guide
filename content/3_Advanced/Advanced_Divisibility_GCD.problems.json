@@ -1,0 +1,223 @@
+{
+  "MODULE_ID": "advanced-divisibility-gcd",
+  "practice": [
+    {
+      "uniqueId": "aime-1998-1",
+      "name": "Problem 1 (1998 AIME)",
+      "url": "https://artofproblemsolving.com/wiki/index.php/1998_AIME_Problems/Problem_1",
+      "source": "AIME",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "LCM",
+        "Prime Factorization"
+      ],
+      "statement": "For how many values of $k$ is $12^{12}$ the least common multiple of the positive integers $6^6$, $8^8$, and $k$?",
+      "interaction": {
+        "type": "integer",
+        "correct": "25"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "Factor everything: $6^6 = 2^6 \\cdot 3^6$, $8^8 = 2^{24}$, and $12^{12} = 2^{24} \\cdot 3^{12}$.\n\nSince $k$ divides $12^{12}$, write $k = 2^a \\cdot 3^b$. The LCM takes the maximum exponent of each prime.\n\n- For $2$: $\\max(6, 24, a) = 24$, which holds for any $0 \\le a \\le 24$. That is $25$ choices.\n- For $3$: $\\max(6, 0, b) = 12$, which forces $b = 12$.\n\nSo there are $\\boxed{25}$ values of $k$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "aime-2025i-1",
+      "name": "Problem 1 (2025 AIME I)",
+      "url": "https://artofproblemsolving.com/wiki/index.php/2025_AIME_I_Problems/Problem_1",
+      "source": "AIME",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Divisibility",
+        "Number Bases"
+      ],
+      "statement": "Find the sum of all integer bases $b > 9$ for which $17_b$ is a divisor of $97_b$.",
+      "interaction": {
+        "type": "integer",
+        "correct": "70"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "In base $b$, $17_b = b + 7$ and $97_b = 9b + 7$. Working mod $b + 7$, we have $b \\equiv -7$, so\n\n$$\n9b + 7 \\equiv 9(-7) + 7 = -56 \\pmod{b + 7}\n$$\n\nand we need $b + 7 \\mid 56$. As $b > 9$, $b + 7 > 16$, so $b + 7$ is $28$ or $56$. This gives $b = 21$ and $b = 49$, with a sum of $\\boxed{70}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "aime-2025ii-2",
+      "name": "Problem 2 (2025 AIME II)",
+      "url": "https://artofproblemsolving.com/wiki/index.php/2025_AIME_II_Problems/Problem_2",
+      "source": "AIME",
+      "difficulty": "Easy",
+      "isStarred": true,
+      "tags": [
+        "Divisibility",
+        "Remainder Theorem"
+      ],
+      "statement": "Find the sum of all positive integers $n$ such that $n + 2$ divides the product $3(n + 3)(n^2 + 9)$.",
+      "interaction": {
+        "type": "integer",
+        "correct": "49"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "Substitute $n \\equiv -2 \\pmod{n + 2}$:\n\n$$\n3(n+3)(n^2+9) \\equiv 3 \\cdot 1 \\cdot 13 = 39 \\pmod{n + 2}\n$$\n\nSo $n + 2 \\mid 39$. Since $n + 2 \\ge 3$, it is $3$, $13$, or $39$, giving $n = 1, 11, 37$. The sum is $\\boxed{49}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "aime-1987-7",
+      "name": "Problem 7 (1987 AIME)",
+      "url": "https://artofproblemsolving.com/wiki/index.php/1987_AIME_Problems/Problem_7",
+      "source": "AIME",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "LCM",
+        "Prime Factorization"
+      ],
+      "statement": "Let $[r,s]$ denote the least common multiple of positive integers $r$ and $s$. Find the number of ordered triples $(a,b,c)$ of positive integers for which $[a,b] = 1000$, $[b,c] = 2000$, and $[c,a] = 2000$.",
+      "interaction": {
+        "type": "integer",
+        "correct": "70"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "Since $1000 = 2^3 \\cdot 5^3$ and $2000 = 2^4 \\cdot 5^3$, each of $a, b, c$ only has the primes $2$ and $5$. We handle each prime separately.\n\n**Exponents of $2$.** $a$ and $b$ have a maximum of $3$, while both pairs with $c$ have a maximum of $4$. So $c$ has exponent $4$. For $a$ and $b$, there are $4^2 = 16$ pairs with exponents from $0$ to $3$, and $3^2 = 9$ of them never reach $3$. That leaves $7$.\n\n**Exponents of $5$.** Every pair has a maximum of $3$, so at most one of the three exponents is below $3$. Either all are $3$ ($1$ way), or one of the three is $0$, $1$, or $2$ ($3 \\cdot 3 = 9$ ways). That is $10$.\n\nThe primes are independent, so the total is $7 \\cdot 10 = \\boxed{70}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "aime-2002ii-7",
+      "name": "Problem 7 (2002 AIME II)",
+      "url": "https://artofproblemsolving.com/wiki/index.php/2002_AIME_II_Problems/Problem_7",
+      "source": "AIME",
+      "difficulty": "Normal",
+      "isStarred": true,
+      "tags": [
+        "Divisibility",
+        "Modular Arithmetic"
+      ],
+      "statement": "It is known that, for all positive integers $k$, $1^2+2^2+3^2+\\cdots+k^2=\\frac{k(k+1)(2k+1)}{6}$. Find the smallest positive integer $k$ such that $1^2+2^2+3^2+\\cdots+k^2$ is a multiple of $200$.",
+      "interaction": {
+        "type": "integer",
+        "correct": "112"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "We need $k(k+1)(2k+1)$ to be a multiple of $1200 = 2^4 \\cdot 3 \\cdot 5^2$. The product is always a multiple of $3$ (it is $6$ times an integer), so only $16$ and $25$ matter.\n\nThe three factors are pairwise coprime, so each prime power must divide a single factor.\n\n- **$16$:** $2k+1$ is odd, so $16 \\mid k$ or $16 \\mid k + 1$. Hence $k \\equiv 0$ or $15 \\pmod{16}$.\n- **$25$:** $25$ divides $k$, $k+1$, or $2k+1$. Hence $k \\equiv 0$, $24$, or $12 \\pmod{25}$.\n\nChecking $15, 16, 31, 32, 47, 48, 63, 64, 79, 80, 95, 96, 111, 112$ in order, the remainders mod $25$ are $15, 16, 6, 7, 22, 23, 13, 14, 4, 5, 20, 21, 11, 12$. The first to work is $k = \\boxed{112}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "aime-2020i-4",
+      "name": "Problem 4 (2020 AIME I)",
+      "url": "https://artofproblemsolving.com/wiki/index.php/2020_AIME_I_Problems/Problem_4",
+      "source": "AIME",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "Divisibility",
+        "Divisors"
+      ],
+      "statement": "Let $S$ be the set of positive integers $N$ with the property that the last four digits of $N$ are $2020$, and when the last four digits are removed, the result is a divisor of $N$. For example, $42{,}020$ is in $S$ because $4$ is a divisor of $42{,}020$. Find the sum of all the digits of all the numbers in $S$. For example, the number $42{,}020$ contributes $4+2+0+2+0=8$ to this total.",
+      "interaction": {
+        "type": "integer",
+        "correct": "93"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "Write $N = 10000k + 2020$, where $k$ is what remains after removing the last four digits. Since $k \\mid 10000k$, we have $k \\mid N$ exactly when $k \\mid 2020$.\n\nAs $2020 = 2^2 \\cdot 5 \\cdot 101$, there are $12$ choices for $k$: $1, 2, 4, 5, 10, 20, 101, 202, 404, 505, 1010, 2020$.\n\nThe ending $2020$ contributes $4$ each time, for a total of $48$. The digit sums of the values of $k$ are\n\n$$\n1 + 2 + 4 + 5 + 1 + 2 + 2 + 4 + 8 + 10 + 2 + 4 = 45\n$$\n\nThe total is $48 + 45 = \\boxed{93}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "aime-2019i-7",
+      "name": "Problem 7 (2019 AIME I)",
+      "url": "https://artofproblemsolving.com/wiki/index.php/2019_AIME_I_Problems/Problem_7",
+      "source": "AIME",
+      "difficulty": "Normal",
+      "isStarred": true,
+      "tags": [
+        "GCD",
+        "LCM"
+      ],
+      "statement": "There are positive integers $x$ and $y$ that satisfy the system of equations\n\n$$\n\\begin{aligned}\n\\log_{10} x + 2 \\log_{10} (\\gcd(x,y)) &= 60 \\\\\n\\log_{10} y + 2 \\log_{10} (\\text{lcm}(x,y)) &= 570.\n\\end{aligned}\n$$\n\nLet $m$ be the number of (not necessarily distinct) prime factors in the prime factorization of $x$, and let $n$ be the number of (not necessarily distinct) prime factors in the prime factorization of $y$. Find $3m+2n$.",
+      "interaction": {
+        "type": "integer",
+        "correct": "880"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "Removing the logs, $x \\cdot \\gcd(x,y)^2 = 10^{60}$ and $y \\cdot \\text{lcm}(x,y)^2 = 10^{570}$. So the only primes in $x$ and $y$ are $2$ and $5$, and both primes satisfy the same equations.\n\nTake either prime, and let its exponents in $x$ and $y$ be $a$ and $b$:\n\n$$\na + 2\\min(a, b) = 60, \\qquad b + 2\\max(a, b) = 570\n$$\n\nIf $a \\ge b$, then $a + 2b = 60$ and $b + 2a = 570$. Adding gives $a + b = 210$, so $b = 60 - 210 = -150$, which is impossible.\n\nSo $a < b$. Then $3a = 60$ and $3b = 570$, giving $a = 20$ and $b = 190$.\n\nThis holds for both $2$ and $5$, so $m = 40$ and $n = 380$. Thus $3m + 2n = 120 + 760 = \\boxed{880}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "aime-2020ii-10",
+      "name": "Problem 10 (2020 AIME II)",
+      "url": "https://artofproblemsolving.com/wiki/index.php/2020_AIME_II_Problems/Problem_10",
+      "source": "AIME",
+      "difficulty": "Hard",
+      "isStarred": true,
+      "tags": [
+        "Divisibility",
+        "Remainder Theorem",
+        "Extraneous Solutions"
+      ],
+      "statement": "Find the sum of all positive integers $n$ such that when $1^3+2^3+3^3+\\cdots+n^3$ is divided by $n+5$, the remainder is $17$.",
+      "interaction": {
+        "type": "integer",
+        "correct": "239"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "The sum equals $\\frac{n^2(n+1)^2}{4}$. To avoid the fraction, multiply the condition by $4$:\n\n$$\nn^2(n+1)^2 \\equiv 68 \\pmod{n + 5}\n$$\n\nSubstituting $n \\equiv -5$, the left side is $25 \\cdot 16 = 400$, so $n + 5 \\mid 400 - 68 = 332 = 2^2 \\cdot 83$.\n\nA remainder of $17$ requires $n + 5 > 17$, so $n + 5$ is $83$, $166$, or $332$, giving $n = 78$, $161$, or $327$.\n\nWe multiplied by $4$, so these are only candidates. Checking each one in the original:\n\n- $n = 78$: the sum is $3081^2$, and $3081 \\equiv 10 \\pmod{83}$. So we get $100 \\equiv 17$. ✓\n- $n = 161$: the sum is $13041^2$, and $13041 \\equiv 93 \\pmod{166}$. So we get $8649 \\equiv 17$. ✓\n- $n = 327$: the sum is $53628^2$, and $53628 \\equiv 176 \\pmod{332}$. So we get $30976 \\equiv 100$. ✗\n\nThe answer is $78 + 161 = \\boxed{239}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "aime-2024ii-7",
+      "name": "Problem 7 (2024 AIME II)",
+      "url": "https://artofproblemsolving.com/wiki/index.php/2024_AIME_II_Problems/Problem_7",
+      "source": "AIME",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Divisibility",
+        "Modular Arithmetic",
+        "Digits"
+      ],
+      "statement": "Let $N$ be the greatest four-digit positive integer with the property that whenever one of its digits is changed to $1$, the resulting number is divisible by $7$. Let $Q$ and $R$ be the quotient and remainder, respectively, when $N$ is divided by $1000$. Find $Q+R$.",
+      "interaction": {
+        "type": "integer",
+        "correct": "699"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "Let $N$ have digits $a, b, c, d$. Changing $a$ to $1$ subtracts $1000(a - 1)$, and similarly for the others. All four results are $0$ mod $7$, so\n\n$$\nN \\equiv 1000(a-1) \\equiv 100(b-1) \\equiv 10(c-1) \\equiv d - 1 \\pmod 7\n$$\n\nLet $r$ be this common value. Since $1000 \\equiv 6$, $100 \\equiv 2$, and $10 \\equiv 3 \\pmod 7$, solving for each digit gives\n\n$$\na \\equiv 1 - r, \\quad b \\equiv 1 + 4r, \\quad c \\equiv 1 + 5r, \\quad d \\equiv 1 + r \\pmod 7\n$$\n\nNow $N$ itself must also be $r$:\n\n$$\nN \\equiv 6a + 2b + 3c + d \\equiv 12 + 18r \\equiv 5 + 4r \\pmod 7\n$$\n\nSo $3r \\equiv -5 \\equiv 2$, giving $r \\equiv 3 \\pmod 7$. Then $a \\equiv 5$, $b \\equiv 6$, $c \\equiv 2$, and $d \\equiv 4 \\pmod 7$.\n\nChoosing the greatest digit for each, $a = 5$, $b = 6$, $c = 9$, $d = 4$. So $N = 5694$, and $Q + R = 5 + 694 = \\boxed{699}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    }
+  ]
+}
