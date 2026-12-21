@@ -10,6 +10,7 @@ import { LoadingSpinner } from '../elements/LoadingSpinner';
 import Banner from '../TopNavigationBar/Banner';
 import { UserAvatarMenu } from '../TopNavigationBar/UserAvatarMenu';
 import LearnContestMathHero from './LearnContestMath';
+import SiteStats from './SiteStats'; 
 
 type HeroNavItem = { label: string; href: string };
 
@@ -371,6 +372,7 @@ export default function AetherFlowHero(): JSX.Element {
       className="relative flex min-h-[100svh] w-full flex-col overflow-hidden bg-[#050307] text-[#F4EDEA]"
     >
       <HeroNavbar />
+      <SiteStats />
       <LearnContestMathHero />
     </div>
   );
