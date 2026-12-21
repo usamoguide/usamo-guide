@@ -36,6 +36,7 @@ const heroNavLinks = [
   { label: 'Problems', href: '/problems' },
   { label: 'Contests', href: 'https://www.olympiad4everyone.com/' },
   { label: 'Philosophy', href: '/philosophy' },
+  { label: 'Sponsors', href: '/sponsors' },
   { label: 'Contact Us', href: '/contact-us' },
 ];
 
@@ -166,7 +167,7 @@ export function HeroNavbar({
           </span>
         </Link>
 
-        <div className="hidden items-center gap-6 xl:flex">
+        <div className="hidden items-center gap-4 whitespace-nowrap xl:flex 2xl:gap-6">
           {Object.entries(heroNavDropdowns).map(([label, items]) => (
             <div
               key={label}

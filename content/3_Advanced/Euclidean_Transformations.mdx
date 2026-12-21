@@ -1,0 +1,223 @@
+---
+id: euclidean-transformations
+title: Advanced Euclidean Geometry & Transformations
+author: Siddharth Vegesna
+description: Reflections, rotations, and translations as problem-solving weapons - how moving part of a diagram turns scattered lengths and angles into a picture you can actually solve.
+prerequisites: ["euclidean-geometry"]
+---
+
+## The Intuition Behind Transformations
+
+Here's a puzzle from about 2,000 years ago. You live at point $A$, and your friend lives at point $B$. Both houses are on the same side of a straight river. You want to walk from your house to the river, fill a bucket, and carry it to your friend's house. Where on the riverbank should you stop to make your walk as short as possible?
+
+You could set up coordinates, write the total distance as a function, and take a derivative. Or you could do what Heron of Alexandria did: **reflect your friend's house across the river**. Call the reflection $B'$. For any point $P$ on the bank, the distance $PB$ is exactly the same as $PB'$, because reflecting doesn't change lengths. So your walk $AP + PB$ has the same length as $AP + PB'$, and that's shortest when $A$, $P$, and $B'$ are on one straight line. Draw the line from $A$ to $B'$, see where it crosses the river, and you're done.
+
+No calculus, no algebra, just one clever move. That's what this module is about. In many hard geometry problems, the lengths and angles you need are scattered all over the diagram, in pieces that don't talk to each other. A **transformation** lets you pick up part of the picture and move it somewhere better, without changing any of its lengths or angles, until the scattered pieces line up into something you can solve.
+
+## Formal Definitions and Notation
+
+An **isometry** is a transformation of the plane that preserves distances. Every isometry also preserves angles, so it maps any figure to a congruent copy. There are three you'll use constantly:
+
+- **Translation** by a vector $\vec{v}$: slide every point the same distance in the same direction. Lines map to parallel lines.
+- **Rotation** about a center $O$ by an angle $\theta$: spin every point around $O$. Each point $P$ moves to $P'$ with $OP' = OP$ and $\angle POP' = \theta$.
+- **Reflection** across a line $\ell$: flip every point to the other side, so that $\ell$ is the perpendicular bisector of $PP'$.
+
+Translations and rotations keep a figure's **orientation** (clockwise stays clockwise), while reflections reverse it, like a mirror.
+
+There's also a fourth tool, the **homothety** (a scaling about a center), along with its cousin the **spiral similarity** (scale and rotate at once). These don't preserve lengths, only shapes, and they get their own module, *Homothety and Spiral Similarity*. This module focuses on the isometries.
+
+## Key Facts (and Why You'd Care)
+
+**1. Rotating by $60^\circ$ turns any segment into an equilateral triangle**
+
+If you rotate a point $P$ about $O$ by $60^\circ$, then $OP = OP'$ and $\angle POP' = 60^\circ$, so triangle $OPP'$ is **equilateral** and $PP' = OP$. This is the reason $60^\circ$ rotations are magic in any problem with an equilateral triangle: they hand you a brand-new equilateral triangle for free.
+
+**2. Rotating by $90^\circ$ creates an isosceles right triangle**
+
+Same idea with squares: rotating $P$ about $O$ by $90^\circ$ gives $PP' = \sqrt{2} \cdot OP$, with a right angle at $O$. Squares in a problem are a strong hint to rotate by $90^\circ$.
+
+**3. Two reflections make a rotation or a translation**
+
+Reflecting across line $\ell$ and then across line $m$ is the same as:
+
+- a **rotation** by **twice** the angle between them, centered where they cross, if $\ell$ and $m$ intersect;
+- a **translation** by **twice** the distance between them, perpendicular to both, if $\ell$ and $m$ are parallel.
+
+This is useful in both directions: it can collapse a chain of reflections into one simple move, or break a rotation into two reflections you understand better.
+
+**4. Reflection is the shortest-path machine**
+
+Whenever a path has to touch a line, whether it's a river, a wall, or the edge of a pool table, reflecting one endpoint across that line straightens the path out. Light does this automatically, which is why the angle of incidence equals the angle of reflection.
+
+## Scaffolded Examples
+
+### Technique 1: Reflect to Straighten a Path (Easy)
+
+**When to reach for it:** you need to minimize a total length, and the path has to touch a line (or bounce off a wall) somewhere in the middle.
+
+> Points $A = (0, 3)$ and $B = (6, 5)$ lie above the $x$-axis. A point $P$ on the $x$-axis is chosen to make $AP + PB$ as small as possible. What is this minimum?
+
+**Solution:** Reflect $B$ across the $x$-axis to get $B' = (6, -5)$. For every $P$ on the axis, $PB = PB'$, so we're minimizing $AP + PB'$. By the triangle inequality this is at least $AB'$, with equality when $P$ lies on segment $AB'$. So the minimum is
+
+$$
+AB' = \sqrt{(6 - 0)^2 + (-5 - 3)^2} = \sqrt{36 + 64} = \boxed{10}.
+$$
+
+For billiards problems, the same trick says: instead of bouncing the ball, reflect the *table*, and let the ball travel in a straight line through the copies.
+
+### Technique 2: Translate to Bring Segments Together (Medium)
+
+**When to reach for it:** two segments you care about are parallel or "should" be next to each other, but sit far apart in the diagram. Trapezoid diagonals are a classic case.
+
+> Isosceles trapezoid $ABCD$ has $AB \parallel CD$, $AB = 10$, and $CD = 6$. Its diagonals are perpendicular. Find its area.
+
+**Solution:** The diagonals $AC$ and $BD$ cross in the middle of the trapezoid, which is awkward. So slide diagonal $DB$ along the vector from $D$ to $C$. Point $D$ lands on $C$, and $B$ lands on a new point $B'$ on line $AB$, past $B$, with $BB' = DC = 6$.
+
+Now look at triangle $ACB'$:
+
+- $AB' = AB + BB' = 10 + 6 = 16$.
+- $CB'$ is a translated copy of $DB$, so $CB' = DB = AC$ (the diagonals of an isosceles trapezoid are equal), and $CB' \parallel DB$, so $CB' \perp AC$.
+
+So triangle $ACB'$ is an isosceles right triangle with hypotenuse $16$, and its height from $C$ is half the hypotenuse, which is $8$. That's also the height of the trapezoid, so
+
+$$
+\text{Area} = \frac{10 + 6}{2} \cdot 8 = \boxed{64}.
+$$
+
+The translation took two diagonals that crossed in a messy X and laid them side by side in one clean right triangle.
+
+### Technique 3: Rotate by $60^\circ$ Around an Equilateral Triangle (Medium)
+
+**When to reach for it:** there's an equilateral triangle, and you're given distances from some point to its vertices.
+
+> Point $P$ lies inside equilateral triangle $ABC$ with $PA = 3$, $PB = 4$, and $PC = 5$. Find the side length of the triangle.
+
+#### Making the Rotation
+
+The three lengths are stuck pointing in three different directions. Rotate the whole picture by $60^\circ$ about $B$, in the direction that sends $A$ to $C$. Then $P$ goes to a new point $P'$, and:
+
+- $BP' = BP = 4$ and $\angle PBP' = 60^\circ$, so triangle $BPP'$ is equilateral and $PP' = 4$ (Key Fact 1).
+- Triangle $BPA$ maps onto triangle $BP'C$, so $P'C = PA = 3$.
+
+#### Spotting the Payoff
+
+Now triangle $PP'C$ has sides $4$, $3$, and $PC = 5$. That's a $3$-$4$-$5$ right triangle, with the right angle at $P'$. So
+
+$$
+\angle BP'C = \angle BP'P + \angle PP'C = 60^\circ + 90^\circ = 150^\circ.
+$$
+
+Since triangle $BPA$ is congruent to triangle $BP'C$, we also have $\angle BPA = 150^\circ$.
+
+#### Finishing with the Law of Cosines
+
+In triangle $APB$:
+
+$$
+AB^2 = 3^2 + 4^2 - 2 \cdot 3 \cdot 4 \cos 150^\circ = 25 + 12\sqrt{3},
+$$
+
+so the side length is $\boxed{\sqrt{25 + 12\sqrt{3}}}$.
+
+Keep that number in mind, because it's going to show up again in a very different problem.
+
+### Technique 4: Rotate by $90^\circ$ Around a Square (Medium)
+
+**When to reach for it:** there's a square, and you know distances from a point to its vertices.
+
+> Point $P$ lies inside square $ABCD$ with $PA = 1$, $PB = 2$, and $PC = 3$. Find $\angle APB$.
+
+**Solution:** Rotate by $90^\circ$ about $B$, sending $A$ to $C$. Then $P$ goes to $P'$ with $BP' = 2$ and $\angle PBP' = 90^\circ$, so $PP' = 2\sqrt{2}$ (Key Fact 2). Also $P'C = PA = 1$.
+
+In triangle $PP'C$, we have $PP'^2 + P'C^2 = 8 + 1 = 9 = PC^2$, so there's a right angle at $P'$. Triangle $BPP'$ is an isosceles right triangle, so $\angle BP'P = 45^\circ$. Therefore
+
+$$
+\angle APB = \angle CP'B = 45^\circ + 90^\circ = \boxed{135^\circ}.
+$$
+
+Same recipe as Technique 3, just with the square's angle instead of the equilateral triangle's.
+
+### Technique 5: Rotate to Minimize a Sum of Distances (Hard)
+
+**When to reach for it:** you need to minimize something like $PA + PB + PC$. Rotations can line up three separate distances end to end into one path, and the shortest path is a straight line.
+
+> Triangle $ABC$ has $BC = 3$, $CA = 4$, and $AB = 5$. Find the minimum possible value of $PA + PB + PC$ over all points $P$.
+
+#### Lining Up the Three Distances
+
+Rotate triangle $APB$ by $60^\circ$ about $B$, away from $C$, to get triangle $A'P'B$. Then $P'A' = PA$, and since triangle $BPP'$ is equilateral, $PP' = PB$. So
+
+$$
+PA + PB + PC = A'P' + P'P + PC.
+$$
+
+The right side is a path from $A'$ to $C$ through two points. It can never be shorter than the straight segment $A'C$, and when no angle of the triangle is $120^\circ$ or more (true here), we can choose $P$ to make the path exactly straight. So the minimum is $A'C$.
+
+#### Computing $A'C$
+
+Point $A'$ is $A$ rotated $60^\circ$ about $B$, so $BA' = BA = 5$ and $\angle A'BC = \angle ABC + 60^\circ$. Since the triangle is right-angled at $C$, $\cos \angle ABC = \frac{3}{5}$ and $\sin \angle ABC = \frac{4}{5}$. Then
+
+$$
+\cos(\angle ABC + 60^\circ) = \frac{3}{5} \cdot \frac{1}{2} - \frac{4}{5} \cdot \frac{\sqrt{3}}{2} = \frac{3 - 4\sqrt{3}}{10}.
+$$
+
+By the law of cosines in triangle $A'BC$:
+
+$$
+A'C^2 = 5^2 + 3^2 - 2 \cdot 5 \cdot 3 \cdot \frac{3 - 4\sqrt{3}}{10} = 34 - 9 + 12\sqrt{3} = 25 + 12\sqrt{3}.
+$$
+
+So the minimum is $\boxed{\sqrt{25 + 12\sqrt{3}}}$.
+
+#### Wait, That Number Again?
+
+It's the same answer as Technique 3! That's not a coincidence. The best point $P$ here (called the **Fermat point**) sees all three sides at $120^\circ$ angles, and the two problems are secretly the same configuration viewed from different directions. Transformations reveal connections like this all the time.
+
+### Technique 6: Combine Reflections (Hard)
+
+**When to reach for it:** a problem reflects a point across one line and then another, or you're stuck tracking a long chain of moves.
+
+> Lines $\ell$ and $m$ pass through the origin and make an angle of $25^\circ$ with each other. Point $P$ is reflected across $\ell$, and the result is reflected across $m$. By how many degrees has $P$ been rotated about the origin?
+
+**Solution:** By Key Fact 3, two reflections across lines meeting at the origin form a rotation about the origin by twice the angle between the lines. So $P$ is rotated by $2 \cdot 25^\circ = \boxed{50^\circ}$, no matter where $P$ started. Checking a single point, or thinking about which way it moves, tells you the direction.
+
+The payoff: instead of computing two reflections, which is messy, you do one rotation, which is easy. Look for this whenever a problem stacks reflections.
+
+## Reference Guide
+
+### Reflections
+Use them for shortest paths and bouncing balls. Reflect one endpoint across the line the path must touch, then draw a straight line. For billiards, reflect the table instead of the ball.
+
+### Translations
+Use them to slide a segment next to another one, especially diagonals of trapezoids and parallelograms. The copy keeps its length and direction.
+
+### Rotations
+A $60^\circ$ rotation creates an equilateral triangle, and a $90^\circ$ rotation creates an isosceles right triangle. Rotate about a vertex of the given equilateral triangle or square so the figure maps onto itself, and scattered distances become sides of one triangle.
+
+### Composing Transformations
+Two reflections make a rotation (by twice the angle) or a translation (by twice the distance). Collapse long chains into one move.
+
+### When to Use Which Technique
+
+| Situation | Recommended Tool |
+| :--- | :--- |
+| Minimize a path that must touch a line or bounce off a wall | Reflect an endpoint across the line |
+| Billiard ball or light ray bouncing around a box | Reflect the table into copies, then go straight |
+| Trapezoid or parallelogram with conditions on its diagonals | Translate one diagonal |
+| Equilateral triangle with distances from an interior point | Rotate $60^\circ$ about a vertex |
+| Square with distances from an interior point | Rotate $90^\circ$ about a vertex |
+| Minimize $PA + PB + PC$ | Rotate $60^\circ$ to line the distances up (Fermat point) |
+| Several reflections in a row | Combine into one rotation or translation |
+| Two similar figures that are scaled or turned | Homothety or spiral similarity (see that module) |
+
+## Common Mistakes
+
+- Rotating in the wrong direction. Before you compute anything, check which way sends the vertex where you want it, for example $A$ to $C$.
+- Forgetting that reflections flip orientation. A reflected triangle is congruent, but its vertices go around the other way.
+- Doubling incorrectly with composed reflections. The rotation angle is **twice** the angle between the lines, not the angle itself.
+- Using the Fermat point trick when the triangle has an angle of $120^\circ$ or more. Then the minimum of $PA + PB + PC$ occurs at that obtuse vertex instead.
+- Assuming the shortest path from a reflection actually hits the line between the two points. Check that the straight line crosses the mirror where you need it to.
+
+## Practice Problems
+
+<Problems problems="practice" />

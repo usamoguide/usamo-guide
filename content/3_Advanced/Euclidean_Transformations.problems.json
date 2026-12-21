@@ -1,0 +1,424 @@
+{
+  "MODULE_ID": "euclidean-transformations",
+  "practice": [
+    {
+      "uniqueId": "geometry-plane-geometry-transformations-rotation-auto-3867",
+      "name": "Fall 2021 AMC 10 B #0ki3",
+      "url": "https://usamoguide.com/",
+      "source": "Fall 2021 AMC 10 B",
+      "difficulty": "Easy",
+      "isStarred": true,
+      "tags": [
+        "Rotation",
+        "Cartesian coordinates"
+      ],
+      "statement": "Distinct lines $\\ell$ and $m$ lie in the $xy$-plane. They intersect at the origin. Point $P(-1, 4)$ is reflected about line $\\ell$ to point $P'$, and then $P'$ is reflected about line $m$ to point $P''$. The equation of line $\\ell$ is $5x - y = 0$, and the coordinates of $P''$ are (4, 1). What is the equation of line $m$?\n(A) $5x + 2y = 0$   (B) $3x + 2y = 0$   (C) $x - 3y = 0$\n(D) $2x - 3y = 0$   (E) $5x - 3y = 0$",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "The reflection through $\\ell$ followed by the reflection through $m$ is equivalent to a rotation about the intersection of the two lines by twice the angle formed by the two lines. As the result of the two reflections in the present case, $P$ was rotated by $90^\\circ$ clockwise around the origin to $P''(4, 1)$. Therefore the line $\\ell$ must be rotated by $45^\\circ$ clockwise about the origin to obtain line $m$.\n\nThe slope of line $\\ell$ is $5$, and a quick sketch shows that the slope of line $m$ is a positive number less than $5$. The equation of $m$ can be calculated if given one point on $m$ other than the origin $O$. Point $A(1, 5)$ is on line $\\ell$. Let $B(x, y)$ be the intersection of line $m$ with the line through $A$ perpendicular to line $\\ell$. Then $\\triangle BAO$ is an isosceles right triangle with right angle at $A$. Then the slope of line $AB$ is $-\\frac{1}{5}$, so $y - 5 = -\\frac{1}{5}(x - 1)$. Point $B$ is on the circle with radius $OA$ centered at $A$. Therefore $(x - 1)^2 + (y - 5)^2 = 26$. The two solutions of this pair of equations are $(6, 4)$ and $(-4, 6)$. Because $B$ is in the first quadrant, it must be $(6, 4)$, so the slope of $m$ is $\\frac{2}{3}$, and its equation can be written $2x - 3y = 0$.\n\n![](attached_image_1.png)"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "geometry-plane-geometry-transformations-translation-auto-4483",
+      "name": "AMC 10 A #0kz7",
+      "url": "https://usamoguide.com/",
+      "source": "AMC 10 A",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Translation",
+        "Rotation",
+        "Homothety",
+        "Cartesian coordinates"
+      ],
+      "statement": "Two transformations are said to *commute* if applying the first followed by the second gives the same result as applying the second followed by the first. Consider these four transformations of the coordinate plane:\n* a translation 2 units to the right,\n* a $90^\\circ$-rotation counterclockwise about the origin,\n* a reflection across the $x$-axis, and\n* a dilation centered at the origin with scale factor $2$.\nOf the $6$ pairs of distinct transformations from this list, how many commute?\n(A) $1$ (B) $2$ (C) $3$ (D) $4$ (E) $5$",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "Denote the transformations by $T$, $R$, $F$, and $D$ in the order given in the problem statement. Then the images of point $(x, y)$ are $T(x, y) = (x + 2, y)$, $R(x, y) = (-y, x)$, $F(x, y) = (x, -y)$, and $D(x, y) = (2x, 2y)$. The results of applying a pair of transformations in either order are as follows:\n* $T(R(x, y)) = T(-y, x) = (-y + 2, x)$ and $R(T(x, y)) = R(x + 2, y) = (-y, x + 2)$. The results are different, so $T$ and $R$ do not commute.\n* $T(F(x, y)) = T(x, -y) = (x + 2, -y)$ and $F(T(x, y)) = F(x + 2, y) = (x + 2, -y)$. The results are the same, so $T$ and $F$ do commute.\n\n* $T(D(x, y)) = T(2x, 2y) = (2x+2, 2y)$ and $D(T(x, y)) = D(x+2, y) = (2x+4, 2y)$. The results are different, so $T$ and $D$ do not commute.\n* $R(F(x, y)) = R(x, -y) = (y, x)$ and $F(R(x, y)) = F(-y, x) = (-y, -x)$. The results are different, so $R$ and $F$ do not commute.\n* $R(D(x, y)) = R(2x, 2y) = (-2y, 2x)$ and $D(R(x, y)) = D(-y, x) = (-2y, 2x)$. The results are the same, so $R$ and $D$ do commute.\n* $D(F(x, y)) = D(x, -y) = (2x, -2y)$ and $F(D(x, y)) = F(2x, 2y) = (2x, -2y)$. The results are the same, so $D$ and $F$ do commute.\nThus $3$ of the $6$ pairs commute."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "geometry-plane-geometry-transformations-rotation-auto-0770",
+      "name": "Bay Area Mathematical Olympiad #0i42",
+      "url": "https://usamoguide.com/",
+      "source": "Bay Area Mathematical Olympiad",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Angle chasing",
+        "Cartesian coordinates",
+        "Rotation"
+      ],
+      "statement": "Problem:\n\nLet $A B C$ be a right triangle with right angle at $B$. Let $A C D E$ be a square drawn exterior to triangle $A B C$. If $M$ is the center of this square, find the measure of $\\angle M B C$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "Solution:\n\n![](attached_image_1.png)\nNote that triangle $M C A$ is a right isosceles triangle with $\\angle A C M=90^{\\circ}$ and $\\angle M A C=45^{\\circ}$. Since $\\angle A B C=90^{\\circ}$, there is a circle $k$ with diameter $A C$ which also passes through points $B$ and $C$. As inscribed angles, $\\angle M A C=\\angle A B C$, thus the measure of $\\angle M B C=45^{\\circ}$.\n\n\nSolution 2: Place 3 copies of triangle $A B C$ on the square as shown below.\n![](attached_image_2.png)\nClearly the new diagram is a large square (which can be proven easily by looking at the angles of the copies of the triangle). The diagonals of this large square meet at $M$. By symmetry, $\\angle M B C=45^{\\circ}$.\n\n\nSolution 3: Place triangle $A B C$ on coordinate axes so that $A=(0,2 c), B=(0,0), C=(2 a, 0)$. Let $N$ be the midpoint of hypotenuse $A C$ and draw line $\\ell$ through $N$ parallel to $B C$ which meets $A B$ at $F$. Drop a perpendicular from $M$ to $B C$ which meets $\\ell$ at $G$. It is evident that triangles $A F N$ and $N G M$ are congruent.\nThus $N G=A F=c$ and $M G=F N=a$. Consequently, the coordinates of $M$ are $(a, c)+(c, a)=(a+c, a+c)$, so the line from $M$ to the origin (at $B$) has a slope of 1."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "geometry-plane-geometry-transformations-auto-2424",
+      "name": "HMMT 2013 #0je0",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT 2013",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "Triangle trigonometry",
+        "Trigonometry",
+        "Transformations",
+        "Angle chasing"
+      ],
+      "statement": "Problem:\n\nThe walls of a room are in the shape of a triangle $ABC$ with $\\angle ABC = 90^{\\circ}$, $\\angle BAC = 60^{\\circ}$, and $AB = 6$. Chong stands at the midpoint of $BC$ and rolls a ball toward $AB$. Suppose that the ball bounces off $AB$, then $AC$, then returns exactly to Chong. Find the length of the path of the ball.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "Solution:\n\nLet $C'$ be the reflection of $C$ across $AB$ and $B'$ be the reflection of $B$ across $AC'$. Note that $B'$, $A$, $C$ are collinear by angle chasing. The image of the path under these reflections is just the line segment $MM'$, where $M$ is the midpoint of $BC$ and $M'$ is the midpoint of $B'C'$. So our answer is just the length of $MM'$. Applying the Law of Cosines to triangle $M'C'M$, we have\n$$\nMM'^2 = 27 + 243 - 2 \\cdot 3\\sqrt{3} \\cdot 9\\sqrt{3} \\cdot \\frac{1}{2} = 189,\n$$\nso $MM' = 3\\sqrt{21}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "geometry-plane-geometry-transformations-translation-auto-1824",
+      "name": "Harvard-MIT November Tournament #0ixc",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT November Tournament",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "Translation",
+        "Cartesian coordinates",
+        "Distance chasing"
+      ],
+      "statement": "Problem:\n\nA ball inside a rectangular container of width $7$ and height $12$ is launched from the lower-left vertex of the container. It first strikes the right side of the container after traveling a distance of $\\sqrt{53}$ (and strikes no other sides between its launch and its impact with the right side).\n\nHow many times does the ball bounce before it returns to a vertex? (The final contact with a vertex does not count as a bounce.)",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "Solution:\n\nEvery segment the ball traverses between bounces takes it $7$ units horizontally and $2$ units up. Thus, after $5$ bounces it has traveled up $10$ units, and the final segment traversed takes it directly to the upper right vertex of the rectangle."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "geometry-plane-geometry-transformations-translation-auto-3015",
+      "name": "HMMT November 2016 #0juf",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT November 2016",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "Cartesian coordinates",
+        "Translation",
+        "Least common multiples (lcm)"
+      ],
+      "statement": "Problem:\n\nA rectangular pool table has vertices at $(0,0)$, $(12,0)$, $(0,10)$, and $(12,10)$. There are pockets only in the four corners. A ball is hit from $(0,0)$ along the line $y=x$ and bounces off several walls before eventually entering a pocket. Find the number of walls that the ball bounces off of before entering a pocket.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "Solution:\n\nConsider the tiling of the plane with the $12 \\times 10$ rectangle to form a grid. Then the reflection of the ball off a wall is equivalent to traveling along the straight line $y=x$ into another $12 \\times 10$ rectangle. Hence we want to find the number of walls of the grid that the line $y=x$ hits before it reaches the first corner it hits, $(60,60)$.\n\nThe line $y=x$ hits each of the horizontal lines $y=10,20,30,40,50$ and each of the vertical lines $x=12,24,36,48$. This gives a total of 9 walls hit before entering a pocket."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "geometry-plane-geometry-transformations-rotation-auto-0778",
+      "name": "Harvard-MIT Math Tournament #0i4a",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Math Tournament",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "Triangles",
+        "Rotation",
+        "Angle chasing",
+        "Distance chasing"
+      ],
+      "statement": "Problem:\n\nLet $\\triangle ABC$ be equilateral, and let $D, E, F$ be points on sides $BC, CA, AB$ respectively, with $FA=9$, $AE=EC=6$, $CD=4$. Determine the measure (in degrees) of $\\angle DEF$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "Solution:\n\n$H, I$ be the respective midpoints of sides $BC, AB$, and also extend $CB$ and $EF$ to intersect at $J$. By equal angles, $\\triangle EIF \\sim \\triangle JBF$. However, $BF=12-9=3=9-6=IF$, so in fact $\\triangle EIF \\cong \\triangle JBF$, and then $JB=6$. Now let $HI$ intersect $EF$ at $K$, and notice that $\\triangle EIK \\sim \\triangle JHK \\Rightarrow IK/HK=EI/JH=6/12=1/2 \\Rightarrow HK=4$, since $IK+HK=HI=6$. Now consider the $60^{\\circ}$ rotation about $E$ carrying triangle $CHE$ to triangle $HIE$; we see that it also takes $D$ to $K$, and thus $\\angle DEF=\\angle DEK=60^{\\circ}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "geometry-plane-geometry-transformations-reflection-auto-2388",
+      "name": "HMMT November 2012 #0jd0",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT November 2012",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "Triangle centers: centroid, incenter, circumcenter, orthocenter, Euler line, nine-point circle",
+        "Reflection",
+        "Triangle trigonometry"
+      ],
+      "statement": "Problem:\n\nConsider triangle $ABC$ where $BC = 7$, $CA = 8$, and $AB = 9$. $D$ and $E$ are the midpoints of $BC$ and $CA$, respectively, and $AD$ and $BE$ meet at $G$. The reflection of $G$ across $D$ is $G'$, and $G'E$ meets $CG$ at $P$. Find the length $PG$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "Solution:\n\nAnswer: $\\frac{\\sqrt{145}}{9}$\n\nObserve that since $G'$ is a reflection and $GD = \\frac{1}{2} AG$, we have $AG = GG'$ and therefore, $P$ is the centroid of triangle $ACG'$. Thus, extending $CG$ to hit $AB$ at $F$, $PG = \\frac{1}{3} CG = \\frac{2}{9} CF = \\frac{2}{9} \\sqrt{\\frac{2(8^2 + 7^2) - 9^2}{4}} = \\frac{\\sqrt{145}}{9}$ by the formula for the length of a median."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "geometry-plane-geometry-transformations-rotation-auto-4561",
+      "name": "HMMT February 2024 Guts Round #0l1d",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT February 2024 Guts Round",
+      "difficulty": "Normal",
+      "isStarred": true,
+      "tags": [
+        "Rotation",
+        "Triangle trigonometry",
+        "Angle chasing",
+        "Distance chasing"
+      ],
+      "statement": "Problem:\n\nPoint $P$ is inside a square $ABCD$ such that $\\angle APB = 135^\\circ$, $PC = 12$, and $PD = 15$. Compute the area of this square.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "Solution:\n\n![](attached_image_1.png)\n\nLet $x = AP$ and $y = BP$. Rotate $\\triangle BAP$ by $90^\\circ$ around $B$ to get $\\triangle BCQ$. Then, $\\triangle BPQ$ is right isosceles, and from $\\angle BQC = 135^\\circ$, we get $\\angle PQC = 90^\\circ$. Therefore, by Pythagorean's theorem, $PC^2 = x^2 + 2y^2$. Similarly, $PD^2 = y^2 + 2x^2$.\n\nThus, $y^2 = \\frac{2PC^2 - PD^2}{3} = 21$, and similarly $x^2 = 102 \\Longrightarrow xy = 3\\sqrt{238}$.\n\nThus, by the Law of Cosines, the area of the square is\n$$\n\\begin{aligned}\nAB^2 & = AP^2 + BP^2 - 2 \\cos(135^\\circ)(AP)(BP) \\\\\n& = x^2 + y^2 + \\sqrt{2}xy \\\\\n& = 123 + 6\\sqrt{119}\n\\end{aligned}"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "geometry-plane-geometry-transformations-rotation-auto-4157",
+      "name": "HMMT November 2022 #0kq5",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT November 2022",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "Rotation",
+        "Triangle trigonometry",
+        "Angle chasing",
+        "Quadrilaterals"
+      ],
+      "statement": "Problem:\n\nIn convex quadrilateral $ABCD$ with $AB = 11$ and $CD = 13$, there is a point $P$ for which $\\triangle ADP$ and $\\triangle BCP$ are congruent equilateral triangles. Compute the side length of these triangles.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "Solution:\n\nEvidently $ABCD$ is an isosceles trapezoid with $P$ as its circumcenter. Now, construct isosceles trapezoid $AB'BC$ (that is, $BB'$ is parallel to $AC$.) Then $AB'PD$ is a rhombus, so $\\angle B'CD = \\frac{1}{2} \\angle B'PD = 60^{\\circ}$ by the inscribed angle theorem. Also, $B'C = 11$ because the quadrilateral $B'APC$ is a $60^{\\circ}$ rotation of $ADPB$ about $P$. Since $CD = 13$, we use the law of cosines to get that $B'D = 7\\sqrt{3}$. Hence $AP = 7$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "geometry-plane-geometry-transformations-rotation-auto-3232",
+      "name": "February 2017 #0k0g",
+      "url": "https://usamoguide.com/",
+      "source": "February 2017",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Triangle trigonometry",
+        "Rotation",
+        "Trigonometry",
+        "Constructions and loci"
+      ],
+      "statement": "Problem:\n\nLet $ABC$ be a triangle, and let $BCDE$, $CAFG$, $ABHI$ be squares that do not overlap the triangle with centers $X$, $Y$, $Z$ respectively. Given that $AX = 6$, $BY = 7$, and $CZ = 8$, find the area of triangle $XYZ$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "Solution:\n\nBy the degenerate case of Von Aubel's Theorem we have that $YZ = AX = 6$ and $ZX = BY = 7$ and $XY = CZ = 8$ so it suffices to find the area of a $6$-$7$-$8$ triangle which is given by $\\frac{21 \\sqrt{15}}{4}$.\n\nTo prove that $AX = YZ$, note that by LoC we get\n$$\nYX^2 = \\frac{b^2}{2} + \\frac{c^2}{2} + bc \\sin \\angle A\n$$\nand\n$$\n\\begin{aligned}\nAX^2 & = b^2 + \\frac{a^2}{2} - ab(\\cos \\angle C - \\sin \\angle C) \\\\\n& = c^2 + \\frac{a^2}{2} - ac(\\cos \\angle B - \\sin \\angle B) \\\\\n& = \\frac{b^2 + c^2 + a(b \\sin \\angle C + c \\sin \\angle B)}{2} \\\\\n& = \\frac{b^2}{2} + \\frac{c^2}{2} + a h\n\\end{aligned}\n$$\nwhere $h$ is the length of the $A$-altitude of triangle $ABC$. In these calculations we used the well-known fact that $b \\cos \\angle C + c \\cos \\angle B = a$ which can be easily seen by drawing in the $A$-altitude. Then since $bc \\sin \\angle A$ and $a h$ both equal twice the area of triangle $ABC$, we are done."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "geometry-plane-geometry-transformations-rotation-auto-0669",
+      "name": "Berkeley Math Circle #0i19",
+      "url": "https://usamoguide.com/",
+      "source": "Berkeley Math Circle",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Napoleon and Fermat points",
+        "Rotation",
+        "Homothety",
+        "Angle chasing"
+      ],
+      "statement": "Problem:\n\nEquilateral triangles $A B C_{1}$, $B C A_{1}$, $C A B_{1}$ are constructed outwards on the sides of a triangle $A B C$. Prove:\n\na. The centers of these three triangles form another equilateral triangle.\n\nb. Segments $A A_{1}$, $B B_{1}$, $C C_{1}$ are concurrent.\n\nc. Segments $A A_{1}$, $B B_{1}$, $C C_{1}$ have equal lengths.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "Solution: (All angles will be directed modulo $\\pi$ for simplicity.)\n\na. Let the respective centers of triangles $A B C_{1}$, $B C A_{1}$, $C A B_{1}$ be denoted $O_{C}$, $O_{A}$, $O_{B}$. A rotation about $A$ by an angle of $\\pi / 6$, together with a scaling (about $A$) by a factor of $\\sqrt{3} / 3$, takes $B$ into $O_{C}$. Let $P$ be the image of $C$ under this same transformation, so that triangles $A B C$, $A O_{C} P$ are similar. Also, since $A O_{B} = A C \\sqrt{3} / 3 = A P$ and $\\angle O_{B} A P = \\angle O_{B} A C + \\angle C A P = \\pi / 6 + \\pi / 6 = \\pi / 3$, triangle $O_{B} A P$ is equilateral and $O_{B} P = O_{B} A = O_{B} C$. Also, $P O_{C} = C B \\sqrt{3} / 3$ (by similarity) $= C O_{A}$, and, moreover, $\\angle O_{C} P O_{B} = \\angle O_{C} P A + \\pi / 3 = \\angle B C A + \\pi / 3 = \\pi / 6 + \\angle B C A + \\pi / 6 = \\angle O_{A} C O_{B}$. These facts tell us that triangles $O_{C} P O_{B}$, $O_{A} C O_{B}$ are congruent, so $O_{C} O_{B} = O_{A} O_{B}$. The proof that $O_{B} O_{A} = O_{C} O_{A}$ is completely analogous.\n\nb. Performing a rotation by angle $\\pi / 3$ about $C$ turns $A_{1}$ into $B$ and $A$ into $B_{1}$. Hence, it takes segment $A_{1} A$ into $B B_{1}$, and these lines must then have an angle $\\pi / 3$ between them; i.e. if $Q$ is their intersection, then $\\angle A Q B_{1} = \\pi / 3 = \\angle A C B_{1}$, so that $Q$ lies on the circumcircle of triangle $C A B_{1}$. Likewise, $\\angle A_{1} P B = \\angle A_{1} C B$ and $Q$ is on the circumcircle of triangle $B C A_{1}$. These imply $\\angle A Q C = \\angle A B_{1} C = -\\pi / 3$ (remembering that angles are directed) and $\\angle C Q B = \\angle C A_{1} B = -\\pi / 3$, so that $\\angle B Q A = -\\pi / 3 = \\angle B C_{1} A$ and $Q$ lies on the circumcircle of triangle $A B C_{1}$. At this point we have shown that the intersection $Q$ of $A A_{1}$, $B B_{1}$ is also the second intersection of the circumcircles of $\\triangle C A B_{1}$, $\\triangle B C A_{1}$, and that it is also the second intersection of the circumcircles of $\\triangle B C A_{1}$, $\\triangle A B C_{1}$. But similar reasoning would show that the intersection of $A A_{1}$, $C C_{1}$ is the second intersection of the circumcircles of $\\triangle B C A_{1}$, $\\triangle A B C_{1}$, so this intersection must be $Q$. Hence $A A_{1}$, $B B_{1}$, $C C_{1}$ are concurrent at $Q$.\n\nc. As shown in the solution to the previous part, a rotation takes segment $A A_{1}$ to segment $B B_{1}$, so these segments have equal lengths. It is analogously seen that $B B_{1} = C C_{1}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "geometry-plane-geometry-transformations-rotation-auto-0197",
+      "name": "Berkeley Math Circle Take-Home Contest #6 #0ho5",
+      "url": "https://usamoguide.com/",
+      "source": "Berkeley Math Circle Take-Home Contest #6",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Quadrilaterals with perpendicular diagonals",
+        "Rotation",
+        "Angle chasing"
+      ],
+      "statement": "Problem:\n\nOn the sides of a convex quadrilateral $A B C D$, construct squares externally. Prove that the quadrilateral with vertices at the centers of the squares has equal and perpendicular diagonals.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "Solution:\n\nFirst, a lemma: If squares constructed on $X Y$ and $Y Z$ of triangle $X Y Z$ have respective centers $U, V$, then a rotation through angle $\\pi / 2$ about the midpoint $M$ of $Z X$ carries $U$ into $V$.\n\nThe proof is as follows: Rotating quadrilateral $M X U Y$ by an angle $\\pi$ about $M$ gives us a quadrilateral $M Z W T$ (we know that $Z$ is the image of $X$ because $M$ is the midpoint of $Z X$). Now, a rotation by angle $\\pi / 2$ about $V$ carries $Z$ into $Y$. We will show that this same rotation carries $W$ into $U$. For this it suffices to check that triangles $V Z W$, $V Y U$ are congruent (and equally oriented). Since $V Z = V Y$, $Z W = X U = Y U$, and (using directed angles if necessary)\n$$\n\\angle W Z V = \\pi / 2 + \\angle T Z Y = 3 \\pi / 2 - \\angle Z Y X = \\angle U Y V\n$$\nthe congruence holds. So, as claimed, a $\\pi / 2$ rotation about $V$ takes $W$ into $U$, so that $\\triangle U V W$ is an isosceles right triangle, and $M$ is the midpoint of its hypotenuse. The lemma then follows.\n\nIn our original situation now, let the squares on $A B$, $B C$, $C D$, $D A$ have respective centers $E, F, G, H$. By the lemma, a rotation of angle $\\pi / 2$ about the midpoint of $A C$ maps $E$ into $F$. This rotation also maps $G$ into $H$. Hence it takes the segment $E G$ into $F H$, so these segments are equal and perpendicular."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "geometry-plane-geometry-transformations-rotation-auto-2115",
+      "name": "Harvard-MIT Mathematics Tournament #0j5f",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Mathematics Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Cyclic quadrilaterals",
+        "Rotation",
+        "Optimization in geometry",
+        "Triangle inequalities",
+        "Angle chasing"
+      ],
+      "statement": "Problem:\nLet $ABCD$ be a quadrilateral inscribed in the unit circle such that $\\angle BAD$ is $30$ degrees. Let $m$ denote the minimum value of $CP + PQ + QC$, where $P$ and $Q$ may be any points lying along rays $AB$ and $AD$, respectively. Determine the maximum value of $m$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "![](attached_image_1.png)\nFor a fixed quadrilateral $ABCD$ as described, we first show that $m$, the minimum possible length of $CP + PQ + QC$, equals the length of $AC$. Reflect $B$, $C$, and $P$ across line $AD$ to points $E$, $F$, and $R$, respectively, and then reflect $D$ and $F$ across $AE$ to points $G$ and $H$, respectively. These two reflections combine to give a $60^{\\circ}$ rotation around $A$, so triangle $ACH$ is equilateral. It also follows that $RH$ is a $60^{\\circ}$ rotation of $PC$ around $A$, so, in particular, these segments have the same length. Because $QR = QP$ by reflection,\n$$\nCP + PQ + QC = CQ + QR + RH\n$$\nThe latter is the length of a broken path $CQRH$ from $C$ to $H$, and by the \"shortest path is a straight line\" principle, this total length is at least as long as $CH = CA$. (More directly, this follows from the triangle inequality: $(CQ + QR) + RH \\geq CR + RH \\geq CH$.) Therefore, the lower bound $m \\geq AC$ indeed holds. To see that this is actually an equality, note that choosing $Q$ as the intersection of segment $CH$ with ray $AD$, and choosing $P$ so that its reflection $R$ is the intersection of $CH$ with ray $AE$, aligns path $CQRH$ with segment $CH$, thus obtaining the desired minimum $m = AC$.\n\nWe may conclude that the largest possible value of $m$ is the largest possible length of $AC$, namely $2$: the length of a diameter of the circle."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "geometry-plane-geometry-transformations-rotation-auto-4811",
+      "name": "2025 AIME I #0l8b",
+      "url": "https://usamoguide.com/",
+      "source": "2025 AIME I",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Rotation",
+        "Cartesian coordinates",
+        "Trigonometry"
+      ],
+      "statement": "The parabola with equation $y = x^2 - 4$ is rotated $60^\\circ$ counterclockwise around the origin. The unique point in the fourth quadrant where the original parabola and its image intersect has $y$-coordinate $\\frac{a - \\sqrt{b}}{c}$, where $a$, $b$, and $c$ are positive integers, and $a$ and $c$ are relatively prime. Find $a + b + c$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": ""
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "geometry-plane-geometry-transformations-rotation-auto-4796",
+      "name": "2025 AIME I #0l7w",
+      "url": "https://usamoguide.com/",
+      "source": "2025 AIME I",
+      "difficulty": "Very Hard",
+      "isStarred": true,
+      "tags": [
+        "Triangle inequalities",
+        "Rotation",
+        "Optimization in geometry",
+        "Angle chasing"
+      ],
+      "statement": "Let $ABCDE$ be a convex pentagon with $AB = 14$, $BC = 7$, $CD = 24$, $DE = 13$, $EA = 26$, and $\\angle B = \\angle E = 60^\\circ$. For each point $X$ in the plane, define $f(X) = AX + BX + CX + DX + EX$. The least possible value of $f(X)$ can be expressed as $m + n\\sqrt{p}$, where $m$ and $n$ are positive integers and $p$ is not divisible by the square of any prime. Find $m+n+p$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": ""
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "geometry-plane-geometry-transformations-rotation-auto-4699",
+      "name": "AIME II #0l57",
+      "url": "https://usamoguide.com/",
+      "source": "AIME II",
+      "difficulty": "Very Hard",
+      "isStarred": false,
+      "tags": [
+        "Triangle trigonometry",
+        "Triangle centers: centroid, incenter, circumcenter, orthocenter, Euler line, nine-point circle",
+        "Rotation",
+        "Angle chasing",
+        "Quadrilaterals"
+      ],
+      "statement": "Let $\\triangle ABC$ be a right triangle with $\\angle A = 90^\\circ$ and $BC = 38$. There exist points $K$ and $L$ inside the triangle such that\n$$\nAK = AL = BK = CL = KL = 14.\n$$\nThe area of the quadrilateral $BKLC$ can be expressed as $n\\sqrt{3}$ for some positive integer $n$. Find $n$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "Because $AL = CL = KL$, the circumcenter of $\\triangle ACK$ is $L$. Similarly, the circumcenter of $\\triangle ABL$ is $K$.\nBecause $\\triangle AKL$ is equilateral, $\\angle ALK = \\angle AKL = 60^\\circ$, and it follows that $\\angle ACK = 30^\\circ = \\angle ABL$.\nBecause\n$$\n\\angle BAK = \\angle BAC - \\angle KAL - \\angle LAC = 30^\\circ - \\angle LAC = 30^\\circ - \\angle LCA = \\angle ACK - \\angle LCA = \\angle KCL,\n$$\nit follows that the isosceles triangles $\\triangle ABK$ and $\\triangle CKL$ are congruent. Thus $AB = CK$. Because $\\angle KBL = \\angle ABL - \\angle ABK = \\angle ACK - \\angle LCK$, it is also true that $\\triangle BLK \\cong \\triangle ACL$ and $AC = BL$.\nIt follows by SAS that $\\triangle ABL \\cong \\triangle KCA$.\n![](attached_image_1.png)\nTherefore\n$$\n\\begin{align*}\n\\text{Area}(BKLC) &= \\text{Area}(\\triangle ABC) - \\text{Area}(\\triangle ALK) - \\text{Area}(\\triangle ACL) - \\text{Area}(\\triangle ABK) \\\\\n&= \\text{Area}(\\triangle ABC) - \\text{Area}(\\triangle ALK) - \\text{Area}(\\triangle BLK) - \\text{Area}(\\triangle ABK) \\\\\n&= \\text{Area}(\\triangle ABC) - \\text{Area}(\\triangle ABL).\n\\end{align*}\n$$\n\nSet $c = AB = CK$ and $b = AC = BL$. Then\n$$\n\\text{Area}(\\triangle ABL) = \\frac{bc \\sin(\\angle ABL)}{2} = \\frac{bc}{4} \\quad \\text{and} \\quad \\text{Area}(\\triangle ABC) = \\frac{bc}{2},\n$$\nfrom which $\\text{Area}(BKLC) = \\frac{bc}{4}$. Applying the Law of Cosines to $\\triangle ABL$ gives\n$$\n14^2 = AL^2 = b^2 + c^2 - bc\\sqrt{3} = 38^2 - bc\\sqrt{3}.\n$$\nThus $bc\\sqrt{3} = 38^2 - 14^2 = 52 \\cdot 24$, implying that $\\text{Area}(BKLC) = 52 \\cdot 2\\sqrt{3} = 104\\sqrt{3}$. The requested coefficient of $\\sqrt{3}$ is 104.\n\nAs in the first solution, $AC = BL$. Observe that a 60° rotation around the center of $\\triangle AKL$ moves $\\triangle AKB$ onto $\\triangle KLC$ and $\\triangle KLB$ onto $\\triangle LAC$. Hence there exists a point $P$ such that $\\triangle AKL$ and $\\triangle PBC$ are concentric equilateral triangles, as shown below.\n![](attached_image_2.png)\nOnce $\\triangle AKL$ is removed from $\\triangle PBC$, the area of the quadrilateral $BKLC$ is $\\frac{1}{3}$ of the area of the remaining shape. Thus\n$$\n\\text{Area}(BKLC) = \\frac{1}{3}(\\text{Area}(\\triangle PBC) - \\text{Area}(\\triangle AKL)) = \\frac{1}{12}(38^2 - 14^2)\\sqrt{3} = 104\\sqrt{3},\n$$\nas in the first solution."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    }
+  ]
+}

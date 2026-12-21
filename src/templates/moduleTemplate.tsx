@@ -9,7 +9,12 @@ import MarkdownLayout from '../components/MarkdownLayout/MarkdownLayout';
 import SEO from '../components/seo';
 import { ConfettiProvider } from '../context/ConfettiContext';
 import { MarkdownProblemListsProvider } from '../context/MarkdownProblemListsContext';
-import { useIsUserDataLoaded } from '../context/UserDataContext/UserDataContext';
+import { useLastVisitInfo } from '../context/UserDataContext/properties/lastVisit';
+import {
+  useCurrentUser,
+  useIsUserDataLoaded,
+} from '../context/UserDataContext/UserDataContext';
+import useModuleNotice from '../hooks/useModuleNotice';
 import { graphqlToModuleInfo } from '../utils/utils';
 
 export default function Template(props): JSX.Element {
@@ -17,16 +22,16 @@ export default function Template(props): JSX.Element {
   const { body } = xdm;
   const module = React.useMemo(() => graphqlToModuleInfo(xdm), [xdm]);
   const isLoaded = useIsUserDataLoaded();
+  const currentUser = useCurrentUser();
+  const { numPageviews } = useLastVisitInfo();
   const isDevelopmentSection =
     module.section === 'advanced' || module.section === 'usamo';
-  const [isDevModalDismissed, setIsDevModalDismissed] = React.useState(false);
-  const showDevelopmentModal =
-    isLoaded && isDevelopmentSection && !isDevModalDismissed;
-
-  useEffect(() => {
-    // Modal dismissal should reset on page navigation/module change.
-    setIsDevModalDismissed(false);
-  }, [module.id]);
+  const { showDevelopmentModal, showSignInWarning, dismissNotice } =
+    useModuleNotice(
+      module.id,
+      isLoaded && isDevelopmentSection,
+      isLoaded && !currentUser && numPageviews > 1
+    );
 
   useEffect(() => {
     // source: https://miguelpiedrafita.com/snippets/scrollToHash
@@ -122,7 +127,7 @@ export default function Template(props): JSX.Element {
             >
               <MarkdownLayout markdownData={module}>
                 <div className="py-4">
-                  <Markdown body={body} />
+                  <Markdown body={body} showSignInWarning={showSignInWarning} />
                 </div>
               </MarkdownLayout>
             </MarkdownProblemListsProvider>
@@ -136,9 +141,7 @@ export default function Template(props): JSX.Element {
         sectionLabel={SECTION_LABELS[module.section]}
         primaryActionLabel="Go to Dashboard"
         onPrimaryAction={() => navigate('/dashboard')}
-        onClose={() => {
-          setIsDevModalDismissed(true);
-        }}
+        onClose={dismissNotice}
       />
     </Layout>
   );

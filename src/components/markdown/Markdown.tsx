@@ -131,7 +131,7 @@ const Markdown = (props: {
   body: string;
   /** Replace some MDX components (the resources page draws cards). */
   overrides?: Partial<typeof components>;
-  hideSignInWarning?: boolean;
+  showSignInWarning?: boolean;
 }) => {
   const mdxComponent = new Function(props.body)({
     Fragment,
@@ -155,9 +155,7 @@ const Markdown = (props: {
 
   return (
     <div className="markdown">
-      {!props.hideSignInWarning && (
-        <NotSignedInWarning key="not-signed-in-warning" />
-      )}
+      {props.showSignInWarning && <NotSignedInWarning />}
       {renderedContent}
     </div>
   );

@@ -106,7 +106,7 @@ export default function ResourcesPage(
             </ol>
           </nav>
           <main className="res-body">
-            <Markdown body={body} overrides={overrides} hideSignInWarning />
+            <Markdown body={body} overrides={overrides} />
           </main>
         </div>
       </div>

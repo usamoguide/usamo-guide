@@ -1,0 +1,200 @@
+---
+id: three-d-geometry
+title: 3D Geometry & Solid Geometry
+author: Siddharth Vegesna
+description: Volumes, surface areas, cross-sections, unfoldings, and distances in space, plus the one big idea behind almost every 3D contest problem - turn it back into 2D.
+prerequisites: ["geometry-basics", "right-triangles"]
+---
+
+## The Intuition Behind 3D Geometry
+
+An ant is sitting on one corner of a sugar cube with side length $1$. It wants to crawl to the opposite corner, the one farthest away. It can't fly or tunnel through the sugar, so it has to walk along the surface. What's the shortest route?
+
+Your first instinct might be "walk along three edges," which takes $3$ units. A smarter ant cuts diagonally across one face and then walks up an edge: $\sqrt{2} + 1 \approx 2.41$. But the best ant does something sneaky. It imagines **unfolding** two faces of the cube flat, like opening a cardboard box. Now the two faces form a $1 \times 2$ rectangle, and the shortest path is just a straight line across it:
+
+$$
+\sqrt{1^2 + 2^2} = \sqrt{5} \approx 2.24.
+$$
+
+That ant just discovered the secret of this entire module: **don't think in 3D any longer than you have to.** Our brains are great at flat pictures and pretty bad at imagining shapes floating in space. Almost every 3D contest problem is solved by finding the right way to flatten it: an unfolding, a cross-section, a right triangle hiding inside the solid, or a scaling argument. Once the problem is flat, you already know how to solve it.
+
+## Formal Definitions and Notation
+
+A **prism** is a solid with two congruent, parallel bases connected by rectangles (a box is a prism with a rectangular base). A **cylinder** is the same idea with circular bases. A **pyramid** has one base and a single **apex** that every base vertex connects to; a **cone** is a pyramid with a circular base. A **sphere** is all points at distance $r$ from a center.
+
+For a cone, the **slant height** $\ell$ is the distance from the apex to the edge of the base. By the Pythagorean theorem, $\ell = \sqrt{r^2 + h^2}$.
+
+Here are the formulas you'll use constantly. $B$ is the area of the base and $h$ is the height.
+
+| Solid | Volume | Surface area |
+| :--- | :--- | :--- |
+| Prism | $Bh$ | $2B + (\text{perimeter of base}) \cdot h$ |
+| Cylinder | $\pi r^2 h$ | $2\pi r^2 + 2\pi r h$ |
+| Pyramid | $\frac{1}{3}Bh$ | $B + \text{area of the triangular faces}$ |
+| Cone | $\frac{1}{3}\pi r^2 h$ | $\pi r^2 + \pi r \ell$ |
+| Sphere | $\frac{4}{3}\pi r^3$ | $4\pi r^2$ |
+
+Why the mysterious $\frac{1}{3}$ for pyramids and cones? Here's a cute way to see it: a cube can be cut into **three identical pyramids**, each with one face of the cube as its base and the same far corner as its apex. So each pyramid gets exactly one third of the cube. Pointy solids are "one third of the prism around them."
+
+## Key Facts (and Why You'd Care)
+
+**1. The space diagonal of a box**
+
+A box with dimensions $a \times b \times c$ has a space diagonal (corner to opposite corner, straight through the inside) of length
+
+$$
+d = \sqrt{a^2 + b^2 + c^2}.
+$$
+
+This is just the Pythagorean theorem used twice: first across the floor to get $\sqrt{a^2 + b^2}$, then up to the ceiling. Whenever you need a distance between two points in space, look for a right triangle like this.
+
+**2. Similar solids scale by the cube**
+
+If you scale a solid by a factor of $k$, lengths multiply by $k$, areas by $k^2$, and volumes by $k^3$. This is why a cone of water filled to half its height holds only $\left(\frac{1}{2}\right)^3 = \frac{1}{8}$ of the full volume. It's also one of the biggest time-savers in this module, because it lets you skip computing volumes from scratch.
+
+**3. Euler's formula for polyhedra**
+
+For any convex polyhedron with $V$ vertices, $E$ edges, and $F$ faces,
+
+$$
+V - E + F = 2.
+$$
+
+This is your tool whenever a problem describes a polyhedron by its faces and asks you to count something.
+
+## Scaffolded Examples
+
+### Technique 1: Find the Hidden Right Triangle (Easy)
+
+**When to reach for it:** you need a straight-line distance in space, like a diagonal, a height, or the distance between two corners.
+
+> A box measures $3 \times 4 \times 12$. How long is the longest stick that fits inside it?
+
+**Solution:** The longest stick runs along the space diagonal. First, the diagonal across the $3 \times 4$ floor is $\sqrt{9 + 16} = 5$. That diagonal and the height of $12$ form a right triangle standing up inside the box, so the space diagonal is
+
+$$
+\sqrt{5^2 + 12^2} = \boxed{13}.
+$$
+
+Notice that we never had to picture anything truly 3D. We found one flat right triangle, then another.
+
+### Technique 2: Unfold the Surface (Easy)
+
+**When to reach for it:** something travels *along the surface* of a solid (an ant, a string, a ribbon), and you want the shortest path.
+
+The trick from the opener works on any solid you can flatten. Unfold the surface into a net, and the shortest path becomes a straight line.
+
+> A cone has slant height $6$ and base radius $2$. An ant starts at a point on the rim of the base, crawls once around the cone's side, and returns to where it started. What's the shortest possible length of its path?
+
+**Solution:** Cut the cone along the slant line through the ant's starting point and unroll it. You get a **sector** of a circle with radius $6$ (the slant height). The arc of the sector is the rim of the base, which has length $2\pi \cdot 2 = 4\pi$. A full circle of radius $6$ has circumference $12\pi$, so the sector is $\frac{4\pi}{12\pi} = \frac{1}{3}$ of a circle, which is $120^\circ$.
+
+The ant's start and finish become the two ends of the sector's arc, and the shortest path is the straight chord between them. Two radii of length $6$ with a $120^\circ$ angle between them give a chord of
+
+$$
+2 \cdot 6 \cdot \sin 60^\circ = \boxed{6\sqrt{3}}.
+$$
+
+### Technique 3: Slice It with a Cross-Section (Medium)
+
+**When to reach for it:** the problem has a lot of symmetry, like a sphere inside a cone or a cube inside a sphere. Cut through the middle with a plane, and the 3D picture becomes a 2D picture you already understand.
+
+> A sphere is inscribed in a cone with base radius $3$ and height $4$, touching the base and the side all the way around. Find the volume of the sphere.
+
+**Solution:** Slice straight down through the apex and the center of the base. The cone becomes an isosceles triangle with base $6$ and height $4$, so its equal sides are $\sqrt{3^2 + 4^2} = 5$. The sphere becomes a circle tangent to all three sides, which is the triangle's **incircle**.
+
+Now it's a 2D problem. The triangle has area $\frac{1}{2} \cdot 6 \cdot 4 = 12$ and semiperimeter $\frac{5 + 5 + 6}{2} = 8$. Using $\text{Area} = r \cdot s$:
+
+$$
+r = \frac{12}{8} = \frac{3}{2}.
+$$
+
+So the sphere's volume is $\frac{4}{3}\pi \left(\frac{3}{2}\right)^3 = \boxed{\frac{9\pi}{2}}$.
+
+The whole problem came down to "find an inradius." That's what a good cross-section does for you.
+
+### Technique 4: Let Scaling Do the Work (Medium)
+
+**When to reach for it:** a solid is cut by a plane parallel to its base, or a container is partly full of water.
+
+> A cone-shaped cup is held point-down and filled with water to half of its height. What fraction of the cup is full?
+
+**Solution:** The water forms a smaller cone that's similar to the cup, with every length scaled by $\frac{1}{2}$. Volumes scale by the cube, so the water fills $\left(\frac{1}{2}\right)^3 = \boxed{\frac{1}{8}}$ of the cup.
+
+Surprised? Most people guess $\frac{1}{2}$. The narrow tip of the cone holds very little water, and this is exactly the kind of trap scaling arguments protect you from. As a bonus, you also know the top half of the cup (the **frustum**) holds the other $\frac{7}{8}$.
+
+### Technique 5: Compute a Volume Two Ways (Hard)
+
+**When to reach for it:** you need the distance from a point to a plane, or a height that's awkward to find directly.
+
+The idea: a tetrahedron's volume is $\frac{1}{3} \cdot (\text{base area}) \cdot (\text{height})$, no matter which face you call the base. So compute the volume using an easy base, then flip to the base you care about and solve for its height.
+
+> A unit cube has a corner $O$. The three corners adjacent to $O$ form a triangle. How far is $O$ from the plane of that triangle?
+
+#### Volume with the Easy Base
+
+The corner $O$ and its three neighbors form a tetrahedron. Since the three edges at $O$ are mutually perpendicular with length $1$, use one right-angled face as the base: it has area $\frac{1}{2}$, and the height is $1$. So
+
+$$
+V = \frac{1}{3} \cdot \frac{1}{2} \cdot 1 = \frac{1}{6}.
+$$
+
+#### Volume with the Base We Care About
+
+The three neighbors are pairwise connected by face diagonals of length $\sqrt{2}$, so they form an equilateral triangle with area $\frac{\sqrt{3}}{4} \cdot (\sqrt{2})^2 = \frac{\sqrt{3}}{2}$. If $d$ is the distance we want, then
+
+$$
+\frac{1}{3} \cdot \frac{\sqrt{3}}{2} \cdot d = \frac{1}{6} \quad \Longrightarrow \quad d = \frac{1}{\sqrt{3}} = \boxed{\frac{\sqrt{3}}{3}}.
+$$
+
+Here's a fun sanity check: the space diagonal from $O$ has length $\sqrt{3}$, and by symmetry it passes straight through the triangle at a right angle. Our answer says the plane cuts that diagonal exactly one third of the way along. Symmetry and algebra agree!
+
+### Technique 6: Count with Euler's Formula (Medium)
+
+**When to reach for it:** a problem describes a polyhedron by its faces and asks for the number of vertices or edges.
+
+> A soccer ball is stitched from $12$ pentagons and $20$ hexagons, with three faces meeting at every vertex. How many vertices does it have?
+
+**Solution:** Count edges by counting the sides of every face. Each edge is shared by exactly two faces, so
+
+$$
+E = \frac{12 \cdot 5 + 20 \cdot 6}{2} = \frac{180}{2} = 90.
+$$
+
+There are $F = 32$ faces, so Euler's formula gives $V = 2 + E - F = 2 + 90 - 32 = \boxed{60}$. (Check: each vertex touches $3$ faces, and $\frac{180}{3} = 60$. It works!)
+
+## Reference Guide
+
+### Flatten the Problem
+This is the master strategy. Look for a right triangle (Technique 1), an unfolding (Technique 2), or a cross-section (Technique 3) that turns the 3D question into a 2D one.
+
+### Scale Instead of Recomputing
+Similar solids have length ratio $k$, area ratio $k^2$, and volume ratio $k^3$. Use this for anything cut parallel to a base, and for water levels.
+
+### Volume Two Ways
+Pick an easy base to find the volume of a tetrahedron, then switch bases to find a hard height or a point-to-plane distance.
+
+### Euler's Formula
+$V - E + F = 2$. Count edges by adding up the sides of all faces and dividing by $2$.
+
+### When to Use Which Technique
+
+| Situation | Recommended Tool |
+| :--- | :--- |
+| Distance between two points in a box or prism | Space diagonal, $\sqrt{a^2 + b^2 + c^2}$ |
+| Shortest path along a surface | Unfold into a net, then draw a straight line |
+| Sphere inside a cone, cube inside a sphere, other symmetric setups | Cross-section through the center |
+| Water levels, cuts parallel to a base, frustums | Similarity, volume ratio $k^3$ |
+| Distance from a point to a plane | Compute a tetrahedron's volume two ways |
+| Counting vertices, edges, or faces | Euler's formula $V - E + F = 2$ |
+
+## Common Mistakes
+
+- Forgetting the $\frac{1}{3}$ for pyramids and cones.
+- Mixing up a cone's height $h$ with its slant height $\ell$. The lateral area uses $\ell$; the volume uses $h$.
+- Scaling volume by $k$ or $k^2$ instead of $k^3$.
+- For surface paths, only checking one unfolding. A solid often has several different nets, and different ones can give different straight-line lengths. Try them all and take the shortest.
+- Counting each edge twice when adding up the sides of faces. Remember to divide by $2$.
+
+## Practice Problems
+
+<Problems problems="practice" />

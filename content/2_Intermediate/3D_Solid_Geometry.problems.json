@@ -1,0 +1,354 @@
+{
+  "MODULE_ID": "three-d-geometry",
+  "practice": [
+    {
+      "uniqueId": "geometry-solid-geometry-3d-shapes-auto-0612",
+      "name": "Harvard-MIT Math Tournament #0hzo",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Math Tournament",
+      "difficulty": "Easy",
+      "isStarred": true,
+      "tags": [
+        "Volume",
+        "3D Shapes"
+      ],
+      "statement": "Problem:\n\nIn a cube with side length $6$, what is the volume of the tetrahedron formed by any vertex and the three vertices connected to that vertex by edges of the cube?",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "Solution:\n\nWe have a tetrahedron whose base is half a face of the cube and whose height is the side length of the cube, so its volume is\n$$\n\\frac{1}{3} \\cdot \\left(\\frac{1}{2} \\cdot 6^{2}\\right) \\cdot 6 = \\mathbf{36}\n$$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "geometry-solid-geometry-3d-shapes-auto-1135",
+      "name": "Harvard-MIT Mathematics Tournament #0ie7",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Mathematics Tournament",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "3D Shapes",
+        "Volume",
+        "Surface Area",
+        "Simple Equations"
+      ],
+      "statement": "Problem:\n\nThe volume of a cube (in cubic inches) plus three times the total length of its edges (in inches) is equal to twice its surface area (in square inches). How many inches long is its long diagonal?",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "Solution:\n\nIf the side length of the cube is $s$ inches, then the condition implies\n$$\ns^{3} + 3 \\cdot 12s = 2 \\cdot 6s^{2},\n$$\nor\n$$\ns(s^{2} - 12s + 36) = s(s-6)^{2} = 0.\n$$\nTherefore $s = 6$, and the long diagonal has length $s \\sqrt{3} = 6 \\sqrt{3}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "geometry-solid-geometry-volume-auto-3946",
+      "name": "AMC 10 A #0kka",
+      "url": "https://usamoguide.com/",
+      "source": "AMC 10 A",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Volume"
+      ],
+      "statement": "What is the maximum number of balls of clay with radius $2$ that can completely fit inside a cube of side length $6$ assuming that the balls can be reshaped but not compressed before they are packed in the cube?\n(A) $3$ (B) $4$ (C) $5$ (D) $6$ (E) $7$",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": ""
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "geometry-solid-geometry-3d-shapes-auto-1880",
+      "name": "12th Annual Harvard-MIT Mathematics Tournament #0iyw",
+      "url": "https://usamoguide.com/",
+      "source": "12th Annual Harvard-MIT Mathematics Tournament",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "3D Shapes",
+        "Euler characteristic: V-E+F"
+      ],
+      "statement": "Problem:\nAn icosidodecahedron is a convex polyhedron with 20 triangular faces and 12 pentagonal faces. How many vertices does it have?",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "Solution:\nSince every edge is shared by exactly two faces, there are $$(20 \\cdot 3 + 12 \\cdot 5) / 2 = 60$$ edges. Using Euler's formula $v - e + f = 2$, we see that there are 30 vertices."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "geometry-solid-geometry-3d-shapes-auto-1746",
+      "name": "Harvard-MIT Mathematics Tournament #0iv6",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Mathematics Tournament",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "Volume",
+        "3D Shapes"
+      ],
+      "statement": "Problem:\n\nThe corner of a unit cube is chopped off such that the cut runs through the three vertices adjacent to the vertex of the chosen corner. What is the height of the cube when the freshly-cut face is placed on a table?",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "Solution:\n\nThe major diagonal has a length of $\\sqrt{3}$. The volume of the pyramid is $1/6$, and so its height $h$ satisfies $\\frac{1}{3} \\cdot h \\cdot \\frac{\\sqrt{3}}{4}(\\sqrt{2})^{2} = 1/6$ since the freshly cut face is an equilateral triangle of side length $\\sqrt{2}$. Thus $h = \\sqrt{3}/3$, and the answer follows."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "geometry-solid-geometry-3d-shapes-auto-1158",
+      "name": "Harvard-MIT Mathematics Tournament #0ieu",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Mathematics Tournament",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "3D Shapes",
+        "Triangle trigonometry"
+      ],
+      "statement": "Problem:\nA regular octahedron has a side length of $1$. What is the distance between two opposite faces?",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "Solution: $\\sqrt{6} / 3$\nImagine orienting the octahedron so that the two opposite faces are horizontal. Project onto a horizontal plane; these two faces are congruent equilateral triangles which (when projected) have the same center and opposite orientations. Hence, the vertices of the octahedron project to the vertices of a regular hexagon $A B C D E F$.\n\n![](attached_image_1.png)\n\nLet $O$ be the center of the hexagon and $M$ the midpoint of $A C$. Now $A B M$ is a 30-60-90 triangle, so $A B = A M / (\\sqrt{3} / 2) = (1 / 2) / (\\sqrt{3} / 2) = \\sqrt{3} / 3$. If we let $d$ denote the desired vertical distance between the opposite faces (which project to $A C E$ and $B D F$), then by the Pythagorean Theorem, $A B^{2} + d^{2} = 1^{2}$, so $d = \\sqrt{1 - A B^{2}} = \\sqrt{6} / 3$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "geometry-solid-geometry-volume-auto-0815",
+      "name": "Harvard-MIT Math Tournament #0i5b",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Math Tournament",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "Volume",
+        "Quadratic functions"
+      ],
+      "statement": "Problem:\nA conical flask contains some water. When the flask is oriented so that its base is horizontal and lies at the bottom (so that the vertex is at the top), the water is 1 inch deep. When the flask is turned upside-down, so that the vertex is at the bottom, the water is 2 inches deep. What is the height of the cone?",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "Solution:  \nLet $h$ be the height, and let $V$ be such that $V h^{3}$ equals the volume of the flask. When the base is at the bottom, the portion of the flask not occupied by water forms a cone similar to the entire flask, with a height of $h-1$; thus its volume is $V(h-1)^{3}$. When the base is at the top, the water occupies a cone with a height of $2$, so its volume is $V \\cdot 2^{3}$. Since the water's volume does not change,\n$$\n\\begin{gathered}\nV h^{3}-V(h-1)^{3}=8 V \\\\\n\\Rightarrow h^{3}-(h-1)^{3}=8 \\\\\n\\Rightarrow 3 h^{2}-3 h+1=8 \\\\\n\\Rightarrow 3 h^{2}-3 h-7=0 .\n\\end{gathered}\n$$\nSolving via the quadratic formula and taking the positive root gives $h=\\frac{1}{2}+\\frac{\\sqrt{93}}{6}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "geometry-solid-geometry-other-3d-problems-auto-1046",
+      "name": "Harvard-MIT Mathematics Tournament #0ibq",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Mathematics Tournament",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "Other 3D problems",
+        "Cartesian coordinates"
+      ],
+      "statement": "Problem:\nIf the three points\n$$\n\\begin{aligned}\n& (1, a, b) \\\\\n& (a, 2, b) \\\\\n& (a, b, 3)\n\\end{aligned}\n$$\nare collinear (in 3-space), what is the value of $a+b$?",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "Solution:\nThe first two points are distinct (otherwise we would have $a=1$ and $a=2$ simultaneously), and they both lie on the plane $z=b$, so the whole line is in this plane and $b=3$. Reasoning similarly with the last two points gives $a=1$, so $a+b=4$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "geometry-solid-geometry-3d-shapes-auto-3910",
+      "name": "AMC 10 A #0kja",
+      "url": "https://usamoguide.com/",
+      "source": "AMC 10 A",
+      "difficulty": "Normal",
+      "isStarred": true,
+      "tags": [
+        "3D Shapes",
+        "Tangents",
+        "Cartesian coordinates",
+        "Triangle centers: centroid, incenter, circumcenter, orthocenter, Euler line, nine-point circle"
+      ],
+      "statement": "Inside a right circular cone with base radius $5$ and height $12$ are three congruent spheres each with radius $r$. Each sphere is tangent to the other two spheres and also tangent to the base and side of the cone. What is $r$?\n\n(A) $\\frac{3}{2}$  (B) $\\frac{90 - 40\\sqrt{3}}{11}$  (C) $2$  (D) $\\frac{144 - 25\\sqrt{3}}{44}$  (E) $\\frac{5}{2}$",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": ""
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "geometry-solid-geometry-3d-shapes-auto-4548",
+      "name": "2024 AMC 12 B #0l10",
+      "url": "https://usamoguide.com/",
+      "source": "2024 AMC 12 B",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "3D Shapes",
+        "Triangle trigonometry",
+        "Vectors"
+      ],
+      "statement": "A right pyramid has regular octagon $ABCDEFGH$ with side length $1$ as its base and apex $V$. Segments $\\overline{AV}$ and $\\overline{DV}$ are perpendicular. What is the square of the height of the pyramid?\n\n(A) $1$ \\quad (B) $\\frac{1+\\sqrt{2}}{2}$ \\quad (C) $\\sqrt{2}$ \\quad (D) $\\frac{3}{2}$ \\quad (E) $\\frac{2+\\sqrt{2}}{3}$",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "**Answer (B):** Let $O$ be the center of the octagon, and let $r = AO$. As can be seen from the figure below, $AD = 1 + \\sqrt{2}$.\n\n![](attached_image_1.png)\n\nBecause $\\triangle AVD$ is an isosceles right triangle,\n$$\nAV = \\frac{\\sqrt{2}}{2} \\cdot AD = \\frac{2+\\sqrt{2}}{2}.\n$$\nApplying the Law of Cosines to $\\triangle AOH$ yields\n$$\nr^2 + r^2 = 1^2 + 2r^2 \\cos 45^\\circ = 1 + r^2 \\sqrt{2}.\n$$\nThus $r^2(2 - \\sqrt{2}) = 1$ and\n$$\nr^2 = \\frac{1}{2 - \\sqrt{2}} = \\frac{2 + \\sqrt{2}}{2}.\n$$\nThe Pythagorean Theorem applied to $\\triangle VOA$ gives the requested square of the height of the pyramid:\n$$\nVO^2 = AV^2 - r^2 = \\left(\\frac{2+\\sqrt{2}}{2}\\right)^2 - \\frac{2+\\sqrt{2}}{2} = \\frac{1+\\sqrt{2}}{2}.\n$$\n\n![](attached_image_1.png)\n\nPlace the figure in a three-dimensional coordinate system with the center $O$ of the base of the pyramid at the origin, the octagon in the $x$-$y$ plane with positive $x$ coordinates for $A$, $B$, $C$, and $D$, the $y$-axis parallel to $\\overline{AD}$, and apex $V(0, 0, h)$ on the positive $z$-axis. See the figure.\n\n![](attached_image_2.png)\n\nThen consider vectors\n$$\n\\overrightarrow{OV} = \\langle 0, 0, h \\rangle, \\quad \\overrightarrow{OA} = \\left\\langle \\frac{1}{2}, -\\frac{1+\\sqrt{2}}{2}, 0 \\right\\rangle, \\quad \\text{and} \\quad \\overrightarrow{OD} = \\left\\langle \\frac{1}{2}, \\frac{1+\\sqrt{2}}{2}, 0 \\right\\rangle.\n$$\nIt follows that\n$$\n\\overrightarrow{AV} = \\overrightarrow{OV} - \\overrightarrow{OA} = \\left\\langle -\\frac{1}{2}, \\frac{1+\\sqrt{2}}{2}, h \\right\\rangle\n$$\nand\n$$\n\\overrightarrow{DV} = \\overrightarrow{OV} - \\overrightarrow{OD} = \\left\\langle -\\frac{1}{2}, -\\frac{1+\\sqrt{2}}{2}, h \\right\\rangle.\n$$\nBecause $\\overrightarrow{AV}$ and $\\overrightarrow{DV}$ are perpendicular, their dot product is zero. Therefore\n$$\n0 = \\left\\langle -\\frac{1}{2}, \\frac{1+\\sqrt{2}}{2}, h \\right\\rangle \\cdot \\left\\langle -\\frac{1}{2}, -\\frac{1+\\sqrt{2}}{2}, h \\right\\rangle = \\frac{1}{4} - \\frac{3+2\\sqrt{2}}{4} + h^2,\n$$\nfrom which $h^2 = \\frac{1+\\sqrt{2}}{2}$.\n\n![](attached_image_2.png)"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "geometry-solid-geometry-volume-auto-4056",
+      "name": "AMC 12 A #0knc",
+      "url": "https://usamoguide.com/",
+      "source": "AMC 12 A",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "Logarithmic functions",
+        "Volume",
+        "Surface Area"
+      ],
+      "statement": "A right rectangular prism whose surface area and volume are numerically equal has edge lengths $\\log_2 x$, $\\log_3 x$, and $\\log_4 x$. What is $x$?\n(A) $2\\sqrt{6}$ (B) $6\\sqrt{6}$ (C) 24 (D) 48 (E) 576",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "Solution:\nDenote the edge lengths by $a = \\log_2 x$, $b = \\log_3 x$, and $c = \\log_4 x$. The condition that the surface area numerically equals the volume is equivalent to $2(ab + ac + bc) = abc$. Dividing both sides by $2abc$ gives $\\frac{1}{a} + \\frac{1}{b} + \\frac{1}{c} = \\frac{1}{2}$. By the Change of Base Formula, $\\frac{1}{a} = \\log_2 x$, $\\frac{1}{b} = \\log_3 x$, and $\\frac{1}{c} = \\log_4 x$. Therefore $\\log_2 2 + \\log_3 3 + \\log_4 4 = \\frac{1}{2}$, so $\\log_2(2 \\cdot 3 \\cdot 4) = \\frac{1}{2}$. From $x^{\\frac{1}{2}} = 24$ it follows that $x = 24^2 = 576$.\n\nBecause the surface area and volume are numerically equal,\n$$\n2 (\\log_2 x \\log_3 x + \\log_2 x \\log_4 x + \\log_3 x \\log_4 x) = \\log_2 x \\log_3 x \\log_4 x.\n$$\nBy the Change of Base Formula with base 10,\n$$\n2 \\left( \\frac{\\log x}{\\log 2} \\cdot \\frac{\\log x}{\\log 3} + \\frac{\\log x}{\\log 2} \\cdot \\frac{\\log x}{\\log 4} + \\frac{\\log x}{\\log 3} \\cdot \\frac{\\log x}{\\log 4} \\right) = \\frac{\\log x}{\\log 2} \\cdot \\frac{\\log x}{\\log 3} \\cdot \\frac{\\log x}{\\log 4}.\n$$\nMultiplying both sides by $\\log 2 \\cdot \\log 3 \\cdot \\log 4$ and simplifying gives\n$$\n2 (\\log x)^2 (\\log 4 + \\log 3 + \\log 2) = (\\log x)^3.\n$$\nUsing log properties and moving all terms to one side gives\n$$\n(\\log x)^2 (2 \\log (4 \\cdot 3 \\cdot 2) - \\log x) = 0.\n$$\nThus either $\\log x = 0$ or $2\\log(4 \\cdot 3 \\cdot 2) - \\log x = 0$. If $\\log x = 0$ then $x = 1$, but this would make each edge length of the prism 0, which is impossible. Therefore $2\\log(4 \\cdot 3 \\cdot 2) - \\log x = 0$. This means $\\log x = \\log (24^2)$ and it follows that $x = 24^2 = 576$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "geometry-solid-geometry-volume-auto-4167",
+      "name": "AIME II #0kqf",
+      "url": "https://usamoguide.com/",
+      "source": "AIME II",
+      "difficulty": "Hard",
+      "isStarred": true,
+      "tags": [
+        "Volume",
+        "Other 3D problems"
+      ],
+      "statement": "A right square pyramid with volume $54$ has a base with side length $6$. The five vertices of the pyramid all lie on a sphere with radius $\\frac{m}{n}$, where $m$ and $n$ are relatively prime positive integers. Find $m+n$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": ""
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "geometry-solid-geometry-volume-auto-1088",
+      "name": "Harvard-MIT Mathematics Tournament #0icw",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Mathematics Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Volume",
+        "Distance chasing"
+      ],
+      "statement": "Problem:\nA tetrahedron has all its faces triangles with sides $13, 14, 15$. What is its volume?",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "Solution:\nLet $ABC$ be a triangle with $AB = 13$, $BC = 14$, $CA = 15$. Let $AD$, $BE$ be altitudes. Then $BD = 5$, $CD = 9$. (If you don't already know this, it can be deduced from the Pythagorean Theorem: $CD^{2} - BD^{2} = (CD^{2} + AD^{2}) - (BD^{2} + AD^{2}) = AC^{2} - AB^{2} = 56$, while $CD + BD = BC = 14$, giving $CD - BD = 56 / 14 = 4$, and now solve the linear system.) Also, $AD = \\sqrt{AB^{2} - BD^{2}} = 12$. Similar reasoning gives $AE = 33 / 5$, $EC = 42 / 5$.\n\n![](attached_image_1.png)\n\nNow let $F$ be the point on $BC$ such that $CF = BD = 5$, and let $G$ be on $AC$ such that $CG = AE = 33 / 5$. Imagine placing face $ABC$ flat on the table, and letting $X$ be a point in space with $CX = 13$, $BX = 14$. By mentally rotating triangle $BCX$ about line $BC$, we can see that $X$ lies on the plane perpendicular to $BC$ through $F$. In particular, this holds if $X$ is the fourth vertex of our tetrahedron $ABCX$. Similarly, $X$ lies on the plane perpendicular to $AC$ through $G$. Let the mutual intersection of these two planes and plane $ABC$ be $H$. Then $XH$ is the altitude of the tetrahedron.\n\nTo find $XH$, extend $FH$ to meet $AC$ at $I$. Then $\\triangle CFI \\sim \\triangle CDA$, a 3-4-5 triangle, so $FI = CF \\cdot 4 / 3 = 20 / 3$, and $CI = CF \\cdot 5 / 3 = 25 / 3$. Then $IG = CI - CG = 26 / 15$, and $HI = IG \\cdot 5 / 4 = 13 / 6$. This leads to $HF = FI - HI = 9 / 2$, and finally $XH = \\sqrt{XF^{2} - HF^{2}} = \\sqrt{AD^{2} - HF^{2}} = 3 \\sqrt{55} / 2$.\n\nNow $XABC$ is a tetrahedron whose base $\\triangle ABC$ has area $AD \\cdot BC / 2 = 12 \\cdot 14 / 2 = 84$, and whose height $XH$ is $3 \\sqrt{55} / 2$, so its volume is $(84)(3 \\sqrt{55} / 2) / 3 = 42 \\sqrt{55}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "geometry-solid-geometry-volume-auto-0988",
+      "name": "Harvard-MIT Mathematics Tournament #0ia4",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Mathematics Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Volume"
+      ],
+      "statement": "Problem:\nTake a clay sphere of radius $13$, and drill a circular hole of radius $5$ through its center. Take the remaining \"bead\" and mold it into a new sphere. What is this sphere's radius?",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "Solution:\nLet $r$ be the radius of the sphere. We take cross sections of the bead perpendicular to the line of the drill and compare them to cross sections of the sphere at the same distance from its center. At a height $h$, the cross section of the sphere is a circle with radius $\\sqrt{r^{2}-h^{2}}$ and thus area $\\pi\\left(r^{2}-h^{2}\\right)$. At the same height, the cross section of the bead is an annulus with outer radius $\\sqrt{13^{2}-h^{2}}$ and inner radius $5$, for an area of $\\pi\\left(13^{2}-h^{2}\\right)-\\pi\\left(5^{2}\\right)=\\pi\\left(12^{2}-h^{2}\\right)$ (since $13^{2}-5^{2}=12^{2}$). Thus, if $r=12$, the sphere and the bead will have the same cross-sectional area $\\pi\\left(12^{2}-h^{2}\\right)$ for $|h| \\leq 12$ and $0$ for $|h|>12$. Since all the cross sections have the same area, the two clay figures then have the same volume. And certainly there is only one value of $r$ for which the two volumes are equal, so $r=12$ is the answer."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "geometry-solid-geometry-other-3d-problems-auto-0743",
+      "name": "Harvard-MIT Math Tournament #0i3b",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Math Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Other 3D problems",
+        "Cartesian coordinates"
+      ],
+      "statement": "Problem:\n\nWhat is the radius of the smallest sphere in which 4 spheres of radius $1$ will fit?",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "Solution:\n\nThe centers of the smaller spheres lie on a tetrahedron. Let the points of the tetrahedron be $(1,1,1)$, $(-1,-1,1)$, $(-1,1,-1)$, and $(1,-1,-1)$. These points have distance $\\sqrt{3}$ from the center, and $\\sqrt{2}$ from each other, so the radius of the smallest sphere in which $4$ spheres of radius $\\sqrt{2}$ will fit is $\\sqrt{2} + \\sqrt{3}$. Scale this to the correct answer by dividing by $\\sqrt{2}$: $\\frac{2 + \\sqrt{6}}{2}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    }
+  ]
+}
