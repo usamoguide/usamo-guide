@@ -1,0 +1,280 @@
+---
+id: advanced-divisibility-gcd
+title: "Advanced Divisibility & GCD"
+author: "Benjamin Kim"
+description: Find exact GCDs by eliminating variables, reducing exponents, and choosing a modulus that forces a common divisor.
+prerequisites: ["gcd-and-lcm", "modular-arithmetic"]
+---
+
+## The intuition behind a change of sign
+
+One of these numbers is 1. The other has 14 digits.
+
+$$
+\begin{aligned}
+G_- &= \gcd(2^{2025}-1,\,2^{1260}-1),\\
+G_+ &= \gcd(2^{2025}-1,\,2^{1260}+1).
+\end{aligned}
+$$
+
+Which is which? Suppose $D$ divides both entries in $G_+$. Modulo $D$, the
+power $2^{2025}$ equals 1 and $2^{1260}$ equals $-1$. If we raise the two
+powers to get the same exponent, can those signs still disagree?
+
+Keep that question in mind. In each problem below, we will use the fact
+that a common divisor makes **two congruences true at once**.
+
+## Formal definitions and notation
+
+For positive integers $A$ and $B$, write $D=\gcd(A,B)$. To prove that a
+positive integer $C$ is the **exact GCD**, prove both divisibilities.
+
+- **Restrict the GCD.** Show $D\mid C$. For instance, $D$ divides every
+  integer combination $uA+vB$, so try to make one of these equal to $C$.
+- **Recover the factor.** Show $C\mid A$ and $C\mid B$. Then $C\mid D$,
+  since Bézout's identity expresses $D$ as an integer combination of $A$ and $B$.
+
+The first step alone leaves every divisor of $C$ in play. A useful way
+to get both steps at once is to keep one entry fixed. If
+$A\equiv R\pmod B$, then
+
+$$
+\gcd(A,B)=\gcd(R,B).
+$$
+
+Indeed, any divisor of $B$ divides $A$ exactly when it divides $R$.
+We use $\gcd(0,B)=B$ for $B>0$.
+
+## Eliminating a variable
+
+### Easy · A fraction in lowest terms
+
+> [IMO 1959, Problem 1](https://www.imo-official.org/assets/documents/problems/1959/1959_eng.pdf)
+>
+> Prove that $\frac{21n+4}{14n+3}$ is irreducible for every natural number $n$.
+
+**Solution.** To eliminate $n$, match the coefficients at their least
+common multiple, 42. Every common divisor divides
+
+$$
+3(14n+3)-2(21n+4)=1.
+$$
+
+Since 1 divides both entries, $\boxed{\gcd(21n+4,14n+3)=1}$.
+
+Why use the smallest multipliers? Multiplying by 21 and 14 would give 7.
+That would leave us with an extra case to rule out.
+
+### Medium · Counting an exact GCD
+
+> How many integers $1\le n\le 2025$ satisfy $\gcd(n^2+11,2n+1)=15$?
+
+**Solution.** Put $B=2n+1$. Modulo $B$ we know $2n\equiv-1$, so we
+would like to replace $n^2$ by $(2n)^2$. Multiplying the first entry by 4
+is safe because $B$ is odd. No divisor of $B$ can pick up a factor of 2.
+
+$$
+\begin{aligned}
+4(n^2+11)&=(2n-1)(2n+1)+45,\\
+\gcd(n^2+11,B)&=\gcd(4(n^2+11),B)=\gcd(45,B).
+\end{aligned}
+$$
+
+Since $45=3^2\cdot5$, we need $15\mid B$ but $45\nmid B$.
+The first condition gives $n\equiv7\pmod{15}$. In a block of 45 consecutive
+integers, the three candidate residues for $n$ are $7,22,37$.
+They give $B\equiv15,0,30\pmod{45}$, respectively. Only 7 and 37 work.
+
+There are $2025/45=45$ full blocks, so the count is $\boxed{2\cdot45=90}$.
+
+The excluded residue matters. At $n=22$, both entries are divisible by 15,
+but their GCD is 45.
+
+## Applying Euclid to the exponents
+
+A sequence of positive integers $(u_k)_{k\ge1}$ is a **strong divisibility
+sequence** if $\gcd(u_m,u_n)=u_{\gcd(m,n)}$ for all positive $m,n$.
+For every integer $a\ge2$, the sequence $u_k=a^k-1$ has this property.
+
+### Why the exponent rule works
+
+Let $m\ge n\ge1$ and write $m=qn+r$ with $0\le r\le n-1$.
+Modulo $a^n-1$, each block of $n$ factors of $a$ contributes 1. Hence
+
+$$
+a^m-1=(a^n)^q a^r-1\equiv a^r-1\pmod{a^n-1}.
+$$
+
+Keeping the second entry fixed gives
+
+$$
+\gcd(a^m-1,a^n-1)=\gcd(a^n-1,a^r-1).
+$$
+
+This is exactly the step $(m,n)\mapsto(n,r)$ in Euclid's algorithm.
+The exponents eventually reach $(d,0)$, where $d=\gcd(m,n)$. The last
+pair of entries is $(a^d-1,0)$, so
+
+$$
+\boxed{\gcd(a^m-1,a^n-1)=a^d-1}.
+$$
+
+In particular, $a^m-1\mid a^n-1$ exactly when $m\mid n$. Indeed, the GCD
+equals $a^m-1$ exactly when $d=m$, since the powers of $a$ strictly increase.
+
+### Medium · Settling the opening puzzle
+
+We have $2025=45\cdot45$ and $1260=45\cdot28$. Since 45 and 28 are
+coprime, the exponent rule gives $G_-=2^{45}-1$.
+
+For $D=G_+$, make the exponents agree using the reduced multipliers.
+
+$$
+1\equiv(2^{2025})^{28}=(2^{1260})^{45}\equiv(-1)^{45}=-1\pmod D.
+$$
+
+Thus $D\mid2$. Both entries are odd, which forces $D=1$. We get
+
+$$
+\boxed{G_-=35\,184\,372\,088\,831,\qquad G_+=1}.
+$$
+
+The odd multiplier on the negative sign did the work. Doubling both
+multipliers would have given $1\equiv1$ and lost all the information.
+
+### Hard · What if the signs agree after raising powers?
+
+> For integers $a\ge2$ and $m,n\ge1$, determine $\gcd(a^m-1,a^n+1)$.
+
+**Reduce the exponents.** Write $d=\gcd(m,n)$, $r=m/d$, $s=n/d$ and
+$x=a^d$. We seek $D=\gcd(x^r-1,x^s+1)$, where $\gcd(r,s)=1$.
+
+**If $r$ is odd**, compare $(x^r)^s$ with $(x^s)^r$ as in the puzzle.
+This gives $1\equiv-1\pmod D$, so $D\mid2$. For odd $a$ both entries
+are even, and for even $a$ both are odd. Hence $D=\gcd(2,a-1)$.
+
+**If $r$ is even**, then $s$ is odd. The comparison gives no restriction,
+but squaring $x^s\equiv-1\pmod D$ gives $x^{2s}\equiv1\pmod D$.
+Now we have two minus signs, so
+
+$$
+D\mid\gcd(x^r-1,x^{2s}-1)=x^{\gcd(r,2s)}-1=x^2-1.
+$$
+
+Here $\gcd(r,2s)=2$ because $r$ is even and coprime to $s$.
+As $s$ is odd, $x^s=x(x^2)^{(s-1)/2}\equiv x\pmod D$. Thus $D\mid x+1$.
+Conversely, setting $x\equiv-1\pmod{x+1}$ shows that $x+1$ divides both
+entries, since $r$ is even and $s$ is odd. Together the cases give
+
+$$
+\boxed{\gcd(a^m-1,a^n+1)=
+\begin{cases}
+\gcd(2,a-1) & \text{if } m/d \text{ is odd},\\
+a^d+1 & \text{if } m/d \text{ is even}.
+\end{cases}}
+$$
+
+**Pitfall.** From $x^2\equiv1\pmod D$ alone we cannot conclude
+$x\equiv\pm1\pmod D$. For instance, $3^2\equiv1\pmod8$, yet 3 is
+neither 1 nor $-1$ modulo 8. We needed the original congruence for $x^s$.
+
+## Olympiad application · An eventually constant GCD
+
+> [IMO 2024, Problem 2](https://www.imo-official.org/assets/documents/problems/2024/2024_eng.pdf)
+>
+> Determine all pairs $(a,b)$ of positive integers for which there exist
+> positive integers $g,N$ such that $\gcd(a^n+b,b^n+a)=g$ for every
+> integer $n\ge N$.
+
+### Choose a divisor to force
+
+The bases differ, so reducing the exponents by the same-base rule will
+not work here. Instead, we can choose $n$. If a number divides both
+entries at just one index $n\ge N$, it must divide $g$ and therefore
+both entries at the next index too.
+
+What divisor could we force? Multiplying each expression by its own base
+makes the constant terms match.
+
+$$
+a(a^n+b)=a^{n+1}+ab,\qquad b(b^n+a)=b^{n+1}+ab.
+$$
+
+If both powers return to 1, the right sides become $1+ab$ modulo our
+chosen divisor. This suggests taking $M=ab+1$.
+
+### Arrange a simultaneous return
+
+Both $a$ and $b$ are coprime to $M$, since any common divisor of $a$ and
+$M$ divides $M-ab=1$, and likewise for $b$.
+
+For any $c$ coprime to $M$, two of $1,c,\ldots,c^M$ have the same residue
+modulo $M$. If $c^i\equiv c^j$ with $j>i$, we can cancel $c^i$ to get
+$c^{j-i}\equiv1\pmod M$. Let $u,v$ be positive return exponents for
+$a,b$, respectively. Take a multiple $T$ of $uv$ large enough that
+$T-1\ge N$. Then $a^T\equiv b^T\equiv1\pmod M$.
+
+### Compare consecutive indices
+
+At $n=T-1$ the two products above are divisible by $M$. Canceling the
+coprime factors $a,b$ gives $M\mid g$. At $n=T$ the GCD is still $g$,
+so $M$ divides both $a^T+b$ and $b^T+a$. Reducing gives
+
+$$
+ab+1\mid b+1,\qquad ab+1\mid a+1.
+$$
+
+Both right sides are positive. Thus $ab+1\le b+1$ and $ab+1\le a+1$,
+forcing $a=1$ and $b=1$, respectively. Conversely, $(1,1)$ gives
+$\gcd(2,2)=2$ at every index. The complete answer is $\boxed{(a,b)=(1,1)}$.
+
+## Reference Guide
+
+| What you see | What to try |
+| --- | --- |
+| Two linear expressions in one variable | Match the coefficients at their least common multiple. Check which factors of the resulting constant actually occur. |
+| A polynomial paired with $kn+b$ | Substitute $kn\equiv-b$ modulo $kn+b$. Verify coprimality before multiplying or canceling a coefficient. |
+| A prescribed GCD $h$ | Require $h$ to divide both entries, then prove the two quotients are coprime. |
+| Two powers minus one with the same base | Run Euclid on the exponents. To test whether the first entry divides the second, check whether the first exponent divides the second exponent. |
+| A plus sign on one power | Divide both exponents by their GCD. Check the parity of the reduced exponent on the minus side. Squaring removes a sign but may admit extra factors. |
+| A condition for every sufficiently large index | Choose a modulus coprime to the bases. Make several powers return to 1 together and compare nearby indices. |
+
+## Additional Resources
+
+<Resources>
+  <Resource
+    source="USAMO Guide"
+    title="GCD and LCM"
+    url="https://www.usamoguide.com/foundations/gcd-and-lcm"
+    starred
+  >
+    Read the toolkit on Bézout's identity and coprimality first. These
+    justify the two directions of an exact GCD proof and the cancellation
+    in the counting example.
+  </Resource>
+  <Resource
+    source="USAMO Guide"
+    title="Modular Arithmetic"
+    url="https://www.usamoguide.com/intermediate/modular-arithmetic"
+  >
+    Review the cancellation rule and its warning about division. Use it
+    to decide when clearing a coefficient can change a GCD.
+  </Resource>
+  <Resource
+    source="Keith Conrad"
+    title="Orders of Units in Modular Arithmetic"
+    url="https://kconrad.math.uconn.edu/blurbs/ugradnumthy/ordersmodm.pdf"
+  >
+    Section 2, especially Theorems 2.1 and 2.4, describes all exponents
+    that give the same residue. Use it to find the shortest simultaneous
+    return in the olympiad argument.
+  </Resource>
+</Resources>
+
+## Practice Problems
+
+Try the starred problems first for a shorter route through the main ideas.
+For a full solution on the site, open a problem by title and select
+**Show me the solution**.
+
+<Problems problems="practice" />
