@@ -1,0 +1,337 @@
+---
+id: advanced-probability-expected-value
+title: Advanced Probability & Expected Value
+author: Siddhant Arora
+description: Using states, recursion, and linearity to solve probability and expected value problems about random processes
+prerequisites: ["recursion-basics", "expected-value"]
+---
+
+## Additional Resources
+
+<Resources>
+  <Resource
+    source="AoPSWiki"
+    title="Expected Value"
+    url="https://artofproblemsolving.com/wiki/index.php/Expected_value"
+    starred
+  >
+    Definition, linearity, and a list of contest problems.
+  </Resource>
+  <Resource
+    source="Brilliant"
+    title="Linearity of Expectation"
+    url="https://brilliant.org/wiki/linearity-of-expectation/"
+  >
+    Plenty of extra examples with indicator variables.
+  </Resource>
+  <Resource
+    source="WP"
+    title="Absorbing Markov Chain"
+    url="https://en.wikipedia.org/wiki/Absorbing_Markov_chain"
+  >
+    The formal name for the "states" we use here. Not needed for the AIME.
+  </Resource>
+  <Resource
+    source="EC"
+    title="Expected Uses of Probability"
+    url="https://web.evanchen.cc/handouts/ProbabilisticMethod/ProbabilisticMethod.pdf"
+  >
+    Olympiad-level handout, a great next step after this module.
+  </Resource>
+</Resources>
+
+## Overview
+
+On the AMC, most probability problems are counting problems. You count the favorable outcomes, count the total outcomes, and divide.
+
+The AIME likes to ask about **processes** instead. A bug crawls around a triangle, someone flips a coin until something happens, a frog wanders until it finds a river. Listing out every outcome here is tedious at best, and often there are infinitely many of them!
+
+The good news is that you already have the main tool. In [Recursion Basics](/foundations/recursion-basics), we picked a **state**, wrote a **transition**, and filled in values from a **base case**. We will do the same thing here, except that $f(\text{state})$ will be a probability or an expected value instead of a count.
+
+## Conditional Probability
+
+We start with a quick tool that you will need regardless. The probability of $A$ *given that* $B$ happened is
+
+$$
+P(A \mid B) = \frac{P(A \text{ and } B)}{P(B)}
+$$
+
+The idea is that once we know $B$ happened, every outcome outside of $B$ is thrown away. So $B$ becomes our new total, and we ask how much of it also satisfies $A$.
+
+> **2014 AIME II Problem 6**
+>
+> Charles has two six-sided dice. One of the dice is fair, and the other die is biased so that it comes up six with probability $\frac{2}{3}$ and each of the other five sides has probability $\frac{1}{15}$. Charles chooses one of the two dice at random and rolls it three times. Given that the first two rolls are both sixes, the probability that the third roll will also be a six is $\frac{p}{q}$, where $p$ and $q$ are relatively prime positive integers. Find $p + q$.
+
+It is tempting to average the two dice and say $\frac{1}{2}\left(\frac{1}{6} + \frac{2}{3}\right)$. This is wrong! Rolling two sixes in a row is a strong hint that Charles is holding the biased die, so the two dice are no longer equally likely.
+
+Let's use the formula. Let $B$ be "the first two rolls are sixes". It can happen with either die:
+
+$$
+P(B) = \frac{1}{2}\left(\frac{1}{6}\right)^2 + \frac{1}{2}\left(\frac{2}{3}\right)^2 = \frac{1}{2} \cdot \frac{1 + 16}{36} = \frac{17}{72}
+$$
+
+"$A$ and $B$" means that all three rolls are sixes:
+
+$$
+P(A \text{ and } B) = \frac{1}{2}\left(\frac{1}{6}\right)^3 + \frac{1}{2}\left(\frac{2}{3}\right)^3 = \frac{1}{2} \cdot \frac{1 + 64}{216} = \frac{65}{432}
+$$
+
+Dividing,
+
+$$
+P(A \mid B) = \frac{65}{432} \cdot \frac{72}{17} = \frac{65}{102}
+$$
+
+so $p + q = \boxed{167}$.
+
+Look at the $1 + 16$ in the first calculation. After two sixes, the biased die is $16$ times as likely as the fair one. That is how strong the hint was.
+
+## Probability as a Recursion
+
+Now for processes. Suppose something moves randomly, one step at a time, and we want the probability that it is in a certain place after $n$ steps. Let $P_n$ be that probability, and ask the same question as always: *where could it have been one step earlier?*
+
+> **2003 AIME II Problem 13**
+>
+> A bug starts at a vertex of an equilateral triangle. On each move, it randomly selects one of the two vertices where it is not currently located, and crawls along a side of the triangle to that vertex. Given that the probability that the bug moves to its starting vertex on its tenth move is $\frac{m}{n}$, where $m$ and $n$ are relatively prime positive integers, find $m + n$.
+
+**State.** Let $P_n$ be the probability that the bug is at its starting vertex after $n$ moves. You may be tempted to track all three vertices separately, but the two other vertices behave identically, so we lump them together as "not at the start". Merging states that behave the same way is the easiest way to save work in these problems.
+
+**Transition.** To be at the start after move $n$, the bug must have been elsewhere after move $n - 1$, which has probability $1 - P_{n-1}$. From there, it picks the starting vertex with probability $\frac{1}{2}$:
+
+$$
+P_n = \frac{1}{2}\left(1 - P_{n-1}\right)
+$$
+
+**Base case.** The bug begins at the start, so $P_0 = 1$.
+
+Filling in values:
+
+| $n$ | $1$ | $2$ | $3$ | $4$ | $5$ | $6$ | $7$ | $8$ | $9$ | $10$ |
+|---|---|---|---|---|---|---|---|---|---|---|
+| $P_n$ | $0$ | $\frac{1}{2}$ | $\frac{1}{4}$ | $\frac{3}{8}$ | $\frac{5}{16}$ | $\frac{11}{32}$ | $\frac{21}{64}$ | $\frac{43}{128}$ | $\frac{85}{256}$ | $\frac{171}{512}$ |
+
+So $m + n = 171 + 512 = \boxed{683}$.
+
+The values are closing in on $\frac{1}{3}$, which makes sense. After a while, the bug has basically forgotten where it started, so each vertex should be about equally likely. This is a nice sanity check to run on your own answers!
+
+## Processes That May Never End
+
+In the last problem, we knew the process had exactly $10$ moves. What if it can go on forever? Then there is no base case to build up from. Instead, we write equations for the states **in terms of each other** and solve the system.
+
+Here is the simplest example:
+
+> Alice and Bob take turns flipping a fair coin, with Alice going first. The first to flip heads wins. What is the probability that Alice wins?
+
+Let $p$ be the answer. Alice wins right away with probability $\frac{1}{2}$. Otherwise, she needs Bob to flip tails too. So with probability $\frac{1}{4}$ both of them miss, and now it is Alice's turn with nobody having won. This is *exactly the situation we started in*, so her probability of winning from here is $p$ again:
+
+$$
+p = \frac{1}{2} + \frac{1}{4}p \implies p = \boxed{\frac{2}{3}}
+$$
+
+You could also sum the infinite geometric series $\frac{1}{2} + \frac{1}{8} + \frac{1}{32} + \cdots$ and get the same thing. But once a problem has more than one state, the series becomes a nightmare while the equations stay short.
+
+> **1995 AIME Problem 15**
+>
+> Let $p$ be the probability that, in the process of repeatedly flipping a fair coin, one will encounter a run of $5$ heads before one encounters a run of $2$ tails. Given that $p$ can be written in the form $\frac{m}{n}$ where $m$ and $n$ are relatively prime positive integers, find $m + n$.
+
+**State.** What do we need to remember about the flips so far? Only the current run. Everything before it has been broken up and can't matter anymore. So define two states:
+
+- $h$: the probability of success when the current run is exactly one head.
+- $t$: the probability of success when the current run is exactly one tail.
+
+**From one tail.** Another tail means we lose. A head starts a new run of heads:
+
+$$
+t = \frac{1}{2}h
+$$
+
+**From one head.** We need $4$ more heads in a row, which happens with probability $\frac{1}{16}$. If this fails, it is because a tail showed up at some point, and we are then at a run of exactly one tail. It doesn't matter when it showed up!
+
+$$
+h = \frac{1}{16} + \frac{15}{16}t
+$$
+
+Substituting the first equation into the second,
+
+$$
+h = \frac{1}{16} + \frac{15}{32}h \implies \frac{17}{32}h = \frac{1}{16} \implies h = \frac{2}{17}, \quad t = \frac{1}{17}
+$$
+
+The first flip puts us in one of these two states with equal probability, so
+
+$$
+p = \frac{1}{2}(h + t) = \frac{1}{2} \cdot \frac{3}{17} = \frac{3}{34}
+$$
+
+and $m + n = \boxed{37}$.
+
+We could have used a separate state for each of $1$, $2$, $3$, and $4$ heads. That works too, but noticing that every failure leads to the same place cut it down to two equations.
+
+## Expected Value with States
+
+Recall from [Expected Value](/intermediate/expected-value) that the expected value is a weighted average of the outcomes. States work here as well, with one small change. Let $E$ be the expected number of steps *remaining* from a given state. Then:
+
+> $E(\text{state}) = 1 + \text{the average of } E \text{ over the possible next states}$
+
+The $1$ counts the step we just took, and the final state has $E = 0$ as there is nothing left to do. Forgetting the $1$ is by far the most common mistake here.
+
+As a first application, suppose an event has probability $p$ on each try. How many tries does it take on average until it happens? After one try, we are either finished or right back where we started:
+
+$$
+E = 1 + (1 - p)E \implies E = \frac{1}{p}
+$$
+
+So it takes $6$ rolls on average to see a six. This is worth memorizing!
+
+### Heads-Heads or Heads-Tails?
+
+> A fair coin is flipped repeatedly. What is the expected number of flips until $HH$ appears? What about $HT$?
+
+Any two specific flips have a $\frac{1}{4}$ chance of being $HH$, and the same goes for $HT$. It seems like the answers should be equal. Let's check.
+
+For both, let $E_0$ be the expected number of flips remaining with no progress, and $E_1$ be the expected number remaining when the last flip was $H$. From no progress, heads takes us to $E_1$ and tails changes nothing:
+
+$$
+E_0 = 1 + \frac{1}{2}E_1 + \frac{1}{2}E_0 \implies E_0 = 2 + E_1
+$$
+
+**For $HH$:** from $E_1$, a head finishes, but a tail sends us *all the way back*. So $E_1 = 1 + \frac{1}{2}E_0$. Solving, $E_0 = \boxed{6}$.
+
+**For $HT$:** from $E_1$, a tail finishes, and a head keeps us at $E_1$ since the last flip is still $H$. So $E_1 = 1 + \frac{1}{2}E_1$, giving $E_1 = 2$ and $E_0 = \boxed{4}$.
+
+They are different! Failing at $HT$ doesn't cost any progress, while failing at $HH$ costs everything. So when you are waiting for a pattern, always ask yourself what a failure leaves you with.
+
+### A Long Line of States
+
+> **2016 AIME I Problem 13**
+>
+> Freddy the frog is jumping around the coordinate plane searching for a river, which lies on the horizontal line $y = 24$. A fence is located at the horizontal line $y = 0$. On each jump Freddy randomly chooses a direction parallel to one of the coordinate axes and moves one unit in that direction. When he is at a point where $y = 0$, with equal likelihoods he chooses one of three directions where he either jumps parallel to the fence or jumps away from the fence, but he never chooses the direction that would have him cross over the fence to where $y < 0$. Freddy starts his search at the point $(0, 21)$ and will stop once he reaches a point on the river. Find the expected number of jumps it will take Freddy to reach the river.
+
+**State.** Freddy stops based on his $y$-coordinate only, so we can ignore $x$ completely. Let $E(y)$ be the expected number of jumps remaining from height $y$, with $E(24) = 0$. We want $E(21)$.
+
+**Transitions.** For $0 < y < 24$, he goes up with probability $\frac{1}{4}$, down with probability $\frac{1}{4}$, and sideways with probability $\frac{1}{2}$:
+
+$$
+E(y) = 1 + \frac{1}{4}E(y+1) + \frac{1}{4}E(y-1) + \frac{1}{2}E(y)
+$$
+
+At the fence, he goes up with probability $\frac{1}{3}$ and sideways with probability $\frac{2}{3}$:
+
+$$
+E(0) = 1 + \frac{1}{3}E(1) + \frac{2}{3}E(0)
+$$
+
+This problem seems scary, as we have $24$ equations in $24$ unknowns. The key is to look at the **differences** between neighboring states. Let $D(y) = E(y) - E(y+1)$, the expected number of jumps needed to go up by one from height $y$.
+
+The fence equation rearranges to $E(0) - E(1) = 3$, so $D(0) = 3$. Multiplying the other equation by $4$ and rearranging,
+
+$$
+E(y) - E(y+1) = E(y-1) - E(y) + 4 \implies D(y) = D(y-1) + 4
+$$
+
+It's just an arithmetic sequence! Hence $D(y) = 4y + 3$.
+
+**Finishing.** To get from $21$ to $24$, Freddy must go up by one three times:
+
+$$
+E(21) = D(21) + D(22) + D(23) = 87 + 91 + 95 = \boxed{273}
+$$
+
+Whenever your states are in a line and each one only talks to its neighbors, try taking differences before you start bashing the system.
+
+## Linearity of Expectation
+
+Everything so far has involved a process with steps. For other problems, you want to know the expected *number* of things that happen, and states are not needed at all. The tool for this is **linearity of expectation**:
+
+$$
+E[X + Y] = E[X] + E[Y]
+$$
+
+What makes this so powerful is that $X$ and $Y$ do **not** need to be independent. They can affect each other in horribly complicated ways, and you can still add them.
+
+So the strategy is:
+
+1) Write the quantity you want as a sum of small pieces. Usually each piece is $1$ if something happens and $0$ if it doesn't.
+2) Find the expected value of one piece. For a $0$ or $1$ piece, this is just the probability that it happens.
+3) Add them up.
+
+> The integers $1$ through $10$ are written in a row in a random order. What is the expected number of integers that are greater than all of their neighbors?
+
+Counting how many arrangements have exactly $1$ such integer, exactly $2$, and so on would be painful. Instead, we go position by position.
+
+- **The $8$ middle positions.** Look at the integer there and its two neighbors. Among three integers in a random order, each is equally likely to be the greatest, so the middle one is greatest with probability $\frac{1}{3}$.
+- **The $2$ end positions.** There is only one neighbor, so the probability is $\frac{1}{2}$.
+
+$$
+8 \cdot \frac{1}{3} + 2 \cdot \frac{1}{2} = \boxed{\frac{11}{3}}
+$$
+
+These positions are definitely not independent. Two integers next to each other can't *both* be greater than their neighbors! Linearity doesn't care.
+
+### A Harder Example
+
+> **2025 AIME I Problem 13**
+>
+> Alex divides a disk into four quadrants with two perpendicular diameters intersecting at the center of the disk. He draws $25$ more line segments through the disk, drawing each segment by selecting two points at random on the perimeter of the disk in different quadrants and connecting those two points. Find the expected number of regions into which these $27$ line segments divide the disk.
+
+**Regions to intersections.** Regions are hard to count directly, so we find something easier. Add the segments one at a time. A new segment that crosses $k$ of the existing ones gets cut into $k + 1$ pieces, and each piece splits one region into two. So each segment adds $1$ region, plus $1$ more for every intersection on it. (*With random points, the probability of three segments meeting at one point is $0$, so we can ignore that.*) Starting from $1$ region,
+
+$$
+\text{regions} = 1 + 27 + (\text{number of intersections})
+$$
+
+Now linearity applies, as we can find the expected number of intersections one pair at a time.
+
+**The two diameters.** They always intersect. This contributes $1$.
+
+**A random segment and the diameters.** The segment's endpoints are in different quadrants. Once the first endpoint is placed, the second is equally likely to be in any of the other $3$ quadrants. In $2$ of them (the adjacent ones), the segment crosses one diameter. In the opposite one, it crosses both. On average, that is
+
+$$
+\frac{2}{3} \cdot 1 + \frac{1}{3} \cdot 2 = \frac{4}{3}
+$$
+
+so the $25$ segments contribute $25 \cdot \frac{4}{3} = \frac{100}{3}$.
+
+**Two random segments.** Each segment picks one of the $\binom{4}{2} = 6$ pairs of quadrants, all equally likely. Fix the first segment's pair and do casework on the second's:
+
+- **Same pair** (probability $\frac{1}{6}$). Each of the two quadrants has one endpoint from each segment, in a random order. They cross for half of the possible orders, so the probability is $\frac{1}{2}$.
+- **Exactly one quadrant in common** (probability $\frac{4}{6}$). Only the order of the two endpoints in the shared quadrant matters, so the probability is again $\frac{1}{2}$.
+- **No quadrants in common** (probability $\frac{1}{6}$). They cross only if both segments join opposite quadrants. This is $1$ of the $3$ ways to split four quadrants into two pairs, so the probability is $\frac{1}{3}$.
+
+Altogether, two random segments cross with probability
+
+$$
+\frac{1}{6} \cdot \frac{1}{2} + \frac{4}{6} \cdot \frac{1}{2} + \frac{1}{6} \cdot \frac{1}{3} = \frac{17}{36}
+$$
+
+and there are $\binom{25}{2} = 300$ pairs, which contribute $300 \cdot \frac{17}{36} = \frac{425}{3}$.
+
+**Finishing.**
+
+$$
+1 + 27 + 1 + \frac{100}{3} + \frac{425}{3} = 29 + 175 = \boxed{204}
+$$
+
+This was one of the last few problems on the test, and we never needed anything beyond "find the probability that two things cross, then add".
+
+## When to Reach for Which Tool
+
+| Situation | Tool |
+|---|---|
+| "Given that..." appears in the problem | Conditional probability |
+| Probability of being somewhere after exactly $n$ steps | Recursion on $n$ with a base case |
+| Process runs until something happens | One equation per state, solve the system |
+| Expected number of steps or tries | States with a $+1$, or $\frac{1}{p}$ if every try is the same |
+| States in a line | Take differences of neighbors |
+| Expected number of pairs, matches, or intersections | Linearity of expectation |
+
+## Common Pitfalls
+
+- **Forgetting the $+1$.** Every step costs a step. If your expected value equations have no constant anywhere, something is off.
+- **Choosing a state that forgets too much.** In the coin problem, knowing only "the last flip was heads" isn't enough if you don't also know how long the run is. Make sure that your state decides the future.
+- **Averaging after new information.** Once you are told that something happened, the original probabilities change. Go back to $\frac{P(A \text{ and } B)}{P(B)}$.
+- **Multiplying expected values.** $E[X + Y] = E[X] + E[Y]$ is always true, but $E[XY] = E[X]E[Y]$ can fail if $X$ and $Y$ are not independent.
+
+## Practice Problems
+
+<Problems problems="practice" />

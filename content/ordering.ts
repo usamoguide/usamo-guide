@@ -284,6 +284,11 @@ const MODULE_ORDERING: { [key in SectionID]: Chapter[] } = {
       items: ['counting-advanced'],
     },
     {
+      name: 'Advanced Probability',
+      description: 'States, random processes, and expected value.',
+      items: ['advanced-probability-expected-value'],
+    },
+    {
       name: 'Calculus',
       description: 'Differentiation, Integration, and Differential Equations',
       items: [
