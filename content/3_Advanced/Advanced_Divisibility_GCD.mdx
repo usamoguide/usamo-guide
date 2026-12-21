@@ -232,11 +232,11 @@ $\gcd(2,2)=2$ at every index. The complete answer is $\boxed{(a,b)=(1,1)}$.
 
 | What you see | What to try |
 | --- | --- |
-| Two linear expressions in one variable | Match the coefficients at their least common multiple. Check which factors of the resulting constant actually occur. |
+| Two linear expressions in one variable | Match the coefficients at their least common multiple. If the resulting constant is nonzero, check which of its factors actually occur; if it is zero, the elimination gives no finite bound. |
 | A polynomial paired with $kn+b$ | Substitute $kn\equiv-b$ modulo $kn+b$. Verify coprimality before multiplying or canceling a coefficient. |
 | A prescribed GCD $h$ | Require $h$ to divide both entries, then prove the two quotients are coprime. |
-| Two powers minus one with the same base | Run Euclid on the exponents. To test whether the first entry divides the second, check whether the first exponent divides the second exponent. |
-| A plus sign on one power | Divide both exponents by their GCD. Check the parity of the reduced exponent on the minus side. Squaring removes a sign but may admit extra factors. |
+| Two powers minus one with the same integer base greater than 1 and positive exponents | Run Euclid on the exponents. To test whether the first entry divides the second, check whether the first exponent divides the second exponent. |
+| A plus sign on one power and a minus sign on the other with the same integer base greater than 1 and positive exponents | Divide both exponents by their GCD. Check the parity of the reduced exponent on the minus side. Squaring removes a sign but may admit extra factors. |
 | A condition for every sufficiently large index | Choose a modulus coprime to the bases. Make several powers return to 1 together and compare nearby indices. |
 
 ## Additional Resources
