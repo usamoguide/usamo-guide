@@ -308,7 +308,7 @@ const MODULE_ORDERING: { [key in SectionID]: Chapter[] } = {
     {
       name: 'Polynomials & Roots',
       description: 'Root bounding, irreducibility, and polynomial manipulation.',
-      items: ['polynomials-roots'],
+      items: ['polynomials-root-techniques'],
     },
     {
       name: 'Advanced Geometry',
@@ -324,7 +324,7 @@ const MODULE_ORDERING: { [key in SectionID]: Chapter[] } = {
     {
       name: 'Trig in Contests',
       description: 'Contest-specific trig tricks and identities.',
-      items: ['trig-contests'],
+      items: ['trigonometry-aime'],
     },
     {
       name: 'Inequalities (AIME Level)',
