@@ -1,0 +1,296 @@
+{
+  "MODULE_ID": "advanced-probability-expected-value",
+  "practice": [
+    {
+      "uniqueId": "aime-2022ii-2",
+      "name": "Problem 2 (2022 AIME II)",
+      "url": "https://artofproblemsolving.com/wiki/index.php/2022_AIME_II_Problems/Problem_2",
+      "source": "AIME",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Probability",
+        "Casework"
+      ],
+      "statement": "Azar, Carl, Jon, and Sergey are the four players left in a singles tennis tournament. They are randomly assigned opponents in the semifinal matches, and the winners of those matches play each other in the final match to determine the winner of the tournament. When Azar plays Carl, Azar will win the match with probability $\\frac23$. When either Azar or Carl plays either Jon or Sergey, Azar or Carl will win the match with probability $\\frac34$. Assume that outcomes of different matches are independent. The probability that Carl will win the tournament is $\\frac{p}{q}$, where $p$ and $q$ are relatively prime positive integers. Find $p+q$.",
+      "interaction": {
+        "type": "integer",
+        "correct": "125"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "We casework on Carl's semifinal opponent.\n\n**Carl plays Azar** (probability $\\frac{1}{3}$). Carl must beat Azar and then beat Jon or Sergey: $\\frac{1}{3} \\cdot \\frac{3}{4} = \\frac{1}{4}$.\n\n**Carl plays Jon or Sergey** (probability $\\frac{2}{3}$). Carl wins the semifinal with probability $\\frac{3}{4}$. In the final, he faces Azar with probability $\\frac{3}{4}$, and otherwise faces the remaining player:\n\n$$\n\\frac{3}{4}\\left(\\frac{3}{4} \\cdot \\frac{1}{3} + \\frac{1}{4} \\cdot \\frac{3}{4}\\right) = \\frac{3}{4} \\cdot \\frac{7}{16} = \\frac{21}{64}\n$$\n\nAltogether, $\\frac{1}{3} \\cdot \\frac{1}{4} + \\frac{2}{3} \\cdot \\frac{21}{64} = \\frac{29}{96}$, so $p + q = \\boxed{125}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "aime-2019ii-2",
+      "name": "Problem 2 (2019 AIME II)",
+      "url": "https://artofproblemsolving.com/wiki/index.php/2019_AIME_II_Problems/Problem_2",
+      "source": "AIME",
+      "difficulty": "Easy",
+      "isStarred": true,
+      "tags": [
+        "Probability",
+        "Recursion"
+      ],
+      "statement": "Lily pads $1,2,3,\\ldots$ lie in a row on a pond. A frog makes a sequence of jumps starting on pad $1$. From any pad $k$ the frog jumps to either pad $k+1$ or pad $k+2$ chosen randomly with probability $\\tfrac{1}{2}$ and independently of other jumps. The probability that the frog visits pad $7$ is $\\tfrac{p}{q}$, where $p$ and $q$ are relatively prime positive integers. Find $p+q$.",
+      "interaction": {
+        "type": "integer",
+        "correct": "107"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "Let $P_k$ be the probability that the frog visits pad $k$. To land on pad $k$, it jumps from pad $k - 1$ or from pad $k - 2$, each with probability $\\frac{1}{2}$:\n\n$$\nP_k = \\frac{1}{2}P_{k-1} + \\frac{1}{2}P_{k-2}\n$$\n\nThe base cases are $P_1 = 1$ and $P_2 = \\frac{1}{2}$. Filling in values,\n\n$$\nP_3 = \\frac{3}{4}, \\quad P_4 = \\frac{5}{8}, \\quad P_5 = \\frac{11}{16}, \\quad P_6 = \\frac{21}{32}, \\quad P_7 = \\frac{43}{64}\n$$\n\nSo $p + q = \\boxed{107}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "aime-1990-9",
+      "name": "Problem 9 (1990 AIME)",
+      "url": "https://artofproblemsolving.com/wiki/index.php/1990_AIME_Problems/Problem_9",
+      "source": "AIME",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Probability",
+        "Recursion"
+      ],
+      "statement": "A fair coin is to be tossed $10$ times. Let $\\frac{i}{j}$, in lowest terms, be the probability that heads never occur on consecutive tosses. Find $i+j$.",
+      "interaction": {
+        "type": "integer",
+        "correct": "73"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "Let $f(n)$ be the number of sequences of $n$ tosses with no two consecutive heads. If the last toss is tails, the rest is any valid sequence of length $n - 1$. If it is heads, the toss before it must be tails, leaving any valid sequence of length $n - 2$. So\n\n$$\nf(n) = f(n-1) + f(n-2), \\quad f(1) = 2, \\quad f(2) = 3\n$$\n\nContinuing, we get $5, 8, 13, 21, 34, 55, 89, 144$, so $f(10) = 144$. The probability is $\\frac{144}{1024} = \\frac{9}{64}$, and $i + j = \\boxed{73}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "aime-2010i-4",
+      "name": "Problem 4 (2010 AIME I)",
+      "url": "https://artofproblemsolving.com/wiki/index.php/2010_AIME_I_Problems/Problem_4",
+      "source": "AIME",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "Probability",
+        "Independence"
+      ],
+      "statement": "Jackie and Phil have two fair coins and a third coin that comes up heads with probability $\\frac47$. Jackie flips the three coins, and then Phil flips the three coins. Let $\\frac{m}{n}$ be the probability that Jackie gets the same number of heads as Phil, where $m$ and $n$ are relatively prime positive integers. Find $m + n$.",
+      "interaction": {
+        "type": "integer",
+        "correct": "515"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "First find the distribution for one person. The two fair coins give $0, 1, 2$ heads with probabilities $\\frac{1}{4}, \\frac{2}{4}, \\frac{1}{4}$. Including the third coin (tails $\\frac{3}{7}$, heads $\\frac{4}{7}$), the probabilities of $0, 1, 2, 3$ heads are\n\n$$\n\\frac{3}{28}, \\quad \\frac{4 + 6}{28} = \\frac{10}{28}, \\quad \\frac{8 + 3}{28} = \\frac{11}{28}, \\quad \\frac{4}{28}\n$$\n\nPhil's flips are independent of Jackie's and have the same distribution, so the probability that they match is the sum of the squares:\n\n$$\n\\frac{3^2 + 10^2 + 11^2 + 4^2}{28^2} = \\frac{246}{784} = \\frac{123}{392}\n$$\n\nSo $m + n = \\boxed{515}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "aime-1993-11",
+      "name": "Problem 11 (1993 AIME)",
+      "url": "https://artofproblemsolving.com/wiki/index.php/1993_AIME_Problems/Problem_11",
+      "source": "AIME",
+      "difficulty": "Normal",
+      "isStarred": true,
+      "tags": [
+        "Probability",
+        "Recursion",
+        "Infinite Processes"
+      ],
+      "statement": "Alfred and Bonnie play a game in which they take turns tossing a fair coin. The winner of a game is the first person to obtain a head. Alfred and Bonnie play this game several times with the stipulation that the loser of a game goes first in the next game. Suppose that Alfred goes first in the first game, and that the probability that he wins the sixth game is $\\frac{m}{n}$, where $m$ and $n$ are relatively prime positive integers. What are the last three digits of $m+n$?",
+      "interaction": {
+        "type": "integer",
+        "correct": "93"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "As we showed in the module, whoever goes first in a game wins it with probability $\\frac{2}{3}$.\n\nLet $a_k$ be the probability that Alfred wins game $k$. If he won game $k$, he goes second in game $k + 1$ and wins with probability $\\frac{1}{3}$. If he lost, he goes first and wins with probability $\\frac{2}{3}$:\n\n$$\na_{k+1} = \\frac{1}{3}a_k + \\frac{2}{3}(1 - a_k) = \\frac{2}{3} - \\frac{1}{3}a_k\n$$\n\nStarting from $a_1 = \\frac{2}{3}$,\n\n$$\na_2 = \\frac{4}{9}, \\quad a_3 = \\frac{14}{27}, \\quad a_4 = \\frac{40}{81}, \\quad a_5 = \\frac{122}{243}, \\quad a_6 = \\frac{364}{729}\n$$\n\nSo $m + n = 1093$, and the last three digits are $\\boxed{093}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "aime-2009ii-8",
+      "name": "Problem 8 (2009 AIME II)",
+      "url": "https://artofproblemsolving.com/wiki/index.php/2009_AIME_II_Problems/Problem_8",
+      "source": "AIME",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "Probability",
+        "Infinite Processes"
+      ],
+      "statement": "Dave rolls a fair six-sided die until a six appears for the first time. Independently, Linda rolls a fair six-sided die until a six appears for the first time. Let $m$ and $n$ be relatively prime positive integers such that $\\frac{m}{n}$ is the probability that the number of times Dave rolls his die is equal to or within one of the number of times Linda rolls her die. Find $m+n$.",
+      "interaction": {
+        "type": "integer",
+        "correct": "41"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "Imagine that Dave and Linda roll at the same time, round by round. Rounds where neither gets a six change nothing, so we only need to look at the first round where at least one of them gets a six. This has $11$ equally likely outcomes out of the $36$.\n\n- **Both get a six:** $1$ of the $11$ outcomes. The counts are equal.\n- **Exactly one gets a six:** $10$ of the $11$ outcomes. Then the other person must get a six on their very next roll, with probability $\\frac{1}{6}$.\n\n$$\n\\frac{1}{11} + \\frac{10}{11} \\cdot \\frac{1}{6} = \\frac{16}{66} = \\frac{8}{33}\n$$\n\nSo $m + n = \\boxed{41}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "aime-2006ii-10",
+      "name": "Problem 10 (2006 AIME II)",
+      "url": "https://artofproblemsolving.com/wiki/index.php/2006_AIME_II_Problems/Problem_10",
+      "source": "AIME",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "Probability",
+        "Symmetry"
+      ],
+      "statement": "Seven teams play a soccer tournament in which each team plays every other team exactly once. No ties occur, each team has a $50\\%$ chance of winning each game it plays, and the outcomes of the games are independent. In each game, the winner is awarded a point and the loser gets $0$ points. The total points are accumulated to decide the ranks of the teams. In the first game of the tournament, team $A$ beats team $B$. The probability that team $A$ finishes with more points than team $B$ is $\\frac{m}{n}$, where $m$ and $n$ are relatively prime positive integers. Find $m+n$.",
+      "interaction": {
+        "type": "integer",
+        "correct": "831"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "$A$ is already one point ahead, and each team has $5$ games left against the other teams. So $A$ finishes ahead exactly when it wins **at least as many** of its remaining games as $B$ does.\n\nLet $e$ be the probability that they win the same number of remaining games. By symmetry, the leftover probability $1 - e$ is split evenly between $A$ winning more and $B$ winning more. So we want\n\n$$\ne + \\frac{1 - e}{2} = \\frac{1 + e}{2}\n$$\n\nTo find $e$, note that $A$ and $B$ winning the same number is equivalent to $A$'s wins plus $B$'s *losses* totaling $5$. This is $5$ out of $10$ fair coin flips:\n\n$$\ne = \\frac{\\binom{10}{5}}{2^{10}} = \\frac{252}{1024} = \\frac{63}{256}\n$$\n\nThe probability is $\\frac{1}{2} \\cdot \\frac{319}{256} = \\frac{319}{512}$, so $m + n = \\boxed{831}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "aime-2019i-5",
+      "name": "Problem 5 (2019 AIME I)",
+      "url": "https://artofproblemsolving.com/wiki/index.php/2019_AIME_I_Problems/Problem_5",
+      "source": "AIME",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "Probability",
+        "Recursion",
+        "States"
+      ],
+      "statement": "A moving particle starts at the point $(4,4)$ and moves until it hits one of the coordinate axes for the first time. When the particle is at the point $(a,b)$, it moves at random to one of the points $(a-1,b)$, $(a,b-1)$, or $(a-1,b-1)$, each with probability $\\frac{1}{3}$, independently of its previous moves. The probability that it will hit the coordinate axes at $(0,0)$ is $\\frac{m}{3^n}$, where $m$ and $n$ are positive integers such that $m$ is not divisible by $3$. Find $m + n$.",
+      "interaction": {
+        "type": "integer",
+        "correct": "252"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "Let $P(a, b)$ be the probability of hitting the axes at $(0, 0)$ when starting from $(a, b)$. The base cases are $P(0, 0) = 1$ and $P(a, 0) = P(0, b) = 0$ for positive $a, b$. Otherwise,\n\n$$\nP(a, b) = \\frac{P(a-1, b) + P(a, b-1) + P(a-1, b-1)}{3}\n$$\n\nSince $P(a, b) = P(b, a)$, we only need half of the table:\n\n- $P(1,1) = \\frac{1}{3}, \\quad P(2,1) = \\frac{1}{9}, \\quad P(3,1) = \\frac{1}{27}, \\quad P(4,1) = \\frac{1}{81}$\n- $P(2,2) = \\frac{5}{27}, \\quad P(3,2) = \\frac{1}{9}, \\quad P(4,2) = \\frac{13}{243}$\n- $P(3,3) = \\frac{11}{81}, \\quad P(4,3) = \\frac{73}{729}$\n- $P(4,4) = \\frac{1}{3}\\left(\\frac{73}{729} + \\frac{73}{729} + \\frac{11}{81}\\right) = \\frac{245}{2187}$\n\nAs $2187 = 3^7$, the answer is $245 + 7 = \\boxed{252}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "aime-2023i-6",
+      "name": "Problem 6 (2023 AIME I)",
+      "url": "https://artofproblemsolving.com/wiki/index.php/2023_AIME_I_Problems/Problem_6",
+      "source": "AIME",
+      "difficulty": "Hard",
+      "isStarred": true,
+      "tags": [
+        "Expected Value",
+        "States"
+      ],
+      "statement": "Alice knows that $3$ red cards and $3$ black cards will be revealed to her one at a time in random order. Before each card is revealed, Alice must guess its color. If Alice plays optimally, the expected number of cards she will guess correctly is $\\frac{m}{n}$, where $m$ and $n$ are relatively prime positive integers. Find $m+n$.",
+      "interaction": {
+        "type": "integer",
+        "correct": "51"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "Alice's best guess is always whichever color has more cards left. Let $E(r, b)$ be the expected number of correct guesses with $r$ red and $b$ black cards remaining. She guesses the next card correctly with probability $\\frac{\\max(r, b)}{r + b}$, and then one card is removed:\n\n$$\nE(r, b) = \\frac{\\max(r, b)}{r + b} + \\frac{r}{r+b}E(r-1, b) + \\frac{b}{r+b}E(r, b-1)\n$$\n\nFor the base cases, if only one color remains then every guess is correct, so $E(k, 0) = E(0, k) = k$. Also, $E(r, b) = E(b, r)$. Filling in the values,\n\n$$\nE(1,1) = \\frac{3}{2}, \\quad E(2,1) = \\frac{7}{3}, \\quad E(3,1) = \\frac{13}{4}, \\quad E(2,2) = \\frac{17}{6}\n$$\n\n$$\nE(3,2) = \\frac{3}{5} + \\frac{3}{5} \\cdot \\frac{17}{6} + \\frac{2}{5} \\cdot \\frac{13}{4} = \\frac{18}{5}\n$$\n\n$$\nE(3,3) = \\frac{1}{2} + \\frac{18}{5} = \\frac{41}{10}\n$$\n\nSo $m + n = \\boxed{51}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "aime-2021ii-8",
+      "name": "Problem 8 (2021 AIME II)",
+      "url": "https://artofproblemsolving.com/wiki/index.php/2021_AIME_II_Problems/Problem_8",
+      "source": "AIME",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Probability",
+        "States"
+      ],
+      "statement": "An ant makes a sequence of moves on a cube where a move consists of walking from one vertex to an adjacent vertex along an edge of the cube. Initially the ant is at a vertex of the bottom face of the cube and chooses one of the three adjacent vertices to move to as its first move. For all moves after the first move, the ant does not return to its previous vertex, but chooses to move to one of the other two adjacent vertices. All choices are selected at random so that each of the possible moves is equally likely. The probability that after exactly $8$ moves that ant is at a vertex of the top face on the cube is $\\frac{m}{n}$, where $m$ and $n$ are relatively prime positive integers. Find $m + n$.",
+      "interaction": {
+        "type": "integer",
+        "correct": "49"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "**State.** The ant can't undo its last move, so we need to know which face it is on *and* whether its last move was vertical (between faces) or horizontal (along a face). Let $B_H, B_V, T_H, T_V$ be the probabilities, where the letter is the current face and the subscript is the type of the last move.\n\n**Transitions.** After a vertical move, the only vertical edge would undo it, so the next move is horizontal. After a horizontal move, one of the two choices is vertical and the other is horizontal, each with probability $\\frac{1}{2}$. So the new values are\n\n$$\nB_H' = B_V + \\frac{1}{2}B_H, \\quad T_H' = T_V + \\frac{1}{2}T_H, \\quad B_V' = \\frac{1}{2}T_H, \\quad T_V' = \\frac{1}{2}B_H\n$$\n\nAfter the first move, $B_H = \\frac{2}{3}$ and $T_V = \\frac{1}{3}$. Filling in the table:\n\n| Move | $B_H$ | $B_V$ | $T_H$ | $T_V$ |\n|---|---|---|---|---|\n| $1$ | $\\frac{2}{3}$ | $0$ | $0$ | $\\frac{1}{3}$ |\n| $2$ | $\\frac{1}{3}$ | $0$ | $\\frac{1}{3}$ | $\\frac{1}{3}$ |\n| $3$ | $\\frac{1}{6}$ | $\\frac{1}{6}$ | $\\frac{1}{2}$ | $\\frac{1}{6}$ |\n| $4$ | $\\frac{1}{4}$ | $\\frac{1}{4}$ | $\\frac{5}{12}$ | $\\frac{1}{12}$ |\n| $5$ | $\\frac{3}{8}$ | $\\frac{5}{24}$ | $\\frac{7}{24}$ | $\\frac{1}{8}$ |\n| $6$ | $\\frac{19}{48}$ | $\\frac{7}{48}$ | $\\frac{13}{48}$ | $\\frac{3}{16}$ |\n| $7$ | $\\frac{11}{32}$ | $\\frac{13}{96}$ | $\\frac{31}{96}$ | $\\frac{19}{96}$ |\n\nAfter move $8$, the probability of being on the top face is\n\n$$\nT_H' + T_V' = \\frac{19}{96} + \\frac{31}{192} + \\frac{11}{64} = \\frac{102}{192} = \\frac{17}{32}\n$$\n\nSo $m + n = \\boxed{49}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "aime-2021i-12",
+      "name": "Problem 12 (2021 AIME I)",
+      "url": "https://artofproblemsolving.com/wiki/index.php/2021_AIME_I_Problems/Problem_12",
+      "source": "AIME",
+      "difficulty": "Very Hard",
+      "isStarred": true,
+      "tags": [
+        "Expected Value",
+        "States"
+      ],
+      "statement": "Let $A_1A_2A_3\\ldots A_{12}$ be a dodecagon ($12$-gon). Three frogs initially sit at $A_4$, $A_8$, and $A_{12}$. At the end of each minute, simultaneously, each of the three frogs jumps to one of the two vertices adjacent to its current position, chosen randomly and independently with both choices being equally likely. All three frogs stop jumping as soon as two frogs arrive at the same vertex at the same time. The expected number of minutes until the frogs stop jumping is $\\frac{m}{n}$, where $m$ and $n$ are relatively prime positive integers. Find $m+n$.",
+      "interaction": {
+        "type": "integer",
+        "correct": "19"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "**State.** Only the gaps between the frogs matter, not their actual positions. The three gaps add to $12$. When two neighboring frogs jump, the gap between them changes by $-2$, $0$, or $2$, so the gaps always stay even. Up to order, the possible states are\n\n- $A$: gaps $4, 4, 4$ (the start)\n- $B$: gaps $2, 4, 6$\n- $C$: gaps $2, 2, 8$\n\nand the process ends once a gap reaches $0$.\n\n**Transitions.** There are $2^3 = 8$ equally likely ways for the frogs to jump. If all three jump the same way ($2$ of the $8$), no gap changes. Going through the other $6$ for each state:\n\n- From $A$: $2$ stay at $A$, and $6$ go to $B$.\n- From $B$: $4$ stay at $B$, $1$ goes to $A$, $1$ goes to $C$, and $2$ end the process.\n- From $C$: $2$ stay at $C$, $2$ go to $B$, and $4$ end the process.\n\nLet $a$, $b$, $c$ be the expected number of minutes remaining from each state:\n\n$$\na = 1 + \\frac{1}{4}a + \\frac{3}{4}b, \\qquad b = 1 + \\frac{1}{2}b + \\frac{1}{8}a + \\frac{1}{8}c, \\qquad c = 1 + \\frac{1}{4}c + \\frac{1}{4}b\n$$\n\nThe first gives $a = b + \\frac{4}{3}$, and the third gives $c = \\frac{1}{3}b + \\frac{4}{3}$. Multiplying the second by $8$ gives $4b = 8 + a + c$, so\n\n$$\n4b = 8 + \\frac{4}{3}b + \\frac{8}{3} \\implies \\frac{8}{3}b = \\frac{32}{3} \\implies b = 4\n$$\n\nHence $a = \\frac{16}{3}$, and $m + n = \\boxed{19}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "aime-2018ii-13",
+      "name": "Problem 13 (2018 AIME II)",
+      "url": "https://artofproblemsolving.com/wiki/index.php/2018_AIME_II_Problems/Problem_13",
+      "source": "AIME",
+      "difficulty": "Very Hard",
+      "isStarred": false,
+      "tags": [
+        "Probability",
+        "States",
+        "Parity"
+      ],
+      "statement": "Misha rolls a standard, fair six-sided die until she rolls $1-2-3$ in that order on three consecutive rolls. The probability that she will roll the die an odd number of times is $\\frac{m}{n}$ where $m$ and $n$ are relatively prime positive integers. Find $m+n$.",
+      "interaction": {
+        "type": "integer",
+        "correct": "647"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "**State.** Let $x$, $y$, $z$ be the probabilities that the number of rolls *remaining* is odd when Misha has made no progress, has just rolled a $1$, and has just rolled $1-2$.\n\n**Transitions.** Rolling once flips the parity. So the probability that an odd number remains now is $1$ minus the probability that an odd number remains *after* the next roll. When she finishes, $0$ rolls remain, which is even, so that contributes $0$. Note that rolling a $1$ always puts her in the second state.\n\n$$\nx = 1 - \\left(\\frac{1}{6}y + \\frac{5}{6}x\\right)\n$$\n\n$$\ny = 1 - \\left(\\frac{1}{6}z + \\frac{1}{6}y + \\frac{4}{6}x\\right)\n$$\n\n$$\nz = 1 - \\left(\\frac{1}{6}y + \\frac{4}{6}x\\right)\n$$\n\n**Solving.** Subtracting the third from the second, $y - z = -\\frac{1}{6}z$, so $z = \\frac{6}{5}y$. The first gives $y = 6 - 11x$. Multiplying the third by $6$,\n\n$$\n\\frac{36}{5}y = 6 - y - 4x \\implies 41y = 30 - 20x\n$$\n\nSubstituting $y$, we get $41(6 - 11x) = 30 - 20x$, so $216 = 431x$ and $x = \\frac{216}{431}$.\n\nSo $m + n = \\boxed{647}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    }
+  ]
+}
