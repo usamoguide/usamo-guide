@@ -1,0 +1,300 @@
+{
+  "MODULE_ID": "advanced-divisibility-gcd",
+  "practice": [
+    {
+      "uniqueId": "custom-two-lines-and-a-common-divisor",
+      "name": "Two Lines and a Common Divisor",
+      "url": "https://usamoguide.com/",
+      "source": "Custom",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Greatest common divisors (gcd)",
+        "Modular Arithmetic",
+        "Sequences"
+      ],
+      "statement": "Find the sum of all integers $1\\le n\\le150$ for which $\\gcd(12n+5,18n+1)>1$.",
+      "interaction": {
+        "type": "integer",
+        "correct": "918"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution\n\nWrite $A=12n+5$ and $B=18n+1$. Since $3A-2B=13$, the GCD divides the prime 13. It exceeds 1 exactly when both entries are divisible by 13.\n\nModulo 13 we have $A\\equiv5-n$, so $n\\equiv5\\pmod{13}$ is necessary. It also suffices, since then $B\\equiv5\\cdot5+1=26\\equiv0\\pmod{13}$.\n\nThe allowed values are $5+13k$ for $0\\le k\\le11$. The last is 148 and the next would be 161. Pairing the first and last terms gives a sum of\n$$\n\\frac{12(5+148)}{2}=\\boxed{918}.\n$$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "custom-rows-of-sevens",
+      "name": "Rows of Sevens",
+      "url": "https://usamoguide.com/",
+      "source": "Custom",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Greatest common divisors (gcd)",
+        "Divisibility / Factorization",
+        "Sequences"
+      ],
+      "statement": "Let $S_k$ be the positive integer whose decimal expansion consists of exactly $k$ copies of the digit 7. Find the sum of the digits of $\\gcd(S_{84},S_{126})$.",
+      "interaction": {
+        "type": "integer",
+        "correct": "294"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution\n\nMultiplying the decimal expansion by 10 shifts all its digits one place. Subtracting the original gives $9S_k=7(10^k-1)$. Scale both GCD entries by 9 before pulling out the factor 7.\n\n$$\n\\begin{aligned}\n9\\gcd(S_{84},S_{126})\n&=7\\gcd(10^{84}-1,10^{126}-1)\\\\\n&=7(10^{42}-1)=9S_{42}.\n\\end{aligned}\n$$\n\nThe middle equality uses the exponent rule with $\\gcd(84,126)=42$. Canceling 9 now gives a number with 42 sevens, so the digit sum is $\\boxed{42\\cdot7=294}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "custom-an-extra-factor-of-two",
+      "name": "An Extra Factor of Two",
+      "url": "https://usamoguide.com/",
+      "source": "Custom",
+      "difficulty": "Normal",
+      "isStarred": true,
+      "tags": [
+        "Greatest common divisors (gcd)",
+        "Modular Arithmetic",
+        "Divisibility / Factorization"
+      ],
+      "statement": "For positive integers $n$, find the largest possible value of $\\gcd(n^2+4,2n+4)$ and all $n$ attaining it.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution\n\nSet $t=n+2$. The entries are $t^2-4t+8$ and $2t$. Their GCD $D$ divides\n$$\n2(t^2-4t+8)-(t-4)(2t)=16.\n$$\nWe must keep the factor 2 in $2t$. Simply replacing the second entry by $t$ could change the GCD.\n\nIf $D=16$, then $8\\mid t$ because $16\\mid2t$. But then $t^2-4t+8\\equiv8\\pmod{16}$, a contradiction. Thus $D$ is a proper divisor of 16 and is at most 8.\n\nIf $D=8$, then $4\\mid t$. Conversely, if $4\\mid t$, then $8\\mid2t$ and each term of $t^2-4t+8$ is divisible by 8. The bound forces equality. This occurs already at $n=2$, and the full answer is\n$$\n\\boxed{D_{\\max}=8\\quad\\text{exactly when }n\\equiv2\\pmod4}.\n$$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "custom-a-prescribed-mixed-sign-gcd",
+      "name": "A Prescribed Mixed Sign GCD",
+      "url": "https://usamoguide.com/",
+      "source": "Custom",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "Greatest common divisors (gcd)",
+        "Modular Arithmetic",
+        "Divisibility / Factorization"
+      ],
+      "statement": "How many integers $1\\le n\\le720$ satisfy $\\gcd(3^{72}-1,3^n+1)=82$?",
+      "interaction": {
+        "type": "integer",
+        "correct": "60"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution\n\nLet $d=\\gcd(72,n)$. The mixed-sign formula gives 2 when $72/d$ is odd and $3^d+1$ when $72/d$ is even. Since $82=3^4+1$ and $72/4=18$ is even, the condition is equivalent to $d=4$.\n\nWrite $n=4k$. Then $1\\le k\\le180$ and $\\gcd(72,4k)=4\\gcd(18,k)$. We want $k$ divisible by neither 2 nor 3. Each block of six consecutive integers has exactly two such values, the residues 1 and 5 modulo 6. The answer is $\\boxed{30\\cdot2=60}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "custom-two-moving-exponents",
+      "name": "Two Moving Exponents",
+      "url": "https://usamoguide.com/",
+      "source": "Custom",
+      "difficulty": "Normal",
+      "isStarred": true,
+      "tags": [
+        "Greatest common divisors (gcd)",
+        "Modular Arithmetic",
+        "Polynomial operations"
+      ],
+      "statement": "Find the number of integers $1\\le n\\le2025$ for which\n$$\n\\gcd(3^{n^2+1}-1,3^{3n+1}-1)=242.\n$$",
+      "interaction": {
+        "type": "integer",
+        "correct": "202"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution\n\nBecause $242=3^5-1$, the exponent rule and strict increase of powers of 3 reduce the problem to $\\gcd(n^2+1,3n+1)=5$.\n\nThe second entry is coprime to 9, so we can multiply the first by 9. The identity\n$$\n9(n^2+1)-(3n-1)(3n+1)=10\n$$\nthen gives $\\gcd(n^2+1,3n+1)=\\gcd(10,3n+1)$.\n\nThis GCD is 5 exactly when $3n+1$ is an odd multiple of 5. Equivalently $n$ is even and $n\\equiv3\\pmod5$, or $n\\equiv8\\pmod{10}$. The list $8,18,\\ldots,2018$ has $\\boxed{202}$ terms."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "custom-two-plus-signs",
+      "name": "Two Plus Signs",
+      "url": "https://usamoguide.com/",
+      "source": "Custom",
+      "difficulty": "Hard",
+      "isStarred": true,
+      "tags": [
+        "Greatest common divisors (gcd)",
+        "Modular Arithmetic",
+        "Divisibility / Factorization"
+      ],
+      "statement": "Let $a\\ge2$ and $m,n\\ge1$ be integers, and let $d=\\gcd(m,n)$. Determine $\\gcd(a^m+1,a^n+1)$ in terms of $a,d$ and the parities of $m/d$ and $n/d$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution\n\nSet $x=a^d$, $r=m/d$, $s=n/d$ and $D=\\gcd(x^r+1,x^s+1)$. Since $r,s$ are coprime, they cannot both be even.\n\nIf their parities differ, the two ways of computing $x^{rs}$ give\n$$\n(-1)^s\\equiv(x^r)^s=(x^s)^r\\equiv(-1)^r\\pmod D.\n$$\nHence $D\\mid2$. If $a$ is odd, both entries are even and $D=2$. If $a$ is even, both entries are odd and $D=1$.\n\nIf $r,s$ are both odd, squaring the original congruences gives\n$$\nD\\mid\\gcd(x^{2r}-1,x^{2s}-1)=x^2-1\n$$\nsince $\\gcd(2r,2s)=2$. Now $x^r=x(x^2)^{(r-1)/2}\\equiv x\\pmod D$, so $D\\mid x+1$. Conversely $x+1$ divides both $x^r+1$ and $x^s+1$ because the exponents are odd. Thus\n$$\n\\boxed{D=\\begin{cases}\na^d+1 & \\text{if both are odd},\\\\\n\\gcd(2,a-1) & \\text{if their parities differ}.\n\\end{cases}}\n$$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "custom-two-bases-in-each-difference",
+      "name": "Two Bases in Each Difference",
+      "url": "https://usamoguide.com/",
+      "source": "Custom",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Greatest common divisors (gcd)",
+        "Factorization techniques",
+        "Modular Arithmetic"
+      ],
+      "statement": "Compute $\\gcd(5^{136}-2^{136},5^{220}-2^{220})$.",
+      "interaction": {
+        "type": "integer",
+        "correct": "609"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution\n\nLet $U_k=5^k-2^k$ for $k\\ge0$. The familiar exponent rule for $5^k-1$ needs a new argument here. For $m\\ge n\\ge1$ we have\n$$\nU_m-5^{m-n}U_n=2^n U_{m-n}.\n$$\nEvery $U_n$ with $n\\ge1$ is odd, so $2^n$ is coprime to $U_n$. It follows that\n$$\n\\gcd(U_m,U_n)=\\gcd(U_n,2^nU_{m-n})=\\gcd(U_n,U_{m-n}).\n$$\nAfter swapping if needed, we can subtract the smaller index from the larger repeatedly. The sum of the indices decreases, their GCD is unchanged, and we finish at $(\\gcd(m,n),0)$. Since $U_0=0$, the original GCD is $U_{\\gcd(m,n)}$.\n\nHere the successive nonzero remainders starting from 220 and 136 are $84,52,32,20,12,8,4$. Thus the answer is $U_4=625-16=\\boxed{609}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "custom-a-square-difference-of-cubes",
+      "name": "A Square Difference of Cubes",
+      "url": "https://usamoguide.com/",
+      "source": "Custom",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Greatest common divisors (gcd)",
+        "Perfect Squares",
+        "Factorization techniques"
+      ],
+      "statement": "Suppose $x>y$ are coprime positive integers and $x^3-y^3$ is a perfect square. Prove that $x-y$ is a square or three times a square, and give an example of each possibility.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution\n\nFactor $x^3-y^3=AB$, where $A=x-y$ and $B=x^2+xy+y^2$. Modulo $A$ we have $x\\equiv y$, so\n$$\n\\gcd(A,B)=\\gcd(A,3y^2)=\\gcd(A,3).\n$$\nThe cancellation is valid because $\\gcd(x-y,y)=\\gcd(x,y)=1$.\n\nWrite $h=\\gcd(A,B)$, so $h$ is 1 or 3. The integers $A/h$ and $B/h$ are coprime and their product $AB/h^2$ is a square. Indeed, $h^2\\mid AB$ implies that $h$ divides the square root of $AB$ by prime factorization. Each prime in $A/h$ contributes its full exponent to that square, so its exponent is even. Hence $A/h$ is a square.\n\nThis proves $\\boxed{x-y=t^2\\ \\text{or}\\ 3t^2}$ for a positive integer $t$. Both cases occur. The coprime pair $(8,7)$ gives $8^3-7^3=169=13^2$ with difference 1. The pair $(74,47)$ is coprime since $\\gcd(27,47)=1$, and $74^3-47^3=301401=549^2$ with difference $27=3\\cdot3^2$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "custom-counting-pairs-with-a-fixed-gcd",
+      "name": "Counting Pairs with a Fixed GCD",
+      "url": "https://usamoguide.com/",
+      "source": "Custom",
+      "difficulty": "Hard",
+      "isStarred": true,
+      "tags": [
+        "Greatest common divisors (gcd)",
+        "Diophantine Equations",
+        "Divisibility / Factorization"
+      ],
+      "statement": "How many ordered pairs $(x,y)$ of positive integers satisfy both $\\gcd(x,y)=84$ and $x+y\\mid x^2+y^2$?",
+      "interaction": {
+        "type": "integer",
+        "correct": "167"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution\n\nWrite $x=84u$ and $y=84v$, where $u,v$ are coprime positive integers. Set $s=u+v$. Dividing out 84, the second condition becomes\n$$\ns\\mid84(u^2+v^2).\n$$\nSince $v\\equiv-u\\pmod s$, this is equivalent to $s\\mid168u^2$. Also $\\gcd(s,u)=\\gcd(v,u)=1$, so the exact condition is $s\\mid168$.\n\nWe can count all possible sums at once. The fraction $u/s$ is reduced, lies strictly between 0 and 1, and has denominator dividing 168. Therefore\n$$\n\\frac{u}{s}=\\frac{k}{168}\n$$\nfor a unique integer $1\\le k\\le167$.\n\nConversely, reduce any such $k/168$ to lowest terms $u/s$. Its denominator divides 168. Put $v=s-u>0$. Then $\\gcd(u,v)=\\gcd(u,s)=1$, so $(84u,84v)$ works. Reduction is unique, and $u$ records the first coordinate, so this construction counts ordered pairs exactly once. The answer is $\\boxed{167}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "custom-divisors-that-keep-returning",
+      "name": "Divisors That Keep Returning",
+      "url": "https://usamoguide.com/",
+      "source": "Custom",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Greatest common divisors (gcd)",
+        "Multiplicative order",
+        "Pigeonhole principle"
+      ],
+      "statement": "For $n\\ge1$ let $H_n=\\gcd(2^n-1,3^n-1)$. Determine all positive integers $M$ such that $M\\mid H_n$ for infinitely many $n$. Deduce that the sequence $(H_n)$ is unbounded.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution\n\nEvery $2^n-1$ is odd and every $3^n-1$ is congruent to $-1$ modulo 3. Thus any divisor of even one $H_n$ is coprime to 6.\n\nConversely, suppose $\\gcd(M,6)=1$. The case $M=1$ works at every index. For $M>1$, two of the powers $2^0,2^1,\\ldots,2^M$ have the same residue modulo $M$, by the pigeonhole principle. Cancel the smaller power, which is coprime to $M$. This gives $2^u\\equiv1\\pmod M$ for some $u>0$. Applying the same argument to the base 3 gives $3^v\\equiv1\\pmod M$ for some $v>0$.\n\nEvery positive multiple of $uv$ is now an index $n$ with $M\\mid H_n$. This proves that the exact condition is $\\boxed{\\gcd(M,6)=1}$. Taking $M=6k+1$ for arbitrarily large positive integers $k$ produces terms $H_n\\ge M$, proving unboundedness."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "custom-fibonacci-numbers-far-apart",
+      "name": "Fibonacci Numbers Far Apart",
+      "url": "https://usamoguide.com/",
+      "source": "Custom",
+      "difficulty": "Very Hard",
+      "isStarred": false,
+      "tags": [
+        "Greatest common divisors (gcd)",
+        "Recurrence relations",
+        "Sequences"
+      ],
+      "statement": "Define $F_0=0$, $F_1=1$ and $F_{k+2}=F_{k+1}+F_k$ for $k\\ge0$. Find $\\gcd(F_{2024},F_{1331})$. Justify the rule you use for reducing the indices.",
+      "interaction": {
+        "type": "integer",
+        "correct": "89"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution\n\nFirst, consecutive terms are coprime. Subtracting $F_k$ from $F_{k+1}$ shows that $\\gcd(F_{k+1},F_k)=\\gcd(F_k,F_{k-1})$ for $k\\ge1$. Repeating gives $\\gcd(F_1,F_0)=1$.\n\nWe need a way to subtract indices. For $n\\ge1$ and $t\\ge0$,\n$$\nF_{n+t}=F_n F_{t+1}+F_{n-1}F_t.\n$$\nFor $t=0$ the right side is $F_n$, and for $t=1$ it is $F_n+F_{n-1}=F_{n+1}$. As functions of $t$, both sides satisfy the Fibonacci recurrence, so the identity follows by induction.\n\nTake $t=m-n$ for $m\\ge n\\ge1$. Reducing the identity modulo $F_n$ and using coprimality gives\n$$\n\\begin{aligned}\n\\gcd(F_m,F_n)&=\\gcd(F_{n-1}F_{m-n},F_n)\\\\\n&=\\gcd(F_{m-n},F_n).\n\\end{aligned}\n$$\nSubtracting the smaller index and swapping when needed decreases the sum of the indices until one is zero. The other is their original GCD $d$. Since $F_0=0$, the result is $F_d$.\n\nNow $1331=11^3$ and $2024=11\\cdot184$, where $11\\nmid184$. Hence $d=11$. The terms from $F_1$ through $F_{11}$ are $1,1,2,3,5,8,13,21,34,55,89$, giving $\\boxed{89}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "custom-an-eventually-repeating-gcd",
+      "name": "An Eventually Repeating GCD",
+      "url": "https://usamoguide.com/",
+      "source": "Custom",
+      "difficulty": "Very Hard",
+      "isStarred": true,
+      "tags": [
+        "Greatest common divisors (gcd)",
+        "Modular Arithmetic",
+        "Multiplicative order"
+      ],
+      "statement": "This is a variation on [IMO 2024, Problem 2](https://www.imo-official.org/assets/documents/problems/2024/2024_eng.pdf).\n\nFor positive integers $a,b$, define $G_n=\\gcd(a^n+b,b^n+a)$ for $n\\ge1$. Determine all ordered pairs $(a,b)$ such that $G_{n+2}=G_n$ for every sufficiently large $n$. A constant sequence is allowed.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution\n\nLet the equality hold for every $n\\ge N$, and set $M=ab+1$. Each of $a,b$ is coprime to $M$ since a common divisor with $M$ would divide $M-ab=1$.\n\nFor each base $c$ in $\\{a,b\\}$, two of $c^0,\\ldots,c^M$ coincide modulo $M$. Canceling the power with the smaller exponent gives a positive exponent $u$ with $c^u\\equiv1\\pmod M$. Choose a common multiple $T$ of the two exponents with $T-1\\ge N$. Then $a^T\\equiv b^T\\equiv1\\pmod M$.\n\nAt index $T-1$ we have\n$$\na(a^{T-1}+b)\\equiv b(b^{T-1}+a)\\equiv1+ab\\equiv0\\pmod M.\n$$\nCancel $a$ and $b$ in their respective products. This yields $M\\mid G_{T-1}=G_{T+1}$. At index $T+1$, both entries are congruent to $a+b$ modulo $M$. Hence $ab+1\\mid a+b$. Positivity gives\n$$\n(a-1)(b-1)=ab+1-(a+b)\\le0.\n$$\nBoth factors are nonnegative, so $a=1$ or $b=1$.\n\nConversely, if $a=1$, then $G_n=\\gcd(b+1,b^n+1)$. Modulo $b+1$ the second entry is congruent to $(-1)^n+1$. The GCD is therefore $b+1$ for odd $n$ and $\\gcd(b+1,2)$ for even $n$, so it repeats every two indices. Symmetry covers $b=1$. The complete set is $\\boxed{(1,k)\\ \\text{or}\\ (k,1),\\ k\\ge1}$ for integers $k$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    }
+  ]
+}

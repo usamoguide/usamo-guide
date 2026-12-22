@@ -271,7 +271,7 @@ const MODULE_ORDERING: { [key in SectionID]: Chapter[] } = {
     {
       name: 'Strong Number Theory',
       description: 'Lifting the exponent, orders, and deeper divisibility arguments.',
-      items: ['number-theory-advanced'],
+      items: ['number-theory-advanced', 'advanced-divisibility-gcd'],
     },
     {
       name: 'Vectors',
