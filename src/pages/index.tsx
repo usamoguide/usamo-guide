@@ -70,8 +70,9 @@ const builderProfiles = [
     imageSrc: 'images/pranav_pic_ioaa.jpg',
   },
   { name: 'Spursh Deshpande', role: 'CTO', imageSrc: 'images/CTO.jpeg' },
-  { name: 'Siddhant Arora', role: 'COO', imageSrc: 'images/COO.png' },
-  { name: 'Daniel Liao', role: 'CMO', imageSrc: 'images/CMO.jpeg' },
+  { name: 'Siddhant Arora', role: 'CCO', imageSrc: 'images/COO.png' },
+  { name: 'Abhyuday Santhosh', role: 'CFO & Vice-CCO', imageSrc: 'images/CFO.jpeg' },
+  { name: 'Aarav Ramesh', role: 'COO', imageSrc: 'images/Aarav.jpg' },
 ];
 
 function RevealSection({
@@ -243,299 +244,6 @@ export default function IndexPage({ path }): JSX.Element {
           />
         </svg>
       </div>
-
-      {/* Below hero: keep dark background but page-owned text stays vanilla/purple */}
-      <div
-        className="relative transition-colors duration-500"
-        style={{
-          background: PAGE_BG,
-          color: TEXT_PRIMARY,
-        }}
-      >
-        <div className="h-6 sm:h-10 md:h-16 2xl:h-24"></div>
-
-        <RevealSection className="px-6 sm:px-8 lg:px-10">
-          <div className="mx-auto grid w-full max-w-6xl items-center justify-center gap-8 pb-3 md:grid-cols-[auto_auto] md:gap-x-10 md:pl-8 lg:gap-x-14 lg:pl-10">
-            <div className="flex min-w-0 flex-col items-center">
-              <h2
-                className="text-center text-5xl font-bold md:text-6xl md:whitespace-nowrap xl:text-7xl"
-                style={{ color: TEXT_PRIMARY }}
-              >
-                Learn Contest Math
-              </h2>
-              <p
-                className="mx-auto mt-4 max-w-2xl text-center text-lg leading-relaxed font-medium md:text-xl 2xl:text-2xl"
-                style={{ color: TEXT_SECONDARY }}
-              >
-                Carefully designed for math contest students - available to
-                everyone, for free.
-              </p>
-            </div>
-            <div className="flex justify-center">
-              <img
-                src="/images/Lovemascot.png"
-                alt="Lovemascot"
-                className="h-32 w-auto shrink-0 object-contain md:h-40 lg:h-48 xl:h-56"
-              />
-            </div>
-          </div>
-        </RevealSection>
-
-        <div className={containerClasses}>
-          <div className="h-12 md:h-20 2xl:h-36"></div>
-
-          {/* Imported components may still have their own colors internally */}
-          <RevealSection delay={100}>
-            <div className="grid gap-6 lg:grid-cols-2">
-              <Feature
-                iconSrc="/images/feature-resources.png"
-                iconFallbackSrc="https://i.ibb.co/TD2gjPwB/feature-resources.png"
-                iconAlt="Resources icon"
-                iconClasses="bg-black"
-                title="Curated Resources"
-                blobClasses="[background-color:rgb(99,84,139)] hidden xl:block"
-                feature={<ResourcesFeature />}
-                fade="none"
-              >
-                Learn new topics from a vetted list of high-quality resources.
-                If one resource doesn't click, look at another!
-                <span className="mt-3 block">
-                  <Link to="/foundations" style={linkStyle}>
-                    Explore Foundations Resources
-                  </Link>
-                </span>
-              </Feature>
-
-              <Feature
-                iconSrc="/images/feature-problemsets.png"
-                iconFallbackSrc="https://i.ibb.co/S7mV5P3x/feature-problemsets.png"
-                iconAlt="Problemsets icon"
-                iconClasses="bg-black"
-                title="Extensive Problemsets"
-                blobClasses="bg-black"
-                feature={<ProblemsetsFeature />}
-                fade="none"
-              >
-                Practice each topic with extensive problemsets and solutions
-                covering a wide range of difficulties.
-                <span className="mt-3 block">
-                  <Link to="/problems" style={linkStyle}>
-                    Go to Problems Page
-                  </Link>
-                </span>
-              </Feature>
-            </div>
-          </RevealSection>
-
-          <div className="h-6 md:h-10 2xl:h-24"></div>
-
-          <RevealSection delay={150}>
-            <div className="grid gap-6 lg:grid-cols-2">
-              <Feature
-                iconSrc="/images/feature-progress.png"
-                iconFallbackSrc="https://i.ibb.co/hJbCbhn9/feature-progress.png"
-                iconAlt="Progress tracking icon"
-                iconClasses="bg-black"
-                title="Progress Tracking"
-                blobClasses="[background-color:rgb(99,84,139)]"
-                feature={<ProgressTrackingFeature />}
-                fade="none"
-              >
-                Use our progress-tracking tools to track your progress in the
-                Guide and stay motivated.
-                <span className="mt-3 block">
-                  <Link to="/dashboard" style={linkStyle}>
-                    Open Dashboard
-                  </Link>
-                </span>
-              </Feature>
-
-              <Feature
-                iconSrc="/images/feature-community.png"
-                iconFallbackSrc="https://i.ibb.co/gLmZWq6n/feature-community.png"
-                iconAlt="Community help icon"
-                iconClasses="bg-black"
-                title="Help when you need it"
-                blobClasses="bg-green-200 dark:bg-green-800"
-                feature={<div className=""></div>}
-                fade="none"
-              >
-                <span className="mb-4 block md:mb-8">
-                  Ask questions, share solutions, and learn from other contest
-                  students in our Discord community.
-                </span>
-
-                <a
-                  href="https://discord.gg/X2zx6u53XH"
-                  target="_blank"
-                  rel="noreferrer"
-                  style={linkStyle}
-                >
-                  Visit Discord Community →
-                </a>
-              </Feature>
-            </div>
-          </RevealSection>
-
-          <div className="h-16 md:h-20 2xl:h-36"></div>
-        </div>
-      </div>
-
-      {/* Section divider */}
-      <div
-        className="pointer-events-none mx-auto w-2/3"
-        style={{
-          height: '1px',
-          background: 'rgba(197, 139, 255, 0.45)',
-        }}
-      />
-      <div
-        className="relative transition-colors duration-500"
-        style={{
-          background: PAGE_BG,
-          color: TEXT_PRIMARY,
-        }}
-      >
-        {/* Light rays effect from divider line */}
-        <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-          <LightRays
-            raysOrigin="top-center"
-            raysColor="#bd9ee5"
-            raysSpeed={0.8}
-            lightSpread={0.5}
-            rayLength={2.5}
-            pulsating={true}
-            fadeDistance={1}
-            saturation={0.9}
-            followMouse={true}
-            mouseInfluence={0.1}
-            noiseAmount={0.05}
-            distortion={0.1}
-            className="custom-rays"
-          />
-        </div>
-        <div className="relative z-10">
-          <div className="h-16 md:h-24"></div>
-          <div className={containerClasses}>
-            <RevealSection>
-              <div className="mx-auto flex max-w-6xl flex-col items-center gap-12 text-center">
-                <div className="max-w-4xl">
-                  <h2
-                    className="text-center text-3xl font-bold tracking-tight md:text-4xl 2xl:text-5xl"
-                    style={{ color: TEXT_PRIMARY }}
-                  >
-                    Contribute to the Community.
-                  </h2>
-                  <div className="h-5"></div>
-                  <p
-                    className="mx-auto max-w-2xl text-center text-lg leading-relaxed md:text-xl"
-                    style={{ color: TEXT_SECONDARY }}
-                  >
-                    USAMO Guide is a student-run community dedicated to olympiad
-                    mathematics. Join us to write lessons, curate problem sets,
-                    and grow as a mentor alongside fellow contest enthusiasts.
-                  </p>
-                  <div className="h-7 md:h-9"></div>
-                  <div className="flex justify-center">
-                    <a
-                      href="https://docs.google.com/document/d/1AUNOq6OlVcSZN_gUPfvyhimlh9hA4GNvNaLdzyflX_8/edit?usp=sharing"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="purple-motion-effect inline-flex items-center justify-center rounded-full px-7 py-3 font-mono text-base leading-tight font-bold"
-                      style={
-                        {
-                          border: '1px solid rgba(240, 194, 255, 0.34)',
-                          background: '#6D3B9F',
-                          '--pme-color': '#F4EDEA',
-                          '--pme-hover-color': '#201C36',
-                          '--pme-wipe-bg': '#F0C2FF',
-                        } as React.CSSProperties
-                      }
-                    >
-                      Get Involved
-                    </a>
-                  </div>
-                </div>
-
-                <div className="w-full max-w-5xl">
-                  <div className="grid grid-cols-2 justify-items-center gap-x-6 gap-y-8 sm:grid-cols-2 md:grid-cols-4 md:gap-x-8 md:gap-y-10">
-                    {builderProfiles.map(builder => (
-                      <div
-                        key={builder.name}
-                        className="flex flex-col items-center text-center"
-                      >
-                        <div className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-full border border-white/10 bg-[#DAD7E2] shadow-[0_10px_30px_rgba(0,0,0,0.18)] md:h-28 md:w-28">
-                          {builder.imageSrc ? (
-                            <img
-                              src={builder.imageSrc}
-                              alt={builder.name}
-                              className="h-full w-full object-cover object-center"
-                              loading="lazy"
-                            />
-                          ) : (
-                            <div
-                              className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#F4EDEA] via-[#D9D2E8] to-[#B89BCF]"
-                              aria-hidden="true"
-                            >
-                              <span className="font-mono text-2xl font-bold tracking-tight text-[#4A345B] md:text-3xl">
-                                {builder.name
-                                  .split(' ')
-                                  .map(part => part[0])
-                                  .slice(0, 2)
-                                  .join('')}
-                              </span>
-                            </div>
-                          )}
-                        </div>
-                        <div className="mt-3 max-w-[11rem]">
-                          <p
-                            className="text-sm font-semibold md:text-base"
-                            style={{ color: TEXT_PRIMARY }}
-                          >
-                            {builder.name}
-                          </p>
-                          <p
-                            className="mt-1 text-xs leading-5 md:text-sm"
-                            style={{ color: TEXT_MUTED }}
-                          >
-                            {builder.role}
-                          </p>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-                <div className="h-16 md:h-24"></div>
-              </div>
-            </RevealSection>
-          </div>
-        </div>
-      </div>
-      {/* Begin International Ambassador Program */}
-      <div
-        className="relative transition-colors duration-500"
-        style={{
-          background: PAGE_BG,
-          color: TEXT_PRIMARY,
-        }}
-      >
-        <div className={containerClasses}>
-          <RevealSection>
-            <p
-              className="mx-auto max-w-2xl text-center text-base md:text-lg"
-              style={{ color: TEXT_SECONDARY }}
-            >
-              We also run an{' '}
-              <Link to="/ambassadors" style={linkStyle}>
-                International Ambassador Program
-              </Link>{' '}
-              - olympiad students representing USAMO Guide in nine countries so
-              far.
-            </p>
-          </RevealSection>
-        </div>
-      </div>
-      {/* End International Ambassador Program */}
       {/* Begin FAQ */}
       <div
         className="relative transition-colors duration-500"
@@ -550,14 +258,14 @@ export default function IndexPage({ path }): JSX.Element {
               className={sectionHeadingClasses}
               style={{ color: TEXT_PRIMARY }}
             >
-              Frequently asked questions
+              What does USAMO Guide do? 
             </h2>
             <p
               className={classNames(sectionSubtitleClasses, 'mt-4')}
               style={{ color: TEXT_SECONDARY }}
             >
-              The essentials about the competition path, how the Guide works,
-              and how to get involved.
+              We <em style={{ color: MAUVE }}>Make, Collect, Publish</em> all the resources one needs to prepare for Math Olympiads. 
+              And, yes! Everything is Free & Open-Source. 
             </p>
           </RevealSection>
           <div className="pt-10 md:pt-16">
@@ -716,7 +424,7 @@ export default function IndexPage({ path }): JSX.Element {
                   <div className="mt-6">
                     <FaqCard
                       id="contribute"
-                      question="How can I contribute?"
+                      question="Can I contribute?"
                       isOpen={openFaqs.contribute}
                       onToggle={() => toggleFaq('contribute')}
                     >
@@ -763,6 +471,157 @@ export default function IndexPage({ path }): JSX.Element {
         </div>
       </div>
       {/*End FAQ*/}
+      {/* Section divider */}
+      <div
+        className="pointer-events-none mx-auto w-2/3"
+        style={{
+          height: '1px',
+          background: 'rgba(197, 139, 255, 0.45)',
+        }}
+      />
+      <div
+        className="relative transition-colors duration-500"
+        style={{
+          background: PAGE_BG,
+          color: TEXT_PRIMARY,
+        }}
+      >
+        {/* Light rays effect from divider line */}
+        <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+          <LightRays
+            raysOrigin="top-center"
+            raysColor="#bd9ee5"
+            raysSpeed={0.8}
+            lightSpread={0.5}
+            rayLength={2.5}
+            pulsating={true}
+            fadeDistance={1}
+            saturation={0.9}
+            followMouse={true}
+            mouseInfluence={0.1}
+            noiseAmount={0.05}
+            distortion={0.1}
+            className="custom-rays"
+          />
+        </div>
+        <div className="relative z-10">
+          <div className="h-16 md:h-24"></div>
+          <div className={containerClasses}>
+            <RevealSection>
+              <div className="mx-auto flex max-w-6xl flex-col items-center gap-12 text-center">
+                <div className="max-w-4xl">
+                  <h2
+                    className="text-center text-3xl font-bold tracking-tight md:text-4xl 2xl:text-5xl"
+                    style={{ color: TEXT_PRIMARY }}
+                  >
+                    Join our Community.
+                  </h2>
+                  <div className="h-5"></div>
+                  <p
+                    className="mx-auto max-w-2xl text-center text-lg leading-relaxed font-normal md:text-xl"
+                    style={{ color: TEXT_SECONDARY }}
+                  >
+                    USAMO Guide is a fully student-run community. Join us to learn all there is to Math Olympaids or Contribute by writing lessons, curating problem sets, and growing as a mentor alongside fellow contest enthusiasts.
+                  </p>
+                  <div className="h-7 md:h-9"></div>
+                  <div className="flex flex-wrap justify-center gap-3">
+                    <a
+                      href="https://discord.gg/WZge4DWUuy"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="hero-nav-cta hero-nav-typography inline-flex h-11 shrink-0 items-center justify-center rounded-full px-5 whitespace-nowrap no-underline"
+                    >
+                      Join the community
+                    </a>
+                    <a
+                      href="https://docs.google.com/document/d/1AUNOq6OlVcSZN_gUPfvyhimlh9hA4GNvNaLdzyflX_8/edit?usp=sharing"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="hero-nav-cta hero-nav-typography inline-flex h-11 shrink-0 items-center justify-center rounded-full px-5 whitespace-nowrap no-underline"
+                    >
+                      Contribute to Us
+                    </a>
+                  </div>
+                </div>
+
+                <div className="w-full max-w-5xl">
+                  <div className="grid grid-cols-2 justify-items-center gap-x-6 gap-y-8 sm:grid-cols-2 md:grid-cols-5 md:gap-x-8 md:gap-y-10">
+                    {builderProfiles.map(builder => (
+                      <div
+                        key={builder.name}
+                        className="flex flex-col items-center text-center"
+                      >
+                        <div className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-full border border-white/10 bg-[#DAD7E2] shadow-[0_10px_30px_rgba(0,0,0,0.18)] md:h-28 md:w-28">
+                          {builder.imageSrc ? (
+                            <img
+                              src={builder.imageSrc}
+                              alt={builder.name}
+                              className="h-full w-full object-cover object-center"
+                              loading="lazy"
+                            />
+                          ) : (
+                            <div
+                              className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#F4EDEA] via-[#D9D2E8] to-[#B89BCF]"
+                              aria-hidden="true"
+                            >
+                              <span className="font-mono text-2xl font-bold tracking-tight text-[#4A345B] md:text-3xl">
+                                {builder.name
+                                  .split(' ')
+                                  .map(part => part[0])
+                                  .slice(0, 2)
+                                  .join('')}
+                              </span>
+                            </div>
+                          )}
+                        </div>
+                        <div className="mt-3 max-w-[11rem]">
+                          <p
+                            className="text-sm font-semibold md:text-base"
+                            style={{ color: TEXT_PRIMARY }}
+                          >
+                            {builder.name}
+                          </p>
+                          <p
+                            className="mt-1 text-xs leading-5 md:text-sm"
+                            style={{ color: TEXT_MUTED }}
+                          >
+                            {builder.role}
+                          </p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                <div className="h-8 md:h-12"></div>
+              </div>
+            </RevealSection>
+          </div>
+        </div>
+      </div>
+      {/* Begin International Ambassador Program */}
+      <div
+        className="relative transition-colors duration-500"
+        style={{
+          background: PAGE_BG,
+          color: TEXT_PRIMARY,
+        }}
+      >
+        <div className={containerClasses}>
+          <RevealSection>
+            <p
+              className="mx-auto max-w-2xl text-center text-base md:text-lg"
+              style={{ color: TEXT_SECONDARY }}
+            >
+              Also, Check out our {' '}
+              <Link to="/ambassadors" style={linkStyle}>
+                International Ambassador Program 
+              </Link>{' '}
+            </p>
+          </RevealSection>
+        </div>
+      </div>
+      <div className="h-16 md:h-24"></div>
+      {/* End International Ambassador Program */}
       <footer className="relative overflow-hidden bg-[#0F1020] text-[#F4EDEA]">
         <div className="relative mx-auto max-w-7xl px-6 pt-16 pb-10 lg:px-10 lg:pt-20">
           <div className="grid gap-12 lg:grid-cols-[minmax(0,1.35fr)_repeat(3,minmax(0,0.75fr))] lg:gap-16">

@@ -23,7 +23,6 @@ const heroNavDropdowns: Record<string, HeroNavItem[]> = {
   ],
   Resources: [
     { label: 'Other Useful Resources', href: '/general/other-resources' },
-    { label: 'USAMO Contests', href: 'https://contests.usamoguide.com/' },
     {
       label: 'Past AMC/AIME',
       href: 'https://artofproblemsolving.com/wiki/index.php/AMC_Problems_and_Solutions',
@@ -33,7 +32,7 @@ const heroNavDropdowns: Record<string, HeroNavItem[]> = {
 
 const heroNavLinks = [
   { label: 'Problems', href: '/problems' },
-  { label: 'Contests', href: 'https://contests.usamoguide.com/' },
+  { label: 'Contests', href: 'https://www.olympiad4everyone.com/' },
   { label: 'Philosophy', href: '/philosophy' },
   { label: 'Sponsors', href: '/sponsors' },
   { label: 'Contact Us', href: '/contact-us' },
