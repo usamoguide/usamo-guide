@@ -43,13 +43,18 @@ const builderProfiles = [
   },
   {
     name: 'Siddhant Arora',
-    role: 'COO',
+    role: 'CCO',
     imageSrc: '/images/landing/team/siddhant.webp',
   },
   {
-    name: 'Daniel Liao',
-    role: 'CMO',
-    imageSrc: '/images/landing/team/daniel.webp',
+    name: 'Abhyuday Santhosh',
+    role: 'CFO & Vice-CCO',
+    imageSrc: '/images/landing/team/abhyuday.webp',
+  },
+  {
+    name: 'Aarav Ramesh',
+    role: 'COO',
+    imageSrc: '/images/landing/team/aarav.webp',
   },
 ];
 
@@ -267,7 +272,7 @@ const faqs: { id: string; question: string; answer: React.ReactNode }[] = [
   },
   {
     id: 'contribute',
-    question: 'How can I contribute?',
+    question: 'Can I contribute?',
     answer: (
       <>
         Please do. Fix a typo, rewrite a confusing explanation, add a problem,
@@ -431,29 +436,66 @@ export default function IndexPage({ path }): JSX.Element {
             </div>
           </section>
 
+          {/* FAQ */}
+          <section className="lx-section" aria-labelledby="faq-heading">
+            <div className="landing-wrap lx-split">
+              <div className="lg:sticky lg:top-12">
+                <h2 id="faq-heading" className="lx-h2">
+                  What does USAMO Guide do?
+                </h2>
+                <p className="lx-body mt-5">
+                  We <em>Make, Collect, Publish</em> all the resources one needs
+                  to prepare for Math Olympiads. And, yes! Everything is Free
+                  &amp; Open-Source.
+                </p>
+              </div>
+              <div className="lx-faq">
+                {faqs.map(faq => (
+                  <div key={faq.id} id={`faq-${faq.id}`}>
+                    <h3>{faq.question}</h3>
+                    <p className="lx-faq-answer">{faq.answer}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
           {/* Contribute */}
           <section className="lx-section" aria-labelledby="contribute-heading">
             <div className="landing-wrap">
               <div className="lx-split">
                 <h2 id="contribute-heading" className="lx-h2">
-                  Contribute to the Community.
+                  Join our Community.
                 </h2>
                 <div>
                   <p className="lx-body">
-                    USAMO Guide is a student-run community dedicated to olympiad
-                    mathematics. Join us to write lessons, curate problem sets,
-                    and grow as a mentor alongside fellow contest enthusiasts.
+                    USAMO Guide is a fully student-run community. Join us to
+                    learn all there is to Math Olympiads or Contribute by
+                    writing lessons, curating problem sets, and growing as a
+                    mentor alongside fellow contest enthusiasts.
                   </p>
-                  <a
-                    href="https://docs.google.com/document/d/1AUNOq6OlVcSZN_gUPfvyhimlh9hA4GNvNaLdzyflX_8/edit?usp=sharing"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="btn btn-primary btn-arrow mt-8"
-                  >
-                    Get Involved
-                    <ArrowUpRight aria-hidden="true" strokeWidth={2.25} />
-                    <span className="sr-only"> (opens in a new tab)</span>
-                  </a>
+                  <div className="mt-8 flex flex-wrap gap-3">
+                    <a
+                      href={DISCORD_URL}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="btn btn-primary btn-arrow"
+                    >
+                      Join the community
+                      <ArrowUpRight aria-hidden="true" strokeWidth={2.25} />
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                    <a
+                      href="https://docs.google.com/document/d/1AUNOq6OlVcSZN_gUPfvyhimlh9hA4GNvNaLdzyflX_8/edit?usp=sharing"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="btn btn-secondary btn-arrow"
+                    >
+                      Contribute to Us
+                      <ArrowUpRight aria-hidden="true" strokeWidth={2.25} />
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  </div>
                 </div>
               </div>
 
@@ -480,36 +522,11 @@ export default function IndexPage({ path }): JSX.Element {
               </ul>
 
               <p className="lx-body lx-ambassadors">
-                We also run an{' '}
+                Also, Check out our{' '}
                 <Link to="/ambassadors" className="lx-link">
                   International Ambassador Program
-                </Link>{' '}
-                &ndash; olympiad students representing USAMO Guide in nine
-                countries so far.
+                </Link>
               </p>
-            </div>
-          </section>
-
-          {/* FAQ */}
-          <section className="lx-section" aria-labelledby="faq-heading">
-            <div className="landing-wrap lx-split">
-              <div className="lg:sticky lg:top-12">
-                <h2 id="faq-heading" className="lx-h2">
-                  Frequently asked questions
-                </h2>
-                <p className="lx-body mt-5">
-                  The essentials about the competition path, how the Guide
-                  works, and how to get involved.
-                </p>
-              </div>
-              <div className="lx-faq">
-                {faqs.map(faq => (
-                  <div key={faq.id} id={`faq-${faq.id}`}>
-                    <h3>{faq.question}</h3>
-                    <p className="lx-faq-answer">{faq.answer}</p>
-                  </div>
-                ))}
-              </div>
             </div>
           </section>
         </main>

@@ -12,6 +12,7 @@ const APPLY_MAILTO = `mailto:${APPLY_EMAIL}?subject=Ambassador%20Program`;
 
 /** Countries with an ambassador already onboarded. */
 const countries = [
+  'United States of America',
   'Kosovo',
   'Algeria',
   'United Arab Emirates',
@@ -21,6 +22,7 @@ const countries = [
   'Syria',
   'Singapore',
   'United Kingdom',
+  'New Zealand',
 ];
 
 const duties = [
@@ -36,7 +38,7 @@ export default function AmbassadorsPage(props: PageProps) {
     <Layout>
       <SEO
         title="International Ambassador Program"
-        description="Olympiad-level students represent USAMO Guide in their own countries. Nine chapters so far."
+        description="Olympiad-level students represent USAMO Guide in their own countries. 27 chapters so far."
         image={null}
         pathname={props.path}
       />
@@ -59,7 +61,7 @@ export default function AmbassadorsPage(props: PageProps) {
             <p className="mt-4 text-lg" style={{ color: TEXT_SECONDARY }}>
               Good olympiad prep is scarce or expensive in most of the world. So
               we hand USAMO Guide to olympiad-level students in those countries
-              and let them run it locally. Nine ambassadors are onboarded so
+              and let them run it locally. 30 ambassadors are onboarded so
               far.
             </p>
           </header>

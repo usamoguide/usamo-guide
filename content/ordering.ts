@@ -271,7 +271,7 @@ const MODULE_ORDERING: { [key in SectionID]: Chapter[] } = {
     {
       name: 'Strong Number Theory',
       description: 'Lifting the exponent, orders, and deeper divisibility arguments.',
-      items: ['number-theory-advanced'],
+      items: ['number-theory-advanced', 'advanced-divisibility-gcd'],
     },
     {
       name: 'Vectors',
@@ -282,6 +282,11 @@ const MODULE_ORDERING: { [key in SectionID]: Chapter[] } = {
       name: 'Advanced Counting',
       description: 'Generating functions, bijections, and harder combinatorial arguments.',
       items: ['counting-advanced'],
+    },
+    {
+      name: 'Advanced Probability',
+      description: 'States, random processes, and expected value.',
+      items: ['advanced-probability-expected-value'],
     },
     {
       name: 'Calculus',
@@ -308,7 +313,7 @@ const MODULE_ORDERING: { [key in SectionID]: Chapter[] } = {
     {
       name: 'Polynomials & Roots',
       description: 'Root bounding, irreducibility, and polynomial manipulation.',
-      items: ['polynomials-roots'],
+      items: ['polynomials-root-techniques'],
     },
     {
       name: 'Advanced Geometry',
@@ -324,7 +329,7 @@ const MODULE_ORDERING: { [key in SectionID]: Chapter[] } = {
     {
       name: 'Trig in Contests',
       description: 'Contest-specific trig tricks and identities.',
-      items: ['trig-contests'],
+      items: ['trigonometry-aime'],
     },
     {
       name: 'Inequalities (AIME Level)',

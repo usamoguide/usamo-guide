@@ -24,7 +24,6 @@ const heroNavDropdowns: Record<string, HeroNavItem[]> = {
   ],
   Resources: [
     { label: 'Other Useful Resources', href: '/resources' },
-    { label: 'USAMO Contests', href: 'https://contests.usamoguide.com/' },
     {
       label: 'Past AMC/AIME',
       href: 'https://artofproblemsolving.com/wiki/index.php/AMC_Problems_and_Solutions',
