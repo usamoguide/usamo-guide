@@ -1,104 +1,90 @@
-/* Use self-hosted Phantom Sans font files from static/Font. */
+/* Self-hosted variable fonts (OFL). One file per subset covers every weight.
+   Inter matches KaTeX's math well (the pairing USACO Guide uses). */
 @font-face {
-  font-family: 'Phantom Sans';
+  font-family: 'Inter';
   font-style: normal;
-  font-weight: 100;
+  font-weight: 100 900;
   font-display: swap;
-  src: url('/Font/PhantomSans0.8-Thin.ttf') format('truetype');
+  src: url('/Font/inter/inter-latin.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
 }
-
 @font-face {
-  font-family: 'Phantom Sans';
+  font-family: 'Inter';
   font-style: normal;
-  font-weight: 300;
+  font-weight: 100 900;
   font-display: swap;
-  src: url('/Font/PhantomSans0.8-Light.ttf') format('truetype');
+  src: url('/Font/inter/inter-latin-ext.woff2') format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
+    U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
-
 @font-face {
-  font-family: 'Phantom Sans';
-  font-style: normal;
-  font-weight: 350;
-  font-display: swap;
-  src: url('/Font/PhantomSans0.8-Book.ttf') format('truetype');
-}
-
-@font-face {
-  font-family: 'Phantom Sans';
+  font-family: 'Inter';
   font-style: italic;
-  font-weight: 350;
+  font-weight: 100 900;
   font-display: swap;
-  src: url('/Font/PhantomSans0.8-BookItalic.ttf') format('truetype');
+  src: url('/Font/inter/inter-italic-latin.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
 }
-
 @font-face {
-  font-family: 'Phantom Sans';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url('/Font/PhantomSans0.8-Regular.ttf') format('truetype');
-}
-
-@font-face {
-  font-family: 'Phantom Sans';
+  font-family: 'Inter';
   font-style: italic;
-  font-weight: 400;
+  font-weight: 100 900;
   font-display: swap;
-  src: url('/Font/PhantomSans0.8-Italic.ttf') format('truetype');
+  src: url('/Font/inter/inter-italic-latin-ext.woff2') format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
+    U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
-
 @font-face {
-  font-family: 'Phantom Sans';
+  font-family: 'JetBrains Mono';
   font-style: normal;
-  font-weight: 500;
+  font-weight: 100 800;
   font-display: swap;
-  src: url('/Font/PhantomSans0.8-Medium.ttf') format('truetype');
+  src: url('/Font/jetbrains/jetbrains-mono-latin.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
 }
-
 @font-face {
-  font-family: 'Phantom Sans';
-  font-style: italic;
-  font-weight: 500;
-  font-display: swap;
-  src: url('/Font/PhantomSans0.8-MedItalic.ttf') format('truetype');
-}
-
-@font-face {
-  font-family: 'Phantom Sans';
+  font-family: 'JetBrains Mono';
   font-style: normal;
-  font-weight: 600;
+  font-weight: 100 800;
   font-display: swap;
-  src: url('/Font/PhantomSans0.8-Semibold.ttf') format('truetype');
-}
-
-@font-face {
-  font-family: 'Phantom Sans';
-  font-style: italic;
-  font-weight: 600;
-  font-display: swap;
-  src: url('/Font/PhantomSans0.8-SemboldItalic.ttf') format('truetype');
-}
-
-@font-face {
-  font-family: 'Phantom Sans';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url('/Font/PhantomSans0.8-Bold.ttf') format('truetype');
-}
-
-@font-face {
-  font-family: 'Phantom Sans';
-  font-style: italic;
-  font-weight: 700;
-  font-display: swap;
-  src: url('/Font/PhantomSans0.8-BoldItalic.ttf') format('truetype');
+  src: url('/Font/jetbrains/jetbrains-mono-latin-ext.woff2') format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
+    U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 @import 'tailwindcss';
+@import './vendor/instantsearch-algolia.css' layer(base);
 @import './theme.css' layer(base);
 
 @theme {
+  /* Neutral grays (Tailwind's default gray is blue-tinted and fought the ink palette). */
+  --color-gray-50: #f7f5f3;
+  --color-gray-100: #eeebe8;
+  --color-gray-200: #e0dcd8;
+  --color-gray-300: #c9c4bf;
+  --color-gray-400: #a29d98;
+  --color-gray-500: #7b7671;
+  --color-gray-600: #5a5652;
+  --color-gray-700: #3b3836;
+  --color-gray-800: #232126;
+  --color-gray-900: #151418;
+  --color-gray-950: #0c0b0f;
+
   --color-dark-surface: #101010; /* updated surface base */
   /* replace white-based emphasis with cream-based emphasis */
   --color-dark-high-emphasis: rgba(244, 237, 234, 0.9);
@@ -107,11 +93,15 @@
 }
 
 @import './generalStyles.css' layer(components);
+@import './figure-tones.css' layer(components);
 @import './components.css' layer(components);
+@import './landing.css' layer(components);
+@import './landing-tour.css' layer(components);
 @import './syllabus.css' layer(components);
 @import './link-with-progress.css' layer(components);
 @import './anchor.css' layer(utilities);
 @import './animations.css' layer(utilities);
+@import './algolia-overrides.css' layer(components);
 
 @source "../../src/components";
 @source "../../src/context";
@@ -141,7 +131,25 @@
   ::backdrop,
   ::file-selector-button {
     border-color: var(--color-gray-200, currentColor);
+  }
+
+  /*
+    The family is set once and inherited. Setting it on every element (as
+    this block used to) cut KaTeX's inheritance: its upright digits and
+    operators rely on inheriting KaTeX_Main from .katex, and rendered in
+    Inter instead.
+  */
+  html {
     font-family: var(--font-family);
+  }
+
+  button,
+  input,
+  select,
+  textarea,
+  optgroup,
+  ::file-selector-button {
+    font-family: inherit;
   }
 
   button,
@@ -153,23 +161,50 @@
     cursor: default;
   }
 
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+
+  code,
+  kbd,
+  samp,
+  pre {
+    font-family: var(--font-code);
+  }
+
   ::selection {
-    background: #f5f0fa;
-    color: #171413;
+    background: var(--brand-red);
+    color: var(--brand-ink);
   }
 
-  ::-moz-selection {
-    background: #f5f0fa;
-    color: #171413;
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
   }
 
-  .markdown ::selection {
-    background: #f5f0fa;
-    color: #171413;
+  html.dark {
+    color-scheme: dark;
+    scrollbar-color: rgba(244, 237, 234, 0.22) transparent;
+    caret-color: var(--brand-red);
   }
 
-  .markdown ::-moz-selection {
-    background: #f5f0fa;
-    color: #171413;
+  a {
+    text-underline-offset: 0.2em;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 }

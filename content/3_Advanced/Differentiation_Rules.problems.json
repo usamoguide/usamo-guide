@@ -16,6 +16,131 @@
       "solutionMetadata": {
         "kind": "none"
       }
+    },
+    {
+      "uniqueId": "harvard-mit-mathematics-tournament-0ig4",
+      "name": "Harvard-MIT Mathematics Tournament #0ig4",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Mathematics Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Calculus",
+        "Derivatives",
+        "Differential Calculus",
+        "Differential Equations"
+      ],
+      "statement": "Problem:\nLet $f: \\mathbf{R} \\rightarrow \\mathbf{R}$ be a smooth function such that $f'(x)^2 = f(x) f''(x)$ for all $x$. Suppose $f(0) = 1$ and $f^{(4)}(0) = 9$. Find all possible values of $f'(0)$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution: $\\pm \\sqrt{3}$\nLet $f'(0) = a$. Then the equation gives $f''(0) = a^2$. Differentiating the given equation gives\n$$\n2 f'(x) f''(x) = f(x) f'''(x) + f'(x) f''(x)\n$$\nor $f'(x) f''(x) = f(x) f'''(x)$. Differentiating once more gives\n$$\nf'(x) f'''(x) + f''(x)^2 = f(x) f^{(4)}(x) + f'(x) f'''(x)\n$$\nor $f''(x)^2 = f(x) f^{(4)}(x)$, giving $9 = f^{(4)}(0) = a^4$. Thus $a = \\pm \\sqrt{3}$. These are indeed both attainable by $f(x) = e^{\\pm x \\sqrt{3}}$.\n\nAlternative Solution: Rewrite the given equation as $\\frac{f''(x)}{f'(x)} = \\frac{f'(x)}{f(x)}$. Integrating both sides gives $\\ln f'(x) = \\ln f(x) + C_1$, and exponentiating gives $f'(x) = C f(x)$. This has solution $f(x) = A e^{C x}$ for constants $A$ and $C$. Since $f(0) = 1$, $A = 1$, and differentiating we find that $C^4 = f^{(4)}(0) = 9$, yielding $f'(0) = C = \\pm \\sqrt{3}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "harvard-mit-mathematics-tournament-0iv1",
+      "name": "Harvard-MIT Mathematics Tournament #0iv1",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Mathematics Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Calculus",
+        "Derivatives",
+        "Differential Calculus",
+        "Integral Calculus"
+      ],
+      "statement": "Problem:\n\nThe differentiable function $F: \\mathbb{R} \\rightarrow \\mathbb{R}$ satisfies $F(0) = -1$ and\n$$\n\\frac{d}{d x} F(x) = \\sin (\\sin (\\sin (\\sin (x)))) \\cdot \\cos (\\sin (\\sin (x))) \\cdot \\cos (\\sin (x)) \\cdot \\cos (x)\n$$\nFind $F(x)$ as a function of $x$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nSubstituting $u = \\sin (\\sin (\\sin (x)))$, we find\n$$\nF(x) = \\int \\sin (u) \\, d u = -\\cos (u) + C\n$$\nfor some $C$. Since $F(0) = -1$ we find $C = 0$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "66th-romanian-mathematical-olympiad-0blt",
+      "name": "66th ROMANIAN MATHEMATICAL OLYMPIAD #0blt",
+      "url": "https://usamoguide.com/",
+      "source": "66th ROMANIAN MATHEMATICAL OLYMPIAD",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Applications",
+        "Calculus",
+        "Derivatives",
+        "Differential Calculus"
+      ],
+      "statement": "Find all differentiable functions $f : \\mathbb{R} \\to \\mathbb{R}$ for which:\ni) $f'(x) = 0$, for all $x \\in \\mathbb{Z}$;\nii) if $f'(x) = 0$ for some $x \\in \\mathbb{R}$, then $f(x) = 0$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nObviously, one solution is the zero function. Suppose now that $f : \\mathbb{R} \\to \\mathbb{R}$ is another solution. Then $f$ is continuous and $f(x) = f'(x) = 0$, for all $x \\in \\mathbb{Z}$. Consider $x_0 \\in \\mathbb{R} \\setminus \\mathbb{Z}$ such that $f(x_0) \\neq 0$, and let $k = \\lfloor x_0 \\rfloor \\in \\mathbb{Z}$.\n\nAccording to Weierstrass theorem, $f$ is bounded on $[k, k + 1]$ and one can find $x_1, x_2 \\in [k, k + 1]$ such that\n$$\nf(x_1) \\leq f(x) \\leq f(x_2), \\forall x \\in [k, k + 1].\n$$\nIf $f(x_0) > 0$, then $f(x_2) > 0$, hence $x_2 \\in (k, k+1)$ is a local maximum for $f$, so $f'(x_2) = 0$, according to Fermat's interior extremum theorem. But then, from (ii), $f(x_2) = 0$, which is a contradiction.\n\nIn a similar way we discard the case $f(x_0) < 0$.\n\nWe conclude that the zero function is the only solution."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "romanian-mathematical-olympiad-0b8g",
+      "name": "Romanian Mathematical Olympiad #0b8g",
+      "url": "https://usamoguide.com/",
+      "source": "Romanian Mathematical Olympiad",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Applications",
+        "Calculus",
+        "Derivatives",
+        "Differential Calculus"
+      ],
+      "statement": "Let $a < c < b$ be real numbers and let $f : [a, b] \\to \\mathbb{R}$ be a function continuous at $c$. Show that if $f$ is the derivative of a function $F_a$ on $[a, c)$, and also the derivative of a function $F_b$ on $(c, b]$, then $f$ is the derivative of some function $F$ on the entire interval $[a, b]$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nThe function $f$ has primitives on the interval $[a, b]$ if and only if the function $g = f + 1 - f(c)$ has primitives on this interval. So, we can assume that $f(c) = 1$. Since $f$ is continuous at $c$, there exists $[\\alpha, \\beta] \\subset [a, b]$ such that $c \\in (\\alpha, \\beta)$ and $0 < f(x) < 2$, for every $x \\in [\\alpha, \\beta]$.\n\nLet $F_a$, respectively $F_b$, be a primitive of $f$ on $[a, c)$, respectively $(c, b]$. Because $F_a$ and $F_b$ are increasing on the intervals $[\\alpha, c)$, respectively $(c, \\beta]$, it follows that the limits $\\lim_{x \\to c} F_a(x) = p$ and $\\lim_{x \\to c} F_b(x) = q$ exist. Also they are finite, because $F_a$ and $F_b$ are bounded on these intervals (for instance, if $x \\in (\\alpha, c)$, then $F_a(x) - F_a(\\alpha) = f(\\xi)(x - \\alpha)$ for some $\\xi \\in (\\alpha, x)$ and $f$ is bounded on $[\\alpha, x] \\subset [\\alpha, \\beta]$).\n\nThe function\n$$\nF : [a, b] \\to \\mathbb{R}, \\quad F(x) = \\begin{cases} F_a(x) - p, & \\text{if } x \\in [a, c) \\\\ 0, & \\text{if } x = c \\\\ F_b(x) - q, & \\text{if } x \\in (c, b] \\end{cases}\n$$\nis a primitive of $f$ on $[a, b]$.\n\n## Solution 2\n\n*Alternative Solution.* (D. Schwarz) It is enough to show the limits $\\lim_{x \\to c} F_a(x) = p$ and $\\lim_{x \\to c} F_b(x) = q$ exist and are finite. But $|f|$ is bounded by some value $M$ in a neighborhood $(c - \\varepsilon, c + \\varepsilon)$ of $c$, since $f$ (therefore $|f|$ also) is continuous at $c$.\n\nFor $x, x' \\in (c - \\varepsilon, c)$ we will thus have $\\frac{F_a(x) - F_a(x')}{x - x'} = f(\\xi)$ at some point $\\xi \\in (x, x')$, hence $|F_a(x) - F_a(x')| < M\\varepsilon$, which implies the existence of the finite limit $\\lim_{x \\to c} F_a(x) = p$. An identical reasoning holds for $F_b$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "62nd-romanian-mathematical-olympiad-0bal",
+      "name": "62nd ROMANIAN MATHEMATICAL OLYMPIAD #0bal",
+      "url": "https://usamoguide.com/",
+      "source": "62nd ROMANIAN MATHEMATICAL OLYMPIAD",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Applications",
+        "Calculus",
+        "Derivatives",
+        "Differential Calculus"
+      ],
+      "statement": "Let $u : [a, b] \\to \\mathbb{R}$ be a continuous function which has at each point $x \\in (a, b]$ a finite left derivative, denoted by $u'_s(x)$. Prove that the function $u$ is increasing if and only if $u'_s(x) \\ge 0$, for all $x \\in (a, b]$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nWe shall use the following results which can be viewed as generalizations of the theorems of Rolle and Lagrange.\n\n**Lemma 1.** If a function $u : [\\alpha, \\beta] \\to \\mathbb{R}$ has left and right finite derivatives at any point in $[\\alpha, \\beta]$ and $u(\\alpha) = u(\\beta)$, then there is $c \\in [\\alpha, \\beta]$ such that $u'_s(c) \\le 0$.\n*Proof.* It is obvious that $u$ is continuous on $[\\alpha, \\beta]$, so it has a global minimum which belongs to the interior of the interval or coincides with one of the extremities; this point can be chosen as $c$.\n\n**Lemma 2.** If a function $u : [\\alpha, \\beta] \\to \\mathbb{R}$ has right and left finite derivatives at each point in the interval $[\\alpha, \\beta]$, then there is $c \\in [\\alpha, \\beta]$ such that $u(\\beta) - u(\\alpha) \\ge (\\beta - \\alpha)u'_s(c)$.\n*Proof.* Define $v : [\\alpha, \\beta] \\to \\mathbb{R}$, $v(x) = u(x) - \\frac{u(\\beta) - u(\\alpha)}{\\beta - \\alpha}x$. The function $v$ satisfies the conditions in Lemma 1, so there is a point $c \\in [\\alpha, \\beta]$ such that $v'_s(c) \\le 0$.\n\nReturning to the solution of the problem, let $a \\le x < y \\le b$. By Lemma 1, there exists $c \\in [x, y]$ such that $u(y) - u(x) \\ge (y - x)u'_s(c)$, which implies that $u$ is increasing.\n\nThe reverse condition is easily implied by the definition of the left derivative."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
     }
   ]
 }

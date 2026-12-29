@@ -1,6 +1,7 @@
 ---
 id: binomial-theorem-p2
 title: Binomial Theorem II
+frequency: 2
 author: Neronvain
 description: Learn how the Binomial Theorem expands powers, explains binomial coefficients, and connects algebraic expressions with counting and probability.
 prerequisites: []
@@ -120,6 +121,13 @@ decimal approximation, but the intuition is still useful.
 
 The Binomial Theorem is often useful in modular arithmetic.
 
+<ProTip>
+
+- For modular arithmetic, write numbers as something convenient plus a small
+  remainder, such as $101=100+1$
+
+</ProTip>
+
 ### Example 5
 
 > Find the remainder when $101^5$ is divided by $100$.
@@ -220,6 +228,12 @@ $b$.
 This is why binomial coefficients appear naturally in combinatorics and
 probability.
 
+<ProTip>
+
+- For combinatorics, remember that $\binom{n}{k}$ counts choices
+
+</ProTip>
+
 ## Application to Counting
 
 Suppose there are $n$ people, and each person can either be chosen for a team or
@@ -317,6 +331,20 @@ $$
 This confirms that the probabilities of all possible numbers of successes sum
 to $1$.
 
+<ProTip>
+
+- For probability, identify the number of successes, the success probability,
+  and the number of trials
+
+</ProTip>
+
+<Pitfall>
+
+- In probability, forgetting to multiply by the number of ways to choose which
+  trials are successes
+
+</Pitfall>
+
 ## Worked Probability Example
 
 ### Example 7
@@ -392,27 +420,18 @@ The theorem can help you:
 
 The main idea is that coefficients in expansions count choices.
 
-## Strategy Tips
+<ProTip>
 
 - Identify the two terms being raised to a power
 - Write the general term before expanding everything
-- For coefficient problems, solve for the exponent you need
-- For constant term problems, set the exponent of the variable equal to $0$
-- For modular arithmetic, write numbers as something convenient plus a small
-  remainder, such as $101=100+1$
-- For combinatorics, remember that $\binom{n}{k}$ counts choices
-- For probability, identify the number of successes, the success probability,
-  and the number of trials
 
-## Common Pitfalls
+</ProTip>
 
-- Forgetting the binomial coefficient
-- Mixing up $k$ and $n-k$ in the general term
-- Losing negative signs in expansions such as $(a-b)^n$
+<Pitfall>
+
 - Expanding the whole expression when only one term is needed
-- Forgetting to check whether a term is constant in constant-term problems
-- In probability, forgetting to multiply by the number of ways to choose which
-  trials are successes
+
+</Pitfall>
 
 ## Practice Problems
 

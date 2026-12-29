@@ -12,9 +12,9 @@ export default function HTML(props) {
         />
         <link
           rel="preload"
-          href="/Font/PhantomSans0.8-Regular.ttf"
+          href="/Font/inter/inter-latin.woff2"
           as="font"
-          type="font/ttf"
+          type="font/woff2"
           crossOrigin="anonymous"
         />
         {props.headComponents}
@@ -25,23 +25,6 @@ export default function HTML(props) {
         {/*/>*/}
         {/* End Appzi */}
 
-        <div
-          dangerouslySetInnerHTML={{
-            __html: `<link
-            rel="preload"
-            href="https://cdn.jsdelivr.net/npm/instantsearch.css@7.3.1/themes/algolia-min.css"
-            as="style"
-            onload="this.rel='stylesheet'"
-            onerror="this.rel=null"
-          />`,
-          }}
-        />
-        {/*<link*/}
-        {/*  rel="preload"*/}
-        {/*  href="https://cdn.jsdelivr.net/npm/instantsearch.css@7.3.1/themes/algolia-min.css"*/}
-        {/*  as="style"*/}
-        {/*  onLoad="this.onload=null;this.rel='stylesheet'"*/}
-        {/*/>*/}
       </head>
       <body {...props.bodyAttributes}>
         {props.preBodyComponents}

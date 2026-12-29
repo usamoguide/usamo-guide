@@ -30,6 +30,277 @@
       "solutionMetadata": {
         "kind": "none"
       }
+    },
+    {
+      "uniqueId": "amc8-2017-15",
+      "name": "Problem 15 (2017 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2017_AMC_8_Problems/Problem_15",
+      "source": "AMC 8",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "Path Counting",
+        "Symmetry"
+      ],
+      "statement": "In the arrangement of letters and numerals below, by how many different paths can one spell $\\text{AMC}8$? Beginning at the $\\text{A}$ in the middle, a path allows only moves from one letter to an adjacent (above, below, left, or right, but not diagonal) letter. One example of such a path is traced in the picture. [See figure in original PDF]",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$8$",
+          "$9$",
+          "$12$",
+          "$24$",
+          "$36$"
+        ],
+        "correctIndex": 3
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2011-8",
+      "name": "Problem 8 (2011 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2011_AMC_8_Problems/Problem_8",
+      "source": "AMC 8",
+      "difficulty": "Very Easy",
+      "isStarred": false,
+      "tags": [
+        "Combinations",
+        "Sums"
+      ],
+      "statement": "Bag A has three chips labeled $1$, $3$, and $5$. Bag B has three chips labeled $2$, $4$, and $6$. If one chip is drawn from each bag, how many different values are possible for the sum of the two numbers on the chips?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "4",
+          "5",
+          "6",
+          "7",
+          "9"
+        ],
+        "correctIndex": 1
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2018-19",
+      "name": "Problem 19 (2018 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2018_AMC_8_Problems/Problem_19",
+      "source": "AMC 8",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "XOR Logic",
+        "Combinatorics"
+      ],
+      "statement": "In a sign pyramid a cell gets a \"$+\" if the two cells below it have the same sign, and it gets a \"$-$\" if the two cells below it have different signs. The diagram below illustrates a sign pyramid with four levels. How many possible ways are there to fill the four cells in the bottom row to produce a \"$+\" at the top of the pyramid? [See figure in original PDF]",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$2$",
+          "$4$",
+          "$8$",
+          "$12$",
+          "$16$"
+        ],
+        "correctIndex": 2
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2005-15",
+      "name": "Problem 15 (2005 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2005_AMC_8_Problems/Problem_15",
+      "source": "AMC 8",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Triangle Inequality",
+        "Diophantine Equations"
+      ],
+      "statement": "How many different isosceles triangles have integer side lengths and perimeter $23$?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$2$",
+          "$4$",
+          "$6$",
+          "$9$",
+          "$11$"
+        ],
+        "correctIndex": 2
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2022-14",
+      "name": "Problem 14 (2022 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_14",
+      "source": "AMC 8",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "Permutations",
+        "Stars and Bars",
+        "Arrangements"
+      ],
+      "statement": "In how many ways can the letters in BEEKEEPER be rearranged so that two or more E's do not appear together?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$1$",
+          "$4$",
+          "$12$",
+          "$24$",
+          "$120$"
+        ],
+        "correctIndex": 3
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2001-14",
+      "name": "Problem 14 (2001 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2001_AMC_8_Problems/Problem_14",
+      "source": "AMC 8",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Combinations",
+        "Multiplication Principle"
+      ],
+      "statement": "Tyler has entered a buffet line in which he chooses one kind of meat, two different vegetables and one dessert. If the order of food items is not important, how many different meals might he choose? Meat: beef, chicken, pork. Vegetables: baked beans, corn, potatoes, tomatoes. Dessert: brownies, chocolate cake, chocolate pudding, ice cream.",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$4$",
+          "$24$",
+          "$72$",
+          "$80$",
+          "$144$"
+        ],
+        "correctIndex": 2
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "ajhsme-1994-24",
+      "name": "Problem 24 (1994 AJHSME)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=1994_AJHSME_Problems/Problem_24",
+      "source": "AJHSME",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "Coloring",
+        "Casework"
+      ],
+      "statement": "A $2$ by $2$ square is divided into four $1$ by $1$ squares. Each of the small squares is to be painted either green or red. In how many different ways can the painting be accomplished so that no green square shares its top or right side with any red square? There may be as few as zero or as many as four small green squares.",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$4$",
+          "$6$",
+          "$7$",
+          "$8$",
+          "$16$"
+        ],
+        "correctIndex": 1
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2004-4",
+      "name": "Problem 4 (2004 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2004_AMC_8_Problems/Problem_4",
+      "source": "AMC 8",
+      "difficulty": "Very Easy",
+      "isStarred": false,
+      "tags": [
+        "Combinations",
+        "Choosing Subsets"
+      ],
+      "statement": "Lance, Sally, Joy and Fred are chosen for the team. In how many ways can the three starters be chosen?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$2$",
+          "$4$",
+          "$6$",
+          "$8$",
+          "$10$"
+        ],
+        "correctIndex": 1
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2024-8",
+      "name": "Problem 8 (2024 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2024_AMC_8_Problems/Problem_8",
+      "source": "AMC 8",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Tree Diagram",
+        "Iterative Processes"
+      ],
+      "statement": "On Monday Taye has $\\$2$. Everyday he either gains $\\$3$ or doubles the amount of money he had on the previous day. How many different dollar amounts could Taye have on Thursday, $3$ days later?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$3$",
+          "$4$",
+          "$5$",
+          "$6$",
+          "$7$"
+        ],
+        "correctIndex": 3
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "ajhsme-1986-9",
+      "name": "Problem 9 (1986 AJHSME)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=1986_AJHSME_Problems/Problem_9",
+      "source": "AJHSME",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Path Counting",
+        "Directed Graphs"
+      ],
+      "statement": "Using only the paths and the directions shown, how many different routes are there from $M$ to $N$? [See figure in original PDF]",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$2$",
+          "$3$",
+          "$4$",
+          "$5$",
+          "$6$"
+        ],
+        "correctIndex": 4
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
     }
   ]
 }

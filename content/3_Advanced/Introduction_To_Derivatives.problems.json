@@ -16,6 +16,131 @@
       "solutionMetadata": {
         "kind": "none"
       }
+    },
+    {
+      "uniqueId": "harvard-mit-mathematics-tournament-0j08",
+      "name": "Harvard-MIT Mathematics Tournament #0j08",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Mathematics Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Calculus",
+        "Derivatives",
+        "Differential Calculus",
+        "Differential Equations"
+      ],
+      "statement": "Problem:\nLet $f$ be a function such that $f(0)=1$, $f'(0)=2$, and\n$$\nf''(t)=4 f'(t)-3 f(t)+1\n$$\nfor all $t$. Compute the 4th derivative of $f$, evaluated at $0$.",
+      "interaction": {
+        "type": "integer",
+        "correct": "54"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nPutting $t=0$ gives $f''(0)=6$.\n\nBy differentiating both sides, we get\n$$\nf^{(3)}(t)=4 f''(t)-3 f'(t)\n$$\nand\n$$\nf^{(3)}(0)=4 \\cdot 6 - 3 \\cdot 2 = 18.\n$$\nSimilarly,\n$$\nf^{(4)}(t)=4 f^{(3)}(t)-3 f''(t)\n$$\nand\n$$\nf^{(4)}(0)=4 \\cdot 18 - 3 \\cdot 6 = 54.\n$$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "harvard-mit-mathematics-tournament-0ibl",
+      "name": "Harvard-MIT Mathematics Tournament #0ibl",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Mathematics Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Calculus",
+        "Derivatives",
+        "Differential Calculus"
+      ],
+      "statement": "Problem:\nSuppose the function $f(x)-f(2 x)$ has derivative $5$ at $x=1$ and derivative $7$ at $x=2$. Find the derivative of $f(x)-f(4 x)$ at $x=1$.",
+      "interaction": {
+        "type": "integer",
+        "correct": "19"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nLet $g(x)=f(x)-f(2 x)$. Then we want the derivative of\n$$\nf(x)-f(4 x)=(f(x)-f(2 x))+(f(2 x)-f(4 x))=g(x)+g(2 x)\n$$\nat $x=1$. This is $g'(x)+2 g'(2 x)$ at $x=1$, or $5+2 \\cdot 7=19$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "harvard-mit-mathematics-tournament-0idi",
+      "name": "Harvard-MIT Mathematics Tournament #0idi",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Mathematics Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Calculus",
+        "Derivatives",
+        "Differential Calculus"
+      ],
+      "statement": "Problem:\n\nFor $x > 0$, let $f(x) = x^{x}$. Find all values of $x$ for which $f(x) = f'(x)$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nLet $g(x) = \\log f(x) = x \\log x$. Then $f'(x)/f(x) = g'(x) = 1 + \\log x$. Therefore $f(x) = f'(x)$ when $1 + \\log x = 1$, that is, when $x = 1$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "harvard-mit-mathematics-tournament-0iu2",
+      "name": "Harvard-MIT Mathematics Tournament #0iu2",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Mathematics Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Applications",
+        "Calculus",
+        "Derivatives",
+        "Differential Calculus"
+      ],
+      "statement": "Problem:\n\nLet $f$ be a differentiable real-valued function defined on the positive real numbers. The tangent lines to the graph of $f$ always meet the $y$-axis 1 unit lower than where they meet the function. If $f(1)=0$, what is $f(2)$?",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nThe tangent line to $f$ at $x$ meets the $y$-axis at $f(x)-1$ for any $x$, so the slope of the tangent line is $f'(x) = \\frac{1}{x}$, and so $f(x) = \\ln(x) + C$ for some $C$. Since $f(1) = 0$, we have $C = 0$, and so $f(x) = \\ln(x)$. Thus $f(2) = \\ln(2)$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "the-68th-romanian-mathematical-olympiad-0byv",
+      "name": "THE 68th ROMANIAN MATHEMATICAL OLYMPIAD #0byv",
+      "url": "https://usamoguide.com/",
+      "source": "THE 68th ROMANIAN MATHEMATICAL OLYMPIAD",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Applications",
+        "Calculus",
+        "Derivatives",
+        "Differential Calculus"
+      ],
+      "statement": "Consider $f : [a, b] \\to [a, b]$ a differentiable function, such that $f'$ is continuous and positive. Show that there is a point $c \\in (a, b)$ such that\n$$\nf(f(b)) - f(f(a)) = (f'(c))^2 (b - a).\n$$",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nObviously $f$ is increasing.\nUsing Lagrange's theorem on $[f(a), f(b)]$ we get a point $c_1 \\in (f(a), f(b))$ such that\n$$\nf(f(b)) - f(f(a)) = f'(c_1)(f(b) - f(a)).\n$$\nAnother use of the theorem for the interval $[a, b]$ gives a point $c_2 \\in (a, b)$ such that\n$$\nf(b) - f(a) = f'(c_2)(b - a).\n$$\nCollecting, we get\n$$\nf(f(b)) - f(f(a)) = f'(c_1)f'(c_2)(b - a).\n$$\nAs $f' > 0$ the number $\\sqrt{f'(c_1)f'(c_2)}$ is between $f'(c_1)$ and $f'(c_2)$. Because $f'$ has the intermediate point property (Darboux's theorem), there is a point $c$, between $c_1$ and $c_2$ such that $f'(c) = \\sqrt{f'(c_1)f'(c_2)}$. This gives\n$$\nf'(c_1)f'(c_2) = f'(c)^2,\n$$\nand, in conclusion,\n$$\nf(f(b)) - f(f(a)) = f'(c)^2(b - a), \\quad c \\in (a, b).\n$$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
     }
   ]
 }

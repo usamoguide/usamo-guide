@@ -16,6 +16,106 @@
       "solutionMetadata": {
         "kind": "none"
       }
+    },
+    {
+      "uniqueId": "harvard-mit-mathematics-tournament-0in1",
+      "name": "Harvard-MIT Mathematics Tournament #0in1",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Mathematics Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Calculus",
+        "Integral Calculus",
+        "Single-variable",
+        "Techniques"
+      ],
+      "statement": "Problem:\nCompute\n$$\n\\int_{1}^{2} \\frac{9x+4}{x^{5}+3x^{2}+x} \\, dx\n$$\n(No, your TI-89 doesn't know how to do this one. Yes, the end is near.)",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nAnswer: $\\ln \\frac{80}{23}$. We break the given integral into two pieces:\n$$\n\\int_{1}^{2} \\frac{9x+4}{x^{5}+3x^{2}+x} \\, dx = 5 \\int_{1}^{2} \\frac{x^{4}+3x+1}{x^{5}+3x^{2}+x} \\, dx - \\int_{1}^{2} \\frac{5x^{4}+6x+1}{x^{5}+3x^{2}+x} \\, dx\n$$\nThese two new integrals are easily computed; for, the first integrand reduces to $1/x$ and the second is of the form $f'(x)/f(x)$. We obtain\n$$\n\\left[5 \\ln |x| - \\ln \\left|x^{5}+3x^{2}+x\\right|\\right]_{1}^{2} = \\ln 32 - \\ln 46 + \\ln 5 = \\ln \\frac{80}{23}\n$$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "64th-romanian-mathematical-olympiad-district-round-0bek",
+      "name": "64th Romanian Mathematical Olympiad - District Round #0bek",
+      "url": "https://usamoguide.com/",
+      "source": "64th Romanian Mathematical Olympiad - District Round",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Applications",
+        "Calculus",
+        "Functions",
+        "Integral Calculus"
+      ],
+      "statement": "Let $f: [0, \\pi/2] \\to [0, \\infty)$ be an increasing function. Prove that:\n\na. $$\\int_0^{\\pi/2} (f(x) - f(\\pi/4))(\\sin x - \\cos x) dx \\geq 0.$$\n\nb. There exists $a \\in [\\pi/4, \\pi/2]$ such that $\\int_0^a f(x) \\sin x dx = \\int_0^a f(x) \\cos x dx$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\na. Let $I = \\int_0^{\\pi/4} (f(x) - f(\\pi/4))(\\sin x - \\cos x) dx$ and $J = \\int_{\\pi/4}^{\\pi/2} (f(x) - f(\\pi/4))(\\sin x - \\cos x) dx$ and notice that\n$$\n\\int_0^{\\pi/2} (f(x) - f(\\pi/4))(\\sin x - \\cos x) dx = I + J.\n$$\nFor $x \\in [0, \\pi/4]$ we have $f(x) - f(\\pi/4) \\leq 0$ and $\\sin x - \\cos x \\leq 0$, hence $I \\geq 0$. For $x \\in [\\pi/4, \\pi/2]$ we have $f(x) - f(\\pi/4) \\geq 0$ and $\\sin x - \\cos x \\geq 0$, hence $J \\geq 0$. Consequently, $I + J \\geq 0$.\n\nb. Let\n$$\nF(t) = \\int_0^t f(x)(\\sin x - \\cos x) dx, \\quad 0 \\le t \\le \\pi/2.\n$$\nWe have $F(\\pi/4) = \\int_0^{\\pi/4} f(x)(\\sin x - \\cos x) dx \\le 0$ and $F(\\pi/2) = \\int_0^{\\pi/2} f(x)(\\sin x - \\cos x) dx \\ge \\int_0^{\\pi/2} f(\\pi/4)(\\sin x - \\cos x) dx = 0$ – the latter inequality follows from (a). Use the continuity of $F$ to get the claim."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "xxxi-brazilian-math-olympiad-02lq",
+      "name": "XXXI Brazilian Math Olympiad #02lq",
+      "url": "https://usamoguide.com/",
+      "source": "XXXI Brazilian Math Olympiad",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Applications",
+        "Calculus",
+        "Differential Calculus",
+        "Integral Calculus"
+      ],
+      "statement": "Let $f: [0, 1] \\to [0, 1]$ be an increasing and derivable function that has an inverse $f^{-1}$.\nIf $\\int_0^1 f(x) dx = \\int_0^1 f^{-1}(x) dx$, prove that there exist two distinct real numbers $a$ and $b$, $0 \\le a < b \\le 1$, such that $f'(a) = f'(b) = 1$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nFirst notice that, since $f$ is increasing and has an inverse, then it is bijective and hence $f(0) = 0$ and $f(1) = 1$ (if $f(0) > 0$ then $f$ would never be equal to $0$; the same applies if $f(1) < 1$). So, by applying the substitution $x = f(y)$, for which $\\frac{dx}{dy} = f'(y)$, and integration by parts,\n$$\n\\int f^{-1}(x) dx = \\int f^{-1}(f(y)) f'(y) dy = \\int y f'(y) dy = y f(y) - \\int f(y) dy\n$$\nThus\n$$\n\\int_0^1 f^{-1}(x) dx = \\left. y f(y) \\right|_0^1 - \\int_0^1 f(y) dy = f(1) - 0 - \\int_0^1 f(x) dx \\\\\n\\iff \\int_0^1 f(x) dx + \\int_0^1 f^{-1}(x) dx = 1\n$$\nand both definite integrals are equal to $\\frac{1}{2}$.\nSince $\\int_0^1 x dx = \\frac{1}{2}$ as well,\n$$\n\\int_0^1 (f(x) - x) dx = 0\n$$\nLet $g(x) = f(x) - x$. Then $g(0) = f(0) - 0 = 0$ and $g(1) = f(1) - 1 = 0$. Since $\\int_0^1 g(x) dx = 0$, there exist two real numbers $0 < t < u < 1$ such that $g(t) \\le 0$ and $g(u) \\ge 0$, and so there is $c \\in ]t, u[$ such that $g(c) = 0$. Then, by the mean value theorem (or Rolle's theorem) there exist $a \\in ]0, c[$ and $b \\in ]c, 1[$ such that $g'(a) = g'(b) = 0$. Since $g(x) = f(x) - x \\implies g'(x) = f'(x) - 1$ and so $f'(a) = f'(b) = 1$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "75th-romanian-mathematical-olympiad-0clb",
+      "name": "75th Romanian Mathematical Olympiad #0clb",
+      "url": "https://usamoguide.com/",
+      "source": "75th Romanian Mathematical Olympiad",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Applications",
+        "Calculus",
+        "Derivatives",
+        "Differential Calculus"
+      ],
+      "statement": "Let $f : [0, 1] \\to \\mathbb{R}$ be a continuous function. We define the function $\\tilde{f} : [0, 1] \\to \\mathbb{R}$ by\n$$\n\\tilde{f}(x) = \\begin{cases} \\frac{1}{x} \\cdot \\int_{0}^{x} f(t) \\, dt, & \\text{if } x > 0, \\\\ f(0), & \\text{if } x = 0. \\end{cases}\n$$\n\nShow that:\na) the function $\\tilde{f}$ is continuous in $0$ and differentiable on $(0, 1]$;",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\na) The function $f$ being continuous on $[0, 1]$, it follows that the function $F: [0, 1] \\to \\mathbb{R}$ defined by $F(x) = \\int_{0}^{x} f(t) dt$ is differentiable on $[0, 1]$, with $F' = f$. It follows that the function $\\tilde{f}$ is differentiable on $(0, 1]$, as a product of differentiable functions.\nIt remains to show that $\\tilde{f}$ is continuous at $0$. Since $f$ is continuous, $\\lim_{x \\to 0} f(x) = f(0)$, so that, applying l'H\\^opital's rule, we have:\n$$\n\\lim_{x \\to 0} \\tilde{f}(x) = \\lim_{x \\to 0} \\frac{F(x)}{x} = \\lim_{x \\to 0} \\frac{F'(x)}{x'} = \\lim_{x \\to 0} f(x) = f(0) = \\tilde{f}(0),\n$$\nand it follows that $\\tilde{f}$ is continuous at $0$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
     }
   ]
 }

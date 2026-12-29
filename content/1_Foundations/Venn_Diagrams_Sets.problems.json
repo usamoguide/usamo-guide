@@ -49,6 +49,251 @@
       "solutionMetadata": {
         "kind": "none"
       }
+    },
+    {
+      "uniqueId": "amc8-1999-6",
+      "name": "Problem 6 (1999 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=1999_AMC_8_Problems/Problem_6",
+      "source": "AMC 8",
+      "difficulty": "Very Easy",
+      "isStarred": false,
+      "tags": [
+        "Logic",
+        "Inequalities"
+      ],
+      "statement": "Bo, Coe, Flo, Joe, and Moe have different amounts of money. Neither Jo nor Bo has as much money as Flo. Both Bo and Coe have more than Moe. Jo has more than Moe, but less than Bo. Who has the least amount of money?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$\\text{Bo}$",
+          "$\\text{Coe}$",
+          "$\\text{Flo}$",
+          "$\\text{Joe}$",
+          "$\\text{Moe}$"
+        ],
+        "correctIndex": 4
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2019-1",
+      "name": "Problem 1 (2019 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2019_AMC_8_Problems/Problem_1",
+      "source": "AMC 8",
+      "difficulty": "Very Easy",
+      "isStarred": false,
+      "tags": [
+        "Optimization",
+        "Basic Arithmetic"
+      ],
+      "statement": "Ike and Mike go into a sandwich shop with a total of $\\$30.00$ to spend. Sandwiches cost $\\$4.50$ each and soft drinks cost $\\$1.00$ each. Ike and Mike plan to buy as many sandwiches as they can and use any remaining money to buy soft drinks. Counting both soft drinks and sandwiches, how many items will they buy?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$6$",
+          "$7$",
+          "$8$",
+          "$9$",
+          "$10$"
+        ],
+        "correctIndex": 3
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2004-16",
+      "name": "Problem 16 (2004 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2004_AMC_8_Problems/Problem_16",
+      "source": "AMC 8",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Mixtures",
+        "Fractions"
+      ],
+      "statement": "Two $600\\text{ ml}$ pitchers contain orange juice. One pitcher is $\\frac{1}{3}$ full and the other pitcher is $\\frac{2}{5}$ full. Water is added to fill each pitcher completely, then both pitchers are poured into one large container. What fraction of the mixture in the large container is orange juice?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$\\frac{1}{8}$",
+          "$\\frac{3}{16}$",
+          "$\\frac{11}{30}$",
+          "$\\frac{11}{19}$",
+          "$\\frac{11}{15}$"
+        ],
+        "correctIndex": 2
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "ajhsme-1989-14",
+      "name": "Problem 14 (1989 AJHSME)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=1989_AJHSME_Problems/Problem_14",
+      "source": "AJHSME",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Digit Placement",
+        "Optimization",
+        "Subtraction"
+      ],
+      "statement": "When placing each of the digits $2, 4, 5, 6, 9$ in exactly one of the boxes of this subtraction problem, what is the smallest difference that is possible? [See figure in original PDF]",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$58$",
+          "$123$",
+          "$149$",
+          "$171$",
+          "$176$"
+        ],
+        "correctIndex": 2
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2004-13",
+      "name": "Problem 13 (2004 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2004_AMC_8_Problems/Problem_13",
+      "source": "AMC 8",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Logic",
+        "Truth Values"
+      ],
+      "statement": "Amy, Bill and Celine are friends with different ages. Exactly one of the following statements is true. I. Bill is the oldest. II. Amy is not the oldest. III. Celine is not the youngest. Rank the friends from the oldest to the youngest.",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$\\text{Bill, Amy, Celine}$",
+          "$\\text{Amy, Bill, Celine}$",
+          "$\\text{Celine, Amy, Bill}$",
+          "$\\text{Celine, Bill, Amy}$",
+          "$\\text{Amy, Celine, Bill}$"
+        ],
+        "correctIndex": 4
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2001-7",
+      "name": "Problem 7 (2001 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2001_AMC_8_Problems/Problem_7",
+      "source": "AMC 8",
+      "difficulty": "Very Easy",
+      "isStarred": false,
+      "tags": [
+        "Area",
+        "Grid Geometry"
+      ],
+      "statement": "Problems 7, 8 and 9 are about these kites. To promote her school's annual Kite Olympics, Genevieve makes a small kite and a large kite for a bulletin board display. The kites look like the one in the diagram. For her small kite Genevieve draws the kite on a one-inch grid. For the large kite she triples both the height and width of the entire grid. What is the number of square inches in the area of the small kite? [See figure in original PDF]",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$21$",
+          "$22$",
+          "$23$",
+          "$24$",
+          "$25$"
+        ],
+        "correctIndex": 0
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2019-15",
+      "name": "Problem 15 (2019 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2019_AMC_8_Problems/Problem_15",
+      "source": "AMC 8",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "Conditional Probability",
+        "Set Theory"
+      ],
+      "statement": "On a beach $50$ people are wearing sunglasses and $35$ people are wearing caps. Some people are wearing both sunglasses and caps. If one of the people wearing a cap is selected at random, the probability that this person is also wearing sunglasses is $\\frac{2}{5}$. If instead, someone wearing sunglasses is selected at random, what is the probability that this person is also wearing a cap?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$\\frac{14}{85}$",
+          "$\\frac{7}{25}$",
+          "$\\frac{2}{5}$",
+          "$\\frac{4}{7}$",
+          "$\\frac{7}{10}$"
+        ],
+        "correctIndex": 1
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2006-19",
+      "name": "Problem 19 (2006 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2006_AMC_8_Problems/Problem_19",
+      "source": "AMC 8",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "Congruence",
+        "Isosceles Triangles",
+        "Midpoints"
+      ],
+      "statement": "Triangle $ABC$ is an isosceles triangle with $\\overline{AB}=\\overline{BC}$. Point $D$ is the midpoint of both $\\overline{BC}$ and $\\overline{AE}$, and $\\overline{CE}$ is $11$ units long. Triangle $ABD$ is congruent to triangle $ECD$. What is the length of $\\overline{BD}$? [See figure in original PDF]",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$4$",
+          "$4.5$",
+          "$5$",
+          "$5.5$",
+          "$6$"
+        ],
+        "correctIndex": 3
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2006-14",
+      "name": "Problem 14 (2006 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2006_AMC_8_Problems/Problem_14",
+      "source": "AMC 8",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Rates",
+        "Time"
+      ],
+      "statement": "Problems 14, 15 and 16 involve Mrs. Reed's English assignment.\nA Novel Assignment\nThe students in Mrs. Reed's English class are reading the same $760$-page novel. Three friends, Alice, Bob and Chandra, are in the class. Alice reads a page in $20$ seconds, Bob reads a page in $45$ seconds and Chandra reads a page in $30$ seconds. If Bob and Chandra both read the whole book, Bob will spend how many more seconds reading than Chandra?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$7,600$",
+          "$11,400$",
+          "$12,500$",
+          "$15,200$",
+          "$22,800$"
+        ],
+        "correctIndex": 1
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
     }
   ]
 }

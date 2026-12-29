@@ -1,16 +1,15 @@
 ---
 id: integration-by-parts
 title: Integration by Parts
+frequency: 0
 author: Pranav Ramesh
-description: A guide to integration by parts — derivation of the formula, selecting u and dv, applying the technique multiple times, reduction formulas, and three worked problems with full solutions.
+description: "A guide to integration by parts: derivation of the formula, selecting u and dv, applying the technique multiple times, reduction formulas, and three worked problems with full solutions."
 prerequisites: ["integration-rules", "substitutions", "fundamental-theorem-of-calculus"]
 ---
 
-## Overview
-
 Sometimes we need to find integrals of functions which are products of two different functions. For example, take your time and think how one can integrate $\displaystyle\int x\cos x\,dx$. Or, try solving $\displaystyle\int x\sec^2 x\,dx$.
 
-As you can see, these are integrals of products of two completely different functions — $x$ and $\cos x$, or $x$ and $\sec^2 x$. In this chapter, you will learn how to integrate these types of integrals.
+As you can see, these are integrals of products of two completely different functions: $x$ and $\cos x$, or $x$ and $\sec^2 x$. In this chapter, you will learn how to integrate these types of integrals.
 
 ## 1. Integration by Parts
 
@@ -54,7 +53,7 @@ Before applying the rule, keep in mind that:
 - We need to be able to compute the integral of $dv$.
 - We need to be able to integrate $v\,du$.
 
-If it is known that one of these will fail, we can select other values and avoid wasting time. It is also possible that the integral may be solved more easily by $u$-substitution — testing other integration methods before resorting to integration by parts is usually advised.
+If it is known that one of these will fail, we can select other values and avoid wasting time. It is also possible that the integral may be solved more easily by $u$-substitution, testing other integration methods before resorting to integration by parts is usually advised.
 
 Sometimes, one can apply integration by parts **several times in succession**:
 
@@ -80,7 +79,7 @@ $$
 
 Note that we continue this until the powers of $x$ and $e$ go to zero.
 
-**Example 3 — Reduction Formula:** Another cool example is the reduction of $A_n = \displaystyle\int \sin^n x\,dx$:
+**Example 3: Reduction Formula:** Another cool example is the reduction of $A_n = \displaystyle\int \sin^n x\,dx$:
 
 $$
 u = \sin^{n-1} x, \quad dv = \sin x\,dx \implies du = (n-1)\sin^{n-2}x\cos x\,dx, \quad v = -\cos x

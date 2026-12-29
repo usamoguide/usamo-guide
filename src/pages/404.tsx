@@ -7,10 +7,15 @@ import TopNavigationBar from '../components/TopNavigationBar/TopNavigationBar';
 export default function NotFoundPage() {
   return (
     <Layout>
-      <SEO title="404 Not Found" image={undefined} pathname={undefined} noIndex />
+      <SEO
+        title="404 Not Found"
+        image={undefined}
+        pathname={undefined}
+        noIndex
+      />
       <TopNavigationBar />
 
-      <h1 className="mt-16 text-center text-4xl font-black sm:text-5xl">
+      <h1 className="mt-16 text-center text-4xl font-semibold sm:text-5xl">
         404 Not Found
       </h1>
       <p className="mt-4 text-center">

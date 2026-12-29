@@ -45,6 +45,252 @@
       "solutionMetadata": {
         "kind": "none"
       }
+    },
+    {
+      "uniqueId": "amc8-2014-4",
+      "name": "Problem 4 (2014 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2014_AMC_8_Problems/Problem_4",
+      "source": "AMC 8",
+      "difficulty": "Very Easy",
+      "isStarred": false,
+      "tags": [
+        "Parity",
+        "Prime Numbers"
+      ],
+      "statement": "The sum of two prime numbers is $85$. What is the product of these two prime numbers?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$85$",
+          "$91$",
+          "$115$",
+          "$133$",
+          "$166$"
+        ],
+        "correctIndex": 4
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2012-18",
+      "name": "Problem 18 (2012 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2012_AMC_8_Problems/Problem_18",
+      "source": "AMC 8",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "Prime Factorization",
+        "Number Theory"
+      ],
+      "statement": "What is the smallest positive integer that is neither prime nor square and that has no prime factor less than $50$?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$3127$",
+          "$3133$",
+          "$3137$",
+          "$3139$",
+          "$3149$"
+        ],
+        "correctIndex": 0
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2006-25",
+      "name": "Problem 25 (2006 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2006_AMC_8_Problems/Problem_25",
+      "source": "AMC 8",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "Prime Numbers",
+        "Averages",
+        "Logic"
+      ],
+      "statement": "Barry wrote $6$ different numbers, one on each side of $3$ cards, and laid the cards on a table, as shown. The sums of the two numbers on each of the three cards are equal. The three numbers on the hidden sides are prime numbers. What is the average of the hidden prime numbers? [See figure in original PDF]",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$13$",
+          "$14$",
+          "$15$",
+          "$16$",
+          "$17$"
+        ],
+        "correctIndex": 1
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "ajhsme-1987-20",
+      "name": "Problem 20 (1987 AJHSME)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=1987_AJHSME_Problems/Problem_20",
+      "source": "AJHSME",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Logic",
+        "Counterexample",
+        "Prime Numbers"
+      ],
+      "statement": "\"If a whole number $n$ is not prime, then the whole number $n-2$ is not prime.\" A value of $n$ which shows this statement to be false is",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$9$",
+          "$12$",
+          "$13$",
+          "$16$",
+          "$23$"
+        ],
+        "correctIndex": 0
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2014-23",
+      "name": "Problem 23 (2014 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2014_AMC_8_Problems/Problem_23",
+      "source": "AMC 8",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "Logic",
+        "Prime Numbers",
+        "Systems of Equations"
+      ],
+      "statement": "Three members of the Euclid Middle School girls' softball team had the following conversation.\nAshley: I just realized that our uniform numbers are all $2$-digit primes.\nBethany: And the sum of your two uniform numbers is the date of my birthday earlier this month.\nCaitlin: That's funny. The sum of your two uniform numbers is the date of my birthday later this month.\nAshley: And the sum of you two uniform numbers is today's date.\nWhat number does Caitlin wear?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$11$",
+          "$13$",
+          "$17$",
+          "$19$",
+          "$23$"
+        ],
+        "correctIndex": 0
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "ajhsme-1993-3",
+      "name": "Problem 3 (1993 AJHSME)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=1993_AJHSME_Problems/Problem_3",
+      "source": "AJHSME",
+      "difficulty": "Very Easy",
+      "isStarred": false,
+      "tags": [
+        "Prime Factorization",
+        "Divisibility"
+      ],
+      "statement": "Which of the following numbers has the largest prime factor?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$39$",
+          "$51$",
+          "$77$",
+          "$91$",
+          "$121$"
+        ],
+        "correctIndex": 1
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2016-9",
+      "name": "Problem 9 (2016 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2016_AMC_8_Problems/Problem_9",
+      "source": "AMC 8",
+      "difficulty": "Very Easy",
+      "isStarred": false,
+      "tags": [
+        "Prime Factorization",
+        "Sum of Prime Factors"
+      ],
+      "statement": "What is the sum of the distinct prime integer divisors of $2016$?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$9$",
+          "$12$",
+          "$16$",
+          "$49$",
+          "$63$"
+        ],
+        "correctIndex": 1
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2003-2",
+      "name": "Problem 2 (2003 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2003_AMC_8_Problems/Problem_2",
+      "source": "AMC 8",
+      "difficulty": "Very Easy",
+      "isStarred": false,
+      "tags": [
+        "Prime Factorization",
+        "Divisibility"
+      ],
+      "statement": "Which of the following numbers has the smallest prime factor?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$55$",
+          "$57$",
+          "$58$",
+          "$59$",
+          "$61$"
+        ],
+        "correctIndex": 2
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2011-21",
+      "name": "Problem 21 (2011 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2011_AMC_8_Problems/Problem_21",
+      "source": "AMC 8",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "Logic",
+        "Prime Numbers"
+      ],
+      "statement": "Students guess that Norb's age is $24$, $28$, $30$, $32$, $36$, $38$, $41$, $44$, $47$, and $49$. Norb says, \"At least half of you guessed too low, two of you are off by one, and my age is a prime number.\" How old is Norb?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "29",
+          "31",
+          "37",
+          "43",
+          "48"
+        ],
+        "correctIndex": 2
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
     }
   ]
 }

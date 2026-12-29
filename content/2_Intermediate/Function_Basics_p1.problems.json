@@ -1,4 +1,304 @@
 {
   "MODULE_ID": "function-basics-p1",
-  "practice": []
+  "practice": [
+    {
+      "uniqueId": "hmmt-november-0kx6",
+      "name": "HMMT November #0kx6",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT November",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Equations and Inequalities",
+        "Intermediate Algebra",
+        "Linear and quadratic inequalities",
+        "Quadratic functions"
+      ],
+      "statement": "Problem:\n\nA function $g$ is ever more than a function $h$ if, for all real numbers $x$, we have $g(x) \\geq h(x)$. Consider all quadratic functions $f(x)$ such that $f(1)=16$ and $f(x)$ is ever more than both $(x+3)^2$ and $x^2+9$. Across all such quadratic functions $f$, compute the minimum value of $f(0)$.\n\nProposed by: Isabella Quan, Pitchayut Saengrungkongka, Alex Yi",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nLet $g(x) = (x+3)^2$ and $h(x) = x^2 + 9$. Then $f(1) = g(1) = 16$. Thus, $f(x) - g(x)$ has a root at $x = 1$. Since $f$ is ever more than $g$, this means that in fact\n$$\nf(x) - g(x) = c(x-1)^2\n$$\nfor some constant $c$.\n\nNow\n$$\nf(x) - h(x) = (f(x) - g(x)) + (g(x) - h(x)) = c(x-1)^2 + 6x = c x^2 - (2c - 6)x + c\n$$\nis always nonnegative. The discriminant is\n$$\n(2c - 6)^2 - 4c^2 = 24c - 36 \\geq 0\n$$\nso the smallest possible value of $c$ is $\\frac{3}{2}$.\n\nThen\n$$\nf(0) = g(0) + c(x-1)^2 = 9 + c \\geq \\frac{21}{2}\n$$\nwith equality at $c = \\frac{3}{2}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "51st-ukrainian-national-mathematical-olympiad-3rd-round-0h1f",
+      "name": "51st Ukrainian National Mathematical Olympiad, 3rd Round #0h1f",
+      "url": "https://usamoguide.com/",
+      "source": "51st Ukrainian National Mathematical Olympiad, 3rd Round",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Intermediate Algebra",
+        "Intermediate Value Theorem",
+        "Polynomial operations"
+      ],
+      "statement": "It is known, that $x_1, x_2, x_3$ are distinct real numbers.\n\na) $x_2, x_3$ are zeros of the function $f_1(x) = x^2 + p_1x + q_1$; $x_3, x_1$ are zeros of the function $f_2(x) = x^2 + p_2x + q_2$; $x_1, x_2$ are zeros of the function $f_3(x) = x^2 + p_3x + q_3$. Does the function $f(x) = f_1(x) + f_2(x) + f_3(x)$ always have zeros?\n\nb) $x_2, x_3$ are zeros of the function $f_1(x) = a_1x^2 + b_1x + c_1$; $x_3, x_1$ are zeros of the function $f_2(x) = a_2x^2 + b_2x + c_2$; $x_1, x_2$ are zeros of the function $f_3(x) = a_3x^2 + b_3x + c_3$. Does the function $f(x) = f_1(x) + f_2(x) + f_3(x)$ always have zeros?",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\na) We write our function in the form\n$$\nf(x) = (x - x_2)(x - x_3) + (x - x_1)(x - x_3) + (x - x_1)(x - x_2),\n$$\nWLOG, $x_1 < x_2 < x_3$. Then $f(x_2) = (x_2 - x_1)(x_2 - x_3) < 0$, which is equivalent to the existence of the roots of the function.\n\n\nb) Consider the following three functions:\n$$\nf_1(x) = x^2 + x, \\quad f_2(x) = x^2 - x, \\quad f_3(x) = 1 - x^2,\n$$\nThey have the roots $0, -1$, $0, 1$ and $-1, 1$ respectively. Their sum\n$$\nf(x) = x^2 + x + x^2 - x + 1 - x^2 = x^2 + 1,\n$$\ndoes not have zeros."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-november-2021-0kml",
+      "name": "HMMT November 2021 #0kml",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT November 2021",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Functional Equations",
+        "Injectivity / surjectivity",
+        "Intermediate Algebra"
+      ],
+      "statement": "Problem:\n\nDefine the function $f: \\mathbb{R} \\rightarrow \\mathbb{R}$ by\n$$\nf(x)= \\begin{cases}\\frac{1}{x^{2}+\\sqrt{x^{4}+2 x}} & \\text{ if } x \\notin(-\\sqrt[3]{2}, 0] \\\\ 0 & \\text{ otherwise }\\end{cases}\n$$\nThe sum of all real numbers $x$ for which $f^{10}(x)=1$ can be written as $\\frac{a+b \\sqrt{c}}{d}$, where $a, b, c, d$ are integers, $d$ is positive, $c$ is square-free, and $\\operatorname{gcd}(a, b, d)=1$. Find $1000 a+100 b+10 c+d$.\n(Here, $f^{n}(x)$ is the function $f(x)$ iterated $n$ times. For example, $f^{3}(x)=f(f(f(x)))$.)",
+      "interaction": {
+        "type": "integer",
+        "correct": "932"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nIf $x \\in(-\\sqrt[3]{2}, 0]$, it is evidently not a solution, so let us assume otherwise. Then, we find\n$$\nf(x)=\\frac{\\sqrt{x^{4}+2 x}-x^{2}}{2 x}\n$$\nwhich implies that $x f(x)^{2}+x^{2} f(x)-1 / 2=0$, by reverse engineering the quadratic formula. Therefore, if $x>0, f(x)$ is the unique positive real $t$ so that $x t^{2}+x^{2} t=1 / 2$. However, then $x$ is the unique positive real so that $x t^{2}+x^{2} t=1 / 2$, so $f(t)=x$. This implies that if $x>0$, then $f(f(x))=x$.\n\nSuppose that $f^{10}(x)=1$. Then, since $f(x)>0$, we find that $f(x)=f^{10}(f(x))=f^{11}(x)=f(1)$. Conversely, if $f(x)=f(1)$, then $f^{10}(x)=f^{9}(f(x))=f^{9}(f(1))=1$, so we only need to solve $f(x)=f(1)$.\n\nThis is equivalent to\n$x^{2}+\\sqrt{x^{4}+2 x}=1+\\sqrt{3} \\Longleftrightarrow \\sqrt{x^{4}+2 x}=1+\\sqrt{3}-x^{2} \\Longrightarrow x^{4}+2 x=x^{4}-2(1+\\sqrt{3}) x^{2}+(1+\\sqrt{3})^{2}$,\nwhich is equivalent to\n$$\n2(1+\\sqrt{3}) x^{2}+2 x-(1+\\sqrt{3})^{2}=0\n$$\nObviously, if $x=1$ then $f(x)=f(1)$, so we already know 1 is a root. This allows us to easily factor the quadratic and find that the other root is $-\\frac{1+\\sqrt{3}}{2}$. This ends up not being extraneous—perhaps the shortest way to see this is to observe that if $x=-\\frac{1+\\sqrt{3}}{2}$,\n$$\n1+\\sqrt{3}-x^{2}=(1+\\sqrt{3})\\left(1-\\frac{1+\\sqrt{3}}{4}\\right)>0\n$$\nso since we already know\n$$\nx^{4}+2 x=\\left(1+\\sqrt{3}-x^{2}\\right)^{2}\n$$\nwe have\n$$\n\\sqrt{x^{4}+2 x}=1+\\sqrt{3}-x^{2} .\n$$\nTherefore, the sum of solutions is $\\frac{1-\\sqrt{3}}{2}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "precalculus-trigonometric-functions-auto-1775",
+      "name": "Harvard-MIT November Tournament #0ivz",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT November Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Trigonometric functions",
+        "Functions"
+      ],
+      "statement": "Problem:\nWhat is the period of the function $f(x) = \\cos(\\cos(x))$?",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "Solution:\n$\\boxed{\\pi}$\n\nSince $f(x)$ never equals $\\cos(1)$ for $x \\in (0, \\pi)$ but $f(0) = \\cos(1)$, the period is at least $\\pi$. However, $\\cos(x+\\pi) = -\\cos(x)$, so $\\cos(\\cos(x+\\pi)) = \\cos(\\cos(x))$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "national-math-olympiad-2012-0e6p",
+      "name": "National Math Olympiad 2012 #0e6p",
+      "url": "https://usamoguide.com/",
+      "source": "National Math Olympiad 2012",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Exponential functions",
+        "Intermediate Algebra",
+        "Prealgebra / Basic Algebra",
+        "Quadratic functions"
+      ],
+      "statement": "Among the functions below, which takes the value $0$ exactly twice?\n(A) $f(x) = \\sin x - 1$\n(B) $f(x) = |x^2 - 1| - 2$\n(C) $f(x) = e^x - 1$\n(D) $f(x) = |2x - 1|$\n(E) $f(x) = x - 1$",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nThe graph of the function given in (A) intersects the $x$ axis infinitely many times, the graph of the function in (B) intersects the $x$ axis in $(\\sqrt{3}, 0)$ and $(-\\sqrt{3}, 0)$, the graph of the function in (C) intersects the $x$ axis only in $(0, 0)$, the graph of the function in (D) intersects the $x$ axis only in $(\\frac{1}{2}, 0)$, and the graph of the function given in (E) intersects the $x$ axis only in $(1, 0)$. The correct answer is thus (B)."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-0hxz",
+      "name": "HMMT #0hxz",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Exponential functions",
+        "Intermediate Algebra",
+        "Logarithmic functions"
+      ],
+      "statement": "Problem:\nLet $f(x) = 1 + \\frac{x}{2} + \\frac{x^{2}}{4} + \\frac{x^{3}}{8} + \\ldots$, for $-1 \\leq x \\leq 1$. Find $\\sqrt{e^{\\int_{0}^{1} f(x) d x}}$.",
+      "interaction": {
+        "type": "integer",
+        "correct": "2"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nObserve that $f(x)$ is merely an infinite geometric series. Thus $f(x) = \\frac{1}{1 - \\frac{x}{2}} = \\frac{2}{2 - x}$.\n\nThen\n$$\n\\int_{0}^{1} \\frac{2}{2 - x} \\, dx = 2 \\int_{0}^{1} \\frac{1}{2 - x} \\, dx = 2 [ -\\ln|2 - x| ]_{0}^{1} = 2 ( -\\ln(1) + \\ln(2) ) = 2 \\ln 2.\n$$\n\nThen\n$$\n\\sqrt{e^{2 \\ln 2}} = \\sqrt{2^{2}} = 2.\n$$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "algebra-algebraic-expressions-functional-equations-auto-2811",
+      "name": "HMMT November 2015 #0jor",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT November 2015",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Functional Equations",
+        "Logarithmic functions"
+      ],
+      "statement": "Problem:\nLet $f: \\mathbb{R}^{+} \\rightarrow \\mathbb{R}$ be a continuous function satisfying $f(x y)=f(x)+f(y)+1$ for all positive reals $x, y$. If $f(2)=0$, compute $f(2015)$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "Solution:\nAnswer: $\\log_{2} 2015-1$\nLet $g(x)=f(x)+1$. Substituting $g$ into the functional equation, we get that\n$$\n\\begin{gathered}\ng(x y)-1=g(x)-1+g(y)-1+1 \\\\\ng(x y)=g(x)+g(y)\n\\end{gathered}\n$$\nAlso, $g(2)=1$. Now substitute $x=e^{x'}$, $y=e^{y'}$, which is possible because $x, y \\in \\mathbb{R}^{+}$. Then set $h(x)=g\\left(e^{x}\\right)$. This gives us that\n$$\ng\\left(e^{x'+y'}\\right)=g\\left(e^{x'}\\right)+g\\left(e^{y'}\\right) \\Longrightarrow h\\left(x'+y'\\right)=h\\left(x'\\right)+h\\left(y'\\right)\n$$\nfor all $x', y' \\in \\mathbb{R}$. Also $h$ is continuous. Therefore, by Cauchy's functional equation, $h(x)=c x$ for a real number $c$. Going all the way back to $g$, we can get that $g(x)=c \\log x$. Since $g(2)=1$, $c=\\frac{1}{\\log 2}$. Therefore, $g(2015)=c \\log 2015=\\frac{\\log 2015}{\\log 2}=\\log_{2} 2015$.\nFinally, $f(2015)=g(2015)-1=\\log_{2} 2015-1$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "china-mathematical-competition-03os",
+      "name": "China Mathematical Competition #03os",
+      "url": "https://usamoguide.com/",
+      "source": "China Mathematical Competition",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Functions",
+        "Precalculus"
+      ],
+      "statement": "The function $f(x) = \\frac{x}{1-2^x} - \\frac{x}{2}$ is ( ).\n(A) an even but not odd function\n(B) an odd but not even function\n(C) a both even and odd function\n(D) a neither even nor odd function",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nIt is easy to see that the domain of $f(x)$ is $(-\\infty, 0) \\cup (0, +\\infty)$. When $x \\in (-\\infty, 0) \\cup (0, +\\infty)$, we have\n$$\n\\begin{aligned}\nf(-x) &= \\frac{-x}{1-2^{-x}} - \\frac{x}{2} \\\\\n&= \\frac{-x \\cdot 2^x}{2^x - 1} + \\frac{x}{2} \\\\\n&= \\frac{x}{1-2^x} - x + \\frac{x}{2} \\\\\n&= \\frac{x}{1-2^x} - \\frac{x}{2} = f(x).\n\\end{aligned}\n$$\nTherefore, $f(x)$ is an even function, and obviously not an odd function. Answer: A."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "harvard-mit-mathematics-tournament-0j5e",
+      "name": "Harvard-MIT Mathematics Tournament #0j5e",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Mathematics Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Intermediate Algebra",
+        "Intermediate Value Theorem",
+        "Polynomials"
+      ],
+      "statement": "Problem:\n\nLet $f(x) = x^{2} - r_{2} x + r_{3}$ for all real numbers $x$, where $r_{2}$ and $r_{3}$ are some real numbers. Define a sequence $\\{g_{n}\\}$ for all nonnegative integers $n$ by $g_{0} = 0$ and $g_{n+1} = f(g_{n})$. Assume that $\\{g_{n}\\}$ satisfies the following three conditions:\n\n(i) $g_{2i} < g_{2i+1}$ and $g_{2i+1} > g_{2i+2}$ for all $0 \\leq i \\leq 2011$;\n\n(ii) there exists a positive integer $j$ such that $g_{i+1} > g_{i}$ for all $i > j$;\n\n(iii) $\\{g_{n}\\}$ is unbounded.\n\nIf $A$ is the greatest number such that $A \\leq |r_{2}|$ for any function $f$ satisfying these properties, find $A$.",
+      "interaction": {
+        "type": "integer",
+        "correct": "2"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nAnswer: $2$\n\nConsider the function $f(x) - x$. By the constraints of the problem, $f(x) - x$ must be negative for some $x$, namely, for $x = g_{2i+1}$, $0 \\leq i \\leq 2011$. Since $f(x) - x$ is positive for $x$ of large absolute value, the graph of $f(x) - x$ crosses the $x$-axis twice and $f(x) - x$ has two real roots, say $a < b$. Factoring gives $f(x) - x = (x - a)(x - b)$, or $f(x) = (x - a)(x - b) + x$.\n\nNow, for $x < a$, $f(x) > x > a$, while for $x > b$, $f(x) > x > b$. Let $c \\neq b$ be the number such that $f(c) = f(b) = b$. Note that $b$ is not the vertex as $f(a) = a < b$, so by the symmetry of quadratics, $c$ exists and $\\frac{b + c}{2} = \\frac{r_{2}}{2}$ as the vertex of the parabola. By the same token, $\\frac{b + a}{2} = \\frac{r_{2} + 1}{2}$ is the vertex of $f(x) - x$. Hence $c = a - 1$. If $f(x) > b$ then $x < c$ or $x > b$. Consider the smallest $j$ such that $g_{j} > b$. Then by the above observation, $g_{j-1} < c$. (If $g_{i} \\geq b$ then $f(g_{i}) \\geq g_{i} \\geq b$ so by induction, $g_{i+1} \\geq g_{i}$ for all $i \\geq j$. Hence $j > 1$; in fact $j \\geq 4025$.) Since $g_{j-1} = f(g_{j-2})$, the minimum value of $f$ is less than $c$. The minimum value is the value of $f$ evaluated at its vertex, $\\frac{b + a - 1}{2}$, so\n$$\n\\begin{aligned}\nf\\left(\\frac{b + a - 1}{2}\\right) &< c \\\\\n\\left(\\frac{b + a - 1}{2} - a\\right)\\left(\\frac{b + a - 1}{2} - b\\right) + \\frac{b + a - 1}{2} &< a - 1 \\\\\n\\frac{1 - (b - a)^{2}}{4} + \\frac{b - a + 1}{2} &< 0 \\\\\n\\frac{3}{4} &< \\frac{(b - a)^{2}}{4} - \\frac{b - a}{2} \\\\\n4 &< (b - a - 1)^{2}\n\\end{aligned}\n$$\nThen either $b - a - 1 < -2$ or $b - a - 1 > 2$, but $b > a$, so the latter must hold and $(b - a)^{2} > 9$. Now, the discriminant of $f(x) - x$ equals $(b - a)^{2}$ (the square of the difference of the two roots) and $(r_{2} + 1)^{2} - 4 r_{3}$ (from the coefficients), so $(r_{2} + 1)^{2} > 9 + 4 r_{3}$. But $r_{3} = g_{1} > g_{0} = 0$ so $|r_{2}| > 2$.\n\nWe claim that we can make $|r_{2}|$ arbitrarily close to $2$, so that the answer is $2$. First define $G_{i}$, $i \\geq 0$ as follows. Let $N \\geq 2012$ be an integer. For $\\varepsilon > 0$ let $h(x) = x^{2} - 2 - \\varepsilon$, $g_{\\varepsilon}(x) = -\\sqrt{x + 2 + \\varepsilon}$ and $G_{2N+1} = 2 + \\varepsilon$, and define $G_{i}$ recursively by $G_{i} = g_{\\varepsilon}(G_{i+1})$, $G_{i+1} = h(G_{i})$. (These two equations are consistent.) Note the following.\n\n(i) $G_{2i} < G_{2i+1}$ and $G_{2i+1} > G_{2i+2}$ for $0 \\leq i \\leq N-1$. First note $G_{2N} = -\\sqrt{4 + 2\\varepsilon} > -\\sqrt{4 + 2\\varepsilon + \\varepsilon^{2}} = -2 - \\varepsilon$. Let $l$ be the negative solution to $h(x) = x$. Note that $-2 - \\varepsilon < G_{2N} < l < 0$ since $h(G_{2N}) > 0 > G_{2N}$. Now $g_{\\varepsilon}(x)$ is defined as long as $x \\geq -2 - \\varepsilon$, and it sends $(-2 - \\varepsilon, l)$ into $(l, 0)$ and $(l, 0)$ into $(-2 - \\varepsilon, l)$. It follows that the $G_{i}$, $0 \\leq i \\leq 2N$ are well-defined; moreover, $G_{2i} < l$ and $G_{2i+1} > l$ for $0 \\leq i \\leq N-1$ by backwards induction on $i$, so the desired inequalities follow.\n\n(ii) $G_{i}$ is increasing for $i \\geq 2N+1$. Indeed, if $x \\geq 2 + \\varepsilon$, then $x^{2} - x = x(x - 1) > 2 + \\varepsilon$ so $h(x) > x$. Hence $2 + \\varepsilon = G_{2N+1} < G_{2N+2} < \\cdots$.\n\n(iii) $G_{i}$ is unbounded. This follows since $h(x) - x = x(x - 2) - 2 - \\varepsilon$ is increasing for $x > 2 + \\varepsilon$, so $G_{i}$ increases faster and faster for $i \\geq 2N+1$.\n\nNow define $f(x) = h(x + G_{0}) - G_{0} = x^{2} + 2G_{0}x + G_{0}^{2} - G_{0} - 2 - \\varepsilon$. Note $G_{i+1} = h(G_{i})$ while $g_{i+1} = f(g_{i}) = h(g_{i} + G_{0}) - G_{0}$, so by induction $g_{i} = G_{i} - G_{0}$. Since $\\{G_{i}\\}_{i=0}^{\\infty}$ satisfies (i), (ii), and (iii), so does $g_{i}$.\n\nWe claim that we can make $G_{0}$ arbitrarily close to $-1$ by choosing $N$ large enough and $\\varepsilon$ small enough; this will make $r_{2} = -2G_{0}$ arbitrarily close to $2$. Choosing $N$ large corresponds to taking $G_{0}$ to be a larger iterate of $2 + \\varepsilon$ under $g_{\\varepsilon}(x)$. By continuity of this function with respect to $x$ and $\\varepsilon$, it suffices to take $\\varepsilon = 0$ and show that (letting $g = g_{0}$)\n$$\ng^{(n)}(2) = \\underbrace{g(\\cdots g}_{n}(2) \\cdots) \\rightarrow -1 \\text{ as } n \\rightarrow \\infty\n$$\nBut note that for $0 \\leq \\theta \\leq \\frac{\\pi}{2}$,\n$$\ng(-2 \\cos \\theta) = -\\sqrt{2 - 2 \\cos \\theta} = -2 \\sin\\left(\\frac{\\theta}{2}\\right) = 2 \\cos\\left(\\frac{\\pi}{2} - \\frac{\\theta}{2}\\right)\n$$\nHence by induction, $g^{(n)}(-2 \\cos \\theta) = -2 \\cos\\left(\\frac{\\pi}{2} - \\frac{\\pi}{4} + \\cdots + (-1)^{n}(\\theta - \\frac{\\pi}{2^{n}})\\right)$. Hence $g^{(n)}(2) = g^{(n-1)}(-2 \\cos 0)$ converges to $-2 \\cos\\left(\\frac{\\pi}{2} - \\frac{\\pi}{4} + \\cdots\\right) = -2 \\cos\\left(\\frac{\\pi}{3}\\right) = -1$, as needed."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "harvard-mit-mathematics-tournament-0j8h",
+      "name": "Harvard-MIT Mathematics Tournament #0j8h",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Mathematics Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Calculus",
+        "Derivatives",
+        "Differential Calculus",
+        "Functions"
+      ],
+      "statement": "Problem:\nLet $f:[0,1) \\rightarrow \\mathbb{R}$ be a function that satisfies the following condition: if\n$$\nx=\\sum_{n=1}^{\\infty} \\frac{a_{n}}{10^{n}}= . a_{1} a_{2} a_{3} \\ldots\n$$\nis the decimal expansion of $x$ and there does not exist a positive integer $k$ such that $a_{n}=9$ for all $n \\geq k$, then\n$$\nf(x)=\\sum_{n=1}^{\\infty} \\frac{a_{n}}{10^{2 n}} .\n$$\nDetermine $f^{\\prime}\\left(\\frac{1}{3}\\right)$.",
+      "interaction": {
+        "type": "integer",
+        "correct": "0"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nAnswer: 0\n\nNote that $\\frac{1}{3}=\\sum_{n=1}^{\\infty} \\frac{3}{10^{n}}$.\n\nClearly $f$ is an increasing function. Also for any integer $n \\geq 1$, we see from decimal expansions that\n$$\nf\\left(\\frac{1}{3} \\pm \\frac{1}{10^{n}}\\right)-f\\left(\\frac{1}{3}\\right)= \\pm \\frac{1}{10^{2 n}}.\n$$\nConsider $h$ such that $10^{-n-1} \\leq |h| < 10^{-n}$. The two properties of $f$ outlined above show that\n$$\n\\left| f\\left(\\frac{1}{3}+h\\right)-f\\left(\\frac{1}{3}\\right) \\right| < \\frac{1}{10^{2 n}}.\n$$\nAnd from $\\left|\\frac{1}{h}\\right| \\leq 10^{n+1}$, we get\n$$\n\\left|\\frac{f\\left(\\frac{1}{3}+h\\right)-f\\left(\\frac{1}{3}\\right)}{h}\\right| < \\frac{1}{10^{n-1}}.\n$$\nTaking $n \\rightarrow \\infty$ gives $h \\rightarrow 0$ and\n$$\nf^{\\prime}\\left(\\frac{1}{3}\\right)=\\lim_{n \\rightarrow \\infty} \\frac{1}{10^{n-1}}=0.\n$$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "harvard-mit-mathematics-tournament-0j4r",
+      "name": "Harvard-MIT Mathematics Tournament #0j4r",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Mathematics Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Intermediate Algebra",
+        "Polynomial operations",
+        "Polynomials"
+      ],
+      "statement": "Problem:\n\nLet $f(x) = x^{2} + 6x + c$ for all real numbers $x$, where $c$ is some real number. For what values of $c$ does $f(f(x))$ have exactly 3 distinct real roots?",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nSuppose $f$ has only one distinct root $r_{1}$. Then, if $x_{1}$ is a root of $f(f(x))$, it must be the case that $f(x_{1}) = r_{1}$. As a result, $f(f(x))$ would have at most two roots, thus not satisfying the problem condition. Hence $f$ has two distinct roots. Let them be $r_{1} \\neq r_{2}$.\n\nSince $f(f(x))$ has just three distinct roots, either $f(x) = r_{1}$ or $f(x) = r_{2}$ has one distinct root. Assume without loss of generality that $r_{1}$ has one distinct root. Then $f(x) = x^{2} + 6x + c = r_{1}$ has one root, so that $x^{2} + 6x + c - r_{1}$ is a square polynomial. Therefore, $c - r_{1} = 9$, so that $r_{1} = c - 9$. So $c - 9$ is a root of $f$. So $(c - 9)^{2} + 6(c - 9) + c = 0$, yielding $c^{2} - 11c + 27 = 0$, or $\\left(c - \\frac{11}{2}\\right)^{2} = \\frac{13}{2}$. This results to $c = \\frac{11 \\pm \\sqrt{13}}{2}$.\n\nIf $c = \\frac{11 - \\sqrt{13}}{2}$, $f(x) = x^{2} + 6x + \\frac{11 - \\sqrt{13}}{2} = \\left(x + \\frac{7 + \\sqrt{13}}{2}\\right)\\left(x + \\frac{5 - \\sqrt{13}}{2}\\right)$. We know $f(x) = \\frac{-7 - \\sqrt{13}}{2}$ has a double root, $-3$. Now $\\frac{-5 + \\sqrt{13}}{2} > \\frac{-7 - \\sqrt{13}}{2}$ so the second root is above the vertex of the parabola, and is hit twice.\n\nIf $c = \\frac{11 + \\sqrt{13}}{2}$, $f(x) = x^{2} + 6x + \\frac{11 + \\sqrt{13}}{2} = \\left(x + \\frac{7 - \\sqrt{13}}{2}\\right)\\left(x + \\frac{5 + \\sqrt{13}}{2}\\right)$. We know $f(x) = \\frac{-7 + \\sqrt{13}}{2}$ has a double root, $-3$, and this is the value of $f$ at the vertex of the parabola, so it is its minimum value. Since $\\frac{-5 - \\sqrt{13}}{2} < \\frac{-7 + \\sqrt{13}}{2}$, $f(x) = \\frac{-5 - \\sqrt{13}}{2}$ has no solutions. So in this case, $f$ has only one real root.\n\nSo the answer is $c = \\frac{11 - \\sqrt{13}}{2}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-november-2014-0jjt",
+      "name": "HMMT November 2014 #0jjt",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT November 2014",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Equations and Inequalities",
+        "Intermediate Algebra",
+        "Linear and quadratic inequalities",
+        "Quadratic functions"
+      ],
+      "statement": "Problem:\n\nLet $f(x) = x^{2} + 6x + 7$. Determine the smallest possible value of $f(f(f(f(x))))$ over all real numbers $x$.",
+      "interaction": {
+        "type": "integer",
+        "correct": "23"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nConsider that $f(x) = x^{2} + 6x + 7 = (x+3)^{2} - 2$. So $f(x) \\geq -2$ for real numbers $x$. Also, $f$ is increasing on the interval $[-3, \\infty)$.\n\nTherefore\n$$\n\\begin{gathered}\nf(f(x)) \\geq f(-2) = -1, \\\\\nf(f(f(x))) \\geq f(-1) = 2,\n\\end{gathered}\n$$\nand\n$$\nf(f(f(f(x)))) \\geq f(2) = 23\n$$\nThus, the minimum value of $f(f(f(f(x))))$ is $23$ and equality is obtained when $x = -3$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    }
+  ]
 }

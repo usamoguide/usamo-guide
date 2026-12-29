@@ -80,6 +80,223 @@
       "solutionMetadata": {
         "kind": "none"
       }
+    },
+    {
+      "uniqueId": "amc8-2019-2",
+      "name": "Problem 2 (2019 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2019_AMC_8_Problems/Problem_2",
+      "source": "AMC 8",
+      "difficulty": "Very Easy",
+      "isStarred": false,
+      "tags": [
+        "Rectangle Area",
+        "Spatial Reasoning"
+      ],
+      "statement": "Three identical rectangles are put together to form rectangle $ABCD$, as shown in the figure below. Given that the length of the shorter side of each of the smaller rectangles is $5$ feet, what is the area in square feet of rectangle $ABCD$? [See figure in original PDF]",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$45$",
+          "$75$",
+          "$100$",
+          "$125$",
+          "$150$"
+        ],
+        "correctIndex": 4
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2025-10",
+      "name": "Problem 10 (2025 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2025_AMC_8_Problems/Problem_10",
+      "source": "AMC 8",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Area",
+        "Overlapping Regions",
+        "Rotations"
+      ],
+      "statement": "In the figure below, $ABCD$ is a rectangle with sides of length $AB=5$ inches and $AD=3$ inches. Rectangle $ABCD$ is rotated $90^{\\circ}$ clockwise about the midpoint of side $DC$ to give a second rectangle. What is the total area, in square inches, covered by the two overlapping rectangles? [See figure in original PDF]",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$21$",
+          "$22.25$",
+          "$23$",
+          "$23.75$",
+          "$25$"
+        ],
+        "correctIndex": 3
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2001-8",
+      "name": "Problem 8 (2001 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2001_AMC_8_Problems/Problem_8",
+      "source": "AMC 8",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Similarity",
+        "Lengths"
+      ],
+      "statement": "Problems 7, 8 and 9 are about these kites. Genevieve puts bracing on her large kite in the form of a cross connecting opposite corners of the kite. How many inches of bracing material does she need? [See figure in original PDF]",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$30$",
+          "$32$",
+          "$35$",
+          "$38$",
+          "$39$"
+        ],
+        "correctIndex": 4
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2003-9",
+      "name": "Problem 9 (2003 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2003_AMC_8_Problems/Problem_9",
+      "source": "AMC 8",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "Proportions",
+        "Area"
+      ],
+      "statement": "Four friends, Art, Roger, Paul and Trisha, bake cookies, and all cookies have the same thickness. The shapes of the cookies differ, as shown: Art's cookies are trapezoids, Roger's cookies are rectangles, Paul's cookies are parallelograms, and Trisha's cookies are triangles. [See figure in original PDF]\n\nEach friend uses the same amount of dough, and Art makes exactly $12$ cookies. Art's cookies sell for $60$ cents each. To earn the same amount from a single batch, how much should one of Roger's cookies cost in cents?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$18$",
+          "$25$",
+          "$40$",
+          "$75$",
+          "$90$"
+        ],
+        "correctIndex": 2
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2003-8",
+      "name": "Problem 8 (2003 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2003_AMC_8_Problems/Problem_8",
+      "source": "AMC 8",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Area",
+        "2D Figures"
+      ],
+      "statement": "Four friends, Art, Roger, Paul and Trisha, bake cookies, and all cookies have the same thickness. The shapes of the cookies differ, as shown: Art's cookies are trapezoids, Roger's cookies are rectangles, Paul's cookies are parallelograms, and Trisha's cookies are triangles. [See figure in original PDF]\n\nEach friend uses the same amount of dough, and Art makes exactly $12$ cookies. Who gets the fewest cookies from one batch of cookie dough?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "Art",
+          "Roger",
+          "Paul",
+          "Trisha",
+          "There is a tie for fewest."
+        ],
+        "correctIndex": 0
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2011-20",
+      "name": "Problem 20 (2011 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2011_AMC_8_Problems/Problem_20",
+      "source": "AMC 8",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "Area of Trapezoid",
+        "Pythagorean Theorem"
+      ],
+      "statement": "Quadrilateral $ABCD$ is a trapezoid, $AD=15$, $AB=50$, $BC=20$, and the altitude is $12$. What is the area of the trapezoid? [See figure in original PDF]",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "600",
+          "650",
+          "700",
+          "750",
+          "800"
+        ],
+        "correctIndex": 3
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2007-11",
+      "name": "Problem 11 (2007 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2007_AMC_8_Problems/Problem_11",
+      "source": "AMC 8",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Logic Puzzle",
+        "Spatial Reasoning"
+      ],
+      "statement": "Tiles I, II, III and IV are translated so one tile coincides with each of the rectangles A, B, C and D. In the final arrangement, the two numbers on any side common to two adjacent tiles must be the same. Which of the tiles is translated to Rectangle C? [See figure in original PDF]",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "I",
+          "II",
+          "III",
+          "IV",
+          "cannot be determined"
+        ],
+        "correctIndex": 3
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2001-9",
+      "name": "Problem 9 (2001 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2001_AMC_8_Problems/Problem_9",
+      "source": "AMC 8",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Area",
+        "Scaling"
+      ],
+      "statement": "Problems 7, 8 and 9 are about these kites. The large kite is covered with gold foil. The foil is cut from a rectangular piece that just covers the entire grid. How many square inches of waste material are cut off from the four corners? [See figure in original PDF]",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$63$",
+          "$72$",
+          "$180$",
+          "$189$",
+          "$264$"
+        ],
+        "correctIndex": 3
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
     }
   ]
 }

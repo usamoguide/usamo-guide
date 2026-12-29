@@ -115,10 +115,10 @@ export default function ProblemsPage(props: PageProps<DataProps>) {
             color: VANILLA,
             '--select-bg': '#0D0D0D',
             '--select-menu-bg': '#0D0D0D',
-            '--select-border': 'rgba(240, 194, 255, 0.26)',
+            '--select-border': 'rgba(244,237,234,0.26)',
             '--select-text': '#F4EDEA',
-            '--select-option-hover': 'rgba(240, 194, 255, 0.16)',
-            '--select-option-selected': 'rgba(240, 194, 255, 0.24)',
+            '--select-option-hover': 'rgba(244,237,234,0.16)',
+            '--select-option-selected': 'rgba(244,237,234,0.24)',
             '--accent-soft': 'rgba(101, 86, 141, 0.22)',
             '--accent-soft-strong': 'rgba(101, 86, 141, 0.34)',
           } as React.CSSProperties
@@ -147,7 +147,7 @@ export default function ProblemsPage(props: PageProps<DataProps>) {
                 />
                 <div className="relative mx-auto mb-6 max-w-3xl">
                   <h1
-                    className="mb-6 text-center text-3xl font-bold sm:text-5xl"
+                    className="mb-6 text-center text-4xl font-semibold tracking-[-0.035em] sm:text-6xl"
                     style={{ color: VANILLA }}
                   >
                     Problems
@@ -158,7 +158,7 @@ export default function ProblemsPage(props: PageProps<DataProps>) {
                 </div>
               </div>
               <div className="mt-4 mb-1 flex justify-center">
-                <PoweredBy />
+                <PoweredBy theme="dark" />
               </div>
               <div className="px-1 py-0.5">
                 <div
@@ -179,20 +179,11 @@ export default function ProblemsPage(props: PageProps<DataProps>) {
                     <div className="flex flex-wrap justify-center gap-3">
                       <button
                         onClick={() => sendShuffle(shuffle + 1)}
-                        className="purple-motion-effect inline-flex items-center justify-center rounded-full px-5 py-2 font-mono text-sm leading-tight font-bold"
-                        style={
-                          {
-                            border: '1px solid rgba(240, 194, 255, 0.34)',
-                            background: '#6D3B9F',
-                            '--pme-color': '#F4EDEA',
-                            '--pme-hover-color': '#201C36',
-                            '--pme-wipe-bg': '#F0C2FF',
-                          } as React.CSSProperties
-                        }
+                        className="btn btn-primary"
                         title={'Shuffle problems'}
                       >
                         <svg
-                          className={'mr-2 h-5 w-5 text-gray-200'}
+                          aria-hidden="true"
                           fill="none"
                           stroke="currentColor"
                           viewBox="0 0 24 24"
@@ -209,20 +200,11 @@ export default function ProblemsPage(props: PageProps<DataProps>) {
                       </button>
                       <button
                         onClick={() => sendRandom(random + 1)}
-                        className="purple-motion-effect inline-flex items-center justify-center rounded-full px-5 py-2 font-mono text-sm leading-tight font-bold"
-                        style={
-                          {
-                            border: '1px solid rgba(240, 194, 255, 0.34)',
-                            background: '#EFE3FF',
-                            '--pme-color': '#2C1842',
-                            '--pme-hover-color': '#201C36',
-                            '--pme-wipe-bg': '#F0C2FF',
-                          } as React.CSSProperties
-                        }
+                        className="btn btn-secondary"
                         title={'Go to a random unsolved problem'}
                       >
                         <svg
-                          className={'mr-2 h-5 w-5 text-[#2C1842]'}
+                          aria-hidden="true"
                           fill="none"
                           stroke="currentColor"
                           viewBox="0 0 24 24"

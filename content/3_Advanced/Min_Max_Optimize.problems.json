@@ -16,6 +16,156 @@
       "solutionMetadata": {
         "kind": "none"
       }
+    },
+    {
+      "uniqueId": "harvard-mit-mathematics-tournament-0idq",
+      "name": "Harvard-MIT Mathematics Tournament #0idq",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Mathematics Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Applications",
+        "Calculus",
+        "Derivatives",
+        "Differential Calculus"
+      ],
+      "statement": "Problem:\nIf $x$ and $y$ are real numbers with $(x+y)^{4} = x - y$, what is the maximum possible value of $y$?",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n$$\n3 \\sqrt[3]{2} / 16\n$$\nBy drawing the graph of the curve (as shown), which is just a $135^{\\circ}$ clockwise rotation and scaling of $y = x^{4}$, we see that the maximum is achieved at the unique point where $d y / d x = 0$. Implicit differentiation gives $4(d y / d x + 1)(x + y)^{3} = 1 - d y / d x$, so setting $d y / d x = 0$ gives $4(x + y)^{3} = 1$. So $x + y = 1 / \\sqrt[3]{4} = \\sqrt[3]{2} / 2$, and $x - y = (x + y)^{4} = \\sqrt[3]{2} / 8$. Subtracting and dividing by 2 gives $y = (\\sqrt[3]{2} / 2 - \\sqrt[3]{2} / 8) / 2 = 3 \\sqrt[3]{2} / 16$.\n\n![](images/harvard-mit-mathematics-tournament-0idq_1.png)"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "harvard-mit-mathematics-tournament-0iao",
+      "name": "Harvard-MIT Mathematics Tournament #0iao",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Mathematics Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Calculus",
+        "Derivatives",
+        "Differential Calculus",
+        "Differential Equations"
+      ],
+      "statement": "Problem:\n\nTwo differentiable real functions $f(x)$ and $g(x)$ satisfy\n$$\n\\frac{f^{\\prime}(x)}{g^{\\prime}(x)}=e^{f(x)-g(x)}\n$$\nfor all $x$, and $f(0)=g(2003)=1$. Find the largest constant $c$ such that $f(2003)>c$ for all such functions $f, g$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution: $1-\\ln 2$\n\nRearranging the given equation gives $f^{\\prime}(x) e^{-f(x)}=g^{\\prime}(x) e^{-g(x)}$ for all $x$, so\n$$\n\\frac{d}{d x}\\left(e^{-f(x)}-e^{-g(x)}\\right)=-f^{\\prime}(x) e^{-f(x)}+g^{\\prime}(x) e^{-g(x)}=0.\n$$\nThus, $e^{-f(x)}-e^{-g(x)}$ is a constant, and it must be less than $e^{-f(0)}=e^{-1}$. Thus,\n$$\ne^{-f(2003)}<e^{-g(2003)}+e^{-1}=2 e^{-1}=e^{\\ln 2-1} \\Rightarrow f(2003)>1-\\ln 2.\n$$\nOn the other hand, we can find positive-valued functions $e^{-f(x)}, e^{-g(x)}$ that take on the required values at $0$ and $2003$ and have constant difference arbitrarily close to $e^{-1}$. For example, for arbitrarily large $t$, we can set\n$$\ne^{-f(x)}=e^{-(t(2003-x)+1)}+e^{-1}-e^{-(2003 t+1)}\n$$\nand\n$$\ne^{-g(x)}=e^{-(t(2003-x)+1)},\n$$\nand we can check that the resulting functions $f, g$ satisfy the required conditions. Thus, we can make $f(2003)$ arbitrarily close to $1-\\ln 2$, so this is the answer."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "66th-romanian-mathematical-olympiad-0bni",
+      "name": "66th ROMANIAN MATHEMATICAL OLYMPIAD #0bni",
+      "url": "https://usamoguide.com/",
+      "source": "66th ROMANIAN MATHEMATICAL OLYMPIAD",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Applications",
+        "Calculus",
+        "Derivatives",
+        "Differential Calculus"
+      ],
+      "statement": "Let $C$ be the set of all functions $f: [0, 1] \\to \\mathbb{R}$, twice differentiable on $[0, 1]$, with at least two (not necessarily distinct) zeroes in $[0, 1]$ and such that $|f''(x)| \\le 1$, for all $x$ in $[0, 1]$. Find the maximum possible value of the integral\n$$\n\\int_0^1 |f(x)| \\, dx,\n$$\nwhen $f$ runs through $C$, and find the functions for which the maximum is reached. (A double zero is a point $a$ such that $f(a) = f'(a) = 0$.)",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nThe required maximum is $1/6$ and is achieved at $x \\mapsto x^2/2$, $0 \\le x \\le 1$, or $x \\mapsto (1-x)^2/2$, $0 \\le x \\le 1$, or their negatives alone.\n\nTo prove this, fix a function $f$ in $C$ and let $Z = \\{x: 0 \\le x \\le 1 \\text{ and } f(x) = 0\\}$ be the set of its zeroes. We show that there exist $a \\le b$ in $Z$ such that\n$$\n|f(x)| \\le \\frac{1}{2} |x - a| \\cdot |x - b|, \\quad (*)\n$$\nfor all $x$ in $[0, 1]$. Distinguish two possible cases: $|Z| = 1$ and $|Z| > 1$.\n\nIn the first case, let $a$ be the single element of $Z$, so $f(a) = f'(a) = 0$. Since (*) clearly holds at $x = a$, fix an $x \\neq a$ in $[0, 1]$ and apply Taylor's theorem to write $f(x) = \\frac{1}{2}(x-a)^2 f''(\\theta)$ for some $\\theta$ between $a$ and $x$. Since $|f''(t)| \\le 1$ for all $t$ in $[0, 1]$, (*) follows.\n\nIn the second case, let $a < b$ be two elements of $Z$. Since (*) clearly holds at both $x = a$ and $x = b$, fix an $x$ in $[0, 1]$, $x \\neq a$, $x \\neq b$, and consider the function $g: [0, 1] \\to \\mathbb{R}$, $g(t) = (t-a)(t-b)f(x) - (x-a)(x-b)f(t)$. This function is twice differentiable on $[0, 1]$ and has at least three distinct zeroes, namely, $a, b$ and $x$. Apply Rolle's theorem twice to deduce that $g''$ has a zero $\\theta$ in the open interval $(0, 1)$; that is, $f(x) = \\frac{1}{2}(x-a)(x-b)f''(\\theta)$, and (*) follows again by boundedness of $f''$.\n\nFinally, integration of (*) on the closed unit interval $[0, 1]$ yields\n$$\n\\begin{aligned}\n\\int_{0}^{1} |f(x)| \\, dx &\\le \\frac{1}{2} \\int_{0}^{1} |x-a| \\cdot |x-b| \\, dx \\\\\n&= \\frac{1}{6} - \\frac{a+b}{4} + \\frac{ab}{2} + \\frac{(b-a)^3}{6} \\\\\n&= \\frac{1}{6} - \\frac{1}{2}a(1-b) - \\frac{1}{12}(b-a)(3-2(b-a)^2) \\le \\frac{1}{6}.\n\\end{aligned}\n$$\nWith reference to continuity, equality holds throughout if and only if either $a = b = 0$ and $|f(x)| = x^2/2, 0 \\le x \\le 1$, or $a = b = 1$ and $|f(x)| = (1-x)^2/2, 0 \\le x \\le 1$. The conclusion follows."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hkg-tst-06kx",
+      "name": "HKG TST #06kx",
+      "url": "https://usamoguide.com/",
+      "source": "HKG TST",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Applications",
+        "Calculus",
+        "Derivatives",
+        "Differential Calculus"
+      ],
+      "statement": "Let $a$ be a real number. Suppose the function $f(x) = \\frac{a}{x-1} + \\frac{1}{x-2} + \\frac{1}{x-6}$ defined in the interval $3 < x < 5$ attains its maximum at $x = 4$. Find the value of $a$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nThe answer is $-\\frac{9}{2}$.\nThe condition means $\\frac{a}{x-1} + \\frac{1}{x-2} + \\frac{1}{x-6} \\le \\frac{a}{3}$ for $3 < x < 5$. Now, noting that $x-1 > 0$, $x-2 > 0$ and $x-6 < 0$, we have\n$$\n\\frac{a}{x-1} + \\frac{1}{x-2} + \\frac{1}{x-6} \\le \\frac{a}{3}\n$$\n$$\n\\Leftrightarrow 3a(x-2)(x-6) + 3(x-1)(x-6) + 3(x-1)(x-2) \\ge a(x-1)(x-2)(x-6)\n$$\n$$\n\\Leftrightarrow ax^3 - (12a + 6)x^2 + (44a + 30)x - (48a + 24) \\le 0\n$$\n$$\n\\Leftrightarrow (x-4)(ax^2 - (8a+6)x + (12a+6)) \\le 0.\n$$\nAs $x = 4$ is the maximum, there must be another linear factor $x-4$ coming from the quadratic factor. It follows from the factor theorem that $-4a - 18 = 0$, i.e. $a = -\\frac{9}{2}$.\nWhen $a = -\\frac{9}{2}$, the above inequality becomes $(x-4)^2(-\\frac{9}{2}x + 12) \\le 0$, which is true for $3 < x < 5$. Therefore, $x = 4$ is indeed the maximum."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "mongolian-mathematical-olympiad-round-2-09j5",
+      "name": "Mongolian Mathematical Olympiad Round 2 #09j5",
+      "url": "https://usamoguide.com/",
+      "source": "Mongolian Mathematical Olympiad Round 2",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Calculus",
+        "Derivatives",
+        "Differential Calculus",
+        "Functions"
+      ],
+      "statement": "For nonnegative real numbers $x \\ge 0$, $y \\ge 0$ and $z \\ge 0$ satisfying $xy + yz + zx = 1$, find the minimum value of the expression\n$$\n(1+x)(1+y)^2(1+z)^3.\n$$",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nLet $x$, $y$, $z \\ge 0$ and $xy + yz + zx = 1$. We want to minimize $E = (1+x)(1+y)^2(1+z)^3$.\n\nLet us try to use symmetry. Since the expression is not symmetric, but the constraint is, we can try to minimize $E$ by setting two variables to zero.\n\nSuppose $y = 0$, then $xz = 1$ and $x, z \\ge 0$.\n\nSo $z = \\frac{1}{x}$, $x > 0$.\n\nThen\n$$\nE = (1+x)(1+0)^2\\left(1+\\frac{1}{x}\\right)^3 = (1+x)\\left(1+\\frac{1}{x}\\right)^3\n$$\nLet $x > 0$. Let us set $x = t$, $z = \\frac{1}{t}$.\n\nThen\n$$\nE = (1+t)\\left(1+\\frac{1}{t}\\right)^3 = (1+t)\\left(\\frac{t+1}{t}\\right)^3 = (1+t)\\frac{(t+1)^3}{t^3}\n$$\nLet us expand $(1+t)(t+1)^3 = (1+t)(t+1)^3 = (t+1)^4$.\nSo\n$$\nE = \\frac{(t+1)^4}{t^3}\n$$\nWe want to minimize $E$ for $t > 0$.\n\nLet us set $f(t) = \\frac{(t+1)^4}{t^3}$ for $t > 0$.\n\nTake derivative:\n$$\nf'(t) = \\frac{4(t+1)^3 t^3 - 3(t+1)^4 t^2}{t^6} = \\frac{(t+1)^3 t^2 [4t - 3(t+1)]}{t^6} = \\frac{(t+1)^3 t^2 (4t - 3t - 3)}{t^6} = \\frac{(t+1)^3 t^2 (t - 3)}{t^6}\n$$\nSo $f'(t) = 0$ when $t = 3$.\n\nCheck $t = 3$:\n$$\nE = \\frac{(3+1)^4}{3^3} = \\frac{4^4}{27} = \\frac{256}{27}\n$$\n\nCheck the endpoints:\nAs $t \\to 0^+$, $E \\to \\infty$.\nAs $t \\to \\infty$, $E \\to 1$.\n\nBut $xy + yz + zx = 1$ and $y = 0$, so $xz = 1$, so $x, z > 0$.\n\nTry $y = 0$, $x \\to \\infty$, $z \\to 0$:\n$E \\to 1$.\nBut $x \\to \\infty$, $z \\to 0$, $xz = 1$.\nSo $x = \\frac{1}{z}$, $z \\to 0^+$, $x \\to \\infty$.\n\nThen $E = (1+x)(1+z)^3 = (1+\\frac{1}{z})(1+z)^3$.\nAs $z \\to 0$, $1+z \\to 1$, $1+\\frac{1}{z} \\to \\infty$.\nSo $E \\to \\infty$.\n\nSo the minimum occurs at $t = 3$.\n\nTherefore, the minimum value is $\\boxed{\\dfrac{256}{27}}$.\n\nThe minimum is achieved at $x = 3$, $y = 0$, $z = \\frac{1}{3}$ (or any permutation thereof)."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "53-bulgarian-mathematical-olympiad-0335",
+      "name": "53. Bulgarian Mathematical Olympiad #0335",
+      "url": "https://usamoguide.com/",
+      "source": "53. Bulgarian Mathematical Olympiad",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Applications",
+        "Calculus",
+        "Differential Calculus",
+        "Functions"
+      ],
+      "statement": "Problem:\nFind all values of $a$ such that the maximum of the function $f(x) = \\frac{a x - 1}{x^{4} - x^{2} + 1}$ is equal to $1$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nSince the denominator of the function is positive, the given condition means that $a x - 1 \\leq x^{4} - x^{2} + 1$ for any $x$, and that the equality is attained for some $x$.\n\nLet $a \\geq 0$. Then $a x \\leq 0$ for $x \\leq 0$ and hence $a$ is the minimum of the function $g(x) = \\frac{x^{4} - x^{2} + 2}{x}$ for $x > 0$. Since $g'(x) = \\frac{(3 x^{2} + 2)(x + 1)(x - 1)}{x^{2}}$, it follows that this minimum is equal to $g(1) = 2$.\n\nThe case $a \\leq 0$ can be reduced to the previous one replacing $a$ by $-a$ and $x$ by $-x$. So $a = \\pm 2$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
     }
   ]
 }

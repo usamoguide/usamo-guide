@@ -231,11 +231,11 @@
       "interaction": {
         "type": "mcq",
         "choices": [
-          "\\frac{1}{6}",
-          "\\frac{1}{5}",
-          "\\frac{1}{4}",
-          "\\frac{1}{3}",
-          "\\frac{1}{2}"
+          "$\\frac{1}{6}$",
+          "$\\frac{1}{5}$",
+          "$\\frac{1}{4}$",
+          "$\\frac{1}{3}$",
+          "$\\frac{1}{2}$"
         ],
         "correctIndex": 0
       },

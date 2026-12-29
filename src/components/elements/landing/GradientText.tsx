@@ -11,7 +11,7 @@ export const GradientText = ({
   <span
     className={classNames(
       className,
-      'box-decoration-clone text-purple-700 dark:text-purple-400'
+      'box-decoration-clone text-rose-700 dark:text-[var(--accent)]'
     )}
   >
     {children}

@@ -75,6 +75,198 @@
       "solutionMetadata": {
         "kind": "none"
       }
+    },
+    {
+      "uniqueId": "amc8-2016-5",
+      "name": "Problem 5 (2016 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2016_AMC_8_Problems/Problem_5",
+      "source": "AMC 8",
+      "difficulty": "Very Easy",
+      "isStarred": false,
+      "tags": [
+        "Modular Arithmetic",
+        "Remainders"
+      ],
+      "statement": "The number $N$ is a two-digit number. When $N$ is divided by $9$, the remainder is $1$. When $N$ is divided by $10$, the remainder is $3$. What is the remainder when $N$ is divided by $11$?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$0$",
+          "$2$",
+          "$4$",
+          "$5$",
+          "$7$"
+        ],
+        "correctIndex": 4
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "ajhsme-1992-25",
+      "name": "Problem 25 (1992 AJHSME)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=1992_AJHSME_Problems/Problem_25",
+      "source": "AJHSME",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "Fractions",
+        "Patterns",
+        "Products"
+      ],
+      "statement": "One half of the water is poured out of a full container. Then one third of the remainder is poured out. Continue the process: one fourth of the remainder for the third pouring, one fifth of the remainder for the fourth pouring, etc. After how many pourings does exactly one tenth of the original water remain?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$6$",
+          "$7$",
+          "$8$",
+          "$9$",
+          "$10$"
+        ],
+        "correctIndex": 3
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2025-14",
+      "name": "Problem 14 (2025 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2025_AMC_8_Problems/Problem_9",
+      "source": "AMC 8",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "Modular Arithmetic",
+        "Histograms",
+        "Data Representation"
+      ],
+      "statement": "Each of the even numbers $2, 4, 6, \\dots, 50$ is divided by $7$. The remainders are recorded. Which histogram displays the number of times each remainder appears? [See figure in original PDF]",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "[Histogram A]",
+          "[Histogram B]",
+          "[Histogram C]",
+          "[Histogram D]",
+          "[Histogram E]"
+        ],
+        "correctIndex": 1
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-1999-17",
+      "name": "Problem 17 (1999 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=1999_AMC_8_Problems/Problem_17",
+      "source": "AMC 8",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "Proportions",
+        "Rounding Up"
+      ],
+      "statement": "At Central Middle School the $108$ students who take the AMC8 meet in the evening to talk about problems and eat an average of two cookies apiece. Walter and Gretel are baking Bonnie's Best Bar Cookies this year. Their recipe, which makes a pan of $15$ cookies, lists these items: $1.5$ cups flour, $2$ eggs, $3$ tablespoons butter, $3/4$ cups sugar, and $1$ package of chocolate drops. They will make only full recipes, not partial recipes. Walter can buy eggs by the half-dozen. How many half-dozens should he buy to make enough cookies? (Some eggs and some cookies may be left over.)",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$1$",
+          "$2$",
+          "$5$",
+          "$7$",
+          "$15$"
+        ],
+        "correctIndex": 2
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-1999-19",
+      "name": "Problem 19 (1999 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=1999_AMC_8_Problems/Problem_19",
+      "source": "AMC 8",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "Unit Conversions",
+        "Proportions",
+        "Rounding Up"
+      ],
+      "statement": "At Central Middle School the $108$ students who take the AMC8 meet in the evening to talk about problems and eat an average of two cookies apiece. Walter and Gretel are baking Bonnie's Best Bar Cookies this year. Their recipe, which makes a pan of $15$ cookies, lists these items: $1.5$ cups flour, $2$ eggs, $3$ tablespoons butter, $3/4$ cups sugar, and $1$ package of chocolate drops. They will make only full recipes, not partial recipes. The drummer gets sick. The concert is cancelled. Walter and Gretel must make enough pans of cookies to supply $216$ cookies. There are $8$ tablespoons in a stick of butter. How many sticks of butter will be needed? (Some butter may be left over, of course.)",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$5$",
+          "$6$",
+          "$7$",
+          "$8$",
+          "$9$"
+        ],
+        "correctIndex": 1
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "ajhsme-1996-15",
+      "name": "Problem 15 (1996 AJHSME)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=1996_AJHSME_Problems/Problem_15",
+      "source": "AJHSME",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Modular Arithmetic",
+        "Units Digit"
+      ],
+      "statement": "The remainder when the product $1492 \\cdot 1776 \\cdot 1812 \\cdot 1996$ is divided by $5$ is",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$0$",
+          "$1$",
+          "$2$",
+          "$3$",
+          "$4$"
+        ],
+        "correctIndex": 4
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2004-19",
+      "name": "Problem 19 (2004 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2004_AMC_8_Problems/Problem_19",
+      "source": "AMC 8",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "LCM",
+        "Remainders"
+      ],
+      "statement": "A whole number larger than $2$ leaves a remainder of $2$ when divided by each of the numbers $3, 4, 5$ and $6$. The smallest such number lies between which two numbers?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$40 \\text{ and } 49$",
+          "$60 \\text{ and } 79$",
+          "$100 \\text{ and } 129$",
+          "$210 \\text{ and } 249$",
+          "$320 \\text{ and } 369$"
+        ],
+        "correctIndex": 1
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
     }
   ]
 }

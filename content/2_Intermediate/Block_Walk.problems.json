@@ -1,0 +1,301 @@
+{
+  "MODULE_ID": "block-walk",
+  "practice": [
+    {
+      "uniqueId": "balkan-mathematical-olympiad-shortlisted-problems-00vp",
+      "name": "Balkan Mathematical Olympiad Shortlisted Problems #00vp",
+      "url": "https://usamoguide.com/",
+      "source": "Balkan Mathematical Olympiad Shortlisted Problems",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Coloring schemes, extremal arguments",
+        "Combinatorics",
+        "Graph Theory"
+      ],
+      "statement": "There are $n$ cities in a country, where $n \\geq 100$ is a positive integer. Some pairs of cities are connected by (two-way) flights. For two cities $A$ and $B$, a path is a sequence of distinct cities $C_0, C_1, C_2, \\ldots, C_k, C_{k+1}$, such that there are flights between $C_i$ and $C_{i+1}$ for every $0 \\leq i \\leq k$, with $C_0 = A$ and $C_{k+1} = B$.\nA long path between $A$ and $B$ is defined as a path such that no other path has more vertices. Similarly, a short path is defined as a path with the fewest vertices. In particular, if $A$ and $B$ have a direct flight, that is the shortest path.\nAssume that for any pair of cities $A$ and $B$ in the country, there exist a long path and a short path between them that have no cities in common (except $A$ and $B$). For a given $n$, find all possible numbers of flights in the country.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nUse the obvious graph interpretation. We show that any such graph is one of the following: the full graph $K_n$, the circular graph $C_n$, and for $n$ even, the bipartite graph $K_{\\frac{n}{2}, \\frac{n}{2}}$. First, we show that these graphs satisfy the condition.\n* For $K_n$, we can choose any long path and the short path is the edge.\n* For $C_n$, we have exactly two paths between any two vertices, and one of them has at most as many vertices as the other.\n* For $K_{\\frac{n}{2}, \\frac{n}{2}}$, if the vertices are on different sides, the short path is the edge. Otherwise, take any long path. We observe that it alternates between the sides and begins and ends on one side. Therefore, there is a vertex on the other side that doesn't appear in the long path. Additionally, there is a short path that passes through this vertex.\nNext, we show that only these graphs work for $n$ large enough.\nThe graph is clearly connected, as any two vertices belong to a path. Consider a longest path in the graph. Let $p$ be its length and denote the vertices in the path by $V_1, V_2, \\dots, V_p$ in the corresponding order. We can assume that this path is the long path between $V_1$ and $V_p$ that has a corresponding short path through other vertices. We show that the edge $V_1V_p$ belongs to the graph. If the edge doesn't exist, the short path has length at least two, implying that there is a vertex $X$ different from $V_i, i \\in \\{1, \\dots, p\\}$ such that there exists an edge from $V_1$ to $X$. Then the path $XV_1V_2 \\dots V_p$ has length $p+1$, which gives a contradiction.\nNext we show that $p = n$, i.e. that the cycle $V_1 \\dots V_p$ contains all the vertices. If there exists another vertex $A$ connected with an edge to a vertex $V_i$, then the path $AV_iV_{i+1} \\dots V_{i-1}$ has length $p+1$, which gives a contradiction. Since the graph is connected, the cycle contains all vertices.\nFor two vertices of the graph, we say that they have distance $r$ if there are exactly $r-1$ vertices between them on a side of the cycle. Observe that they also have distance $n-r$. If we relabel the vertices by $A_1, A_2, \\dots, A_n$ in such a way that we know the graph has $n-1$ of the edges $A_iA_{i+1}, i \\in \\{1, \\dots, n\\}$ (where $A_{n+1} = A_1$), then it also has the last one. This is shown same as before.\nNext, we show that if we have an edge between $V_i$ and $V_j$, then we also have an edge between $V_{i+1}$ and $V_{j+1}$. Assume $i < j$. Consider the path\n$$\nV_{i+1}V_{i+2}\\dots V_jV_iV_{i-1}\\dots V_{j+1}\n$$\n\nof length $n$. As before, we conclude that there is an edge between $V_{i+1}$ and $V_{j+1}$. Repeating this, we get that if we have an edge between two vertices at distance $r$, then we have edges between any two vertices at distance $r$.\nDefine $S$ as the set of numbers $1 \\le r \\le n-1$ such that the graph has the edges of distance $r$. Note that $1, n-1 \\in S$.\nFor positive integers $a$ and $b$ with $a+b \\le n-1$, consider the ordering\n$$\nV_1, V_{a+b}, V_{a+b-1}, \\dots, V_{a+1}, V_{a+b+1}, V_{a+b+2}, \\dots, V_n, V_a, V_{a-1}, \\dots, V_1.\n$$\n![](images/balkan-mathematical-olympiad-shortlisted-problems-00vp_1.png)\nThe distance between two consecutive vertices in this ordering is $1, a, b$ or $a+b-1$. This implies that if two numbers from the multiset $\\{a, b, a+b-1\\}$ belong to $S$, so does the third one. Now, if $2 \\in S$, we take $b=2$ and easily get that $S$ contains any number from $1$ to $n-1$. This gives us the solution $K_n$.\nAssume now $2 \\notin S$. This implies that we do not have two consecutive numbers smaller than $n-2$ in $S$. But as $2 \\notin S$, we also have $n-2 \\notin S$, so $S$ doesn't contain two consecutive integers. If $S = \\{1, n-1\\}$, we get the solution $C_n$. Otherwise, there exists $t \\in S$ such that $3 \\le t \\le n-3$. Consider the path\n$$\nV_t V_{t-1} \\dots V_2 V_{t+2} V_{t+1} V_1 V_n \\dots V_{t+3}\n$$\nof length $n$.\n![](images/balkan-mathematical-olympiad-shortlisted-problems-00vp_2.png)\n\nSame as before, we get that there is an edge between $V_t$ and $V_{t+3}$. Therefore, we have $3 \\in S$. Now, taking $b=3$, we get that any odd number smaller than or equal to $n-1$ lies in $S$. Since we assumed $S$ doesn't contain consecutive integers, we get that $n$ is even and $S = \\{1 \\le i \\le n-1 \\mid i \\text{ odd}\\}$. This gives us the solution $K_{\\frac{n}{2}, \\frac{n}{2}}$.\nFinally, the number of edges can be $n$, $\\frac{n(n-1)}{2}$, and if $n$ is even it can also be $\\frac{n^2}{4}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-november-2022-0kow",
+      "name": "HMMT November 2022 #0kow",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT November 2022",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Combinatorics",
+        "Counting two ways",
+        "Enumeration with symmetry",
+        "Recursion, bijection"
+      ],
+      "statement": "Problem:\nConsider the paths from $(0,0)$ to $(6,3)$ that only take steps of unit length up and right. Compute the sum of the areas bounded by the path, the $x$-axis, and the line $x=6$ over all such paths.\n(In particular, the path from $(0,0)$ to $(6,0)$ to $(6,3)$ corresponds to an area of 0.)",
+      "interaction": {
+        "type": "integer",
+        "correct": "756"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nWe see that the sum of the areas under the path is equal to the sum of the areas above the path. Thus, the sum of the areas under the path is half the area of the rectangle times the number of paths, which is $\\frac{18\\binom{9}{3}}{2}=756$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-2014-0jiz",
+      "name": "HMMT 2014 #0jiz",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT 2014",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Combinatorics",
+        "Counting two ways",
+        "Inclusion-exclusion",
+        "Recursion, bijection"
+      ],
+      "statement": "Problem:\n\nAn up-right path from $(a, b) \\in \\mathbb{R}^{2}$ to $(c, d) \\in \\mathbb{R}^{2}$ is a finite sequence $\\left(x_{1}, y_{1}\\right), \\ldots,\\left(x_{k}, y_{k}\\right)$ of points in $\\mathbb{R}^{2}$ such that $(a, b)=\\left(x_{1}, y_{1}\\right),(c, d)=\\left(x_{k}, y_{k}\\right)$, and for each $1 \\leq i<k$ we have that either $\\left(x_{i+1}, y_{i+1}\\right)=\\left(x_{i}+1, y_{i}\\right)$ or $\\left(x_{i+1}, y_{i+1}\\right)=\\left(x_{i}, y_{i}+1\\right)$. Two up-right paths are said to intersect if they share any point.\n\nFind the number of pairs $(A, B)$ where $A$ is an up-right path from $(0,0)$ to $(4,4)$, $B$ is an up-right path from $(2,0)$ to $(6,4)$, and $A$ and $B$ do not intersect.",
+      "interaction": {
+        "type": "integer",
+        "correct": "1750"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nThe number of up-right paths from $(0,0)$ to $(4,4)$ is $\\binom{8}{4}$ because any such up-right path is identical to a sequence of 4 $U$'s and 4 $R$'s, where $U$ corresponds to a step upwards and $R$ corresponds to a step rightwards. Therefore, the total number of pairs of (possibly intersecting) up-right paths from $(0,0)$ to $(4,4)$ and $(2,0)$ to $(6,4)$ is $\\binom{8}{4}^{2}$.\n\nWe will now count the number of intersecting pairs of up-right paths and subtract it to get the answer. Consider an up-right path $A$ from $(0,0)$ to $(4,4)$ and an up-right path $B$ from $(2,0)$ to $(6,4)$. If they intersect, take the point $(x, y)$ where they first meet each other, and switch the parts of the paths after $(x, y)$ to make an up-right path $A^{\\prime}$ from $(0,0)$ to $(6,4)$ and an up-right path $B^{\\prime}$ from $(2,0)$ to $(4,4)$.\n\nConversely, given an up-right path $A^{\\prime}$ from $(0,0)$ to $(6,4)$ and an up-right path $B^{\\prime}$ from $(2,0)$ to $(4,4)$, they must intersect somewhere, so we can again take their first intersection point and switch the ends to get the original up-right path $A$ from $(0,0)$ to $(4,4)$ and up-right path $B$ from $(2,0)$ to $(6,4)$, where $A$ and $B$ intersect.\n\nConsequently, the number of intersecting pairs of up-right paths is exactly equal to the number of pairs of up-right paths from $(0,0)$ to $(6,4)$ and $(2,0)$ to $(4,4)$, which is $\\binom{10}{4}\\binom{6}{4}$. The number of pairs that do not intersect is therefore $\\binom{8}{4}^{2}-\\binom{10}{4}\\binom{6}{4}=4900-3150=1750$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-spring-2021-guts-round-0kla",
+      "name": "HMMT Spring 2021 Guts Round #0kla",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT Spring 2021 Guts Round",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Combinatorics",
+        "Counting two ways",
+        "Enumeration with symmetry"
+      ],
+      "statement": "Problem:\n\nIn a $3$ by $3$ grid of unit squares, an up-right path is a path from the bottom left corner to the top right corner that travels only up and right in steps of $1$ unit. For such a path $p$, let $A_{p}$ denote the number of unit squares under the path $p$. Compute the sum of $A_{p}$ over all up-right paths $p$.",
+      "interaction": {
+        "type": "integer",
+        "correct": "90"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nEach path consists of $3$ steps up and $3$ steps to the right, so there are $\\binom{6}{3} = 20$ total paths. Consider the sum of the areas of the regions above all of these paths. By symmetry, this is the same as the answer to the problem. For any path, the sum of the areas of the regions above and below it is $3^{2} = 9$, so the sum of the areas of the regions above and below all paths is $9 \\cdot 20 = 180$. Therefore, our final answer is $\\frac{1}{2} \\cdot 180 = 90$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "harvard-mit-math-tournament-0i4x",
+      "name": "Harvard-MIT Math Tournament #0i4x",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Math Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Combinatorics",
+        "Recursion, bijection"
+      ],
+      "statement": "Problem:\n\nA restricted path of length $n$ is a path of length $n$ such that for all $i$ between $1$ and $n-2$ inclusive, if the $i$th step is upward, the $i+1$st step must be rightward.\nFind the number of restricted paths that start at $(0,0)$ and end at $(7,3)$.",
+      "interaction": {
+        "type": "integer",
+        "correct": "56"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nThis is equal to the number of lattice paths from $(0,0)$ to $(7,3)$ that use only rightward and diagonal (upward+rightward) steps plus the number of lattice paths from $(0,0)$ to $(7,2)$ that use only rightward and diagonal steps, which is equal to the number of paths (as defined above) from $(0,0)$ to $(4,3)$ plus the number of paths from $(0,0)$ to $(5,2)$, or $\\binom{4+3}{3} + \\binom{5+2}{2} = 56$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-november-2019-0k63",
+      "name": "HMMT November 2019 #0k63",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT November 2019",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Combinatorics",
+        "Counting two ways",
+        "Expected values"
+      ],
+      "statement": "Problem:\n\nAn up-right path between two lattice points $P$ and $Q$ is a path from $P$ to $Q$ that takes steps of 1 unit either up or to the right. A lattice point $(x, y)$ with $0 \\leq x, y \\leq 5$ is chosen uniformly at random. Compute the expected number of up-right paths from $(0,0)$ to $(5,5)$ not passing through $(x, y)$.",
+      "interaction": {
+        "type": "integer",
+        "correct": "175"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nFor a lattice point $(x, y)$, let $F(x, y)$ denote the number of up-right paths from $(0,0)$ to $(5,5)$ that don't pass through $(x, y)$, and let\n$$\nS=\\sum_{0 \\leq x \\leq 5} \\sum_{0 \\leq y \\leq 5} F(x, y)\n$$\nOur answer is $\\frac{S}{36}$, as there are 36 lattice points $(x, y)$ with $0 \\leq x, y \\leq 5$.\nNotice that the number of up-right paths from $(0,0)$ to $(5,5)$ is $\\binom{10}{5}=252$ because each path consists of 10 steps, of which we can choose 5 to be to the right. Each of these paths passes through 11 lattice points $(x, y)$ with $0 \\leq x, y \\leq 5$, so each path contributes $36-11=25$ to the quantity we are counting in $S$. Then $S=25 \\cdot 252$, so our answer is $\\frac{25 \\cdot 252}{36}=175$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-february-0juz",
+      "name": "HMMT February #0juz",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT February",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Combinatorics",
+        "Recursion, bijection"
+      ],
+      "statement": "Problem:\n\nConsider a $2 \\times n$ grid of points and a path consisting of $2n-1$ straight line segments connecting all these $2n$ points, starting from the bottom left corner and ending at the upper right corner. Such a path is called efficient if each point is only passed through once and no two line segments intersect. How many efficient paths are there when $n=2016$?",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nThe general answer is $\\binom{2(n-1)}{n-1}$: Simply note that the points in each column must be taken in order, and anything satisfying this avoids intersections, so just choose the steps during which to be in the first column."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-2014-0jkx",
+      "name": "HMMT 2014 #0jkx",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT 2014",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic properties of binomial coefficients",
+        "Combinatorics",
+        "Counting two ways"
+      ],
+      "statement": "Problem:\n\nAn up-right path from $(a, b) \\in \\mathbb{R}^{2}$ to $(c, d) \\in \\mathbb{R}^{2}$ is a finite sequence $\\left(x_{1}, y_{1}\\right), \\ldots,\\left(x_{k}, y_{k}\\right)$ of points in $\\mathbb{R}^{2}$ such that $(a, b)=\\left(x_{1}, y_{1}\\right),(c, d)=\\left(x_{k}, y_{k}\\right)$, and for each $1 \\leq i<k$ we have that either $\\left(x_{i+1}, y_{i+1}\\right)=\\left(x_{i}+1, y_{i}\\right)$ or $\\left(x_{i+1}, y_{i+1}\\right)=\\left(x_{i}, y_{i}+1\\right)$.\nLet $S$ be the set of all up-right paths from $(-400,-400)$ to $(400,400)$. What fraction of the paths in $S$ do not contain any point $(x, y)$ such that $|x|,|y| \\leq 10$ ? Express your answer as a decimal number between 0 and 1.\nIf $C$ is the actual answer to this question and $A$ is your answer, then your score on this problem is $\\lceil\\max \\{25(1-10|C-A|), 0\\}\\rceil$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nAnswer: $0.2937156494680644 \\ldots$ Note that any up-right path must pass through exactly one point of the form $(n,-n)$ (i.e. a point on the upper-left to lower-right diagonal), and the number of such paths is $\\binom{800}{400-n}^{2}$ because there are $\\binom{800}{400-n}$ up-right paths from $(-400,-400)$ to $(n,-n)$ and another $\\binom{800}{400-n}$ from $(n,-n)$ to $(400,400)$. An up-right path contains a point $(x, y)$ with $|x|,|y| \\leq 10$ if and only if $-10 \\leq n \\leq 10$, so the probability that this happens is\n\n$$\n\\frac{\\sum_{n=-10}^{10}\\binom{800}{400-n}^{2}}{\\sum_{n=-400}^{400}\\binom{800}{400-n}^{2}}=\\frac{\\sum_{n=-10}^{10}\\binom{800}{400-n}^{2}}{\\binom{1600}{800}}\n$$\n\nTo estimate this, recall that if we normalize $\\binom{800}{n}$ to be a probability density function, then it will be approximately normal with mean 400 and variance $800 \\cdot \\frac{1}{4}=200$. If this is squared, then it is proportional to a normal distribution with half the variance and the same mean, because the probability density function of a normal distribution is proportional to $e^{-\\frac{(x-\\mu)^{2}}{2 \\sigma^{2}}}$, where $\\mu$ is the mean and $\\sigma^{2}$ is the variance.\nTherefore, the $\\binom{800}{n}^{2}$ probability density function is roughly proportional to a normal distribution with mean 400 and variance 100, or standard deviation 10. So $\\sum_{n=-10}^{10}\\binom{800}{400-n}^{2}$ represents roughly one standard deviation. Recall that approximately 68 percent of a normal distribution lies within one standard deviation of the mean (look up the 68-95-99.7 rule to read more), so a good guess would be around .32. This guess can be improved by noting that we're actually summing 21 values instead of 20, so you'd have approximately $.68 \\cdot \\frac{21}{20} \\approx .71$ of the normal distribution, giving an answer of .29."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "imo-2021-shortlisted-problems-06wg",
+      "name": "IMO 2021 Shortlisted Problems #06wg",
+      "url": "https://usamoguide.com/",
+      "source": "IMO 2021 Shortlisted Problems",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Combinatorics",
+        "Counting two ways",
+        "Graph Theory",
+        "Invariants / monovariants"
+      ],
+      "statement": "The kingdom of Anisotropy consists of $n$ cities. For every two cities there exists exactly one direct one-way road between them. We say that a path from $X$ to $Y$ is a sequence of roads such that one can move from $X$ to $Y$ along this sequence without returning to an already visited city. A collection of paths is called diverse if no road belongs to two or more paths in the collection.\nLet $A$ and $B$ be two distinct cities in Anisotropy. Let $N_{A B}$ denote the maximal number of paths in a diverse collection of paths from $A$ to $B$. Similarly, let $N_{B A}$ denote the maximal number of paths in a diverse collection of paths from $B$ to $A$. Prove that the equality $N_{A B}=N_{B A}$ holds if and only if the number of roads going out from $A$ is the same as the number of roads going out from $B$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nWe write $X \\rightarrow Y$ (or $Y \\leftarrow X$) if the road between $X$ and $Y$ goes from $X$ to $Y$. Notice that, if there is any route moving from $X$ to $Y$ (possibly passing through some cities more than once), then there is a path from $X$ to $Y$ consisting of some roads in the route. Indeed, any cycle in the route may be removed harmlessly; after some removals one obtains a path.\n\nSay that a path is short if it consists of one or two roads.\n\nPartition all cities different from $A$ and $B$ into four groups, $\\mathcal{I}$, $\\mathcal{O}$, $\\mathcal{A}$, and $\\mathcal{B}$ according to the following rules: for each city $C$,\n$$\n\\begin{array}{ll}\nC \\in \\mathcal{I} \\Longleftrightarrow A \\rightarrow C \\leftarrow B ; & C \\in \\mathcal{O} \\Longleftrightarrow A \\leftarrow C \\rightarrow B ; \\\\\nC \\in \\mathcal{A} \\Longleftrightarrow A \\rightarrow C \\rightarrow B ; & C \\in \\mathcal{B} \\Longleftrightarrow A \\leftarrow C \\leftarrow B .\n\\end{array}\n$$\n\nLemma. Let $\\mathcal{P}$ be a diverse collection consisting of $p$ paths from $A$ to $B$. Then there exists a diverse collection consisting of at least $p$ paths from $A$ to $B$ and containing all short paths from $A$ to $B$.\n\nProof. In order to obtain the desired collection, modify $\\mathcal{P}$ as follows.\nIf there is a direct road $A \\rightarrow B$ and the path consisting of this single road is not in $\\mathcal{P}$, merely add it to $\\mathcal{P}$.\nNow consider any city $C \\in \\mathcal{A}$ such that the path $A \\rightarrow C \\rightarrow B$ is not in $\\mathcal{P}$. If $\\mathcal{P}$ contains at most one path containing a road $A \\rightarrow C$ or $C \\rightarrow B$, remove that path (if it exists), and add the path $A \\rightarrow C \\rightarrow B$ to $\\mathcal{P}$ instead. Otherwise, $\\mathcal{P}$ contains two paths of the forms $A \\rightarrow C \\rightarrow B$ and $A \\rightarrow C \\rightarrow B$, where $C \\rightarrow B$ and $A \\rightarrow C$ are some paths. In this case, we recombine the edges to form two new paths $A \\rightarrow C \\rightarrow B$ and $A \\rightarrow C \\rightarrow B$ (removing cycles from the latter if needed). Now we replace the old two paths in $\\mathcal{P}$ with the two new ones.\nAfter any operation described above, the number of paths in the collection does not decrease, and the collection remains diverse. Applying such operation to each $C \\in \\mathcal{A}$, we obtain the desired collection. $\\square$\n\nBack to the problem, assume, without loss of generality, that there is a road $A \\rightarrow B$, and let $a$ and $b$ denote the numbers of roads going out from $A$ and $B$, respectively. Choose a diverse collection $\\mathcal{P}$ consisting of $N_{A B}$ paths from $A$ to $B$. We will transform it into a diverse collection $\\mathcal{Q}$ consisting of at least $N_{A B}+(b-a)$ paths from $B$ to $A$. This construction yields\n$$\nN_{B A} \\geqslant N_{A B}+(b-a) ; \\quad \\text{similarly, we get} \\quad N_{A B} \\geqslant N_{B A}+(a-b),\n$$\nwhence $N_{B A}-N_{A B}=b-a$. This yields the desired equivalence.\n\nApply the lemma to get a diverse collection $\\mathcal{P}^{\\prime}$ of at least $N_{A B}$ paths containing all $|\\mathcal{A}|+1$ short paths from $A$ to $B$. Notice that the paths in $\\mathcal{P}^{\\prime}$ contain no edge of a short path from $B$ to $A$. Each non-short path in $\\mathcal{P}^{\\prime}$ has the form $A \\rightarrow C \\rightarrow D \\rightarrow B$, where $C \\rightarrow D$ is a path from some city $C \\in \\mathcal{I}$ to some city $D \\in \\mathcal{O}$. For each such path, put into $\\mathcal{Q}$ the path $B \\rightarrow C \\rightarrow D \\rightarrow A$; also put into $\\mathcal{Q}$ all short paths from $B$ to $A$. Clearly, the collection $\\mathcal{Q}$ is diverse.\n\nNow, all roads going out from $A$ end in the cities from $\\mathcal{I} \\cup \\mathcal{A} \\cup \\{B\\}$, while all roads going out from $B$ end in the cities from $\\mathcal{I} \\cup \\mathcal{B}$. Therefore,\n$$\na=|\\mathcal{I}|+|\\mathcal{A}|+1, \\quad b=|\\mathcal{I}|+|\\mathcal{B}|, \\quad \\text{and hence} \\quad a-b=|\\mathcal{A}|-|\\mathcal{B}|+1 .\n$$\nOn the other hand, since there are $|\\mathcal{A}|+1$ short paths from $A$ to $B$ (including $A \\rightarrow B$) and $|\\mathcal{B}|$ short paths from $B$ to $A$, we infer\n$$\n|\\mathcal{Q}|=\\left|\\mathcal{P}^{\\prime}\\right|-(|\\mathcal{A}|+1)+|\\mathcal{B}| \\geqslant N_{A B}+(b-a),\n$$\nas desired.\n\n## Solution 2\n\nWe recall some graph-theoretical notions. Let $G$ be a finite graph, and let $V$ be the set of its vertices; fix two distinct vertices $s, t \\in V$. An $(s, t)$-cut is a partition of $V$ into two parts $V=S \\sqcup T$ such that $s \\in S$ and $t \\in T$. The cut-edges in the cut $(S, T)$ are the edges going from $S$ to $T$, and the size $e(S, T)$ of the cut is the number of cut-edges.\n\nWe will make use of the following theorem (which is a partial case of the Ford-Fulkerson \"min-cut max-flow\" theorem).\n\nTheorem (Menger). Let $G$ be a directed graph, and let $s$ and $t$ be its distinct vertices. Then the maximal number of edge-disjoint paths from $s$ to $t$ is equal to the minimal size of an $(s, t)$-cut.\n\nBack to the problem. Consider a directed graph $G$ whose vertices are the cities, and edges correspond to the roads. Then $N_{A B}$ is the maximal number of edge-disjoint paths from $A$ to $B$ in this graph; the number $N_{B A}$ is interpreted similarly.\n\nAs in the previous solution, denote by $a$ and $b$ the out-degrees of vertices $A$ and $B$, respectively. To solve the problem, we show that for any $(A, B)$-cut $(S_{A}, T_{A})$ in our graph there exists a $(B, A)$-cut $(S_{B}, T_{B})$ satisfying\n$$\ne\\left(S_{B}, T_{B}\\right)=e\\left(S_{A}, T_{A}\\right)+(b-a)\n$$\nThis yields\n$$\nN_{B A} \\leqslant N_{A B}+(b-a) ; \\quad \\text{similarly, we get} \\quad N_{A B} \\leqslant N_{B A}+(a-b),\n$$\nwhence again $N_{B A}-N_{A B}=b-a$.\n\nThe construction is simple: we put $S_{B}=S_{A} \\cup \\{B\\} \\backslash \\{A\\}$ and hence $T_{B}=T_{A} \\cup \\{A\\} \\backslash \\{B\\}$. To show that it works, let A and B denote the sets of cut-edges in $(S_{A}, T_{A})$ and $(S_{B}, T_{B})$, respectively. Let $a_{s}$ and $a_{t}=a-a_{s}$ denote the numbers of edges going from $A$ to $S_{A}$ and $T_{A}$, respectively. Similarly, denote by $b_{s}$ and $b_{t}=b-b_{s}$ the numbers of edges going from $B$ to $S_{B}$ and $T_{B}$, respectively.\n\nNotice that any edge incident to none of $A$ and $B$ either belongs to both A and B, or belongs to none of them. Denote the number of such edges belonging to A by $c$. The edges in A which are not yet accounted for split into two categories: those going out from $A$ to $T_{A}$ (including $A \\rightarrow B$ if it exists), and those going from $S_{A} \\backslash \\{A\\}$ to $B$ - in other words, going from $S_{B}$ to $B$. The numbers of edges in the two categories are $a_{t}$ and $|S_{B}|-1-b_{s}$, respectively. Therefore,\n$$\n|\\mathrm{A}|=c+a_{t}+\\left(|S_{B}|-b_{s}-1\\right) . \\quad \\text{Similarly, we get} \\quad|\\mathrm{B}|=c+b_{t}+\\left(|S_{A}|-a_{s}-1\\right),\n$$\nand hence\n$$\n|\\mathrm{B}|-|\\mathrm{A}|=\\left(b_{t}+b_{s}\\right)-\\left(a_{t}+a_{s}\\right)=b-a,\n$$\nsince $|S_{A}|=|S_{B}|$. This finishes the solution."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "harvard-mit-math-tournament-0i4w",
+      "name": "Harvard-MIT Math Tournament #0i4w",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Math Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic properties of binomial coefficients",
+        "Combinatorics",
+        "Recursion, bijection"
+      ],
+      "statement": "Problem:\nA path of length $n$ is a sequence of points $(x_{1}, y_{1}),(x_{2}, y_{2}), \\ldots,(x_{n}, y_{n})$ with integer coordinates such that for all $i$ between $1$ and $n-1$ inclusive, either\n(1) $x_{i+1}=x_{i}+1$ and $y_{i+1}=y_{i}$ (in which case we say the $i$th step is rightward) or\n(2) $x_{i+1}=x_{i}$ and $y_{i+1}=y_{i}+1$ (in which case we say that the $i$th step is upward).\nThis path is said to start at $(x_{1}, y_{1})$ and end at $(x_{n}, y_{n})$. Let $P(a, b)$, for $a$ and $b$ nonnegative integers, be the number of paths that start at $(0,0)$ and end at $(a, b)$.\nFind $\\sum_{i=0}^{10} P(i, 10-i)$.",
+      "interaction": {
+        "type": "integer",
+        "correct": "1024"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nThis is just the number of paths of length $10$. The $i$th step can be either upward or rightward, so there are $2^{10}=1024$ such paths."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-spring-2021-0kna",
+      "name": "HMMT Spring 2021 #0kna",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT Spring 2021",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Catalan numbers, partitions",
+        "Combinatorics",
+        "Recursion, bijection"
+      ],
+      "statement": "Problem:\n\nAn up-right path between two lattice points $P$ and $Q$ is a path from $P$ to $Q$ that takes steps of length 1 unit either up or to the right.\nHow many up-right paths from $(0,0)$ to $(7,7)$, when drawn in the plane with the line $y = x - 2.021$, enclose exactly one bounded region below that line?",
+      "interaction": {
+        "type": "integer",
+        "correct": "637"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nWe will make use of a sort of bijection which is typically used to prove the closed form for the Catalan numbers. We will count these paths with complementary counting. Since both the starting and ending points are above the line $x - 2.021$, any path which traverses below this line (and hence includes a point on the line $y = x - 3$) will enclose at least one region. In any such path, we can reflect the portion of the path after the first visit to the line $y = x - 3$ over that line to get a path from $(0,0)$ to $(10,4)$. This process is reversible for any path to $(10,4)$, so the number of paths enclosing at least one region is $\\binom{14}{4}$.\n\nMore difficult is to count the paths that enclose at least two regions. For any such path, consider the first and final times it intersects the line $y = x - 3$. Since at least two regions are enclosed, there must be some point on the intermediate portion of the path on the line $y = x - 2$. Then we can reflect only this portion of the path over the line $y = x - 3$ to get a new path containing a point on the line $y = x - 4$. We can then do a similar reflection starting from the first such point to get a path from $(0,0)$ to $(11,3)$. This process is reversible, so the number of paths which enclose at least two regions is $\\binom{14}{3}$. Then the desired answer is just $\\binom{14}{4} - \\binom{14}{3} = 637$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-february-2018-0k4c",
+      "name": "HMMT February 2018 #0k4c",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT February 2018",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Combinatorics",
+        "Enumeration with symmetry"
+      ],
+      "statement": "Problem:\nA bug is on a corner of a cube. A healthy path for the bug is a path along the edges of the cube that starts and ends where the bug is located, uses no edge multiple times, and uses at most two of the edges adjacent to any particular face. Find the number of healthy paths.",
+      "interaction": {
+        "type": "integer",
+        "correct": "6"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nThere are $6$ symmetric ways to choose the first two edges on the path. After these are chosen, all subsequent edges are determined, until the starting corner is reached once again."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    }
+  ]
+}

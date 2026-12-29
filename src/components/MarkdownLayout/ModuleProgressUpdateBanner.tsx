@@ -14,7 +14,10 @@ export default function ModuleProgressUpdateBanner() {
 
   if (markdownData instanceof ModuleInfo) {
     return (
-      <h3 className="mb-8 flex items-center justify-center border-t border-b py-8 text-center text-lg leading-6 font-medium" style={{ borderColor: 'var(--border)', color: 'var(--text-primary)' }}>
+      <div
+        className="mb-8 flex items-center justify-center border-t border-b py-8 text-center text-lg leading-6 font-medium"
+        style={{ borderColor: 'var(--border)', color: 'var(--text-primary)' }}
+      >
         <span>
           <TextTooltip content="You can use this as a way to track your progress throughout this guide.">
             Module Progress
@@ -30,7 +33,7 @@ export default function ModuleProgressUpdateBanner() {
             />
           </ClientOnly>
         </span>
-      </h3>
+      </div>
     );
   }
   return null;

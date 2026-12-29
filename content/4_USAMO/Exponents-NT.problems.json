@@ -1,5 +1,305 @@
 {
   "MODULE_ID": "exponents-nt",
   "practice": [
+    {
+      "uniqueId": "canadian-mathematical-olympiad-03ln",
+      "name": "Canadian Mathematical Olympiad #03ln",
+      "url": "https://usamoguide.com/",
+      "source": "Canadian Mathematical Olympiad",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Divisibility / Factorization",
+        "Fermat / Euler / Wilson theorems",
+        "Greatest common divisors (gcd)"
+      ],
+      "statement": "Problem:\n\nLet's say that an ordered triple of positive integers $(a, b, c)$ is $n$-powerful if $a \\leq b \\leq c$, $\\operatorname{gcd}(a, b, c)=1$, and $a^{n}+b^{n}+c^{n}$ is divisible by $a+b+c$. For example, $(1,2,2)$ is 5-powerful.\n\na) Determine all ordered triples (if any) which are $n$-powerful for all $n \\geq 1$.\n\nb) Determine all ordered triples (if any) which are 2004-powerful and 2005-powerful, but not 2007-powerful.\n\n[Note that $\\operatorname{gcd}(a, b, c)$ is the greatest common divisor of $a, b$ and $c$.]",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nLet $T_{n}=a^{n}+b^{n}+c^{n}$ and consider the polynomial\n$$\nP(x)=(x-a)(x-b)(x-c)=x^{3}-(a+b+c) x^{2}+(a b+a c+b c) x-a b c .\n$$\nSince $P(a)=0$, we get $a^{3}=(a+b+c) a^{2}-(a b+a c+b c) a+a b c$ and multiplying both sides by $a^{n-3}$ we obtain $a^{n}=(a+b+c) a^{n-1}-(a b+a c+b c) a^{n-2}+(a b c) a^{n-3}$. Applying the same reasoning, we can obtain similar expressions for $b^{n}$ and $c^{n}$ and adding the three identities we get that $T_{n}$ satisfies the following 3-term recurrence:\n$$\nT_{n}=(a+b+c) T_{n-1}-(a b+a c+b c) T_{n-2}+(a b c) T_{n-3} \\text{, for all } n \\geq 3\n$$\nFrom this we see that if $T_{n-2}$ and $T_{n-3}$ are divisible by $a+b+c$, then so is $T_{n}$. This immediately resolves part (b) - there are no ordered triples which are 2004-powerful and 2005-powerful, but not 2007-powerful - and reduces the number of cases to be considered in part (a): since all triples are 1-powerful, the recurrence implies that any ordered triple which is both 2-powerful and 3-powerful is $n$-powerful for all $n \\geq 1$.\n\nPutting $n=3$ in the recurrence, we have\n$$\na^{3}+b^{3}+c^{3}=(a+b+c)\\left(a^{2}+b^{2}+c^{2}\\right)-(a b+a c+b c)(a+b+c)+3 a b c\n$$\nwhich implies that $(a, b, c)$ is 3-powerful if and only if $3 a b c$ is divisible by $a+b+c$. Since\n$$\na^{2}+b^{2}+c^{2}=(a+b+c)^{2}-2(a b+a c+b c),\n$$\n$(a, b, c)$ is 2-powerful if and only if $2(a b+a c+b c)$ is divisible by $a+b+c$.\n\nSuppose a prime $p \\geq 5$ divides $a+b+c$. Then $p$ divides $a b c$. Since $\\operatorname{gcd}(a, b, c)=1$, $p$ divides exactly one of $a, b$ or $c$; but then $p$ doesn't divide $2(a b+a c+b c)$.\n\nSuppose $3^{2}$ divides $a+b+c$. Then 3 divides $a b c$, implying 3 divides exactly one of $a$, $b$ or $c$. But then 3 doesn't divide $2(a b+a c+b c)$.\n\nSuppose $2^{2}$ divides $a+b+c$. Then 4 divides $a b c$. Since $\\operatorname{gcd}(a, b, c)=1$, at most one of $a, b$ or $c$ is even, implying one of $a, b, c$ is divisible by 4 and the others are odd. But then $a b+a c+b c$ is odd and 4 doesn't divide $2(a b+a c+b c)$.\n\nSo if $(a, b, c)$ is 2- and 3-powerful, then $a+b+c$ is not divisible by 4 or 9 or any prime greater than 3. Since $a+b+c$ is at least $3$, $a+b+c$ is either 3 or 6. It is now a simple matter to check the possibilities and conclude that the only triples which are $n$-powerful for all $n \\geq 1$ are $(1,1,1)$ and $(1,1,4)$.\n\nLet $p$ be a prime. By Fermat's Little Theorem,\n$$\na^{p-1} \\equiv \\begin{cases}1(\\bmod p), & \\text{ if } p \\text{ doesn't divide } a \\\\ 0(\\bmod p), & \\text{ if } p \\text{ divides } a\\end{cases}\n$$\nSince $\\operatorname{gcd}(a, b, c)=1$, we have that $a^{p-1}+b^{p-1}+c^{p-1} \\equiv 1,2$ or $3(\\bmod p)$. Therefore if $p$ is a prime divisor of $a^{p-1}+b^{p-1}+c^{p-1}$, then $p$ equals 2 or 3. So if $(a, b, c)$ is $n$-powerful for all $n \\geq 1$, then the only primes which can divide $a+b+c$ are 2 or 3.\n\nWe can proceed in a similar fashion to show that $a+b+c$ is not divisible by 4 or 9.\n\nSince\n$$\na^{2} \\equiv \\begin{cases}0(\\bmod 4), & \\text{ if } a \\text{ is even;} \\\\ 1(\\bmod 4), & \\text{ if } a \\text{ is odd }\\end{cases}\n$$\nand $a, b, c$ aren't all even, we have that $a^{2}+b^{2}+c^{2} \\equiv 1,2$ or $3(\\bmod 4)$.\n\nBy expanding $(3 k)^{3},(3 k+1)^{3}$ and $(3 k+2)^{3}$, we find that $a^{3}$ is congruent to 0, 1 or $-1$ modulo 9. Hence\n$$\na^{6} \\equiv \\begin{cases}0(\\bmod 9), & \\text{ if } 3 \\text{ divides } a ; \\\\ 1(\\bmod 9), & \\text{ if } 3 \\text{ doesn't divide } a .\\end{cases}\n$$\nSince $a, b, c$ aren't all divisible by 3, we have that $a^{6}+b^{6}+c^{6} \\equiv 1,2$ or $3(\\bmod 9)$.\n\nSo $a^{2}+b^{2}+c^{2}$ is not divisible by 4 and $a^{6}+b^{6}+c^{6}$ is not divisible by 9. Thus if $(a, b, c)$ is $n$-powerful for all $n \\geq 1$, then $a+b+c$ is not divisible by 4 or 9. Therefore $a+b+c$ is either 3 or 6 and checking all possibilities, we conclude that the only triples which are $n$-powerful for all $n \\geq 1$ are $(1,1,1)$ and $(1,1,4)$.\n\nSee Solution for the (b) part."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "estonian-math-competitions-058b",
+      "name": "Estonian Math Competitions #058b",
+      "url": "https://usamoguide.com/",
+      "source": "Estonian Math Competitions",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Diophantine Equations",
+        "Divisibility / Factorization",
+        "Greatest common divisors (gcd)",
+        "Infinite descent / root flipping"
+      ],
+      "statement": "Let $n$ be a fixed positive integer. Find all triples $(a, b, c)$ of integers satisfying the following system of equations:\n$$\n\\begin{cases}\na^{n+3} + b^{n+2}c + c^{n+1}a^2 + a^n b^3 = 0 \\\\\nb^{n+3} + c^{n+2}a + a^{n+1}b^2 + b^n c^3 = 0 \\\\\nc^{n+3} + a^{n+2}b + b^{n+1}c^2 + c^n a^3 = 0\n\\end{cases}\n$$",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nIf $a = 0$ then the first equation implies $b^{n+2}c = 0$. Hence $b = 0$ or $c = 0$; w.l.o.g., $b = 0$. Then the last equation reduces to $c^{n+3} = 0$ which implies $c = 0$. Thus if $a = 0$ then $a = b = c = 0$. Analogously we can prove that if $b = 0$ or $c = 0$ then $a = b = c = 0$. The triple $(0,0,0)$ satisfies the equation.\n\nIt remains to consider triples $(a,b,c)$ whose all terms are different from $0$. Let $p$ be an arbitrary prime number. If $p \\mid a$ then the first equation implies $p \\mid b^{n+2}c$. Thus $p \\mid b$ or $p \\mid c$; w.l.o.g., $p \\mid b$. Then the last equation gives $p \\mid c^{n+1}$ which implies $p \\mid c$. Thus if $p \\mid a$ then $p \\mid a, p \\mid b, p \\mid c$. Analogously we can prove that if $p \\mid b$ or $p \\mid c$ then $p \\mid a, p \\mid b, p \\mid c$.\n\nBut rewriting $a = pa', b = pb', c = pc'$ enables us to divide both sides of all equations by $p^{n+3}$, giving a similar system of equations having $a', b', c'$ in the role of $a, b, c$. Hence the triple $(a', b', c')$ also satisfies the system of equations. As the numbers other than $0$ cannot be infinitely divided in integers, a finite number of divisions should give us a solution whose terms have no common prime factors. By the previous paragraph, this is possible only if the values of variables have no prime factors, i.e., $a = \\pm 1, b = \\pm 1, c = \\pm 1$. We show now that such solutions do not exist. Indeed, if $n$ is even then the system of equations reduces to\n$$\n\\begin{cases}\na + c + c + b = 0, \\\\\nb + a + a + c = 0, \\\\\nc + b + b + a = 0.\n\\end{cases}\n$$\nAdding all equations results in $4(a + b + c) = 0$, implying $a + b + c = 0$; but the sum of three odd numbers cannot equal the even number $0$.\n\nIf $n$ is odd then the system of equations reduces to\n$$\n\\begin{cases}\n1 + bc + 1 + ab = 0, \\\\\n1 + ca + 1 + bc = 0, \\\\\n1 + ab + 1 + ca = 0.\n\\end{cases}\n$$\nAdding all equations results in $2(ab + bc + ca) + 6 = 0$, implying $ab + bc + ca = -3$. As $|ab| = |bc| = |ca| = 1$, the only possibility is $ab = bc = ca = -1$. This demands that $a, b, c$ have pairwise opposite signs which is impossible. Consequently, no solutions except $(0,0,0)$ exist."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "china-western-mathematical-olympiad-03xg",
+      "name": "China Western Mathematical Olympiad #03xg",
+      "url": "https://usamoguide.com/",
+      "source": "China Western Mathematical Olympiad",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Divisibility / Factorization",
+        "Fermat / Euler / Wilson theorems",
+        "Modular Arithmetic",
+        "Multiplicative order"
+      ],
+      "statement": "Suppose that $m$ and $k$ are non-negative integers, and $p = 2^{2^m} + 1$ is a prime number. Prove that\n\na. $2^{2^{m+1}} p^k \\equiv 1 \\pmod{p^{k+1}}$;\n\nb. $2^{m+1} p^k$ is the smallest positive integer $n$ satisfying the congruence equation $2^n \\equiv 1 \\pmod{p^{k+1}}$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nWe want to prove that $2^{2^{m+1}} p^k = p^{k+1} t_k + 1$ for some integer $t_k$ not divisible by $p$. We proceed by induction on $k$.\n\nWhen $k = 0$, it follows from $2^{2^m} = p-1$ that $2^{2^m} = (p-1)^2 = p(p-2)+1$, in this case, $t_0 = p-2$.\n\nFor inductive step, suppose that $2^{2^{m+1}} p^k = p^{k+1} t_k + 1$ where $k \\ge 0$ and $p \\nmid t_k$, then\n$$\n\\begin{align*}\n2^{2^{m+1}} p^{k+1} &= (2^{2^{m+1}} p^k) p = (p^{k+1} t_k + 1)^p \\\\\n&= \\sum_{s=0}^{p} \\binom{p}{s} (p^{k+1} t_k)^s \\\\\n&= 1 + p \\cdot p^{k+1} t_k + \\frac{p(p-1)}{2} (p^{k+1} t_k)^2 + \\sum_{s=3}^{p} \\binom{p}{s} (p^{k+1} t_k)^s. \n\\end{align*}\n$$\nAs $k \\ge 0$, then for any $s \\ge 2$, we have $(k+1)s \\ge 2(k+1) = 2k+2 \\ge k+2$, so $2^{2^{m+1}} p^{k+1} = p^{k+2}t_{k+1} + 1$, where $t_{k+1} \\in \\mathbb{Z}_+$ and $p \\nmid t_{k+1}$. It follows from mathematical induction that (a) holds.\n\nNext, we prove (b). Write $2^{m+1} p^k = n\\ell + r$, where $\\ell, r \\in \\mathbb{Z}$ and $0 \\le r < n$. Then it follows from (a) that $1 \\equiv 2^{2^{m+1}} p^k \\equiv 2^{n\\ell+r} \\equiv (2^n)^\\ell \\cdot 2^r \\equiv 2^r \\pmod{p^{k+1}}$. As $0 \\le r < n$, it follows from the definition of $n$ that $r=0$, i.e., $n \\mid 2^{m+1} p^k$. By the Fundamental Theorem of Arithmetic, $n = 2^t p^s$. If $t \\le m$, then $2^{2^m} p^k = (2^{2^t} p^k)^{2^{m-t}} \\equiv 1 \\pmod{p}$. On the other hand, $2^{2^m} p^k = (2^{2^m})^{p^k} \\equiv (-1)^{p^k} \\equiv -1 \\pmod{p}$, which is a contradiction, and hence $t = m+1$, i.e., $n = 2^{m+1} p^s$. $\\square$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "china-mathematical-olympiad-03vs",
+      "name": "China Mathematical Olympiad #03vs",
+      "url": "https://usamoguide.com/",
+      "source": "China Mathematical Olympiad",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Diophantine Equations",
+        "Divisibility / Factorization",
+        "Factorization techniques"
+      ],
+      "statement": "Find all triples $(p, q, n)$ such that\n$$\nq^{n+2} \\equiv 3^{n+2} \\pmod{p^n}, \\quad p^{n+2} \\equiv 3^{n+2} \\pmod{q^n}\n$$\nwhere $p$, $q$ are positive odd primes and $n > 1$ is an integer.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nIt is easy to check that $(3, 3, n)$ ($n = 2, 3, \\dots$) satisfy both equations. Now let $(p, q, n)$ be another triple satisfying the condition. Then we must have $p \\ne q$, $p \\ne 3$, $q \\ne 3$. We may assume that $q > p \\ge 5$.\n\nIf $n = 2$, then $q^2 \\mid p^4 - 3^4$, or $q^2 \\mid (p^2 - 3^2)(p^2 + 3^2)$. Then either $q^2 \\mid p^2 - 3^2$ or $q^2 \\mid p^2 + 3^2$, since $q$ cannot divide both $p^2 - 3^2$ and $p^2 + 3^2$. On the other hand, $0 < p^2 - 3^2 < q^2$, $\\frac{1}{2}(p^2 + 3^2) < p^2 < q^2$. This leads to a contradiction.\n\nSo $n \\ge 3$. From $p^n \\mid q^{n+2} - 3^{n+2}$, $q^n \\mid p^{n+2} - 3^{n+2}$, we get\n$$\np^n \\mid p^{n+2} + q^{n+2} - 3^{n+2}, \\quad q^n \\mid p^{n+2} + q^{n+2} - 3^{n+2}.\n$$\nSince $p < q$, and $p$, $q$ primes, we have\n$$\np^n q^n \\mid p^{n+2} + q^{n+2} - 3^{n+2}. \\qquad \\textcircled{1}\n$$\nThen $p^n q^n \\le p^{n+2} + q^{n+2} - 3^{n+2} < 2q^{n+2}$. That means $p^n < 2q^2$.\n\nAs $q^n \\mid p^{n+2} - 3^{n+2}$ and $p > 3$, we have $q^n \\le p^{n+2} - 3^{n+2} < p^{n+2}$, and consequently $q < p^{1+\\frac{2}{n}}$. Since $p^n < 2q^2$, we have $p^n < 2p^{2+\\frac{4}{n}} < p^{3+\\frac{4}{n}}$. So $n < 3+\\frac{4}{n}$, and we get $n = 3$. Then $p^3 \\mid q^5 - 3^5$, $q^3 \\mid p^5 - 3^5$.\n\nFrom $5^5 - 3^5 = 2 \\times 11 \\times 131$, we know $p > 5$; from $p^3 \\mid q^5 - 3^5$ we know $p \\mid q^5 - 3^5$. By Fermat's little theorem, we get $p \\mid q^{p-1} - 3^{p-1}$. Then $p \\mid q^{(5, p-1)} - 3^{(5, p-1)}$.\n\nIf $(5, p-1) = 1$, then $p \\mid q-3$. From\n$$\n\\begin{aligned}\n\\frac{q^5 - 3^5}{q - 3} &= q^4 + q^3 \\cdot 3 + q^2 \\cdot 3^2 + q \\cdot 3^3 + 3^4 \\\\\n&\\equiv 5 \\times 3^4 \\pmod{p}\n\\end{aligned}\n$$\nand $p \\ge 5$, we get $p \\nmid \\frac{q^5 - 3^5}{q - 3}$. So $p^3 \\mid q - 3$. From $q^3 \\mid p^5 - 3^5$, we get $q^3 \\le p^5 - 3^5 < p^5 = (p^3)^{\\frac{5}{3}} < q^{\\frac{5}{3}}$. This is a contradiction.\n\nSo we have $(5, p-1) \\ne 1$, and that means $5 \\mid p-1$. In a similar way, we have $5 \\mid q-1$. As $(q, p-3) = 1$ (since $q > p \\ge 7$) and $q^3 \\mid p^5 - 3^5$, we know that $q^3 \\mid \\frac{p^5 - 3^5}{p-3}$. Then\n$$\nq^3 \\le \\frac{p^5 - 3^5}{p - 3} = p^4 + p^3 \\cdot 3 + p^2 \\cdot 3^2 + p \\cdot 3^3 + 3^4.\n$$\nFrom $5 \\mid p-1$ and $5 \\mid q-1$, we get $p \\ge 11$ and $q \\ge 31$. So\n$$\nq^3 \\le p^4 \\left( 1 + \\frac{3}{p} + \\left(\\frac{3}{p}\\right)^2 + \\left(\\frac{3}{p}\\right)^3 + \\left(\\frac{3}{p}\\right)^4 \\right)\n$$\n$$\n< p^4 \\cdot \\frac{1}{1 - \\frac{3}{p}} \\le \\frac{11}{8} p^4.\n$$\nThen we have $p > \\left(\\frac{8}{11}\\right)^{\\frac{1}{4}} q^{\\frac{3}{4}}$. Consequently,\n$$\n\\frac{p^5 + q^5 - 3^5}{p^3 q^3} < \\frac{p^2}{q^3} + \\frac{q^2}{p^3} < \\frac{1}{q} + \\left(\\frac{11}{8}\\right)^{\\frac{3}{4}} \\frac{1}{31^{\\frac{1}{4}}} < 1.\n$$\nBut this contradicts ① which says $p^3 q^3 \\mid p^5 + q^5 - 3^5$.\n\nSo we reach the conclusion that $(3, 3, n)$ ($n = 2, 3, \\dots$) are all the triples that satisfy the conditions."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "ukrainian-mathematical-olympiad-0h3l",
+      "name": "Ukrainian Mathematical Olympiad #0h3l",
+      "url": "https://usamoguide.com/",
+      "source": "Ukrainian Mathematical Olympiad",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Divisibility / Factorization",
+        "Factorization techniques",
+        "Greatest common divisors (gcd)"
+      ],
+      "statement": "Prove that for any positive integer $n$ the number $5^n (5^n + 1) - 6^n (3^n + 2^n)$ is divisible by $91$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nПозначимо значення даного виразу через $a_n$. Маємо:\n$$\n\\begin{aligned}\na_n &= 25^n + 5^n - 18^n - 12^n = (25^n - 18^n) - (12^n - 5^n) = \\\\\n&= (25 - 18)(25^{n-1} + 25^{n-2} \\cdot 18 + \\dots + 25 \\cdot 18^{n-2} + 18^{n-1}) - \\\\\n&\\quad -(12 - 5)(12^{n-1} + 12^{n-2} \\cdot 5 + \\dots + 12 \\cdot 5^{n-2} + 5^{n-1}).\n\\end{aligned}\n$$\nОскільки $25 - 18 = 12 - 5 = 7$, то $a_n$ ділиться без остачі на $7$. Аналогічно,\n$$\n\\begin{aligned}\na_n &= 25^n + 5^n - 18^n - 12^n = (25^n - 12^n) - (18^n - 5^n) = \\\\\n&= (25 - 12)(25^{n-1} + 25^{n-2} \\cdot 12 + \\dots + 25 \\cdot 12^{n-2} + 12^{n-1}) - \\\\\n&\\quad -(18 - 5)(18^{n-1} + 18^{n-2} \\cdot 5 + \\dots + 18 \\cdot 5^{n-2} + 5^{n-1}),\n\\end{aligned}\n$$\nтому $a_n$ ділиться без остачі на $13$. Оскільки $7$ і $13$ взаємно прості, то $a_n$ ділиться без остачі на $7 \\cdot 13 = 91$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "46th-mongolian-mathematical-olympiad-09aa",
+      "name": "46th Mongolian Mathematical Olympiad #09aa",
+      "url": "https://usamoguide.com/",
+      "source": "46th Mongolian Mathematical Olympiad",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Chinese remainder theorem",
+        "Divisibility / Factorization",
+        "Factorization techniques",
+        "Modular Arithmetic"
+      ],
+      "statement": "Let us say that an integer number is a power number, if there exist positive integers $a$ and $n$ such that the number equals to $a^n$ and $n > 1$.\n\na) Prove that there exist $2010$ positive integers such that every sum of the integers selected from them is not a power number.\n\nb) Prove that there exist $2010$ positive integers such that every sum of the integers selected from them is a power number.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\na) Let $p_i$ be the $i$-th prime number. Consider the numbers\n$$\np_1,\\ p_1^2 p_2,\\ p_1^2 p_2^2 p_3,\\ \\dots,\\ p_1^2 p_2^2 \\dots p_{2009} p_{2010}.\n$$\nIf $p_1^2 p_2^2 \\dots p_k^2 p_{k+1}$ is the least number in the sum, then the sum is divisible by $p_{k+1}$, but not divisible by $p_{k+1}^2$. Hence each sum formed from the given numbers is not a power number.\n\nb) Let us show that for any given integers $a_1, a_2, \\dots, a_n$ there exists $b \\in \\mathbb{N}$ such that $b a_1, b a_2, \\dots, b a_n$ are all power numbers. Suppose that $a_i = p_1^{\\alpha_{i1}} p_2^{\\alpha_{i2}} \\dots p_k^{\\alpha_{ik}}$, $i = 1, n$, $0 \\le \\alpha_{ij}$ and $b = p_1^{\\alpha_1} p_2^{\\alpha_2} \\dots p_k^{\\alpha_k}$. If $b a_i$ is a power number, then there exists $q_i$ ($q_i > 1$) such that $\\alpha_1 + \\alpha_{i_1}, \\alpha_2 + \\alpha_{i_2}, \\dots, \\alpha_k + \\alpha_{i_k}$ are all divisible by $q_i$.\n\nLet $q_i$ be the $i$-th prime number. By the Chinese Remainder Theorem there exists $\\alpha_s$ such that $\\alpha_s \\equiv -\\alpha_{i_s} \\pmod{q_s}$, for $i = 1, n$ and $s = 1, k$.\n\nNow we choose arbitrary $2010$ positive integers: $a_1, a_2, \\dots, a_{2010}$. Let $S_1, S_2, \\dots, S_{2010-1}$ be all the sums formed by them. Then there exists $b$ such that $b S_1, b S_2, \\dots, b S_{2010-1}$ are all power numbers. Thus, $b a_1, b a_2, \\dots, b a_{2010}$ are the desired numbers."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "70th-nmo-selection-tests-for-the-balkan-and-international-mathematical-olympiads-0c5o",
+      "name": "70th NMO SELECTION TESTS FOR THE BALKAN AND INTERNATIONAL MATHEMATICAL OLYMPIADS #0c5o",
+      "url": "https://usamoguide.com/",
+      "source": "70th NMO SELECTION TESTS FOR THE BALKAN AND INTERNATIONAL MATHEMATICAL OLYMPIADS",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Divisibility / Factorization",
+        "Fermat / Euler / Wilson theorems",
+        "Modular Arithmetic",
+        "Multiplicative order"
+      ],
+      "statement": "Given an integer $k \\ge 2$, determine all positive integers $n_1, n_2, \\dots, n_k$ satisfying\n$$\nn_2 \\mid 2^{n_1-1}, \\quad n_3 \\mid 2^{n_2-1}, \\quad \\dots, \\quad n_k \\mid 2^{n_{k-1}-1}, \\quad n_1 \\mid 2^{n_k-1}.\n$$",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nThe required numbers are $n_1 = n_2 = \\dots = n_k = 1$.\n\nFor every integer $m > 1$, let $p(m)$ denote the least prime divisor of $m$. We show that, if $m$ and $\\ell$ are integers greater than $1$, and $m \\mid 2^{\\ell} - 1$, then $p(m) < p(\\ell)$. Since $p(m)$ is odd, $p(m) \\mid 2^{p(m)-1} - 1$, and since $p(m) \\mid 2^{\\ell} - 1$, it follows that $p(m) \\mid 2^{\\gcd(\\ell, p(m)-1)} - 1$. Notice that $\\gcd(\\ell, p(m)-1) > 1$, since $p(m) > 1$, to infer that $\\ell$ has a prime divisor not exceeding $p(m) - 1$, and conclude thereby that $p(m) < p(\\ell)$.\n\nSuppose now, if possible, that $n_1 > 1$. Then $n_k > 1$, so $n_{k-1} > 1$, and so on and so forth all the way down to $n_2 > 1$. Hence $p(n_1) < p(n_2) < \\dots < p(n_k) < p(n_1)$ which is a contradiction. Consequently, $n_1 = 1$, so $n_2 = 1$, and so on and so forth all the way up to $n_k = 1$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "argentine-national-olympiad-2016-00ah",
+      "name": "Argentine National Olympiad 2016 #00ah",
+      "url": "https://usamoguide.com/",
+      "source": "Argentine National Olympiad 2016",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Divisibility / Factorization",
+        "Factorization techniques",
+        "Number Theory"
+      ],
+      "statement": "Decide if there is an arithmetic progression of $2016$ natural numbers that are not perfect powers but their product is a perfect power.\n(A perfect power is a number of the form $n^k$ where $n$ and $k$ are natural numbers with $n \\ge 2$, $k \\ge 2$.)",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nFor each $n \\ge 3$ there exists an arithmetic progression of length $n$ with these properties. The solution uses the remark that if $l \\in \\mathbb{N}$ is divisible by a prime $p$ but not by $p^2$—in which case we say that $l$ is exactly divisible by $p$—then $l$ is not a perfect power.\n\nStart a construction by choosing two primes $p$ and $q$ such that $n < p < q$. Consider the arithmetic progression $P$ with first term $p$, common difference $q-p$ and length $n$; its terms are $a_k = p + k(q-p)$, $k = 0, 1, \\dots, n-1$. Observe that $a_0 = p$ is the only term divisible by $p$. Indeed, if $p$ divides $a_k$ with $k \\ge 1$ then $p$ divides $k$ or $q-p$. Both are impossible: Since $p$ is a prime, it divides neither $k$ (as $0 < k < n < p$) nor $q-p$ (as $q$ is a prime greater than $p$). Similarly, $a_1 = q$ is the only term divisible by $q$. If $q$ divides $a_k$ with $k \\ge 2$ then $q$ divides $k-1$ or $p$. Neither one is possible as $q$ is prime and $0 < k-1 < n < q$, $p < q$. In addition, $q$ does not divide $a_0 = p$ since $p < q$.\n\nNext, let $A = a_0 a_1 \\dots a_{n-1}$ be the product of the terms of $P$. By the above, $A$ is exactly divisible by $p$ and $q$. Multiply each $a_k$ by $A$ to obtain a new progression $a_0 A, a_1 A, \\dots, a_{n-1} A$ of length $n$. The product of its terms $a_0 a_1 \\dots a_{n-1} A'' = A^{n+1}$ is a perfect $(n+1)$-st power. Because $p$ divides $a_k$ only for $k=0$ and $A$ is exactly divisible by $p$, it follows that each of the terms $a_1 A, \\dots, a_{n-1} A$ is also exactly divisible by $p$, hence not a perfect power. Similarly, since $a_0 = p$ is not divisible by $q$ and $A$ is exactly divisible by $q$, the first term $a_0 A$ of the new progression is exactly divisible by $q$. So $a_0 A$ is not a perfect power, which completes the justification that the progression $a_0 A, a_1 A, \\dots, a_{n-1} A$ satisfies the given conditions."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "team-selection-tests-for-gmo-2018-0d9l",
+      "name": "Team selection tests for GMO 2018 #0d9l",
+      "url": "https://usamoguide.com/",
+      "source": "Team selection tests for GMO 2018",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Divisibility / Factorization",
+        "Greatest common divisors (gcd)",
+        "Inverses mod n",
+        "Modular Arithmetic"
+      ],
+      "statement": "Let $n$ be an odd positive integer with $n>1$ and let $a_{1}, a_{2}, \\ldots, a_{n}$ be positive integers such that $\\operatorname{gcd}\\left(a_{1}, a_{2}, \\ldots, a_{n}\\right)=1$. Let $d=\\operatorname{gcd}\\left(a_{1}^{n}+a_{1} a_{2} \\cdots a_{n}, a_{2}^{n}+a_{1} \\cdot a_{2} \\cdots a_{n}, \\ldots, a_{n}^{n}+a_{1} \\cdot a_{2} \\cdots a_{n}\\right)$. Show that the possible values of $d$ are $d=1, d=2$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nLet $p$ be a prime with $p \\mid d$. We know that $p \\mid a_{i}^{n}+a_{1} \\cdot a_{2} \\cdots a_{n}$ for all $i$. If $\\exists i$ such that $p \\mid a_{i}$, then $p \\mid a_{1} \\cdot a_{2} \\cdots a_{n}$. Since $p \\mid a_{j}^{n}+a_{1} \\cdot a_{2} \\cdots a_{n}$ for all $j$, we find $p \\mid a_{j}$ for all $j$, which contradicts to the hypothesis.\n\nThus we consider the case $p \\nmid a_{i}$ for all $i$, i.e. $p \\nmid a_{1} \\cdot a_{2} \\cdots a_{n}$. We have the $n$ congruences\n$$\n\\begin{aligned}\n& a_{1}^{n} \\equiv -a_{1} \\cdot a_{2} \\cdots a_{n} \\pmod{p}, \\\\\n& a_{2}^{n} \\equiv -a_{1} \\cdot a_{2} \\cdots a_{n} \\pmod{p}, \\ldots, \\\\\n& a_{n}^{n} \\equiv -a_{1} \\cdot a_{2} \\cdots a_{n} \\pmod{p}\n\\end{aligned}\n$$\nand by multiplying them, we obtain\n$$\n\\left(a_{1} \\cdot a_{2} \\cdots a_{n}\\right)^{n} \\equiv (-1)^{n} \\cdot \\left(a_{1} \\cdot a_{2} \\cdots a_{n}\\right)^{n} \\equiv -\\left(a_{1} \\cdot a_{2} \\cdots a_{n}\\right)^{n} \\pmod{p}\n$$\nwhich yields $p=2$.\n\nThis shows that $d$ must be a power of $2$. Suppose, now, that $4 \\mid d$. Clearly, $a_{1}, a_{2}, \\ldots, a_{n}$ must be all odd. We consider two cases\n\n1. If $a_{1} \\cdot a_{2} \\cdots a_{n} \\equiv 3 \\pmod{4}$, then $\\exists i$ such that $a_{i} \\equiv 3 \\pmod{4}$ then $a_{i}^{n}+a_{1} \\cdot a_{2} \\cdots a_{n} \\equiv 3+3 \\equiv 2 \\pmod{4}$ which contradicts with $4 \\mid d$.\n\n2. If $a_{1} \\cdot a_{2} \\cdots a_{n} \\equiv 1 \\pmod{4}$, then $\\exists i$ such that $a_{i} \\equiv 1 \\pmod{4}$ then $a_{i}^{n}+a_{1} \\cdot a_{2} \\cdots a_{n} \\equiv 1+1 \\equiv 2 \\pmod{4}$ which also contradicts with $4 \\mid d$. (In both cases, we made use of $3^{n} \\equiv 3 \\pmod{4}$.)\n\nTherefore, $d=1$ or $d=2$. If $a_{1}, a_{2}, \\ldots, a_{n}$ are all odd, then $d$ must be even, hence $d=2$. If some of $a_{1}, a_{2}, \\ldots, a_{n}$ are even and some of them odd, then $d$ must be odd, hence $d=1$. As such, both of these values are realized."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "59th-ukrainian-national-mathematical-olympiad-0hcy",
+      "name": "59th Ukrainian National Mathematical Olympiad #0hcy",
+      "url": "https://usamoguide.com/",
+      "source": "59th Ukrainian National Mathematical Olympiad",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Divisibility / Factorization",
+        "Fermat / Euler / Wilson theorems",
+        "Greatest common divisors (gcd)",
+        "Modular Arithmetic"
+      ],
+      "statement": "Let $a$, $b$, $c$ be natural numbers. Prove that there exists an integer nonnegative number $k$, such that $\\text{GCD}(a^k + bc, b^k + ca, c^k + ab) > 1$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nLet $p$ be some prime divisor of the number $abc + 1$. Let's prove that $k = p - 2$ satisfies the statement of the problem. Since $p$ doesn't divide any of the numbers $a$, $b$, $c$, by Fermat's little theorem: $a^{p-1} \\equiv b^{p-1} \\equiv c^{p-1} \\equiv 1 \\pmod{p}$. Hence $p$ divides each number $a^{p-1} + abc$, $b^{p-1} + abc$ and $c^{p-1} + abc$. Since $p$ doesn't divide any of the numbers $a$, $b$, $c$ and $p$ is prime, then prime number $p$ divides each number $a^k + bc$, $b^k + ca$ and $c^k + ab$. The latter is the consequence of the following equality: $a^k + bc = a^{p-2} + bc = \\frac{1}{a}(a^{p-1} + abc)$. The statement is proved."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "55th-international-mathematical-olympiad-shortlist-06t8",
+      "name": "55th International Mathematical Olympiad Shortlist #06t8",
+      "url": "https://usamoguide.com/",
+      "source": "55th International Mathematical Olympiad Shortlist",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Divisibility / Factorization",
+        "Factorization techniques",
+        "Floors and ceilings"
+      ],
+      "statement": "For every real number $x$, let $\\|x\\|$ denote the distance between $x$ and the nearest integer. Prove that for every pair $(a, b)$ of positive integers there exist an odd prime $p$ and a positive integer $k$ satisfying\n$$\n\\left\\|\\frac{a}{p^{k}}\\right\\|+\\left\\|\\frac{b}{p^{k}}\\right\\|+\\left\\|\\frac{a+b}{p^{k}}\\right\\|=1 .\n$$",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nNotice first that $\\left\\lfloor x+\\frac{1}{2}\\right\\rfloor$ is an integer nearest to $x$, so $\\|x\\|=\\left|\\left\\lfloor x+\\frac{1}{2}\\right\\rfloor-x\\right|$. Thus we have\n$$\n\\left\\lfloor x+\\frac{1}{2}\\right\\rfloor=x \\pm\\|x\\| .\n$$\nFor every rational number $r$ and every prime number $p$, denote by $v_{p}(r)$ the exponent of $p$ in the prime factorisation of $r$. Recall the notation $(2n-1)!!$ for the product of all odd positive integers not exceeding $2n-1$, i.e., $(2n-1)!!=1 \\cdot 3 \\cdots (2n-1)$.\n\nLemma. For every positive integer $n$ and every odd prime $p$, we have\n$$\nv_{p}((2n-1)!!)=\\sum_{k=1}^{\\infty}\\left\\lfloor\\frac{n}{p^{k}}+\\frac{1}{2}\\right\\rfloor .\n$$\nProof. For every positive integer $k$, let us count the multiples of $p^{k}$ among the factors $1,3, \\ldots, 2n-1$. If $\\ell$ is an arbitrary integer, the number $(2\\ell-1)p^{k}$ is listed above if and only if\n$$\n0<(2\\ell-1)p^{k} \\leqslant 2n \\quad \\Longleftrightarrow \\quad \\frac{1}{2}<\\ell \\leqslant \\frac{n}{p^{k}}+\\frac{1}{2} \\quad \\Longleftrightarrow \\quad 1 \\leqslant \\ell \\leqslant \\left\\lfloor\\frac{n}{p^{k}}+\\frac{1}{2}\\right\\rfloor .\n$$\nHence, the number of multiples of $p^{k}$ among the factors is precisely $m_{k}=\\left\\lfloor\\frac{n}{p^{k}}+\\frac{1}{2}\\right\\rfloor$. Thus we obtain\n$$\nv_{p}((2n-1)!!)=\\sum_{i=1}^{n} v_{p}(2i-1)=\\sum_{i=1}^{n} \\sum_{k=1}^{v_{p}(2i-1)} 1=\\sum_{k=1}^{\\infty} \\sum_{\\ell=1}^{m_{k}} 1=\\sum_{k=1}^{\\infty}\\left\\lfloor\\frac{n}{p^{k}}+\\frac{1}{2}\\right\\rfloor .\n$$\n$\\square$\n\nIn order to prove the problem statement, consider the rational number\n$$\nN=\\frac{(2a+2b-1)!!}{(2a-1)!!\\cdot(2b-1)!!}=\\frac{(2a+1)(2a+3) \\cdots (2a+2b-1)}{1 \\cdot 3 \\cdots (2b-1)} .\n$$\nObviously, $N>1$, so there exists a prime $p$ with $v_{p}(N)>0$. Since $N$ is a fraction of two odd numbers, $p$ is odd.\n\nBy our lemma,\n$$\n0<v_{p}(N)=\\sum_{k=1}^{\\infty}\\left(\\left\\lfloor\\frac{a+b}{p^{k}}+\\frac{1}{2}\\right\\rfloor-\\left\\lfloor\\frac{a}{p^{k}}+\\frac{1}{2}\\right\\rfloor-\\left\\lfloor\\frac{b}{p^{k}}+\\frac{1}{2}\\right\\rfloor\\right) .\n$$\nTherefore, there exists some positive integer $k$ such that the integer number\n$$\nd_{k}=\\left\\lfloor\\frac{a+b}{p^{k}}+\\frac{1}{2}\\right\\rfloor-\\left\\lfloor\\frac{a}{p^{k}}+\\frac{1}{2}\\right\\rfloor-\\left\\lfloor\\frac{b}{p^{k}}+\\frac{1}{2}\\right\\rfloor\n$$\nis positive, so $d_{k} \\geqslant 1$. By the earlier formula we have\n$$\n1 \\leqslant d_{k}=\\frac{a+b}{p^{k}}-\\frac{a}{p^{k}}-\\frac{b}{p^{k}} \\pm \\left\\|\\frac{a+b}{p^{k}}\\right\\| \\pm \\left\\|\\frac{a}{p^{k}}\\right\\| \\pm \\left\\|\\frac{b}{p^{k}}\\right\\|= \\pm \\left\\|\\frac{a+b}{p^{k}}\\right\\| \\pm \\left\\|\\frac{a}{p^{k}}\\right\\| \\pm \\left\\|\\frac{b}{p^{k}}\\right\\| .\n$$\nSince $\\|x\\|<\\frac{1}{2}$ for every rational $x$ with odd denominator, the relation above can only be satisfied if all three signs on the right-hand side are positive and $d_{k}=1$. Thus we get\n$$\n\\left\\|\\frac{a}{p^{k}}\\right\\|+\\left\\|\\frac{b}{p^{k}}\\right\\|+\\left\\|\\frac{a+b}{p^{k}}\\right\\|=d_{k}=1\n$$\nas required."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "mongolian-mathematical-olympiad-09n5",
+      "name": "Mongolian Mathematical Olympiad #09n5",
+      "url": "https://usamoguide.com/",
+      "source": "Mongolian Mathematical Olympiad",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Diophantine Equations",
+        "Divisibility / Factorization",
+        "Greatest common divisors (gcd)",
+        "Number Theory"
+      ],
+      "statement": "Let us consider the equation\n$$\n(a^n - b^n)^2 = a^{n+m} - b^{n+m}\n$$\nfor positive integers $n$ and $m$ such that $n \\ge m \\ge 1$. Show that this equation has no integer solution $(a, b)$ satisfying $\\gcd(a, b) = 1$ and $|a| > |b| > 1$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nFrom the contrary, suppose there exist integers $(a, b)$ with $\\gcd(a, b) = 1$ and $|a| > |b| > 1$ that satisfy the equation\n$$\n(a^n - b^n)^2 = a^{n+m} - b^{n+m}\n$$\nfor $n \\ge m \\ge 1$.\nWe can rewrite the given equation as follows:\n$$\n(a^n - b^n)^2 = a^n(a^m - b^m) + b^m(a^n - b^n).\n$$\nThis implies that $a^n - b^n$ divides $a^m - b^m$. Let $S = \\frac{a^m - b^m}{a^n - b^n}$. Then, dividing the equation by $a^n - b^n$, we have:\n$$\na^n - b^n = a^n S + b^m,\n$$\nthat simplifies to:\n$$\na^n(1 - S) = b^m(b^{n-m} + 1).\n$$\nSince $|b| > 1$ and $b^{n-m} + 1 \\ne 0$, we conclude that $a^n$ divides $b^{n-m} + 1$. Thus,\n$$\na^n \\mid b^{n-m} + 1.\n$$\nNow, consider the inequality:\n$$\n|b|^{n} + 1 \\le (|b| + 1)^{n} \\le |a|^{n} \\le |b|^{n-m} + 1.\n$$\nThis implies: $|b|^{n} + 1 < |b|^{n} + 1$, which is a contradiction.\nHence, there are no pairs $(a, b)$ that satisfy the conditions of the problem."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    }
   ]
 }

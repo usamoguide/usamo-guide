@@ -22,12 +22,7 @@ export default function ListTableRow({
   }, [id]);
 
   return (
-    <tr
-      className={clsx(
-        isActive && 'bg-[var(--accent-soft)]! dark:bg-[var(--accent-soft)]! ',
-        'relative'
-      )}
-    >
+    <tr className={clsx(isActive && 'is-active', 'relative')}>
       <td id={id} className="absolute bottom-[120px] h-[2px]" />
       {children}
     </tr>
@@ -41,5 +36,7 @@ export function ListTableCell({
   children: React.ReactNode;
   className?: string;
 }): JSX.Element {
-  return <td className={clsx('px-3 py-4 text-sm', className)}>{children}</td>;
+  return (
+    <td className={clsx('px-3 py-3.5 align-middle', className)}>{children}</td>
+  );
 }

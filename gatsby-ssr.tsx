@@ -16,6 +16,8 @@ const MagicScriptTag = () => {
   // eslint-disable-next-line react/no-danger
   return <script dangerouslySetInnerHTML={{ __html: codeToRunOnClient }} />;
 };
-export const onRenderBody = ({ setPreBodyComponents }) => {
+export const onRenderBody = ({ setPreBodyComponents, setHtmlAttributes }) => {
+  // Server-render the class too, so the page is dark even before (or without) JS.
+  setHtmlAttributes({ className: 'dark', lang: 'en' });
   setPreBodyComponents(<MagicScriptTag key="magic-script-tag" />);
 };

@@ -1,0 +1,303 @@
+{
+  "MODULE_ID": "trigonometric-substitution",
+  "practice": [
+    {
+      "uniqueId": "geometry-plane-geometry-miscellaneous-angle-chasing-auto-1846",
+      "name": "Bay Area Mathematical Olympiad #0ixy",
+      "url": "https://usamoguide.com/",
+      "source": "Bay Area Mathematical Olympiad",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Triangle trigonometry",
+        "Triangle centers: centroid, incenter, circumcenter, orthocenter, Euler line, nine-point circle",
+        "Trigonometry",
+        "Angle chasing",
+        "Jensen/smoothing",
+        "Cauchy-Schwarz",
+        "QM-AM-GM-HM / Power Mean",
+        "Jensen / smoothing"
+      ],
+      "statement": "Problem:\nLet $\\triangle ABC$ be an acute triangle with angles $\\alpha, \\beta$, and $\\gamma$. Prove that\n$$\n\\frac{\\cos \\alpha}{\\cos (\\beta-\\gamma)}+\\frac{\\cos \\beta}{\\cos (\\gamma-\\alpha)}+\\frac{\\cos \\gamma}{\\cos (\\alpha-\\beta)} \\geq \\frac{3}{2}\n$$",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "Solution:\nSince $\\cos \\gamma = -\\cos (\\alpha+\\beta) = -\\cos \\alpha \\cos \\beta + \\sin \\alpha \\sin \\beta$, and $\\cos (\\alpha-\\beta) = \\cos \\alpha \\cos \\beta + \\sin \\alpha \\sin \\beta$ the given inequality transforms to\n$$\n\\begin{aligned}\n& \\frac{\\sin \\beta \\sin \\gamma - \\cos \\beta \\cos \\gamma}{\\sin \\beta \\sin \\gamma + \\cos \\beta \\cos \\gamma} + \\frac{\\sin \\gamma \\sin \\alpha - \\cos \\gamma \\cos \\alpha}{\\sin \\gamma \\sin \\alpha + \\cos \\gamma \\cos \\alpha} \\\\\n& + \\frac{\\sin \\alpha \\sin \\beta - \\cos \\alpha \\cos \\beta}{\\sin \\alpha \\sin \\beta + \\cos \\alpha \\cos \\beta} \\geq \\frac{3}{2} \\\\\n& \\frac{\\tan \\beta \\tan \\gamma - 1}{\\tan \\beta \\tan \\gamma + 1} + \\frac{\\tan \\gamma \\tan \\alpha - 1}{\\tan \\gamma \\tan \\alpha + 1} + \\frac{\\tan \\alpha \\tan \\beta - 1}{\\tan \\alpha \\tan \\beta + 1} \\geq \\frac{3}{2}.\n\\end{aligned}\n$$\nSome elementary trigonometry yields\n$$\n\\begin{aligned}\n\\tan \\alpha + \\tan \\beta + \\tan \\gamma &= \\frac{\\sin \\alpha \\cos \\beta \\cos \\gamma + \\sin \\beta \\cos \\alpha \\cos \\gamma + \\sin \\gamma \\cos \\alpha \\cos \\beta}{\\cos \\alpha \\cos \\beta \\cos \\gamma} \\\\\n&= \\frac{\\sin \\alpha \\cos \\beta \\cos \\gamma + \\cos \\alpha (\\sin \\beta \\cos \\gamma + \\sin \\gamma \\cos \\beta)}{\\cos \\alpha \\cos \\beta \\cos \\gamma} \\\\\n&= \\frac{\\sin \\alpha \\cos \\beta \\cos \\gamma + \\cos \\alpha \\sin (\\beta+\\gamma)}{\\cos \\alpha \\cos \\beta \\cos \\gamma}\n\\end{aligned}\n$$\nNow we use the fact that the angles add to $180^\\circ$ to see that $\\sin (\\beta+\\gamma) = \\sin (\\alpha)$, so\n$$\n\\begin{aligned}\n\\frac{\\sin \\alpha \\cos \\beta \\cos \\gamma + \\cos \\alpha \\sin (\\beta+\\gamma)}{\\cos \\alpha \\cos \\beta \\cos \\gamma} &= \\frac{\\sin \\alpha \\cos \\beta \\cos \\gamma + \\cos \\alpha \\sin \\alpha}{\\cos \\alpha \\cos \\beta \\cos \\gamma} \\\\\n&= \\frac{\\sin \\alpha \\cdot (\\cos \\beta \\cos \\gamma + \\cos \\alpha)}{\\cos \\alpha \\cos \\beta \\cos \\gamma} \\\\\n&= \\frac{\\sin \\alpha \\cdot (\\cos \\beta \\cos \\gamma - \\cos (\\beta+\\gamma))}{\\cos \\alpha \\cos \\beta \\cos \\gamma} \\\\\n&= \\frac{\\sin \\alpha \\cdot (\\cos \\beta \\cos \\gamma - (\\cos \\beta \\cos \\gamma - \\sin \\beta \\sin \\gamma))}{\\cos \\alpha \\cos \\beta \\cos \\gamma} \\\\\n&= \\tan \\alpha \\tan \\beta \\tan \\gamma\n\\end{aligned}\n$$\nNow, setting $x = \\tan \\alpha$ and so on, our inequality\n$$\n\\frac{y z - 1}{y z + 1} + \\frac{z x - 1}{z x + 1} + \\frac{x y - 1}{x y + 1} \\geq \\frac{3}{2}\n$$\nhas the property that $x, y, z$ are positive real numbers satisfying $x + y + z = x y z$.\nMultiplying the numerator and the denominator of the first fraction by $x$, second by $y$ and third by $z$ the inequality becomes\n$$\n\\frac{S - x}{S + x} + \\frac{S - y}{S + y} + \\frac{S - z}{S + z} \\geq \\frac{3}{2}\n$$\nfor $S = x y z$. Using the substitution $S + x = a, S + y = b, S + z = c$ and solving for $S, x, y, z$ we get $S = \\frac{a + b + c}{4}$, $x = \\frac{3a - b - c}{4}$, $y = \\frac{3b - a - c}{4}$, $z = \\frac{3c - a - b}{4}$, $S - x = \\frac{b + c - a}{2}$, $S - y = \\frac{c + a - b}{2}$, $S - z = \\frac{a + b - c}{2}$, and (1) becomes\n$$\n\\frac{1}{2}\\left(\\frac{b}{a} + \\frac{c}{a} - 1 + \\frac{a}{b} + \\frac{c}{b} - 1 + \\frac{a}{c} + \\frac{b}{c} - 1\\right) \\geq \\frac{3}{2}\n$$\nThis immediately follows from $\\frac{b}{a} + \\frac{a}{b} \\geq 2$, $\\frac{a}{c} + \\frac{c}{a} \\geq 2$, and $\\frac{c}{b} + \\frac{b}{c} \\geq 2$.\n\nLet $O$ be the circumcenter of $\\triangle ABC$. Extend $AO$ to meet $BC$ at $X$, and similarly $BO$ extends to $Y$ and $CO$ to $Z$.\nAs shown in the diagram at left below, draw $AA'$ parallel to $BC$, drop the altitude $AH$ from point $A$, and also draw $MO$, the perpendicular bisector of $BC$, meeting $AA'$ at $N$.\nNow $AHMN$ is a rectangle, so $AH = MN$. Also, $ABCA'$ is a cyclic trapezoid and thus isosceles, so $\\angle A'BC = \\angle ACB = \\gamma$. Thus $\\angle ABA' = \\angle ABC = \\angle ACB = \\beta - \\gamma$, so the measure of $\\operatorname{arc} AA' = 2(\\beta - \\gamma)$, which means that $\\angle AON = \\beta - \\gamma$. Using right triangle $ONA$, we have $ON = OA \\cos (\\beta - \\gamma)$.\nAgain using central and inscribed angles, $\\operatorname{arc} BC = 2\\alpha$ so $\\angle BOM = \\alpha$ and $OM = OB \\cos \\alpha$. Dividing $OM$ by $ON$,\n$$\n\\frac{OM}{ON} = \\frac{OB \\cos \\alpha}{OA \\cos (\\beta - \\gamma)} = \\frac{\\cos \\alpha}{\\cos (\\beta - \\gamma)}\n$$\nFinally, because $AA' \\parallel BC, \\triangle ANO \\sim \\triangle XMO$, which gives $\\frac{OX}{OA} = \\frac{OM}{ON}$.\nNow by symmetry, we can find similar relationships for all three fractions in the original inequality, so our goal now is to prove that\n$$\n\\frac{OX}{OA} + \\frac{OY}{OB} + \\frac{OZ}{OC} \\geq \\frac{3}{2}\n$$\n\n![](attached_image_1.png)\n\nIn the figure at right above, the area ratio $\\frac{AO}{AX} = \\frac{[ABOC]}{[ABC]}$, so adding analogous terms for each of the three ratios,\n$$\n\\frac{AO}{AX} + \\frac{BO}{BY} + \\frac{CO}{CZ} = \\frac{[ABOC] + [BCOA] + [AOBC]}{[ABC]} = 2,\n$$\nsince the numerator counts the area of each piece exactly twice.\nNext, by the arithmetic mean - harmonic mean inequality (or Cauchy-Schwarz if you prefer),\n$$\n\\left(\\frac{AO}{AX} + \\frac{BO}{BY} + \\frac{CO}{CZ}\\right)\\left(\\frac{AX}{AO} + \\frac{BY}{BO} + \\frac{CZ}{CO}\\right) \\geq 9\n$$\nFinally, since $\\frac{AX}{AO} = 1 + \\frac{OX}{AO}$ and similarly for the other two fractions, we can first divide by 2 and then subtract 3 from each side,\n$$\n\\frac{OX}{OA} + \\frac{OY}{OB} + \\frac{OZ}{OC} \\geq \\frac{9}{2} - 3 = \\frac{3}{2}\n$$\n\nSolution:\nRemark. Once the inequality is transformed to (1) we can use the convexity of the function $f(t) = \\frac{S-t}{S+t}$ and Jensen's inequality:\n$$\n\\frac{1}{3}(f(x) + f(y) + f(z)) \\geq f\\left(\\frac{x+y+z}{3}\\right).\n$$\nIt can be easily seen that the previous inequality is exactly (1).\n\nSolution 2, earning a Brilliancy award for Amol Aggarwal of Saratoga HS:\n$$\n\\frac{OX}{OA} + \\frac{OY}{OB} + \\frac{OZ}{OC} \\geq \\frac{3}{2}\n$$\n![](attached_image_2.png)\n\nIn the figure at right above, the area ratio $\\frac{AO}{AX} = \\frac{[ABOC]}{[ABC]}$, so adding analogous terms for each of the three ratios,\n$$\n\\frac{AO}{AX} + \\frac{BO}{BY} + \\frac{CO}{CZ} = \\frac{[ABOC] + [BCOA] + [AOBC]}{[ABC]} = 2,\n$$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "62nd-czech-and-slovak-mathematical-olympiad-04rw",
+      "name": "62nd Czech and Slovak Mathematical Olympiad #04rw",
+      "url": "https://usamoguide.com/",
+      "source": "62nd Czech and Slovak Mathematical Olympiad",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Equations and Inequalities",
+        "QM-AM-GM-HM / Power Mean"
+      ],
+      "statement": "In the real numbers, solve the following system of equations:\n$$\n\\begin{aligned}\n \\sin^2 x + \\cos^2 y &= \\tan^2 z, \\\\\n \\sin^2 y + \\cos^2 z &= \\tan^2 x, \\\\\n \\sin^2 z + \\cos^2 x &= \\tan^2 y.\n\\end{aligned}\n$$",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSubstituting $\\cos^2 x = a$, $\\cos^2 y = b$, $\\cos^2 z = c$ leads to the system\n$$\n\\begin{cases}\n 1 - a + b = \\frac{1}{c} - 1, \\\\\n 1 - b + c = \\frac{1}{a} - 1, \\\\\n 1 - c + a = \\frac{1}{b} - 1,\n\\end{cases} \\quad (1)\n$$\nwhere $a, b, c \\in (0, 1)$.\nAdding these equations together yields\n$$\n\\frac{1}{a} + \\frac{1}{b} + \\frac{1}{c} = 6,\n$$\nso the harmonic mean of the numbers $a, b, c$ is $\\frac{1}{2}$.\n\nMultiplying the equations by the numbers $c, a$, and $b$, respectively, we get\n$$\n\\begin{align*}\n c - ac + bc &= 1 - c, \\\\\n a - ab + ac &= 1 - a, \\\\\n b - bc + ab &= 1 - b,\n\\end{align*}\n$$\nwhich sums to $2(a + b + c) = 3$. Therefore, the arithmetic mean of the numbers $a, b, c$ is $\\frac{1}{2}$, too. Since the arithmetic and harmonic means are equal, it must be that $a = b = c = \\frac{1}{2}$. We can easily verify that this triple satisfies the system (1). The solutions of the original system are thus exactly the triples $\\left(\\frac{1}{4}\\pi + \\frac{1}{2}k\\pi, \\frac{1}{4}\\pi + \\frac{1}{2}l\\pi, \\frac{1}{4}\\pi + \\frac{1}{2}m\\pi\\right)$, where $k, l, m$ are integers.\n\n\nJiné řešení. We use the substitution from the above solution. The system (1) is cyclic; if a triple $(p, q, r)$ satisfies it, then so do the triples $(q, r, p)$ and $(r, p, q)$. Therefore, it suffices to find the solutions for which $a \\ge b$, $a \\ge c$, and all the other solutions can then be obtained by cyclic exchange.\nLet $a \\ge b$, $a \\ge c$. It follows from the first equation that $1/c = 2 - a + b \\le 2$, so $c \\ge \\frac{1}{2}$. Similarly, it follows from the third equation that $1/b = 2 - c + a \\ge 2$, so $b \\le \\frac{1}{2}$, and thus $b \\le c$. From the second equation, we have $1/a = 2 - b + c \\ge 2$, so $a \\le \\frac{1}{2}$. Altogether,\n$$\n\\frac{1}{2} \\ge a \\ge c \\ge \\frac{1}{2},\n$$\nso $a = c = \\frac{1}{2}$. Now, any of the equations of the system (1) yields $b = \\frac{1}{2}$. Just as in the previous case, we verify that the found triple satisfies the system (1); so the solutions of the system are the triples $\\left(\\frac{1}{4}\\pi + \\frac{1}{2}k\\pi, \\frac{1}{4}\\pi + \\frac{1}{2}l\\pi, \\frac{1}{4}\\pi + \\frac{1}{2}m\\pi\\right)$, where $k, l, m$ are integers."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "62nd-czech-and-slovak-mathematical-olympiad-04rt",
+      "name": "62nd Czech and Slovak Mathematical Olympiad #04rt",
+      "url": "https://usamoguide.com/",
+      "source": "62nd Czech and Slovak Mathematical Olympiad",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Equations and Inequalities",
+        "QM-AM-GM-HM / Power Mean"
+      ],
+      "statement": "In the real numbers, solve the following system of equations:\n$$\n\\begin{aligned}\n\\sin^2 x + \\cos^2 y &= \\tan^2 z, \\\\\n\\sin^2 y + \\cos^2 z &= \\tan^2 x, \\\\\n\\sin^2 z + \\cos^2 x &= \\tan^2 y.\n\\end{aligned}\n$$",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSubstituting $\\cos^2 x = a$, $\\cos^2 y = b$, $\\cos^2 z = c$ leads to the system\n$$\n\\begin{aligned}\n1 - a + b &= \\frac{1}{c} - 1, \\\\\n1 - b + c &= \\frac{1}{a} - 1, \\\\\n1 - c + a &= \\frac{1}{b} - 1,\n\\end{aligned}\n\\qquad (1)\n$$\nwhere $a, b, c \\in (0, 1)$.\nAdding these equations together yields\n$$\n\\frac{1}{a} + \\frac{1}{b} + \\frac{1}{c} = 6,\n$$\nso the harmonic mean of the numbers $a$, $b$, $c$ is $\\frac{1}{2}$.\n\nMultiplying the equations by the numbers $c$, $a$, and $b$, respectively, we get\n$$\n\\begin{aligned}\nc - ac + bc &= 1 - c, \\\\\na - ab + ac &= 1 - a, \\\\\nb - bc + ab &= 1 - b,\n\\end{aligned}\n$$\nwhich sums to $2(a + b + c) = 3$. Therefore, the arithmetic mean of the numbers $a, b, c$ is $\\frac{1}{2}$, too. Since the arithmetic and harmonic means are equal, it must be that $a = b = c = \\frac{1}{2}$. We can easily verify that this triple satisfies the system (1). The solutions of the original system are thus exactly the triples $(\\frac{1}{4}\\pi + \\frac{1}{2}k\\pi, \\frac{1}{4}\\pi + \\frac{1}{2}l\\pi, \\frac{1}{4}\\pi + \\frac{1}{2}m\\pi)$, where $k, l, m$ are integers.\n\n## Solution 2\n\nWe use the substitution from the above solution. The system (1) is cyclic; if a triple $(p, q, r)$ satisfies it, then so do the triples $(q, r, p)$ and $(r, p, q)$. Therefore, it suffices to find the solutions for which $a \\ge b, a \\ge c$, and all the other solutions can then be obtained by cyclic exchange.\nLet $a \\ge b, a \\ge c$. It follows from the first equation that $1/c = 2 - a + b \\le 2$, so $c \\ge \\frac{1}{2}$. Similarly, it follows from the third equation that $1/b = 2 - c + a \\ge 2$, so $b \\le \\frac{1}{2}$, and thus $b \\le c$. From the second equation, we have $1/a = 2 - b + c \\ge 2$, so $a \\le \\frac{1}{2}$. Altogether,\n$$\n\\frac{1}{2} \\ge a \\ge c \\ge \\frac{1}{2},\n$$\nso $a = c = \\frac{1}{2}$. Now, any of the equations of the system (1) yields $b = \\frac{1}{2}$. Just as in the previous case, we verify that the found triple satisfies the system (1); so the solutions of the system are the triples $(\\frac{1}{4}\\pi + \\frac{1}{2}k\\pi, \\frac{1}{4}\\pi + \\frac{1}{2}l\\pi, \\frac{1}{4}\\pi + \\frac{1}{2}m\\pi)$, where $k, l, m$ are integers."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "irska-2014-07ot",
+      "name": "Irska 2014 #07ot",
+      "url": "https://usamoguide.com/",
+      "source": "Irska 2014",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Equations and Inequalities",
+        "Linear and quadratic inequalities",
+        "Polynomial operations"
+      ],
+      "statement": "Suppose $t$ is a real number and $\\sin(2t) > 0$. Prove that\n$$\n1 + 6 \\sin t \\cos t \\geq (\\sin^3 t + \\cos^3 t)(\\sin t + \\cos t)^3 + 16 \\sin^3 t \\cos^3 t,\n$$\nwith equality iff $\\cos(2t) = 0$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nLet $s$ stand for $\\sin t$, $c$ for $\\cos t$, and let $x = 2sc = \\sin(2t)$. Then\n$$\n\\begin{aligned}\n& (\\sin^3 t + \\cos^3 t)(\\sin t + \\cos t)^3 + 16 \\sin^3 t \\cos^3 t \\\\\n&= (s^3 + c^3)(s + c)^3 + 2x^3 \\\\\n&= (s^2 - sc + c^2)(s + c)^4 + 2x^3 \\\\\n&= (1 - sc)(s^2 + 2sc + c^2)^2 + 2x^3 \\\\\n&= \\left(1 - \\frac{1}{2}x\\right) (1 + x)^2 + 2x^3 = 1 + \\frac{3}{2}x + \\frac{3}{2}x^3.\n\\end{aligned}\n$$\nHence, the inequality reduces to proving that\n$$\n1 + 3x \\ge 1 + \\frac{3}{2}x + \\frac{3}{2}x^3 \\quad \\text{or equivalently} \\quad x(1 - x^2) \\ge 0,\n$$\nwhich is true since $0 < x \\le 1$. There is equality iff $\\sin^2(2t) = x^2 = 1$, equivalently, iff $\\cos^2(2t) = 0$ as stated."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "unknown-06fn",
+      "name": "Unknown #06fn",
+      "url": "https://usamoguide.com/",
+      "source": "Unknown",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Equations and Inequalities",
+        "Linear and quadratic inequalities"
+      ],
+      "statement": "Let $\\theta_1, \\theta_2, \\dots, \\theta_{2008}$ be real numbers. Find the maximum value of\n$$ \\sin \\theta_1 \\cos \\theta_2 + \\sin \\theta_2 \\cos \\theta_3 + \\dots + \\sin \\theta_{2007} \\cos \\theta_{2008} + \\sin \\theta_{2008} \\cos \\theta_1. $$",
+      "interaction": {
+        "type": "integer",
+        "correct": "1004"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nThe maximum value is $1004$.\nNote that $\\sin \\theta_j \\cos \\theta_{j+1} \\le \\frac{1}{2}(\\sin^2 \\theta_j + \\cos^2 \\theta_{j+1})$ for any $j$, where the indices are taken modulo $2008$. It follows that\n$$\n\\sum_{j=1}^{2008} \\sin \\theta_j \\cos \\theta_{j+1} \\le \\frac{1}{2} \\sum_{j=1}^{2008} (\\sin^2 \\theta_j + \\cos^2 \\theta_j) = \\frac{1}{2} \\sum_{j=1}^{2008} 1 = 1004.\n$$\nEquality holds when $\\theta_j = \\frac{\\pi}{4}$ for each $j$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-november-2024-0l1k",
+      "name": "HMMT November 2024 #0l1k",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT November 2024",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Analytic / Coordinate Methods",
+        "Cartesian coordinates",
+        "Plane Geometry",
+        "Trigonometry"
+      ],
+      "statement": "Problem:\n\nThe graph of the equation $\\tan (x+y)=\\tan (x)+2 \\tan (y)$, with its pointwise holes filled in, partitions the coordinate plane into congruent regions. Compute the perimeter of one of these regions.\n\nProposed by: Karthik Venkata Vedula",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nWe manipulate the given equation as follows:\n\n$$\n\\begin{aligned}\n\\tan (x+y) &= \\tan x + 2 \\tan y \\\\\n\\frac{\\tan x + \\tan y}{1 - \\tan x \\tan y} &= \\tan x + 2 \\tan y \\\\\n\\tan x + \\tan y &= (\\tan x + 2 \\tan y) - \\tan x \\tan y (\\tan x + 2 \\tan y) \\\\\n\\tan x \\tan y (\\tan x + 2 \\tan y) &= \\tan y \\\\\n\\tan x \\tan y \\tan (x+y) &= \\tan y \\\\\n\\tan y (\\tan x \\tan (x+y) - 1) &= 0\n\\end{aligned}\n$$\n\nThus, the graph of $\\tan (x+y)=\\tan x+2 \\tan y$ is the union of\n- the graph of $\\tan y=0$, which is equivalent to $y=n \\pi$ for some $n \\in \\mathbb{Z}$; and\n- the graph of $\\tan (x+y)=\\cot x$, which is equivalent to $2x+y=\\frac{\\pi}{2}+n\\pi$ for some $n \\in \\mathbb{Z}$.\n\n![](images/hmmt-november-2024-0l1k_1.png)\n\nEach of the above graphs is a disjoint union of equally spaced parallel lines. Thus, the entire graph partitions the plane into congruent parallelograms. To compute the perimeter, we need to pick two adjacent lines from each bullet point.\n\nWe pick $y=0$, $y=\\pi$, and $2x+y= \\pm \\pi / 2$. This is a parallelogram with vertices $( \\pm \\pi / 4, 0)$, $(-3 \\pi / 4, \\pi)$, and $(-\\pi / 4, \\pi)$. This is a parallelogram with side lengths $\\pi / 2$ and $\\pi \\sqrt{5} / 2$, so the perimeter is $\\pi(\\sqrt{5}+1)$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-november-2013-0jdy",
+      "name": "HMMT November 2013 #0jdy",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT November 2013",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Analytic / Coordinate Methods",
+        "Plane Geometry",
+        "Trigonometry"
+      ],
+      "statement": "Problem:\nFind all real numbers $x$ between $0$ and $360$ such that $$\\sqrt{3} \\cos 10^{\\circ} = \\cos 40^{\\circ} + \\sin x^{\\circ}.$$",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n$70, 110$ (need both, but order doesn't matter)\n\nNote that $\\sqrt{3} = 2 \\cos 30^{\\circ}$, so $\\sin x^{\\circ} = \\cos 20^{\\circ} \\Longrightarrow x \\in \\{70, 110\\}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "22nd-asu-0f8e",
+      "name": "22nd ASU #0f8e",
+      "url": "https://usamoguide.com/",
+      "source": "22nd ASU",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Equations and Inequalities",
+        "Linear and quadratic inequalities",
+        "Sequences and Series"
+      ],
+      "statement": "Problem:\n\nWhat is the smallest $n$ for which there is a solution to\n$$\\sin x_{1} + \\sin x_{2} + \\ldots + \\sin x_{n} = 0,$$\n$$\\sin x_{1} + 2 \\sin x_{2} + \\ldots + n \\sin x_{n} = 100?$$",
+      "interaction": {
+        "type": "integer",
+        "correct": "20"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nPut $x_{1} = x_{2} = \\ldots = x_{10} = 3\\pi /2$, $x_{11} = x_{12} = \\ldots = x_{20} = \\pi /2$. Then\n$$\nsin x_{1} + \\sin x_{2} + \\ldots + \\sin x_{20} = (-1 - 1 - 1 - \\ldots - 1) + (1 + 1 + \\ldots + 1) = 0,\n$$\nand\n$$\nsin x_{1} + 2 \\sin x_{2} + \\ldots + 20 \\sin x_{20} = - (1 + 2 + \\ldots + 10) + (11 + 12 + \\ldots + 20) = 100.\n$$\nSo there is a solution with $n = 20$.\n\nIf there is a solution with $n < 20$, then there must be a solution for $n = 19$ (put any extra $x_{i} = 0$). But then\n$$\n100 = (\\sin x_{1} + 2 \\sin x_{2} + \\ldots + 19 \\sin x_{19}) - 10 (\\sin x_{1} + \\sin x_{2} + \\ldots + \\sin x_{19})\n$$\n$$\n= -9 \\sin x_{1} - 8 \\sin x_{2} - 7 \\sin x_{3} - \\ldots - \\sin x_{9} + \\sin x_{11} + 2 \\sin x_{12} + \\ldots + 9 \\sin x_{19}.\n$$\nBut $|\\text{rhs}| \\leq (9 + 8 + \\ldots + 1) + (1 + 2 + \\ldots + 9) = 90$. Contradiction. So there is no solution for $n < 20$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-february-2019-0k7h",
+      "name": "HMMT February 2019 #0k7h",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT February 2019",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Analytic / Coordinate Methods",
+        "Plane Geometry",
+        "Triangle centers: centroid, incenter, circumcenter, orthocenter, Euler line, nine-point circle",
+        "Triangle trigonometry"
+      ],
+      "statement": "Problem:\nLet $ABC$ be a triangle with $AB = 13$, $BC = 14$, $CA = 15$. Let $I_{A}$, $I_{B}$, $I_{C}$ be the $A$, $B$, $C$ excenters of this triangle, and let $O$ be the circumcenter of the triangle. Let $\\gamma_{A}$, $\\gamma_{B}$, $\\gamma_{C}$ be the corresponding excircles and $\\omega$ be the circumcircle. $X$ is one of the intersections between $\\gamma_{A}$ and $\\omega$. Likewise, $Y$ is an intersection of $\\gamma_{B}$ and $\\omega$, and $Z$ is an intersection of $\\gamma_{C}$ and $\\omega$. Compute\n$$\n\\cos \\angle O X I_{A} + \\cos \\angle O Y I_{B} + \\cos \\angle O Z I_{C}.\n$$",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nLet $r_{A}$, $r_{B}$, $r_{C}$ be the exradii. Using $OX = R$, $XI_{A} = r_{A}$, $OI_{A} = \\sqrt{R(R + 2r_{A})}$ (Euler's theorem for excircles), and the Law of Cosines, we obtain\n$$\n\\cos \\angle O X I_{A} = \\frac{R^{2} + r_{A}^{2} - R(R + 2r_{A})}{2 R r_{A}} = \\frac{r_{A}}{2R} - 1.\n$$\nTherefore it suffices to compute $\\frac{r_{A} + r_{B} + r_{C}}{2R} - 3$. Since\n$$\nr_{A} + r_{B} + r_{C} - r = 2K\\left(\\frac{1}{-a + b + c} + \\frac{1}{a - b + c} + \\frac{1}{a + b - c} - \\frac{1}{a + b + c}\\right) = 2K \\frac{8abc}{(4K)^{2}} = \\frac{abc}{K} = 4R\n$$\nwhere $K = [ABC]$, this desired quantity is the same as $\\frac{r}{2R} - 1$. For this triangle, $r = 4$ and $R = \\frac{65}{8}$, so the answer is $\\frac{4}{65/4} - 1 = -\\frac{49}{65}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "ireland-2017-07r5",
+      "name": "Ireland_2017 #07r5",
+      "url": "https://usamoguide.com/",
+      "source": "Ireland_2017",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Analytic / Coordinate Methods",
+        "Equations and Inequalities",
+        "Geometric Inequalities",
+        "Jensen / smoothing"
+      ],
+      "statement": "Suppose $x$, $y$, $z$ are positive numbers that sum to $\\pi$. Prove that\n$$\n\\frac{\\sin 2x + \\sin 2y + \\sin 2z}{\\sin x + \\sin y + \\sin z} \\le 1,\n$$\nwith equality iff $x = y = z = \\pi/3$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\n$$\n\\begin{align*}\n\\sin 2x + \\sin 2y + \\sin 2z &= \\sin 2x + \\sin 2y - \\sin 2(x + y) \\\\\n&= \\sin 2x(1 - \\cos 2y) + \\sin 2y(1 - \\cos 2x) \\\\\n&= 2 \\sin 2x \\sin^2 y + 2 \\sin 2y \\sin^2 x \\\\\n&= 4 \\sin x \\sin y (\\cos x \\sin y + \\cos y \\sin x) \\\\\n&= 4 \\sin x \\sin y \\sin z.\n\\end{align*}\n$$\nSimilarly\n$$\n\\begin{align*}\n\\sin x + \\sin y + \\sin z &= \\sin x + \\sin y + \\sin(x + y) \\\\\n&= \\sin x(1 + \\cos y) + \\sin y(1 + \\cos x) \\\\\n&= 2 \\sin x \\cos^2 \\frac{y}{2} + 2 \\sin y \\cos^2 \\frac{x}{2} \\\\\n&= 4 \\cos \\frac{x}{2} \\cos \\frac{y}{2} \\left( \\sin \\frac{x}{2} \\cos \\frac{y}{2} + \\sin \\frac{y}{2} \\cos \\frac{x}{2} \\right) \\\\\n&= 4 \\cos \\frac{x}{2} \\cos \\frac{y}{2} \\sin \\frac{x+y}{2} \\\\\n&= 4 \\cos \\frac{x}{2} \\cos \\frac{y}{2} \\cos \\frac{z}{2}.\n\\end{align*}\n$$\nHence\n$$\n\\frac{\\sin 2x + \\sin 2y + \\sin 2z}{\\sin x + \\sin y + \\sin z} = 8 \\sin \\frac{x}{2} \\sin \\frac{y}{2} \\sin \\frac{z}{2}.\n$$\nBut, if $0 < a, b < \\pi$, then\n$$\n\\sqrt{\\sin a \\sin b} \\le \\sin \\frac{a+b}{2},\n$$\nsince\n$$\n\\begin{align*}\n2 \\sin^2 \\frac{a+b}{2} - 2 \\sin a \\sin b &= 1 - \\cos(a+b) - 2 \\sin a \\sin b \\\\\n&= 1 - \\cos a \\cos b - \\sin a \\sin b \\\\\n&= 1 - \\cos(a-b) \\\\\n&\\ge 0,\n\\end{align*}\n$$\nwith equality iff $a = b$. Using Jensen's Inequality for the function $f(x) = \\ln(\\sin x)$ it follows that if $a, b, c \\in [0, \\pi]$, then\n$$\n\\sqrt[3]{\\sin a \\sin b \\sin c} \\le \\sin \\frac{a+b+c}{3}.\n$$\nMoreover, the inequality is strict unless $a = b = c$.\nIt follows that\n$$\n\\sqrt[3]{\\sin \\frac{x}{2} \\sin \\frac{y}{2} \\sin \\frac{z}{2}} \\le \\sin \\frac{x+y+z}{6} = \\sin \\frac{\\pi}{6} = \\frac{1}{2}\n$$\nwhence\n$$\n8 \\sin \\frac{x}{2} \\sin \\frac{y}{2} \\sin \\frac{z}{2} \\le 1,\n$$\nwith equality iff $x = y = z = \\pi/3$. The result follows.\n\n## Solution 2\n\nLet $ABC$ be a triangle with angles of size $x$, $y$ and $z$ at $A$, $B$ and $C$, respectively. We follow standard notation and let $O$ be the circumcentre of $\\triangle ABC$, $R$ the circumradius, $r$ the inradius, $a, b, c$ the side lengths and $s$ the semi-perimeter.\nBy $|OBC|$ we denote the area of triangle $OBC$ etc. Because $|OA| = |OB| = |OC| = R$ and $\\angle BOC = 2\\angle BAC$ (central angle) etc., we have\n$$\n|OBC| = \\frac{1}{2} R^2 \\sin 2x, \\quad |OCA| = \\frac{1}{2} R^2 \\sin 2y, \\quad |OAB| = \\frac{1}{2} R^2 \\sin 2z.\n$$\nUsing the well-known formula $|ABC| = r s$, these equations imply\n$$\n\\begin{align*}\n\\sin 2x + \\sin 2y + \\sin 2z &= \\frac{2}{R^2} (|OBC| + |OCA| + |OAB|) \\\\\n&= \\frac{2}{R^2} |ABC| = \\frac{2 r s}{R^2}.\n\\end{align*}\n$$\nOn the other hand, from the extended Sine-Rule\n$$\n\\frac{\\sin x}{a} = \\frac{\\sin y}{b} = \\frac{\\sin z}{c} = \\frac{1}{2R}\n$$\nwe obtain\n$$\n\\sin x + \\sin y + \\sin z = \\frac{1}{2R}(a + b + c) = \\frac{s}{R}.\n$$\nTherefore,\n$$\n\\frac{\\sin 2x + \\sin 2y + \\sin 2z}{\\sin x + \\sin y + \\sin z} = \\frac{2r}{R}\n$$\nand the desired inequality is equivalent to Euler's inequality $R \\ge 2r$, which is a consequence of Euler's Theorem $|OI|^2 = R(R-2r)$, where $I$ is the incentre of $\\triangle ABC$.\nThe case of equality, $R = 2r$, therefore occurs exactly when $O = I$ and this is easily seen to be the case iff the triangle $ABC$ is equilateral."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "harvard-mit-mathematics-tournament-0iw8",
+      "name": "Harvard-MIT Mathematics Tournament #0iw8",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Mathematics Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Analytic / Coordinate Methods",
+        "Plane Geometry",
+        "Trigonometry"
+      ],
+      "statement": "Problem:\n\nIf $\\tan x + \\tan y = 4$ and $\\cot x + \\cot y = 5$, compute $\\tan(x+y)$.",
+      "interaction": {
+        "type": "integer",
+        "correct": "20"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nWe have $\\cot x + \\cot y = \\frac{\\tan x + \\tan y}{\\tan x \\tan y}$, so $\\tan x \\tan y = \\frac{4}{5}$. Thus, by the tan sum formula,\n\n$$\n\\tan(x+y) = \\frac{\\tan x + \\tan y}{1 - \\tan x \\tan y} = \\frac{4}{1 - \\frac{4}{5}} = \\frac{4}{\\frac{1}{5}} = 20.\n$$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "baltic-way-2021-shortlist-01hd",
+      "name": "Baltic Way 2021 Shortlist #01hd",
+      "url": "https://usamoguide.com/",
+      "source": "Baltic Way 2021 Shortlist",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Analytic / Coordinate Methods",
+        "Plane Geometry",
+        "Trigonometry"
+      ],
+      "statement": "Let $a$ be a real number. Prove that there exist real numbers $b$ and $c$ such that the inequalities\n$$ \\min \\{\\sin(x), \\sin(a+x)\\} \\le b \\sin(x+c) \\le \\max \\{\\sin(x), \\sin(a+x)\\} $$\nhold for all real numbers $x$ and the equalities hold only if $\\sin(x) = \\sin(a+x)$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nWe recall that two real numbers $r$ and $s$ always satisfy the trigonometric identity $\\frac{1}{2}[\\sin(r+s) + \\sin(r-s)] = \\cos(s) \\sin(r)$.\nSubstituting $r = x + \\frac{a}{2}$ and $s = \\frac{a}{2}$, we see that $\\cos(\\frac{a}{2}) \\sin(x + \\frac{a}{2})$ is for all real numbers $x$ the arithmetic mean of the numbers $\\sin(x + a)$ and $\\sin(x)$. Since the arithmetic mean of two numbers lies in the closed interval bounded by the two numbers, $b = \\cos(\\frac{a}{2})$ and $c = \\frac{a}{2}$ is a suitable choice for $b$ and $c$. Furthermore, the arithmetic mean of two numbers differs from the two numbers if they are not equal. $\\square$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    }
+  ]
+}

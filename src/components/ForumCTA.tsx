@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { DISCORD_URL } from '../constants/links';
 
 const ForumCTA = (): JSX.Element => {
   return (
@@ -10,7 +11,7 @@ const ForumCTA = (): JSX.Element => {
     >
       <div className="px-4 py-5 text-center sm:p-6">
         <h3
-          className="font-mono text-lg leading-6 font-semibold"
+          className="text-lg leading-6 font-semibold"
           style={{ color: '#F4EDEA' }}
         >
           Join the Discord Community!
@@ -26,20 +27,10 @@ const ForumCTA = (): JSX.Element => {
         </div>
         <div className="mt-5 flex justify-center">
           <a
-            href="https://discord.gg/X2zx6u53XH"
+            href={DISCORD_URL}
             target="_blank"
             rel="noreferrer"
-            className="purple-motion-effect inline-flex items-center justify-center rounded-full px-6 py-2.5 font-mono text-sm leading-tight font-bold"
-            style={
-              {
-                border: '1px solid rgba(240, 194, 255, 0.34)',
-                background: '#6D3B9F',
-                boxShadow: 'none',
-                '--pme-color': '#F4EDEA',
-                '--pme-hover-color': '#201C36',
-                '--pme-wipe-bg': '#F0C2FF',
-              } as React.CSSProperties
-            }
+            className="btn btn-primary"
           >
             Join Discord
           </a>

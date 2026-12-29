@@ -6,10 +6,24 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Phantom Sans', 'system-ui', 'sans-serif'],
-        brand: ['Phantom Sans', 'system-ui', 'sans-serif'],
-        serif: ['Phantom Sans', 'system-ui', 'sans-serif'],
-        mono: ['Phantom Sans', 'system-ui', 'sans-serif'],
+        sans: [
+          'Inter',
+          'ui-sans-serif',
+          'system-ui',
+          '-apple-system',
+          'Segoe UI',
+          'sans-serif',
+        ],
+        brand: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        display: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        serif: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        mono: [
+          'JetBrains Mono',
+          'ui-monospace',
+          'SFMono-Regular',
+          'Menlo',
+          'monospace',
+        ],
       },
       boxShadow: {
         xs: '0 0 0 1px rgba(0, 0, 0, 0.05)',

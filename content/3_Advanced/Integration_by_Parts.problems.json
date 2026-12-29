@@ -16,6 +16,132 @@
       "solutionMetadata": {
         "kind": "none"
       }
+    },
+    {
+      "uniqueId": "harvard-mit-mathematics-tournament-0ia8",
+      "name": "Harvard-MIT Mathematics Tournament #0ia8",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Mathematics Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Calculus",
+        "Derivatives",
+        "Differential Calculus",
+        "Integral Calculus"
+      ],
+      "statement": "Problem:\nFor what value of $a > 1$ is\n\n$$\n\\int_{a}^{a^{2}} \\frac{1}{x} \\log \\frac{x-1}{32} \\, dx\n$$\nminimum?",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nLet $f(a) = \\int_{a}^{a^{2}} \\frac{1}{x} \\log \\frac{x-1}{32} \\, dx$. Then we want $\\frac{d f}{d a} = 0$; by the Fundamental Theorem of Calculus and the chain rule, this implies that\n\n$$\n2a \\left( \\frac{1}{a^{2}} \\log \\frac{a^{2}-1}{32} \\right) - \\frac{1}{a} \\log \\frac{a-1}{32} = \\frac{d}{d a} \\left( \\int_{c}^{a^{2}} \\frac{1}{x} \\log \\frac{x-1}{32} \\, dx - \\int_{c}^{a} \\frac{1}{x} \\log \\frac{x-1}{32} \\, dx \\right) = 0,\n$$\nwhere $c$ is any constant with $1 < c < a$. Then $2 \\log \\frac{a^{2}-1}{32} = \\log \\frac{a-1}{32}$, so that $\\left( \\frac{a^{2}-1}{32} \\right)^{2} = \\frac{a-1}{32}$. After canceling factors of $(a-1)/32$ (since $a > 1$), this simplifies to $\\left(a^{2}-1\\right)(a+1) = 32 \\Rightarrow a^{3} + a^{2} - a - 33 = 0$, which in turn factors as $(a-3)(a^{2} + 4a + 11) = 0$. The quadratic factor has no real solutions, so this leaves only $a = 3$. However, we have that $a > 1$, and we can check that $f(1) = 0$, $\\lim_{a \\rightarrow \\infty} f(a) > 0$, and $f(3) < 0$, so the global minimum does occur at $a = 3$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "harvard-mit-mathematics-tournament-0iti",
+      "name": "Harvard-MIT Mathematics Tournament #0iti",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Mathematics Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Calculus",
+        "Derivatives",
+        "Differential Calculus",
+        "Integral Calculus"
+      ],
+      "statement": "Problem:\nLet $T = \\int_{0}^{\\ln 2} \\frac{2 e^{3x} + e^{2x} - 1}{e^{3x} + e^{2x} - e^{x} + 1} \\, dx$. Evaluate $e^{T}$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nDivide the top and bottom by $e^{x}$ to obtain that\n$$\nT = \\int_{0}^{\\ln 2} \\frac{2 e^{2x} + e^{x} - e^{-x}}{e^{2x} + e^{x} - 1 + e^{-x}} \\, dx\n$$\nNotice that $2 e^{2x} + e^{x} - e^{-x}$ is the derivative of $e^{2x} + e^{x} - 1 + e^{-x}$, and so\n$$\nT = \\left[ \\ln \\left| e^{2x} + e^{x} - 1 + e^{-x} \\right| \\right]_{0}^{\\ln 2} = \\ln \\left( 4 + 2 - 1 + \\frac{1}{2} \\right) - \\ln 2 = \\ln \\left( \\frac{11}{4} \\right)\n$$\nTherefore, $e^{T} = \\frac{11}{4}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "67th-romanian-mathematical-olympiad-0bt7",
+      "name": "67th Romanian Mathematical Olympiad #0bt7",
+      "url": "https://usamoguide.com/",
+      "source": "67th Romanian Mathematical Olympiad",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Calculus",
+        "Functions",
+        "Integral Calculus",
+        "Precalculus"
+      ],
+      "statement": "Let $f: [0, 1] \\to [0, 1]$ be an increasing function and let\n$$\na_n = \\int_0^1 \\frac{1 + (f(x))^n}{1 + (f(x))^{n+1}} \\, dx, \\quad n = 1, 2, 3, \\dots\n$$\nProve that the sequence $(a_n)_{n \\ge 1}$ is convergent and evaluate its limit.",
+      "interaction": {
+        "type": "integer",
+        "correct": "1"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nClearly, $a_n \\ge 1$, $n = 1, 2, 3, \\dots$. On the other hand,\n$$\n\\begin{aligned}\na_n - a_{n+1} &= \\int_0^1 \\left( \\frac{1 + (f(x))^n}{1 + (f(x))^{n+1}} - \\frac{1 + (f(x))^{n+1}}{1 + (f(x))^{n+2}} \\right) dx \\\\\n&= \\int_0^1 \\frac{(f(x))^n (1 - f(x))^2}{(1 + (f(x))^{n+1})(1 + (f(x))^{n+2})} dx \\ge 0, \\quad n = 1, 2, 3, \\dots,\n\\end{aligned}\n$$\nso the sequence $(a_n)_{n \\ge 1}$ is decreasing, and consequently convergent. Let $\\ell = \\lim_{n \\to \\infty} a_n$.\n\nWithout loss of generality we may and will assume that $f(0) = 0$ and $f(1) = 1$. Let $a = \\inf\\{x: 0 \\le x \\le 1, f(x) = 1\\}$. If $a = 0$, then $f(x) = 1, 0 < x \\le 1$, so $a_n = 1, n = 1, 2, 3, \\dots$, and $\\ell = 1$. If $a > 0$, consider any positive $\\varepsilon < a$ and write\n$$\n\\begin{aligned}\n0 \\le a_n - 1 &= \\int_0^1 \\left( \\frac{1 + (f(x))^n}{1 + (f(x))^{n+1}} - 1 \\right) dx = \\int_0^1 \\frac{(f(x))^n (1 - f(x))}{1 + (f(x))^{n+1}} dx \\\\\n&\\le \\int_0^1 (f(x))^n (1 - f(x)) dx = \\int_0^a (f(x))^n (1 - f(x)) dx \\\\\n&\\le \\int_0^a (f(x))^n dx = \\int_0^{a-\\varepsilon} (f(x))^n dx + \\int_{a-\\varepsilon}^a (f(x))^n dx \\\\\n&\\le (a-\\varepsilon)(f(a-\\varepsilon))^n + \\varepsilon, \\quad n = 1, 2, 3, \\dots\n\\end{aligned}\n$$\nSince $0 \\le f(a - \\varepsilon) < 1$, it follows that $(f(a - \\varepsilon))^n \\xrightarrow{n \\to \\infty} 0$, so $0 \\le \\ell - 1 \\le \\varepsilon$, by the preceding; and since $\\varepsilon$ is arbitrary, we conclude that $\\ell = 1$.\n\n*Remark.* Since the integrands form a sequence of measurable functions pointwise convergent to the constant function $1$, and each integrand is pointwise bounded from above by the constant (hence integrable) function $2$, the conclusion follows by Lebesgue's dominated convergence theorem."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "2019-romanian-mathematical-olympiad-0c7o",
+      "name": "2019 ROMANIAN MATHEMATICAL OLYMPIAD #0c7o",
+      "url": "https://usamoguide.com/",
+      "source": "2019 ROMANIAN MATHEMATICAL OLYMPIAD",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Applications",
+        "Calculus",
+        "Integral Calculus",
+        "Single-variable"
+      ],
+      "statement": "Given a real number $a > 1$, determine all real numbers $b \\ge 1$ such that\n$$\n\\lim_{x \\to \\infty} \\int_{0}^{x} (1 + t^a)^{-b} \\, dt = 1.\n$$",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nWe show that $b_0 = 1 + 1/a$ is the only real number satisfying the required condition.\nLet $b \\ge 1$, and let $f_b, F_b: [0, \\infty) \\to \\mathbb{R}$, $f_b(x) = (1 + x^a)^{-b}$ and $F_b(x) = \\int_0^x f_b(t) \\, dt$. Since $f_b$ is positive, $F_b$ is increasing, so the limit $I(b) = \\lim_{x \\to \\infty} F_b(x)$ exists.\nSince $0 \\le f_b(x) \\le f_1(x)$ on the ray $x \\ge 0$,\n$$\n\\begin{aligned} 0 \\le F_b(x) &\\le F_1(x) = \\int_0^1 (1+t^a)^{-1} \\, dt + \\int_1^x (1+t^a)^{-1} \\, dt \\le 1 + \\int_1^x t^{-a} \\, dt \\\\ &= 1 + 1/(a-1) - x^{1-a}/(a-1) \\le a/(a-1), \\end{aligned}\n$$\nwhatever $x \\ge 1$, so $I(b)$ is a real number.\n\n$$\n\\begin{aligned} I(b) &= \\int_{0}^{1} f_{b}(t) \\, dt + \\lim_{x \\to \\infty} \\int_{1}^{x} f_{b}(t) \\, dt > \\int_{0}^{1} f_{c}(t) \\, dt + \\lim_{x \\to \\infty} \\int_{1}^{x} f_{b}(t) \\, dt \\\\ &\\ge \\int_{0}^{1} f_{c}(t) \\, dt + \\lim_{x \\to \\infty} \\int_{1}^{x} f_{c}(t) \\, dt = I(c). \\end{aligned}\n$$\n\nFinally, we show that $I(1 + 1/a) = 1$. To this end, integrate by parts to write\n$$\n\\begin{aligned}\n\\int_0^x (1+t^a)^{-1/a} dt &= t(1+t^a)^{-1/a} \\Big|_0^x + \\int_0^x t^a (1+t^a)^{-1-1/a} dt \\\\\n&= x(1+x^a)^{-1/a} + \\int_0^x (1+t^a)^{-1/a} dt - F_{1+1/a}(x).\n\\end{aligned}\n$$\n\nConsequently, $F_{1+1/a}(x) = x(1+x^a)^{-1/a}$, so $I(1+1/a) = 1$, and $b_0 = 1+1/a$, by injectivity."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "romanian-mathematical-olympiad-0c94",
+      "name": "Romanian Mathematical Olympiad #0c94",
+      "url": "https://usamoguide.com/",
+      "source": "Romanian Mathematical Olympiad",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Applications",
+        "Calculus",
+        "Derivatives",
+        "Differential Calculus"
+      ],
+      "statement": "Let $n$ be a non-negative integer, and let $f: [-1, 1] \\to \\mathbb{R}$ be a twice differentiable function vanishing at the origin. Assuming $f''$ continuous, show that\n$$\n(2n + 3) \\int_{-1}^{1} x^{2n} f(x) \\, dx = f''(c), \\quad \\text{for some } c \\text{ in the closed interval } [-1, 1].\n$$",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\n$$\n\\int_{-1}^{1} x^{2n} f(x) \\, dx = \\int_{-1}^{1} x^{2n} g(x) \\, dx + \\int_{-1}^{1} x^{2n} h(x) \\, dx = 2 \\int_{0}^{1} x^{2n} g(x) \\, dx.\n$$\nSince $f(0) = 0$ and $g'(x) = \\frac{1}{2}(f'(x)-f'(-x))$, it follows that $g(0) = g'(0) = 0$; and since $g''(x) = \\frac{1}{2}(f''(x)+f''(-x))$ and $f''$ is continuous, so is $g''$.\nLet $m = \\min_{0 \\le x \\le 1} g''(x)$ and let $M = \\max_{0 \\le x \\le 1} g''(x)$. By Lagrange's theorem, for each $t$ in $(0, 1]$, there exists a $c_t$ in $(0, t)$ such that $g'(t) = t g''(c_t)$, so $mt \\le g'(t) \\le Mt$.\nIntegrate the latter over the interval $[0, x]$, where $0 < x \\le 1$, to get $\\frac{1}{2}mx^2 \\le g(x) \\le \\frac{1}{2}Mx^2$, so $\\frac{1}{2}mx^{2n+2} \\le x^{2n}g(x) \\le \\frac{1}{2}Mx^{2n+2}$ for all $x$ in $[0, 1]$.\nIntegration of the latter over $[0, 1]$ yields\n$$\n\\frac{m}{2(2n+3)} = \\int_{0}^{1} \\frac{1}{2}mx^{2n+2}dx \\le \\int_{0}^{1} x^{2n}g(x)dx \\le \\int_{0}^{1} \\frac{1}{2}Mx^{2n+2}dx = \\frac{M}{2(2n+3)},\n$$\n$$ \\text{so} $$\n$$ m \\le 2(2n+3) \\int_{0}^{1} x^{2n} g(x) dx \\le M, \\quad \\text{i. e.,} \\quad m \\le (2n+3) \\int_{-1}^{1} x^{2n} f(x) dx \\le M. $$\n\nSince $g''$ has the intermediate value property (Darboux),\n$$\ng''(b) = (2n + 3) \\int_{-1}^{1} x^{2n} f(x) \\, dx, \\quad \\text{for some } b \\text{ in } [0, 1].\n$$\nFinally, since $g''(b)$ lies between $f''(-b)$ and $f''(b)$, and $f''$ has the intermediate value property (Darboux),\n$$\nf''(c) = g''(b) = (2n + 3) \\int_{-1}^{1} x^{2n} f(x) \\, dx, \\quad \\text{for some } c \\text{ in } [-b, b] \\subseteq [-1, 1].\n$$\n\n## Solution 2\n\n*Alternative Solution.* Dropping the condition that $f''$ be continuous, we establish the required equality for some $c$ in the open interval $(-1, 1)$.\nLetting $m = \\inf_{|x|\\le 1} f''(x)$ and $M = \\sup_{|x|\\le 1} f''(x)$, we show that\n$$\nm \\le (2n + 3) \\int_{-1}^{1} x^{2n} f(x) \\, dx \\le M. \\quad (*)\n$$\nEquality holds at one end if and only if it holds at the other, in which case $f$ is a degree 2 polynomial function vanishing at the origin; otherwise, both inequalities are strict. Since $f''$ has the intermediate value property (Darboux), the conclusion follows: The case where $f$ is a degree 2 polynomial function vanishing at the origin is clear — any point in the open interval $(-1, 1)$ will do. Otherwise, choose $\\alpha$ and $\\beta$ such that\n$$\nm < \\alpha < (2n + 3) \\int_{-1}^{1} x^{2n} f(x) \\, dx < \\beta < M.\n$$\nThen $\\alpha = f''(a)$ and $\\beta = f''(b)$ for some $a$ and $b$ in $[-1, 1]$. Clearly, $a$ and $b$ are distinct, so $(2n + 3) \\int_{-1}^{1} x^{2n} f(x) \\, dx = f''(c)$, for some $c$ strictly between $a$ and $b$; that is, $c$ lies in the open interval $(-1, 1)$.\nTo prove $(*)$, consider the 3-term power expansion of $f$ at the origin:\n$$\nf(x) = f(0) + f'(0) \\cdot x + \\frac{1}{2} f''(t) \\cdot x^2 = f'(0) \\cdot x + \\frac{1}{2} f''(t) \\cdot x^2,\n$$\nfor some $t$ between 0 and $x$. Thus, $\\frac{1}{2}mx^2 \\le f(x) - f'(0) \\cdot x \\le \\frac{1}{2}Mx^2$ for all $x$ in $[-1, 1]$. Multiplication by $(2n + 3)x^{2n} \\ge 0$ and integration over $[-1, 1]$ yields $(*)$.\nTo complete the argument, assume equality at the left end; the other case is dealt with similarly. Then $m$ is finite, and $x \\mapsto f(x) - f'(0) \\cdot x - \\frac{1}{2}mx^2$, $|x| \\le 1$, is a non-negative continuous function whose integral over $[-1, 1]$ vanishes. Consequently, this function vanishes identically, so $f$ is a degree 2 polynomial function vanishing at the origin, and equality holds at the other end as well. This completes the argument and concludes the proof."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
     }
   ]
 }

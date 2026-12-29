@@ -2,16 +2,22 @@ import * as React from 'react';
 import { HeroNavbar } from '../Index/AetherFlowHero';
 
 type TopNavigationBarProps = {
-  transparent?: boolean;
+  /** Kept for existing callers; the logo always links to the landing page. */
   linkLogoToIndex?: boolean;
-  currentSection?: string | null;
+  /** Hide the Discord promo strip above the nav. */
   hidePromoBar?: boolean;
+  /** When false, signed-in users who click the logo stay on the landing page. */
   redirectToDashboard?: boolean;
 };
 
-export default function TopNavigationBar(
-  props: TopNavigationBarProps
-): JSX.Element {
-  void props;
-  return <HeroNavbar />;
+export default function TopNavigationBar({
+  hidePromoBar,
+  redirectToDashboard,
+}: TopNavigationBarProps): JSX.Element {
+  return (
+    <HeroNavbar
+      hidePromoBar={hidePromoBar}
+      redirectToDashboard={redirectToDashboard}
+    />
+  );
 }

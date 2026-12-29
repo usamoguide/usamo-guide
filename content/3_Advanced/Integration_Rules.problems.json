@@ -16,6 +16,106 @@
       "solutionMetadata": {
         "kind": "none"
       }
+    },
+    {
+      "uniqueId": "harvard-mit-mathematics-tournament-0imw",
+      "name": "Harvard-MIT Mathematics Tournament #0imw",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Mathematics Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Applications",
+        "Calculus",
+        "Derivatives",
+        "Differential Calculus"
+      ],
+      "statement": "Problem:\nLet $a$ be a positive real number. Find the value of $a$ such that the definite integral\n$$\n\\int_{a}^{a^{2}} \\frac{\\mathrm{d} x}{x+\\sqrt{x}}\n$$\nachieves its smallest possible value.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nAnswer: $\\sqrt{3-2 \\sqrt{2}}$\nLet $F(a)$ denote the given definite integral. Then\n$$\nF'(a) = \\frac{\\mathrm{d}}{\\mathrm{d} a} \\int_{a}^{a^{2}} \\frac{\\mathrm{d} x}{x+\\sqrt{x}} = 2a \\cdot \\frac{1}{a^{2}+\\sqrt{a^{2}}} - \\frac{1}{a+\\sqrt{a}}.\n$$\nSetting $F'(a) = 0$, we find that $2a + 2\\sqrt{a} = a + 1$ or $(\\sqrt{a} + 1)^{2} = 2$. We find $\\sqrt{a} = \\pm \\sqrt{2} - 1$, and because $\\sqrt{a} > 0$, $a = (\\sqrt{2} - 1)^{2} = 3 - 2\\sqrt{2}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "62nd-romanian-mathematical-olympiad-0bb5",
+      "name": "62nd ROMANIAN MATHEMATICAL OLYMPIAD #0bb5",
+      "url": "https://usamoguide.com/",
+      "source": "62nd ROMANIAN MATHEMATICAL OLYMPIAD",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Applications",
+        "Calculus",
+        "Integral Calculus",
+        "Single-variable"
+      ],
+      "statement": "Let $f : [0, 1] \\to (0, \\infty)$ be a continuous function. For $n \\in \\mathbb{N}$, $n \\ge 2$, consider $0 = t_0 < t_1 < \\dots < t_n = 1$, such that\n$$\n\\int_{t_0}^{t_1} f(t) \\, dt = \\int_{t_1}^{t_2} f(t) \\, dt = \\dots = \\int_{t_{n-1}}^{t_n} f(t) \\, dt.\n$$\nCompute\n$$\n\\lim_{n \\to \\infty} \\frac{n}{\\frac{1}{f(t_1)} + \\frac{1}{f(t_2)} + \\dots + \\frac{1}{f(t_n)}}.\n$$",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nDenote by $(x_n)_{n \\ge 2}$ the given sequence. We have\n$$\n\\begin{aligned}\n\\frac{1}{x_n} &= \\frac{1}{n} \\sum_{k=1}^{n} \\frac{1}{f(t_k)} = \\frac{1}{n} \\sum_{k=1}^{n} \\frac{1}{f(F^{-1}(kI/n))} = \\frac{1}{n} \\sum_{k=1}^{n} \\frac{1}{F'(F^{-1}(kI/n))} \\\\\n&= \\frac{1}{n} \\sum_{k=1}^{n} (F^{-1})'(kI/n).\n\\end{aligned}\n$$\n\n$$\n\\lim_{n \\to \\infty} \\frac{1}{x_n} = \\int_{0}^{1} (F^{-1})'(Ix) \\, dx = \\frac{1}{I} F^{-1}(Ix) \\Big|_{0}^{1} = \\frac{1}{I}.\n$$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "65th-romanian-mathematical-olympiad-0bjo",
+      "name": "65th Romanian Mathematical Olympiad #0bjo",
+      "url": "https://usamoguide.com/",
+      "source": "65th Romanian Mathematical Olympiad",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Applications",
+        "Calculus",
+        "Derivatives",
+        "Differential Calculus"
+      ],
+      "statement": "Let $f : [1, +\\infty) \\to (0, +\\infty)$ be a continuous function having the following properties:\n(i) The function $g : [1, +\\infty) \\to (0, +\\infty)$ given by $g(x) = \\frac{f(x)}{x}$ has limit at $+\\infty$,\n(ii) The function $h : [1, +\\infty) \\to (0, +\\infty)$ given by $h(x) = \\frac{1}{x} \\int_{1}^{x} f(t) dt$ has finite limit at $+\\infty$.\n\na) Show that $\\lim_{x \\to +\\infty} g(x) = 0$.\nb) Show that $\\lim_{x \\to +\\infty} \\frac{1}{x^2} \\int_1^x f^2(t) dt = 0$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\na.\nLet $\\ell = \\lim_{x \\to +\\infty} g(x)$. If $\\ell \\in (0, +\\infty)$, let $a > 0$ be such that $g(x) > \\ell/2$ for $x \\ge a$. Then\n$$\n\\begin{aligned}\nh(x) &= \\frac{1}{x} \\left( \\int_{1}^{a} f(t) \\, dt + \\int_{a}^{x} f(t) \\, dt \\right) \n\\ge \\frac{1}{x} \\int_{1}^{a} f(t) \\, dt + \\frac{\\ell}{2x} \\int_{a}^{x} f(t) \\, dt \\\\\n&= \\frac{1}{x} \\int_{1}^{a} f(t) \\, dt + \\frac{\\ell(x^2 - a^2)}{4x} \\underset{x \\to +\\infty}{\\longrightarrow} +\\infty,\n\\end{aligned}\n$$\nin contradiction with (ii). In the same way we can prove that $\\ell = +\\infty$ is in contradiction with (ii), so $\\ell = 0$.\n\nb.\n$$\n\\begin{aligned}\n\\lim_{x \\to +\\infty} \\frac{1}{x^2} \\int_1^x f^2(t) dt &= \\lim_{x \\to +\\infty} \\left( \\frac{\\int_1^x f^2(t) dt}{x \\int_1^x f(t) dt} \\cdot \\frac{\\int_1^x f(t) dt}{x} \\right) \\\\\n&= \\lambda \\lim_{x \\to +\\infty} \\frac{\\int_1^x f^2(t) dt}{x \\int_1^x f(t) dt} = \\lambda \\lim_{x \\to +\\infty} \\frac{u(x)}{v(x)},\n\\end{aligned}\n$$\nwhere $\\lambda = \\lim_{x \\to +\\infty} h(x)$, $u(x) = \\int_{1}^{x} f^2(t) dt$, $v(x) = x \\int_{1}^{x} f(t) dt$.\n\nTo show that $\\lim_{x \\to +\\infty} \\frac{u(x)}{v(x)} = 0$ we shall use l'Hospital Rule:\n\n* $u$ and $v$ are differentiable,\n* $\\lim_{x \\to +\\infty} v(x) = +\\infty$ (this follows from $v(x) \\ge m(x - 1)$ for $x \\ge 2$, where $m = \\inf_{x \\in [1,2]} f(x)$),\n* $v'(x) = \\int_{1}^{x} f(t) dt + x f(x) \\ne 0$, for all $x \\ge 1$,\n\n• relations $\\frac{u'(x)}{v'(x)} = \\frac{f^2(x)}{x f(x) + \\int_1^x f(t) dt} = g(x) \\cdot \\frac{f(x)}{f(x) + h(x)} \\in (0, g(x))$ and $\\lim_{x \\to +\\infty} g(x) = 0$ imply $\\lim_{x \\to +\\infty} \\frac{u'(x)}{v'(x)} = 0$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "67th-romanian-mathematical-olympiad-0bso",
+      "name": "67th Romanian Mathematical Olympiad #0bso",
+      "url": "https://usamoguide.com/",
+      "source": "67th Romanian Mathematical Olympiad",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Applications",
+        "Calculus",
+        "Integral Calculus",
+        "Limits"
+      ],
+      "statement": "Prove that, for every positive integer $n$, there exists a unique $c_n \\in (0, 1)$ such that\n$$\n\\int_0^1 \\frac{1}{1+x^n} dx = \\frac{1}{1+(c_n)^n},\n$$\nand evaluate the limit $\\lim_{n \\to \\infty} n(c_n)^n$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nExistence of $c_n$ follows from the (first) mean-value theorem (each integrand is continuous), and uniqueness follows from injectivity of each integrand.\n\nTo evaluate the required limit, let $I_n = \\int_0^1 (1+x^n)^{-1} dx$, and notice that $|I_n - 1| = \\left| \\int_0^1 \\frac{-x^n}{1+x^n} dx \\right| \\le \\int_0^1 x^n dx = \\frac{1}{n+1}$, so $\\lim_{n \\to \\infty} I_n = 1$. Since $n(c_n)^n = n(1/I_n - 1)$, it is sufficient to evaluate $\\lim_{n \\to \\infty} n(1-I_n)$. To this end, write $n(1-I_n) = n \\int_0^1 \\frac{x^n}{1+x^n} dx = \\int_0^1 x \\cdot (\\log(1+x^n))' dx = \\log 2 - \\int_0^1 \\log(1+x^n) dx$. Since $0 \\le \\int_0^1 \\log(1+x^n) dx \\le \\int_0^1 x^n dx = \\frac{1}{n+1}$, it follows that $\\lim_{n \\to \\infty} \\int_0^1 \\log(1+x^n) dx = 0$, so $\\lim_{n \\to \\infty} n(c_n)^n = \\log 2$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
     }
   ]
 }

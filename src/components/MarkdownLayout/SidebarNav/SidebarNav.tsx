@@ -72,9 +72,9 @@ export const SidebarNav = () => {
           <Accordion
             key={group.label}
             label={group.label}
-            isActive={
-              group.children.some(x => x?.id === markdownLayoutInfo?.id)
-            }
+            isActive={group.children.some(
+              x => x?.id === markdownLayoutInfo?.id
+            )}
           >
             {group.children.map(link => (
               <ItemLink key={link.id} link={link} />

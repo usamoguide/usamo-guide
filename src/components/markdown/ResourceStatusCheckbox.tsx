@@ -34,7 +34,7 @@ const ProgressDropdown = ({
       Practicing: 'text-orange-500',
       Complete: 'text-green-400',
       Skipped: 'text-blue-400',
-      Ignored: 'text-purple-400',
+      Ignored: 'text-gray-400',
     };
     const pathMap: { [key in ResourceProgress]: JSX.Element } = {
       'Not Started': <> </>,
@@ -161,10 +161,10 @@ export default function ResourcestatusCheckbox({
   const status: ResourceProgress =
     userProgressOnResources[
       replaceIllegalResourceKeyCharacters(resource.url!)
-    ] ||
-    'Not Started';
+    ] || 'Not Started';
   const color: { [key in ResourceProgress]: string } = {
-    'Not Started': 'bg-gray-200 dark:bg-gray-700',
+    'Not Started':
+      'bg-transparent ring-[1.5px] ring-[rgba(244,237,234,0.3)] ring-inset hover:ring-[rgba(244,237,234,0.6)]',
     Reading: 'bg-yellow-300 dark:bg-yellow-500',
     Practicing: 'bg-orange-400 dark:bg-orange-600',
     Complete: 'bg-green-500 dark:bg-green-600',

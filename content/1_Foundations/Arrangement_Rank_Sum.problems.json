@@ -1,0 +1,113 @@
+{
+  "MODULE_ID": "arrangements-rank-and-sums",
+  "practice": [
+    {
+      "uniqueId": "ajhsme-1990-12",
+      "name": "Problem 12 (1990 AJHSME)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=1990_AJHSME_Problems/Problem_12",
+      "source": "AJHSME",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Permutations",
+        "Ordering"
+      ],
+      "statement": "There are twenty-four $4$-digit numbers that use each of the four digits $2, 5, 7$, and $4$ exactly once. Listed in numerical order from smallest to largest, the number in the $17^{\\text{th}}$ position in the list is",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$4527$",
+          "$5724$",
+          "$5742$",
+          "$7245$",
+          "$7524$"
+        ],
+        "correctIndex": 1
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2020-7",
+      "name": "Problem 7 (2020 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2020_AMC_8_Problems/Problem_7",
+      "source": "AMC 8",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Digit Restrictions",
+        "Combinatorics"
+      ],
+      "statement": "How many integers between $2020$ and $2400$ have four distinct digits arranged in increasing order? (For example, $2357$ is one such integer.)",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$9$",
+          "$10$",
+          "$15$",
+          "$21$",
+          "$28$"
+        ],
+        "correctIndex": 2
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "ajhsme-1997-9",
+      "name": "Problem 9 (1997 AJHSME)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=1997_AJHSME_Problems/Problem_9",
+      "source": "AJHSME",
+      "difficulty": "Very Easy",
+      "isStarred": false,
+      "tags": [
+        "Permutations",
+        "Probability"
+      ],
+      "statement": "Three students, with different names, line up single file. What is the probability that they are in alphabetical order from front-to-back?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$\\frac{1}{12}$",
+          "$\\frac{1}{9}$",
+          "$\\frac{1}{6}$",
+          "$\\frac{1}{3}$",
+          "$\\frac{2}{3}$"
+        ],
+        "correctIndex": 2
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2012-20",
+      "name": "Problem 20 (2012 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2012_AMC_8_Problems/Problem_20",
+      "source": "AMC 8",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Fractions",
+        "Inequalities"
+      ],
+      "statement": "What is the correct ordering of the three numbers $\\frac{7}{21}$, $\\frac{5}{19}$, and $\\frac{9}{23}$ in increasing order?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$\\frac{9}{23} < \\frac{7}{21} < \\frac{5}{19}$",
+          "$\\frac{5}{19} < \\frac{7}{21} < \\frac{9}{23}$",
+          "$\\frac{9}{23} < \\frac{5}{19} < \\frac{7}{21}$",
+          "$\\frac{5}{19} < \\frac{9}{23} < \\frac{7}{21}$",
+          "$\\frac{7}{21} < \\frac{5}{19} < \\frac{9}{23}$"
+        ],
+        "correctIndex": 1
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "MODULE_ID": "picks-theorem",
+  "practice": [
+    {
+      "uniqueId": "amc8-2004-14",
+      "name": "Problem 14 (2004 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2004_AMC_8_Problems/Problem_14",
+      "source": "AMC 8",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Area",
+        "Pick's Theorem",
+        "Grid"
+      ],
+      "statement": "What is the area enclosed by the geoboard quadrilateral below? [See figure in original PDF]",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$15$",
+          "$18$",
+          "$22$",
+          "$27$",
+          "$41$"
+        ],
+        "correctIndex": 2
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2000-18",
+      "name": "Problem 18 (2000 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2000_AMC_8_Problems/Problem_18",
+      "source": "AMC 8",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Pick's Theorem",
+        "Area",
+        "Perimeter"
+      ],
+      "statement": "Consider these two geoboard quadrilaterals. Which of the following statements is true? [See figure in original PDF]",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "The area of quadrilateral I is more than the area of quadrilateral II.",
+          "The area of quadrilateral I is less than the area of quadrilateral II.",
+          "The quadrilaterals have the same area and the same perimeter.",
+          "The quadrilaterals have the same area, but the perimeter of I is more than the perimeter of II.",
+          "The quadrilaterals have the same area, but the perimeter of I is less than the perimeter of II."
+        ],
+        "correctIndex": 4
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    }
+  ]
+}

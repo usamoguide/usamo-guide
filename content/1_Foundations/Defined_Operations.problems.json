@@ -48,6 +48,140 @@
       "solutionMetadata": {
         "kind": "none"
       }
+    },
+    {
+      "uniqueId": "amc8-2000-17",
+      "name": "Problem 17 (2000 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2000_AMC_8_Problems/Problem_17",
+      "source": "AMC 8",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "Custom Operations",
+        "Fractions"
+      ],
+      "statement": "The operation $\\otimes$ is defined for all nonzero numbers by $a\\otimes b=\\frac{a^{2}}{b}$. Determine $[(1\\otimes 2)\\otimes 3]-[1\\otimes (2\\otimes 3)]$.",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$-\\frac{2}{3}$",
+          "$-\\frac{1}{4}$",
+          "$0$",
+          "$\\frac{1}{4}$",
+          "$\\frac{2}{3}$"
+        ],
+        "correctIndex": 0
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2001-12",
+      "name": "Problem 12 (2001 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2001_AMC_8_Problems/Problem_12",
+      "source": "AMC 8",
+      "difficulty": "Very Easy",
+      "isStarred": false,
+      "tags": [
+        "Custom Operations",
+        "Fractions"
+      ],
+      "statement": "If $a \\otimes b = \\frac{a+b}{a-b}$, then $(6 \\otimes 4) \\otimes 3 =$",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$4$",
+          "$13$",
+          "$15$",
+          "$30$",
+          "$72$"
+        ],
+        "correctIndex": 0
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "ajhsme-1993-9",
+      "name": "Problem 9 (1993 AJHSME)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=1993_AJHSME_Problems/Problem_9",
+      "source": "AJHSME",
+      "difficulty": "Very Easy",
+      "isStarred": false,
+      "tags": [
+        "Custom Operations",
+        "Tables"
+      ],
+      "statement": "Consider the operation $*$ defined by the following table:\n$$\\begin{matrix}*&1&2&3&4\\\\ 1&1&2&3&4\\\\ 2&2&4&1&3\\\\ 3&3&4&4&2\\\\ 4&3&2&1\\end{matrix}$$\nFor example, $3 * 2 = 1$. Then $(2 * 4) * (1 * 3) =$ [See figure in original PDF]",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$1$",
+          "$2$",
+          "$3$",
+          "$4$",
+          "$5$"
+        ],
+        "correctIndex": 3
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "ajhsme-1993-12",
+      "name": "Problem 12 (1993 AJHSME)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=1993_AJHSME_Problems/Problem_12",
+      "source": "AJHSME",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Order of Operations",
+        "Combinatorics"
+      ],
+      "statement": "If each of the three operation signs, $+$, $-$, $\\times$, is used exactly ONCE in one of the blanks in the expression $5 \\ \\_ \\ 4 \\ \\_ \\ 6 \\ \\_ \\ 3$ then the value of the result could equal",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$9$",
+          "$10$",
+          "$15$",
+          "$16$",
+          "$19$"
+        ],
+        "correctIndex": 4
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "ajhsme-1995-3",
+      "name": "Problem 3 (1995 AJHSME)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=1995_AJHSME_Problems/Problem_3",
+      "source": "AJHSME",
+      "difficulty": "Very Easy",
+      "isStarred": false,
+      "tags": [
+        "Fraction Operations"
+      ],
+      "statement": "Which of the following operations has the same effect on a number as multiplying by $\\frac{3}{4}$ and then dividing by $\\frac{3}{5}$?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "dividing by $\\frac{4}{3}$",
+          "dividing by $\\frac{9}{20}$",
+          "multiplying by $\\frac{9}{20}$",
+          "dividing by $\\frac{3}{4}$",
+          "multiplying by $\\frac{5}{4}$"
+        ],
+        "correctIndex": 4
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
     }
   ]
 }

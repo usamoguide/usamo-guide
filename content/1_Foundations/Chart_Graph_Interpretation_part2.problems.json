@@ -16,7 +16,8 @@
       "solutionMetadata": {
         "kind": "none"
       }
-    }, {
+    },
+    {
       "uniqueId": "amc8-2016-6",
       "name": "Problem 6 (2016 AMC 8)",
       "url": "https://artofproblemsolving.com/wiki/index.php/2016_AMC_8_Problems/Problem_6",
@@ -31,7 +32,8 @@
       "solutionMetadata": {
         "kind": "none"
       }
-    }, {
+    },
+    {
       "uniqueId": "amc8-2020-14",
       "name": "Problem 14 (2020 AMC 8)",
       "url": "https://artofproblemsolving.com/wiki/index.php/2020_AMC_8_Problems/Problem_14",
@@ -46,7 +48,8 @@
       "solutionMetadata": {
         "kind": "none"
       }
-    }, {
+    },
+    {
       "uniqueId": "amc8-2002-7",
       "name": "Problem 7 (2002 AMC 8)",
       "url": "https://artofproblemsolving.com/wiki/index.php/2002_AMC_8_Problems/Problem_7",
@@ -58,6 +61,222 @@
         "Statistics"
       ],
       "statement": "The students in Mrs. Sawyer's class were asked to do a taste test of five kinds of candy. Each student chose one kind of candy. A bar graph of their preferences is shown. What percent of her class chose candy E?\n\n",
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2020-11",
+      "name": "Problem 11 (2020 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2020_AMC_8_Problems/Problem_11",
+      "source": "AMC 8",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Speed",
+        "Graphs"
+      ],
+      "statement": "After school, Maya and Naomi headed to the beach, $6$ miles away. Maya decided to bike while Naomi took a bus. The graph below shows their journeys, indicating the time and distance traveled. What was the difference, in miles per hour, between Naomi's and Maya's average speeds? [See figure in original PDF]",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$6$",
+          "$12$",
+          "$18$",
+          "$20$",
+          "$24$"
+        ],
+        "correctIndex": 4
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2023-9",
+      "name": "Problem 9 (2023 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_9",
+      "source": "AMC 8",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Graph Reading"
+      ],
+      "statement": "Malaika is skiing on a mountain. The graph below shows her elevation, in meters, above the base of the mountain as she skis along a trail. In total, how many seconds does she spend at an elevation between $4$ and $7$ meters? [See figure in original PDF]",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$6$",
+          "$8$",
+          "$10$",
+          "$12$",
+          "$14$"
+        ],
+        "correctIndex": 1
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2011-11",
+      "name": "Problem 11 (2011 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2011_AMC_8_Problems/Problem_11",
+      "source": "AMC 8",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Statistics",
+        "Bar Chart Interpretation"
+      ],
+      "statement": "The graph shows the number of minutes studied by both Asha (black bar) and Sasha (grey bar) in one week. On the average, how many more minutes per day did Sasha study than Asha? [See figure in original PDF]",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "6",
+          "8",
+          "9",
+          "10",
+          "12"
+        ],
+        "correctIndex": 0
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2017-2",
+      "name": "Problem 2 (2017 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php/2017_AMC_8_Problems/Problem_2",
+      "source": "AMC 8",
+      "difficulty": "Very Easy",
+      "isStarred": false,
+      "tags": [
+        "Percentages",
+        "Proportions"
+      ],
+      "statement": "Alicia, Brenda, and Colby were the candidates in a recent election for student president. The pie chart below shows how the votes were distributed among the three candidates. If Brenda received $36$ votes, then how many votes were cast all together? [See figure in original PDF]",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$70$",
+          "$84$",
+          "$100$",
+          "$106$",
+          "$120$"
+        ],
+        "correctIndex": 4
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "ajhsme-1996-19",
+      "name": "Problem 19 (1996 AJHSME)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=1996_AJHSME_Problems/Problem_19",
+      "source": "AJHSME",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Percents",
+        "Weighted Average",
+        "Pie Chart"
+      ],
+      "statement": "The pie charts below indicate the percent of students who prefer golf, bowling, or tennis at East Junior High School and West Middle School. The total number of students at East is $2000$ and at West, $2500$. In the two schools combined, the percent of students who prefer tennis is [See figure in original PDF]",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$30\\%$",
+          "$31\\%$",
+          "$32\\%$",
+          "$33\\%$",
+          "$34\\%$"
+        ],
+        "correctIndex": 2
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "ajhsme-1992-9",
+      "name": "Problem 9 (1992 AJHSME)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=1992_AJHSME_Problems/Problem_9",
+      "source": "AJHSME",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Bar Graphs",
+        "Ratios"
+      ],
+      "statement": "The population of a small town is $480$. A bar graph indicates the number of females and males in the town, but the vertical scale-values are omitted. How many males live in the town? [See figure in original PDF]",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$120$",
+          "$160$",
+          "$200$",
+          "$240$",
+          "$360$"
+        ],
+        "correctIndex": 1
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2016-6",
+      "name": "Problem 6 (2016 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php/2016_AMC_8_Problems/Problem_6",
+      "source": "AMC 8",
+      "difficulty": "Very Easy",
+      "isStarred": false,
+      "tags": [
+        "Median",
+        "Bar Graph Interpretation"
+      ],
+      "statement": "The following bar graph represents the length (in letters) of the names of $19$ people. What is the median length of these names? [See figure in original PDF]",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$3$",
+          "$4$",
+          "$5$",
+          "$6$",
+          "$7$"
+        ],
+        "correctIndex": 1
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "ajhsme-1986-16",
+      "name": "Problem 16 (1986 AJHSME)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=1986_AJHSME_Problems/Problem_16",
+      "source": "AJHSME",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Data Interpretation",
+        "Percentages"
+      ],
+      "statement": "A bar graph shows the number of hamburgers sold by a fast food chain each season. However, the bar indicating the number sold during the winter is covered by a smudge. If exactly $25\\%$ of the chain's hamburgers are sold in the fall, how many million hamburgers are sold in the winter? [See graph in original PDF]",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$2.5$",
+          "$3$",
+          "$3.5$",
+          "$4$",
+          "$4.5$"
+        ],
+        "correctIndex": 0
+      },
       "solutionMetadata": {
         "kind": "none"
       }

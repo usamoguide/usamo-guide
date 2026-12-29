@@ -30,6 +30,87 @@
       "solutionMetadata": {
         "kind": "none"
       }
+    },
+    {
+      "uniqueId": "amc8-2023-25",
+      "name": "Problem 25 (2023 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_25",
+      "source": "AMC 8",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Inequalities",
+        "Digits"
+      ],
+      "statement": "Fifteen integers $a_{1}, a_{2}, a_{3}, \\dots, a_{15}$ are arranged in order on a number line. The integers are equally spaced and have the property that $1 \\leq a_{1} \\leq 10$, $13 \\leq a_{2} \\leq 20$, and $241 \\leq a_{15} \\leq 250$. What is the sum of digits of $a_{14}$?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$8$",
+          "$9$",
+          "$10$",
+          "$11$",
+          "$12$"
+        ],
+        "correctIndex": 0
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "ajhsme-1986-14",
+      "name": "Problem 14 (1986 AJHSME)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=1986_AJHSME_Problems/Problem_14",
+      "source": "AJHSME",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Optimization",
+        "Fractions"
+      ],
+      "statement": "If $200 \\leq a \\leq 400$ and $600 \\leq b \\leq 1200$, then the largest value of the quotient $\\frac{b}{a}$ is",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$\\frac{3}{2}$",
+          "$3$",
+          "$6$",
+          "$300$",
+          "$600$"
+        ],
+        "correctIndex": 2
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2016-10",
+      "name": "Problem 10 (2016 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2016_AMC_8_Problems/Problem_10",
+      "source": "AMC 8",
+      "difficulty": "Very Easy",
+      "isStarred": false,
+      "tags": [
+        "Custom Operations",
+        "Linear Equations"
+      ],
+      "statement": "Suppose that $a*b$ means $3a - b$. What is the value of $x$ if $2*(5*x)=1$?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$\\frac{1}{10}$",
+          "$2$",
+          "$\\frac{10}{3}$",
+          "$10$",
+          "$14$"
+        ],
+        "correctIndex": 3
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
     }
   ]
 }

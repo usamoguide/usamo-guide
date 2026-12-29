@@ -9,13 +9,13 @@ import React, { useState } from 'react';
 
 const PAGE_BG = 'var(--bg-page)';
 const VANILLA = '#F4EDEA';
-const MAUVE = '#F0C2FF';
-const PURPLE = '#70428A';
-const BORDER_STRONG = 'rgba(240, 194, 255, 0.26)';
+const MAUVE = 'var(--accent)';
+const PURPLE = 'var(--brand-red)';
+const BORDER_STRONG = 'rgba(244,237,234,0.26)';
 const TEXT_SECONDARY = 'rgba(244, 237, 234, 0.78)';
 
 const headerClasses =
-  'text-4xl md:text-5xl 2xl:text-6xl font-black tracking-tight text-center';
+  'text-4xl md:text-5xl 2xl:text-6xl font-semibold tracking-tight text-center';
 const subtextClasses =
   'text-base md:text-lg 2xl:text-xl font-medium max-w-4xl leading-relaxed text-center';
 
@@ -197,7 +197,7 @@ const ActiveCardsHome = () => {
                   )}
 
                   <h3
-                    className="text-4xl leading-none font-extrabold tracking-tighter"
+                    className="text-4xl leading-none font-semibold tracking-tighter"
                     style={{ color: VANILLA }}
                   >
                     {projects[activeCard].title}
@@ -205,7 +205,7 @@ const ActiveCardsHome = () => {
 
                   <div
                     className="my-4 h-1 w-20 rounded-full"
-                    style={{ backgroundColor: 'rgba(240, 194, 255, 0.34)' }}
+                    style={{ backgroundColor: 'rgba(244,237,234,0.34)' }}
                   />
 
                   <p

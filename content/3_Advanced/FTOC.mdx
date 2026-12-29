@@ -1,12 +1,11 @@
 ---
 id: fundamental-theorem-of-calculus
 title: Fundamental Theorem of Calculus
+frequency: 0
 author: Pranav Ramesh
-description: A complete guide to the Fundamental Theorem of Calculus — formal definition, intuition, computing integrals as reverse derivatives, and practice problems with solutions.
+description: "A complete guide to the Fundamental Theorem of Calculus: formal definition, intuition, computing integrals as reverse derivatives, and practice problems with solutions."
 prerequisites: ["intuition-behind-integrals"]
 ---
-
-## Overview
 
 In the other handouts, you may have learned how to compute derivatives and interpret integrals. In this handout, we go through how one would actually compute these integrals mathematically, by treating the mathematical operation as reverse-differentiation.
 
@@ -40,7 +39,7 @@ $$
 \int_a^b f(x)\,dx = F(b) - F(a)
 $$
 
-In the "Intuition Behind Integrals" handout, we said that we could interpret integrals as areas under curves. The area between a region can be computed by the difference of two areas, represented by $F(b)$ and $F(a)$ respectively. Notice that we're only talking about the right endpoints here — the left endpoint plays no role, so it is free to be whatever number it wants to be.
+In the "Intuition Behind Integrals" handout, we said that we could interpret integrals as areas under curves. The area between a region can be computed by the difference of two areas, represented by $F(b)$ and $F(a)$ respectively. Notice that we're only talking about the right endpoints here, the left endpoint plays no role, so it is free to be whatever number it wants to be.
 
 **Why does Part 1 work?**
 
@@ -52,7 +51,7 @@ A derivative is just a fraction of infinitesimals. The denominator of the LHS is
 
 The red region represents the existing area, while the blue region represents the infinitesimal change in the area. If we take the blue area and divide it by $dx$, i.e. computing $\frac{d}{dx}\int_a^x f(x)\,dx$, then we would get $f(x)$ because the area of the blue region is just $f(x) \times dx$.
 
-Another way to look at this: integrals are just fancy sums of infinitesimally small stuff. When we change $x$ by $dx$, we're changing the integral by adding one more infinitesimal thing — and the thing we add is the integrand, $f(x)\,dx$. Hence
+Another way to look at this: integrals are just fancy sums of infinitesimally small stuff. When we change $x$ by $dx$, we're changing the integral by adding one more infinitesimal thing, and the thing we add is the integrand, $f(x)\,dx$. Hence
 
 $$
 \frac{d\int_a^x f(x)\,dx}{dx} = \frac{f(x)\,dx}{dx} = f(x)
@@ -66,11 +65,11 @@ $$
 F(x) = \int f(x)\,dx + C
 $$
 
-But it doesn't crop up in definite integrals — why do we even need that $+C$ term?
+But it doesn't crop up in definite integrals: why do we even need that $+C$ term?
 
-Integrals are adding *changes*, and they only add changes — they cannot tell you what they are adding *to*, which you have to supply yourself.
+Integrals are adding *changes*, and they only add changes; they cannot tell you what they are adding *to*, which you have to supply yourself.
 
-An analogy: a child plays with a tap filling a bucket with water below. The child keeps varying the flow rate over time, say $\frac{dV}{dt} = f(t)$. To find the volume of water collected, we integrate $f(t)$ over $t$. However, this does not tell us anything about the absolute amount of water in the bucket — the integral only tells us how much the volume *changed* after some time. The initial volume of water is the integration constant $+C$.
+An analogy: a child plays with a tap filling a bucket with water below. The child keeps varying the flow rate over time, say $\frac{dV}{dt} = f(t)$. To find the volume of water collected, we integrate $f(t)$ over $t$. However, this does not tell us anything about the absolute amount of water in the bucket, the integral only tells us how much the volume *changed* after some time. The initial volume of water is the integration constant $+C$.
 
 ## 2. Examples & Applications
 
@@ -108,7 +107,7 @@ In this handout, we shall use FToC to compute simple integrals.
 
 **Example:** Compute $\displaystyle\int_0^2 2x\,dx$
 
-Even if you have never taken an integral before, you probably did take a derivative — and hopefully notice that the derivative of $x^2$ is precisely $2x$. Then, by the FToC:
+Even if you have never taken an integral before, you probably did take a derivative, and hopefully notice that the derivative of $x^2$ is precisely $2x$. Then, by the FToC:
 
 $$
 \int_0^2 2x\,dx = F(2) - F(0) = 4 \quad \text{where } F(x) = x^2
@@ -116,7 +115,7 @@ $$
 
 **Example:** Compute $\displaystyle\int \sec^2(x)\,dx$
 
-If you didn't know about the FToC, you'd need some non-straightforward approach — but if you just realize that the derivative of $\tan(x)$ is precisely $\sec^2(x)$, then you can directly say
+If you didn't know about the FToC, you'd need some non-straightforward approach, but if you just realize that the derivative of $\tan(x)$ is precisely $\sec^2(x)$, then you can directly say
 
 $$
 \int \sec^2(x)\,dx = \tan(x) + C
@@ -212,6 +211,6 @@ $$
 
 ## Conclusion
 
-Having the Fundamental Theorem of Calculus in the back of your head can help you evaluate some integrals instantly — congratulations on making it through this handout!
+Having the Fundamental Theorem of Calculus in the back of your head can help you evaluate some integrals instantly: congratulations on making it through this handout!
 
 <Problems problems="practice" />

@@ -1,4 +1,306 @@
 {
   "MODULE_ID": "fermats-little-theorem",
-  "practice": []
+  "practice": [
+    {
+      "uniqueId": "saudi-arabian-mathematical-competitions-0d7y",
+      "name": "SAUDI ARABIAN MATHEMATICAL COMPETITIONS #0d7y",
+      "url": "https://usamoguide.com/",
+      "source": "SAUDI ARABIAN MATHEMATICAL COMPETITIONS",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Divisibility / Factorization",
+        "Fermat / Euler / Wilson theorems",
+        "Greatest common divisors (gcd)",
+        "Least common multiples (lcm)"
+      ],
+      "statement": "Let $p$ be a given prime. For each prime $r$, we define the function as follows\n$$\nF(r) = \\frac{(p^{r p} - 1)(p - 1)}{(p^r - 1)(p^p - 1)}\n$$\n1. Show that $F(r)$ is a positive integer for any prime $r \\neq p$.\n2. Show that $F(r)$ and $F(s)$ are coprime for any primes $r$ and $s$ such that $r \\neq p$, $s \\neq p$ and $r \\neq s$.\n3. Fix a prime $r \\neq p$. Show that there is a prime divisor $q$ of $F(r)$ such that $p \\mid q-1$ but $p^2 \\nmid q-1$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nNotice that with positive integers $a, m, n$ and $a > 1$, we have\n$$\n\\gcd(a^m - 1, a^n - 1) = a^{\\gcd(m, n)} - 1.\n$$\nLet $f(r) = \\frac{p^r - 1}{p - 1}$ with $p$ a prime and $r$ a positive integer.\n\n1.\nLet $x = \\gcd(p^r - 1, p^p - 1)$ and $y = \\operatorname{lcm}(p^r - 1, p^p - 1)$, then\n$$\n(p^r - 1)(p^p - 1) = x y.\n$$\nFrom the above lemma, we get $x = p^{\\gcd(r, p)} - 1 = p - 1$. Hence $(p^r - 1)(p^p - 1) = (p - 1) y$, which implies that $F(r) = \\frac{p^{p r} - 1}{y}$. But $p^r - 1 \\mid p^{p r} - 1$ and $p^p - 1 \\mid p^{p r} - 1$, so $y \\mid p^{p r} - 1$ leads to $F(r)$ being a positive integer.\n\n2.\nWe can see that\n$$\n\\gcd(p^{r p} - 1, p^{s p} - 1) = p^{\\gcd(r p, s p)} - 1 = p^p - 1.\n$$\nLet $p^{r p} - 1 = (p^p - 1) r_1$, $p^{s p} - 1 = (p^p - 1) s_1$ with $\\gcd(r_1, s_1) = 1$, then\n$$\n\\begin{aligned}\n\\gcd(F(r), F(s)) &= \\gcd\\left(\\frac{(p^p - 1) r_1 (p - 1)}{(p^r - 1)(p^p - 1)}, \\frac{(p^p - 1) s_1 (p - 1)}{(p^s - 1)(p^p - 1)}\\right) \\\\\n&= \\gcd\\left(\\frac{r_1}{f(r)}, \\frac{s_1}{f(s)}\\right) = 1\n\\end{aligned}\n$$\n\n3.\nAt first, we will show that with any prime divisor $q$ of $F(r)$, we always have $p \\mid q-1$. (*)\nIndeed, from Fermat's theorem, $q \\mid p^{q-1} - 1$ and because $q \\mid \\frac{p^{r p} - 1}{(p^r - 1) f(p)}$, so $q \\mid p^{r p} - 1$.\nThese imply that\n$$\nq \\mid \\gcd(p^{q-1} - 1, p^{r p} - 1) = p^{\\gcd(q-1, r p)} - 1\n$$\nSince $r, p$ are two primes, $d = \\gcd(q-1, r p) \\in \\{1, r, p, r p\\}$. We have to consider 4 following cases:\n\n1. If $d = p$ or $d = r p$, we get $p \\mid q-1$ and (*) follows.\n2. If $d = 1$, we have $q \\mid p - 1$ or $p \\equiv 1 \\pmod{q}$. We also have\n$$\n0 \\equiv \\frac{p^{r p} - 1}{p^p - 1} = p^{p(r-1)} + p^{p(r-2)} + \\cdots + p^p + 1 \\equiv p \\equiv 1 \\pmod{q},\n$$\ncontradiction.\n3. If $d = r$, we have $q \\mid p^r - 1$ or $p^r \\equiv 1 \\pmod{q}$. We also have\n$$\n0 \\equiv \\frac{p^{r p} - 1}{p^r - 1} = p^{r(p-1)} + p^{r(p-2)} + \\cdots + p^r + 1 \\equiv r \\pmod{q},\n$$\ncontradiction.\n\nHence (*) is true. Finally, assume that for all prime $q \\mid F(r)$, we always have $p^2 \\mid q-1$.\nBecause all divisors of $F(r)$ are congruent to $1$ modulo $p^2$, then $F(r) \\equiv 1 \\pmod{p^2}$.\nNote that\n$$\nF(r)(p^p - 1)(p^r - 1) = (p^{r p} - 1)(p - 1) = p^{r p + 1} - p^{r p} - (p - 1) \\equiv -(p - 1) \\pmod{p^2}\n$$\nand\n$$\nF(r)(p^p - 1)(p^r - 1) = F(r)(p^{p + r} - p^r - p^p + 1) \\equiv F(r) \\equiv 1 \\pmod{p^2}.\n$$\nThese imply that\n$$\n1 \\equiv -(p - 1) \\pmod{p^2} \\Leftrightarrow p \\equiv 0 \\pmod{p^2},\n$$\nwhich is a contradiction.\n\nTherefore, there exists a prime satisfying all the given conditions. $\\square$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "37th-iranian-mathematical-olympiad-07f6",
+      "name": "37th Iranian Mathematical Olympiad #07f6",
+      "url": "https://usamoguide.com/",
+      "source": "37th Iranian Mathematical Olympiad",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Combinatorics",
+        "Fermat / Euler / Wilson theorems",
+        "Modular Arithmetic",
+        "Number Theory"
+      ],
+      "statement": "Let $p$ be an odd prime number. Find all $\\frac{p-1}{2}$-tuples $(x_1, x_2, \\dots, x_{\\frac{p-1}{2}}) \\in \\mathbb{Z}_{p^2}^{\\frac{p-1}{2}}$ such that\n$$\n\\sum_{i=1}^{\\frac{p-1}{2}} x_i \\equiv \\sum_{i=1}^{\\frac{p-1}{2}} x_i^2 \\equiv \\dots \\equiv \\sum_{i=1}^{\\frac{p-1}{2}} x_i^{\\frac{p-1}{2}} \\pmod{p}.\n$$",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nAssume that $p = 3$. Then obviously $x_1$ can take any value. Now suppose that $p \\ge 5$. We want to prove that $(x_1, x_2, \\dots, x_{\\frac{p-1}{2}}) \\in \\{0, 1\\}^{\\frac{p-1}{2}}$. Note that\n$$\n\\sum_{i=1}^{\\frac{p-1}{2}} (1 - a x_i)^{\\frac{p-1}{2}} \\equiv \\frac{p-1}{2} + M \\left( (1-a)^{\\frac{p-1}{2}} - 1 \\right) \\pmod{p},\n$$\nwhere $M$ is common value mod $p$ of\n$$\n\\sum_{i=1}^{\\frac{p-1}{2}} x_i^j \\quad \\left(1 \\le j \\le \\frac{p-1}{2}\\right).\n$$\nIf we choose $a$ such that $(1-a)^{\\frac{p-1}{2}} = 1$, then by using $(1-ax_i)^{\\frac{p-1}{2}} = \\pm 1$ or $0$ and the above equation we have for each $i$,\n$$\n(1 - a x_i)^{\\frac{p-1}{2}} = \\left( \\frac{1 - a x_k}{p} \\right) = 1\n$$\nSo if $\\left(\\frac{t}{p}\\right) = 1$ we get\n$$\n\\left( \\frac{1 - (1 - t)x_i}{p} \\right) = 1\n$$\nNow if $x_i \\ne 0$ then the map $f(t) = 1 - (1-t)x_i$ is bijective. Hence if $P$ is the set of square remainder, $f$ define a bijection from $P$ to itself and\n$$\n\\sum_{t \\in P} f(t) = \\sum_{t \\in P} t = 0,\n$$\nwhich implies that $x_i = 1$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "singapore-mathematical-olympiad-smo-0dqy",
+      "name": "Singapore Mathematical Olympiad (SMO) #0dqy",
+      "url": "https://usamoguide.com/",
+      "source": "Singapore Mathematical Olympiad (SMO)",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic properties of binomial coefficients",
+        "Combinatorics",
+        "Fermat / Euler / Wilson theorems",
+        "Modular Arithmetic"
+      ],
+      "statement": "Let $p$ be an odd prime. Prove that\n$$\n1^{p-2} + 2^{p-2} + 3^{p-2} + \\dots + \\left(\\frac{p-1}{2}\\right)^{p-2} \\equiv \\frac{2-2^p}{p} \\pmod{p}.\n$$",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nFirst, for each $i = 1, 2, \\dots, \\frac{p-1}{2}$,\n$$\n\\frac{2i}{p} \\binom{p}{2i} = \\frac{(p-1)(p-2)\\cdots(p-(2i-1))}{(2i-1)!} \\equiv \\frac{(-1)(-2)\\cdots(-(2i-1))}{(2i-1)!} \\equiv -1 \\pmod{p}.\n$$\nHence\n$$\n\\begin{aligned}\n\\sum_{i=1}^{(p-1)/2} i^{p-2} &\\equiv - \\sum_{i=1}^{(p-1)/2} i^{p-2} \\frac{2i}{p} \\binom{p}{2i} \\\\\n&\\equiv -\\frac{2}{p} \\sum_{i=1}^{(p-1)/2} i^{p-1} \\binom{p}{2i} \\\\\n&\\equiv -\\frac{2}{p} \\sum_{i=1}^{(p-1)/2} \\binom{p}{2i} \\pmod{p} \\quad \\text{(by Fermat's Little Theorem.)}\n\\end{aligned}\n$$\nThe last summation counts the even-sized nonempty subsets of a $p$-element set, of which there are $2^{p-1} - 1$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-february-2019-0k87",
+      "name": "HMMT February 2019 #0k87",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT February 2019",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Fermat / Euler / Wilson theorems",
+        "Modular Arithmetic",
+        "Multiplicative order",
+        "Number Theory"
+      ],
+      "statement": "Problem:\nFor positive integers $a$ and $b$ such that $a$ is coprime to $b$, define $\\operatorname{ord}_{b}(a)$ as the least positive integer $k$ such that $b \\mid a^{k}-1$, and define $\\varphi(a)$ to be the number of positive integers less than or equal to $a$ which are coprime to $a$. Find the least positive integer $n$ such that\n$$\n\\operatorname{ord}_{n}(m)<\\frac{\\varphi(n)}{10}\n$$\nfor all positive integers $m$ coprime to $n$.",
+      "interaction": {
+        "type": "integer",
+        "correct": "240"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nThe maximum order of an element modulo $n$ is the Carmichael function, denoted $\\lambda(n)$. The following properties of the Carmichael function are established:\n- For primes $p>2$ and positive integers $k$, $\\lambda\\left(p^{k}\\right)=(p-1) p^{k-1}$.\n- For a positive integer $k$,\n$$\n\\lambda\\left(2^{k}\\right)= \\begin{cases}2^{k-2} & \\text{ if } k \\geq 3 \\\\ 2^{k-1} & \\text{ if } k \\leq 2\\end{cases}\n$$\n- For a positive integer $n$ with prime factorization $n=\\prod p_{i}^{k_{i}}$,\n$$\n\\lambda(n)=\\operatorname{lcm}\\left(\\lambda\\left(p_{1}^{k_{1}}\\right), \\lambda\\left(p_{2}^{k_{2}}\\right), \\ldots\\right)\n$$\nMeanwhile, for $n=\\prod p_{i}^{k_{i}}$, we have $\\varphi(n)=\\prod\\left(p_{i}-1\\right) p_{i}^{k_{i}-1}$. Hence the intuition is roughly that the $\\left(p_{i}-1\\right) p_{i}^{k_{i}-1}$ terms must share divisors in order to reach a high value of $\\frac{\\varphi(n)}{\\lambda(n)}$.\nWe will now show that $n \\geq 240$ by doing casework on the prime divisors of $z=\\frac{\\varphi(n)}{\\lambda(n)}$. Suppose $p \\mid z$ and $p>2$. This requires two terms among $\\lambda\\left(p_{1}^{k_{1}}\\right), \\lambda\\left(p_{2}^{k_{2}}\\right), \\ldots$ to be multiples of $p$ because $\\lambda(n)$ is the lcm of the terms whereas the product of these numbers has the same number of factors of $p$ as $\\varphi(n)$ (note that this does not hold for $p=2$ because $\\lambda\\left(2^{k}\\right) \\neq 2^{k-1}$ in general). These correspond to either $p^{2} \\mid n$ or $q \\mid n$ with $q \\equiv 1(\\bmod p)$. Therefore\n$$\nn \\geq \\max \\left(p^{2}(2 p+1),(2 p+1)(4 p+1)\\right)\n$$\nbecause the smallest primes congruent to $1(\\bmod p)$ are at least $2 p+1$ and $4 p+1$. For $p \\geq 5$ this gives $n>240$, so we may assume $p \\leq 3$.\nFirst we address the case $p=3$. This means that two numbers among $9,7,13,19,31,37, \\ldots$ divide $n$. As $7 \\times 37>240$, we discard primes greater than 31. Of the remaining numbers, we have\n$$\n\\lambda(9)=6, \\lambda(7)=6, \\lambda(13)=12, \\lambda(19)=18, \\lambda(31)=30 .\n$$\nNo candidate value of $n$ is the product of just two of these numbers as the gcd of any two of the associated $\\lambda$ values is at most 6. Furthermore, multiplying by just 2 will not affect $\\varphi(n)$ or $\\lambda(n)$, so we must multiply at least two of these numbers by a number greater than 2. Throwing out numbers greater than 240, this leaves only $3 \\times 9 \\times 7$, which does not work. (A close candidate is $3 \\times 7 \\times 13=273$, for which $\\varphi(n)=144, \\lambda(n)=12$.)\nThe remaining case is when the only prime divisors of $\\frac{\\varphi(n)}{\\lambda(n)}$ are 2. It is not hard to see that $\\lambda(n) \\geq 4$ when $n \\nmid 24$ (and when $n \\mid 24$ it's clear that $\\phi(n) \\leq 8$, so we do not need to consider them). When $\\lambda(n)=4$, we need $\\varphi(n) \\geq 4 \\cdot 2^{4}=64$ and $v_{2}(n) \\leq 4$, so the smallest such integer is $n=2^{4} \\cdot 3 \\cdot 5=240$, which we can check does indeed satisfy $\\frac{\\varphi(n)}{\\lambda(n)}>10$. It is not difficult to check that higher values of $\\lambda(n)$ will not yield any $n$ below 240, so 240 is indeed the smallest possible $n$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "samc-2015-0d5r",
+      "name": "SAMC 2015 #0d5r",
+      "url": "https://usamoguide.com/",
+      "source": "SAMC 2015",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Divisibility / Factorization",
+        "Factorization techniques",
+        "Fermat / Euler / Wilson theorems",
+        "Modular Arithmetic"
+      ],
+      "statement": "Let $p$, $q$ be two different odd prime numbers and $n$ an integer such that $p q$ divides $n^{p q} + 1$. Prove that if $p^{3} q^{3}$ divides $n^{p q} + 1$ then either $p^{2}$ divides $n + 1$ or $q^{2}$ divides $n + 1$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nBecause $p q$ divides $n^{p q} + 1$, neither $p$ nor $q$ divides $n$.\nAssume $p < q$. We have from Fermat's little theorem\n$$\n0 \\equiv n^{p q} + 1 \\equiv n^{q} + 1 \\quad (\\bmod p).\n$$\nTherefore $n^{2 q} \\equiv 1 (\\bmod p)$. But $n^{p-1} \\equiv 1 (\\bmod p)$ and $\\gcd(p-1, q) = 1$, since $p-1 < q$ and $q$ is prime. We deduce that $n^{2} \\equiv 1 (\\bmod p)$ and hence $p$ divides $n + 1$.\nLet $n + 1 = a p$ for an integer $a$. We have\n$$\n\\begin{aligned}\nn^{p q - 1} - n^{p q - 2} + \\cdots - n + 1 &\\equiv \\sum_{i=0}^{p q - 1} (1 - a p)^{i} \\equiv \\sum_{i=0}^{p q - 1} (1 - i a p) \\\\\n&\\equiv p q - \\frac{p q - 1}{2} a p^{2} q \\equiv p q \\not\\equiv 0 \\quad \\left(\\bmod p^{2}\\right).\n\\end{aligned}\n$$\nTherefore $p^{2}$ does not divide $n^{p q - 1} - n^{p q - 2} + \\cdots - n + 1$ and since $p^{3}$ divides\n$$\nn^{p q} + 1 = (n + 1) \\left(n^{p q - 1} - n^{p q - 2} + \\cdots - n + 1\\right),\n$$\nthen $p^{2}$ divides $n + 1$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "international-mathematical-olympiad-06un",
+      "name": "International Mathematical Olympiad #06un",
+      "url": "https://usamoguide.com/",
+      "source": "International Mathematical Olympiad",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Diophantine Equations",
+        "Divisibility / Factorization",
+        "Factorization techniques",
+        "Fermat / Euler / Wilson theorems"
+      ],
+      "statement": "Find all pairs $(p, q)$ of prime numbers with $p > q$ for which the number\n$$\n\\frac{(p+q)^{p+q}(p-q)^{p-q}-1}{(p+q)^{p-q}(p-q)^{p+q}-1}\n$$\nis an integer.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nLet $M = (p+q)^{p-q}(p-q)^{p+q} - 1$, which is relatively prime with both $p+q$ and $p-q$. Denote by $(p-q)^{-1}$ the multiplicative inverse of $(p-q)$ modulo $M$.\nBy eliminating the term $-1$ in the numerator,\n$$\n\\begin{align*}\n(p+q)^{p+q}(p-q)^{p-q}-1 &\\equiv (p+q)^{p-q}(p-q)^{p+q}-1 \\quad (\\bmod M) \\\\\n(p+q)^{2q} &\\equiv (p-q)^{2q} \\quad (\\bmod M)  \\tag{1}\\\\\n\\left((p+q) \\cdot (p-q)^{-1}\\right)^{2q} &\\equiv 1 \\quad (\\bmod M) \\tag{2}\n\\end{align*}\n$$\n\nCase 1: $q \\geqslant 5$.\nConsider an arbitrary prime divisor $r$ of $M$. Notice that $M$ is odd, so $r \\geqslant 3$. By (2), the multiplicative order of $\\left((p+q) \\cdot (p-q)^{-1}\\right)$ modulo $r$ is a divisor of the exponent $2q$ in (2), so it can be $1, 2, q$ or $2q$.\nBy Fermat's theorem, the order divides $r-1$. So, if the order is $q$ or $2q$ then $r \\equiv 1 (\\bmod q)$. If the order is $1$ or $2$ then $r \\mid (p+q)^2 - (p-q)^2 = 4pq$, so $r = p$ or $r = q$. The case $r = p$ is not possible, because, by applying Fermat's theorem,\n$$\nM = (p+q)^{p-q}(p-q)^{p+q} - 1 \\equiv q^{p-q}(-q)^{p+q} - 1 = \\left(q^2\\right)^p - 1 \\equiv q^2 - 1 = (q+1)(q-1) \\pmod{p}\n$$\nand the last factors $q-1$ and $q+1$ are less than $p$ and thus $p \\nmid M$. Hence, all prime divisors of $M$ are either $q$ or of the form $kq+1$; it follows that all positive divisors of $M$ are congruent to $0$ or $1$ modulo $q$.\nNow notice that\n$$\nM = \\left((p+q)^{\\frac{p-q}{2}}(p-q)^{\\frac{p+q}{2}} - 1\\right)\\left((p+q)^{\\frac{p-q}{2}}(p-q)^{\\frac{p+q}{2}} + 1\\right)\n$$\nis the product of two consecutive positive odd numbers; both should be congruent to $0$ or $1$ modulo $q$. But this is impossible by the assumption $q \\geqslant 5$. So, there is no solution in Case 1.\n\nCase 2: $q = 2$.\nBy (1), we have $M \\mid (p+q)^{2q} - (p-q)^{2q} = (p+2)^4 - (p-2)^4$, so\n$$\n\\begin{gathered}\n(p+2)^{p-2}(p-2)^{p+2} - 1 = M \\leqslant (p+2)^4 - (p-2)^4 \\leqslant (p+2)^4 - 1, \\\\\n(p+2)^{p-6}(p-2)^{p+2} \\leqslant 1.\n\\end{gathered}\n$$\nIf $p \\geqslant 7$ then the left-hand side is obviously greater than $1$. For $p = 5$ we have $(p+2)^{p-6}(p-2)^{p+2} = 7^{-1} \\cdot 3^7$ which is also too large.\nThere remains only one candidate, $p = 3$, which provides a solution:\n$$\n\\frac{(p+q)^{p+q}(p-q)^{p-q}-1}{(p+q)^{p-q}(p-q)^{p+q}-1} = \\frac{5^5 \\cdot 1^1 - 1}{5^1 \\cdot 1^5 - 1} = \\frac{3124}{4} = 781.\n$$\nSo in Case 2 the only solution is $(p, q) = (3, 2)$.\n\nCase 3: $q = 3$.\nSimilarly to Case 2, we have\n$$\nM \\left\\lvert\\, (p+q)^{2q} - (p-q)^{2q} = 64 \\cdot \\left(\\left(\\frac{p+3}{2}\\right)^6 - \\left(\\frac{p-3}{2}\\right)^6\\right) .\\right.\n$$\nSince $M$ is odd, we conclude that\n$$\nM \\left\\lvert\\, \\left(\\frac{p+3}{2}\\right)^6 - \\left(\\frac{p-3}{2}\\right)^6\\right.\n$$\nand\n$$\n\\begin{gathered}\n(p+3)^{p-3}(p-3)^{p+3} - 1 = M \\leqslant \\left(\\frac{p+3}{2}\\right)^6 - \\left(\\frac{p-3}{2}\\right)^6 \\leqslant \\left(\\frac{p+3}{2}\\right)^6 - 1, \\\\\n64(p+3)^{p-9}(p-3)^{p+3} \\leqslant 1.\n\\end{gathered}\n$$\nIf $p \\geqslant 11$ then the left-hand side is obviously greater than $1$. If $p = 7$ then the left-hand side is $64 \\cdot 10^{-2} \\cdot 4^{10} > 1$. If $p = 5$ then the left-hand side is $64 \\cdot 8^{-4} \\cdot 2^8 = 2^2 > 1$. Therefore, there is no solution in Case 3."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "team-selection-test-0gtl",
+      "name": "Team Selection Test #0gtl",
+      "url": "https://usamoguide.com/",
+      "source": "Team Selection Test",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Divisibility / Factorization",
+        "Fermat / Euler / Wilson theorems",
+        "Modular Arithmetic",
+        "Number Theory"
+      ],
+      "statement": "Find all prime numbers $p$ for which the number\n$$\n3^p + 4^p + 5^p + 9^p - 98\n$$\nhas at most 6 positive divisors.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nAnswer: $p = 2, 3, 5$.\nLet $f(p) = 3^p + 4^p + 5^p + 9^p - 98$. The primes $2, 3, 5$ satisfy the following conditions: $f(2) = 3 \\cdot 11$, $f(3) = 7 \\cdot 11^2$, $f(5) = 7 \\cdot 9049$.\n\nLet $p > 5$. Since $7$ divides $3^p + 4^p$, $5^p + 9^p$ and $98$ we get $7 \\mid f(p)$. Now since\n$$\np \\equiv 1 \\pmod{10} \\implies f(p) \\equiv 3+4+5+9+1 \\equiv 0 \\pmod{11},\n$$\n$$\np \\equiv 3 \\pmod{10} \\implies f(p) \\equiv 5+9+4+3+1 \\equiv 0 \\pmod{11},\n$$\n$$\np \\equiv 7 \\pmod{10} \\implies f(p) \\equiv 9+5+3+4+1 \\equiv 0 \\pmod{11},\n$$\n$$\np \\equiv 9 \\pmod{10} \\implies f(p) \\equiv 4+3+9+5+1 \\equiv 0 \\pmod{11}\n$$\nwe get that $11 \\mid f(p)$. Since $f(p)$ has at most 6 positive divisors the only prime divisors of $f(p)$ are $7$ and $11$. On the other hand, for $p > 5$ we have $f(p) > 7 \\cdot 11^2 > 7^2 \\cdot 11 > 7 \\cdot 11$. Therefore, there is no $p > 5$ satisfying conditions."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "23rd-korean-mathematical-olympiad-final-round-0euq",
+      "name": "23rd Korean Mathematical Olympiad Final Round #0euq",
+      "url": "https://usamoguide.com/",
+      "source": "23rd Korean Mathematical Olympiad Final Round",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Divisibility / Factorization",
+        "Factorization techniques",
+        "Fermat / Euler / Wilson theorems",
+        "Greatest common divisors (gcd)"
+      ],
+      "statement": "A prime $p$ is called *nice prime* if there exists sequences of positive integers $(n_1, n_2, \\dots, n_k)$ satisfying the following conditions for infinitely many positive integers $k$, but there does not exist such for $k = 1$.\n1. For $i = 1, 2, \\dots, k$, $n_i \\ge \\frac{i+1}{2}$.\n2. For $i = 1, 2, \\dots, k$, $p^{n_i} - 1$ is a multiple of $n_{i+1}$ and $\\frac{p^{n_i} - 1}{n_{i+1}}$, $n_{i+1}$ are prime to each other. Set $n_{k+1} = n_1$.\nShow that $2$ is not a nice prime, but any odd primes are nice primes.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nLet us denote by $a|b$ when a positive integer $a$ divides $b$. We write $p^c \\nmid n$ when a positive integer $n$ is a multiple of $p^c$, but not of $p^{c+1}$ for a prime $p$.\n\n**Lemma 1.** For a given prime $q$ and a positive integer $a$ such that $(a, q) = 1$, let $s$ be the smallest positive integer $x$ satisfying $q|a^s - 1$. Any positive integer $y$ such that $q|a^y - 1$ must be a multiple of $s$.\n*Proof.* Put $y = qs + r_0$, where $q, r_0$ are integers and $0 \\le r_0 < s$. Noting $q|a^y - 1 = (a^s - 1)(a^{y-s} + a^{y-2s} + \\dots + a^{r_0}) + a^{r_0} - 1$ leads us to $q|a^{r_0} - 1$. By the minimality of $s$, we get $r_0 = 0$. $\\square$\n\n1. The case of $p = 2$\nIt is immediate to note that all $n_i$s are odd and greater than or equal to $3$. Let $q (\\ge 3)$ be the smallest prime dividing one of $n_1, n_2, \\dots, n_k$. Without loss of generality, we assume $q|n_2$. Let $s \\ge 2$ be the smallest positive integer $x$ satisfying $q|2^r - 1$. Then by Fermat's little theorem and Lemma 1, we get $s|q - 1$. Thus $s < q$. We realize that $s$ has a smaller prime factor than $q$, so it contradicts $q|2^{n_1} - 1$, which implies $s|n_1$. We conclude that there does not exist $(n_1, n_2, \\dots, n_k)$ fulfilling conditions, hence $2$ is not a nice prime.\n\n2. The case of prime $p \\ge 3$\n(1) In the case $k = 1$: we prove that there does not exist a positive integer $n$ such that $n|p^n - 1$ and $\\left(\\frac{p^n-1}{n}, n\\right) = 1$.\nFirst, under the condition $n|p^n - 1$, we show the smallest prime factor $q_1$ of $n$ must divide $p-1$. Let $n = q_1^{e_1} \\cdots q_r^{e_r}$, $q_1 < \\cdots < q_r$. $n|p^n - 1$ implies $q_1|p^n - 1$. Let $s$ be the smallest positive integer $x$ such that $q_1|p^x - 1$. Then it is obvious that $s \\le q_1 - 1$ and $s|n$. If $s > 1$, $s$ is a product of primes smaller than $q_1$, it violates that $n$ cannot have smaller prime factors than $q_1$. We obtain $s = 1$ so $q_1|p - 1$.\nNow let $n = q_1^{e_1} n_0$. In the expression $p^n - 1 = p^{q_1^{e_1} n_0} - 1 = (p^{n_0} - 1) \\prod_{j=0}^{e_1-1} \\frac{p^{q_1^{j} n_0} - 1}{p^{q_1^{j-1} n_0} - 1}$. We easily see the number of prime $q_1$ in $p^n - 1$ is at least $e_1 + 1$. So we get $q_1|\\left(\\frac{p^n-1}{n}, n\\right)$ reducing to contradiction. In sum, for any given prime $p$, there does not exist a positive integer $n$ satisfying all conditions when $k = 1$.\n\n(2) In the case $k \\ge 2$: we are always able to find sequences of positive integers $(n_1, n_2, \\dots, n_k)$ for infinitely many $k$. This proves that any odd primes are nice. There are various ways of taking the sequences and the proposed way below is one of them.\n\n**Lemma 2.** For a positive integer $c$ and a prime $q$, $q^c|p-1$ implies $q^{c+d}|p^{q^d} - 1$. Moreover,\n- When $q$ is odd or $(q = 2, c \\ge 2)$: the smallest positive integer $x$ such that $q^{c+d}|p^x - 1$ is $q^d$ and $q^{c+d}||p^{q^d} - 1$ holds.\n- When $(q = 2, c = 1)$: Let $c'$ be the smallest positive integer such that $2^{c'}||p^2 - 1$. Then the smallest positive integer $x$ satisfying $2^{c'-d}||p^x - 1$ is $2^{d+1}$ and $2^{c'+d}||p^{2d+1}-1$ holds.\n\nProof. Let us show only the first case. When $d=0$, it is true by definition. Let us assume the statement is true when $d=d_0$ and try to show when $d=d_0+1$. We need to find the smallest positive integer $x$ such that $q^{c+d_0+1}||p^x-1$. Since $q^{c+d_0}||p^x-1$ also holds, by the assumption, $x$ is a multiple of $q^{d_0}$ and we set $x=q^{d_0}u$. From the equation $p^x-1 = p^{q^{d_0}u}-1 = (p^{q^{d_0}}-1)(p^{(u-1)q^{d_0}}+p^{(u-2)q^{d_0}}+\\cdots+1)$, $p^{q^{d_0}}-1$ is already a multiple of $q^{c+d_0}$, so it is enough to have $p^{(u-1)q^{d_0}}+p^{(u-2)q^{d_0}}+\\cdots+1$ a multiple of $q$. $p^{(u-1)q^{d_0}}+p^{(u-2)q^{d_0}}+\\cdots+1\\equiv 1+\\cdots+1\\equiv u\\pmod q$ implies $q\\nmid u$ and conversely, we easily check $p^x-1$ is really a multiple of $q^{c+d_0+1}$ when $q$ divides $u$. Thus $x=q^{d_0}u$ is a multiple of $q^{d_0+1}$.\nOn the other hand, $\\frac{p^{q^{d_0}}-1}{p^{q^{d_0}-1}} = p^{(q-1)q^{d_0}} + p^{(q-2)q^{d_0}} + \\cdots + 1$ is only a multiple of $q$ not of $q^2$, whose proof is presented below. In conclusion, we obtain $q^{c+d}||p^{q^d}-1$ by induction.\nThe reason for $q||p^{(q-1)q^{d_0}} + p^{(q-2)q^{d_0}} + \\cdots + 1$: Let $v$ be a positive integer such that $p^{q^{d_0}} = 1+qv$. Then, $p^{(q-1)q^{d_0}} + p^{(q-2)q^{d_0}} + \\cdots + 1 = (1+qv)^{q-1} + (1+qv)^{q-2} + \\cdots + (1+qv) + 1 \\equiv 1 + (q-1)qv + 1 + (q-2)qv + \\cdots + (1+qv) + 1 = q + \\frac{(q-1)q^2}{2}v \\equiv q \\pmod{q^2}$.\nIn the case $(q=2, c=1)$, we are not able to guarantee the term $\\frac{(q-1)q^2}{2}v$ in the almost last equation is a multiple of $q^2$ so we separate the case. $\\square$\n\nNow we define $S = \\{q|q$ a prime dividing $p-1\\}$ and let $q \\in S$. Take $n_1 = p-1$ and let $c_{q,1}$ be an integer such that $q^{c_{q,1}}||p-1$ for $q \\in S$. Similarly, we define $c_{q,2}$ as an integer satisfying $q^{c_{q,2}}||p^{n_1}-1 = p^{n_1-1}-1$. Inductively for $q \\in S, i \\ge 1$, let $c_{q,i+1}$ be an integer such that $q^{c_{q,i+1}}||p^{n_i}-1$ and $n_{i+1} := \\prod_{q \\in S} q^{c_{q,i+1}}$.\nWe define $c_{q,i}$ and $n_i$ in this way accordingly as $i$ gets increased one by one, then we notice that $c_{q,i}$ also gets large as $i$ does so. Fix $q_0 \\in S$ and put $c := c_{q_0,1}$. (When $q_0 = 2, c_{q_0,1} = 1$, let $c = c' - 1$, where $c'$ is in Lemma 2.(ii).)\nSince there exists an integer $i$ such that $q_0^{c_{q_0,i}} > p-1$, we call such $i$ $i_0$. Moreover, there exists a positive integer $k_0$ such that $\\frac{p^{k_0}-1}{(p-1)q_0^{k_0}} \\ge \\frac{p+1}{2}$, which is justified by that the left hand side is a function divergent when $k_0$ goes to infinity. Now let $k$ be any integer greater than $1 + \\max\\{i_0, k_0, 3\\}$. Except the case $q_0 = 2, c_{q_0,1} = 1$, we can, in fact, define $k$ to be any integer greater than $\\max\\{i_0, k_0, 3\\}$. We apply the above definition of $c_{q,i+1}$ and $n_{i+1}$ till $i < k-2$ and let $n_{k-1} := q_0^{c_{q_0,k-1}}$. It is easy to observe $n_{k-1} \\ge p-1 \\ge \\frac{p-1}{2}$.\nFrom our choices of sequences $\\{n_i\\}$, it is clear to verify the following for $1 \\le i < k-1$\n$$\n-1, n_1 = p-1 \\ge \\frac{p+1}{2}, n_{i+1} = p-1 \\ge \\frac{p+1}{2}\n$$\n$$\n-2, n_{i+1} | p^{n_i} - 1, \\left( \\frac{p^{n_i-1}}{n_{i-1}}, n_{i+1} \\right) = 1\n$$\nThe first one comes from $c_{q,i+1} > c_{q,i} \\ge 1$. From Lemma 2, we even know $c_{q,i+1} = c_{q,i} + c_{q,i}$ holds when $q$ is odd or $c_{q,i} \\ge 2$.\nFinally, let $n_k := \\frac{p^{n_k} - 1}{q_0^{c_{q_0,k-1}} \\prod_{q \\in S} q^{c_{q,q}}} = \\frac{p^{n_k} - 1}{q_0^{c_{q_0,k-1}}(p-1)}$, then $(n_k, q_0) = 1$ follows from Lemma 2, hence it satisfies the second condition $(n_k, \\frac{p^{n_k} - 1}{n_k}) = 1$ for $n_k$.\nWe also obtain the first condition $n_k \\ge \\frac{p+1}{2}$ from $\\frac{p^{n_k} - 1}{(p-1)q_0^{c_{q_0,k-1}}} \\ge \\frac{p+1}{2}$. Noting $(p-1, \\frac{p^{n_k}-1}{p-1}) = (p-1, n_k)$ for this $n_k$ and $(q, n_k) = 1$ for $q \\in S$, we establish $(p-1, n_k) = 1$. $\\square$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "international-mathematical-olympiad-06ul",
+      "name": "International Mathematical Olympiad #06ul",
+      "url": "https://usamoguide.com/",
+      "source": "International Mathematical Olympiad",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Combinatorics",
+        "Fermat / Euler / Wilson theorems",
+        "Games / greedy algorithms",
+        "Invariants / monovariants"
+      ],
+      "statement": "Let $p \\geqslant 2$ be a prime number. Eduardo and Fernando play the following game making moves alternately: in each move, the current player chooses an index $i$ in the set $\\{0,1, \\ldots, p-1\\}$ that was not chosen before by either of the two players and then chooses an element $a_{i}$ of the set $\\{0,1,2,3,4,5,6,7,8,9\\}$. Eduardo has the first move. The game ends after all the indices $i \\in\\{0,1, \\ldots, p-1\\}$ have been chosen. Then the following number is computed:\n$$\nM=a_{0}+10 \\cdot a_{1}+\\cdots+10^{p-1} \\cdot a_{p-1}=\\sum_{j=0}^{p-1} a_{j} \\cdot 10^{j}\n$$\nThe goal of Eduardo is to make the number $M$ divisible by $p$, and the goal of Fernando is to prevent this.\nProve that Eduardo has a winning strategy.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nIf $p=2$ or $p=5$ then Eduardo chooses $i=0$ and $a_{0}=0$ in the first move, and wins, since, independently of the next moves, $M$ will be a multiple of $10$.\n\nNow assume that the prime number $p$ does not belong to $\\{2,5\\}$. Eduardo chooses $i=p-1$ and $a_{p-1}=0$ in the first move. By Fermat's Little Theorem, $\\left(10^{(p-1) / 2}\\right)^{2}=10^{p-1} \\equiv 1\\pmod{p}$, so $p \\mid\\left(10^{(p-1) / 2}\\right)^{2}-1=\\left(10^{(p-1) / 2}+1\\right)\\left(10^{(p-1) / 2}-1\\right)$. Since $p$ is prime, either $p \\mid 10^{(p-1) / 2}+1$ or $p \\mid 10^{(p-1) / 2}-1$. Thus we have two cases:\n\nCase a: $10^{(p-1) / 2} \\equiv -1\\pmod{p}$\n\nIn this case, for each move $\\left(i, a_{i}\\right)$ of Fernando, Eduardo immediately makes the move $\\left(j, a_{j}\\right)= \\left(i+\\frac{p-1}{2}, a_{i}\\right)$, if $0 \\leqslant i \\leqslant \\frac{p-3}{2}$, or $\\left(j, a_{j}\\right)=\\left(i-\\frac{p-1}{2}, a_{i}\\right)$, if $\\frac{p-1}{2} \\leqslant i \\leqslant p-2$. We will have $10^{j} \\equiv -10^{i} \\pmod{p}$, and so $a_{j} \\cdot 10^{j}=a_{i} \\cdot 10^{j} \\equiv -a_{i} \\cdot 10^{i}\\pmod{p}$. Notice that this move by Eduardo is always possible. Indeed, immediately before a move by Fernando, for any set of the type $\\{r, r+(p-1) / 2\\}$ with $0 \\leqslant r \\leqslant(p-3) / 2$, either no element of this set was chosen as an index by the players in the previous moves or else both elements of this set were chosen as indices by the players in the previous moves. Therefore, after each of his moves, Eduardo always makes the sum of the numbers $a_{k} \\cdot 10^{k}$ corresponding to the already chosen pairs $\\left(k, a_{k}\\right)$ divisible by $p$, and thus wins the game.\n\nCase b: $10^{(p-1) / 2} \\equiv 1\\pmod{p}$\n\nIn this case, for each move $\\left(i, a_{i}\\right)$ of Fernando, Eduardo immediately makes the move $\\left(j, a_{j}\\right)= \\left(i+\\frac{p-1}{2}, 9-a_{i}\\right)$, if $0 \\leqslant i \\leqslant \\frac{p-3}{2}$, or $\\left(j, a_{j}\\right)=\\left(i-\\frac{p-1}{2}, 9-a_{i}\\right)$, if $\\frac{p-1}{2} \\leqslant i \\leqslant p-2$. The same argument as above shows that Eduardo can always make such move. We will have $10^{j} \\equiv 10^{i} \\pmod{p}$, and so $a_{j} \\cdot 10^{j}+a_{i} \\cdot 10^{i} \\equiv\\left(a_{i}+a_{j}\\right) \\cdot 10^{i}=9 \\cdot 10^{i}\\pmod{p}$. Therefore, at the end of the game, the sum of all terms $a_{k} \\cdot 10^{k}$ will be congruent to\n$$\n\\sum_{i=0}^{\\frac{p-3}{2}} 9 \\cdot 10^{i}=10^{(p-1) / 2}-1 \\equiv 0 \\quad\\pmod{p}\n$$\nand Eduardo wins the game."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "samc-0cya",
+      "name": "SAMC #0cya",
+      "url": "https://usamoguide.com/",
+      "source": "SAMC",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Diophantine Equations",
+        "Divisibility / Factorization",
+        "Exponential functions",
+        "Fermat / Euler / Wilson theorems"
+      ],
+      "statement": "Find all primes $p, q$ satisfying the equation $2 p^{q} - q^{p} = 7$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nIt is clear that $q$ must be odd, hence $q \\geq 3$.\n\nCase 1. If $p = 2$, then we get $2^{q+1} = q^{2} + 7$. For any $n \\geq 4$ we have $2^{n+1} > n^{2} + 7$ (by induction). Hence $q = 3$, and we get solution $(2, 3)$.\n\nCase 2. If $p \\geq 3$, then we can write, and using Fermat Little Theorem,\n$$\nq^{p} = 2 p^{q} - 7 = 2\\left(p^{q} - p\\right) + (2p - 7) \\Rightarrow q \\mid 2p - 7\n$$\nand\n$$\n2 p^{q} = q^{p} + 7 = \\left(q^{p} - q\\right) + (q + 7) \\Rightarrow p \\mid q + 7.\n$$\nSet $q + 7 = k p$.\nIf $2p - 7 \\leq 0 \\Rightarrow p = 3$, hence $q \\mid -1$, not possible.\nIf $2p - 7 > 0 \\Rightarrow 2p - 7 \\geq q$, hence $2p \\geq q + 7 = k p$, and we get $k \\leq 2$. Therefore, we have only two possibilities for $k$: $k = 1$, $k = 2$.\nIf $k = 1 \\Rightarrow q + 7 = p \\Rightarrow q \\mid 2q + 7 \\Rightarrow q = 7$ and $p = 14$, not a prime, contradiction.\nIf $k = 2 \\Rightarrow q + 7 = 2p$. If $q > p$, then we have $p, q \\geq 3$. Hence $7 = 2 p^{q} - q^{p} = p^{q} \\geq 27$, since $p^{q} > q^{p}$, not possible. Then $p > q$, and we get $q + 7 = 2p > 2q \\Rightarrow q < 7 \\Rightarrow q = 3$ or $q = 5$. In first case we obtain $p = 5$ and in the second case contradiction. Finally, the solutions are $(p, q) = (2, 3), (5, 3)$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-february-0l70",
+      "name": "HMMT February #0l70",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT February",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Chinese remainder theorem",
+        "Fermat / Euler / Wilson theorems",
+        "Modular Arithmetic",
+        "Number Theory"
+      ],
+      "statement": "Problem:\nLet $r$ be the remainder when $2017^{2025!} - 1$ is divided by $2025!$. Compute $\\frac{r}{2025!}$. (Note that $2017$ is prime.)",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nLet $N = 2017^{2025!}$. Let $p$ be a prime dividing $2025!$ other than $2017$. Let $p^{k}$ be the largest power of $p$ dividing $2025!$. Clearly, $\\phi (p^{k}) = (p - 1)p^{k - 1}$ divides $2025!$ and $\\gcd (2017, p^{k}) = 1$, so by Euler's Totient Theorem,\n$$\nN \\equiv 1 \\pmod{p^{k}}.\n$$\nRepeating for all such primes $p$, we obtain\n$$\nN \\equiv 1 \\pmod{2025! / 2017}.\n$$\nTherefore, $\\frac{2025!}{2017} \\mid N - 1$, so $r = \\frac{2025!}{2017} s$ for some $0 \\leq s < 2017$. Also, since $N \\equiv 0$ (mod $2017$), we have $r = \\frac{2025!}{2017} s \\equiv -1$ (mod $2017$).\nBy Wilson's,\n$$\n\\frac{2025!}{2017} = 2016! (2018)(2019)\\ldots (2025) \\equiv -8! \\equiv 20 \\pmod{2017}.\n$$\nTherefore, $s$ is negative the inverse of $20$ (mod $2017$), which is $1311$. Our answer is\n$$\n\\frac{r}{2025!} = \\frac{(2025! / 2017)(1311)}{2025!} = \\frac{1311}{2017}.\n$$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "bulgarian-mathematical-competitions-0344",
+      "name": "Bulgarian Mathematical Competitions #0344",
+      "url": "https://usamoguide.com/",
+      "source": "Bulgarian Mathematical Competitions",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Divisibility / Factorization",
+        "Fermat / Euler / Wilson theorems",
+        "Floors and ceilings"
+      ],
+      "statement": "Problem:\nFind all odd prime numbers $p$ which divide the number $1^{p-1}+2^{p-1}+\\cdots+2004^{p-1}$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nNote that $k^{p-1} \\equiv 0 \\pmod{p}$ if $p$ divides $k$ and $k^{p-1} \\equiv 1 \\pmod{p}$ otherwise (by Fermat's little theorem). Then\n$$\n0 \\equiv 1^{p-1}+2^{p-1}+\\cdots+2004^{p-1} \\equiv 0 \\cdot\\left[\\frac{2004}{p}\\right]+1 \\cdot\\left(2004-\\left[\\frac{2004}{p}\\right]\\right) \\pmod{p}\n$$\nwhich implies\n$$\n2004 \\equiv \\left[\\frac{2004}{p}\\right] \\pmod{p}\n$$\n(in particular, $p<2004$). Let $2004=qp+r$, where $0 \\leq r \\leq p-1$. Then $\\left[\\frac{2004}{p}\\right]=\\left[q+\\frac{r}{p}\\right]=q$ and $(1)$ is equivalent to $r \\equiv q \\pmod{p}$.\n\nFor $q<p$, this congruence gives $r=q$. Then\n$$\n2004=(p+1)q \\leq p^{2}-1\n$$\nand therefore $p \\geq 47$. Since $p+1$ divides $2004=3 \\cdot 4 \\cdot 167$, we get $p=2003$ which is a solution of the problem.\n\nFor $q \\geq p$, we have that $2004 \\geq pq \\geq p^{2}$, i.e., $p \\leq 43$. A direct verification of (1) shows that $p=17$ is the only solution in this case."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    }
+  ]
 }

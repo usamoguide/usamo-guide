@@ -164,6 +164,114 @@
       "solutionMetadata": {
         "kind": "none"
       }
+    },
+    {
+      "uniqueId": "ajhsme-1997-11",
+      "name": "Problem 11 (1997 AJHSME)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=1997_AJHSME_Problems/Problem_11",
+      "source": "AJHSME",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Divisors",
+        "Custom Operations"
+      ],
+      "statement": "Let $\\boxed{N}$ mean the number of whole number divisors of $N$. For example, $\\boxed{3} = 2$ because $3$ has two divisors, $1$ and $3$. Find the value of $\\boxed{11} \\times \\boxed{20}$.",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$6$",
+          "$8$",
+          "$12$",
+          "$16$",
+          "$24$"
+        ],
+        "correctIndex": 0
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2020-17",
+      "name": "Problem 17 (2020 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2020_AMC_8_Problems/Problem_17",
+      "source": "AMC 8",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": [
+        "Number of Divisors",
+        "Prime Factorization"
+      ],
+      "statement": "How many factors of $2020$ have more than $3$ factors? (As an example, $12$ has $6$ factors, namely $1$, $2$, $3$, $4$, $6$, and $12$.)",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$6$",
+          "$7$",
+          "$8$",
+          "$9$",
+          "$10$"
+        ],
+        "correctIndex": 1
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "ajhsme-1996-1",
+      "name": "Problem 1 (1996 AJHSME)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=1996_AJHSME_Problems/Problem_1",
+      "source": "AJHSME",
+      "difficulty": "Very Easy",
+      "isStarred": false,
+      "tags": [
+        "Factors",
+        "Multiples"
+      ],
+      "statement": "How many positive factors of $36$ are also multiples of $4$?",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$2$",
+          "$3$",
+          "$4$",
+          "$5$",
+          "$6$"
+        ],
+        "correctIndex": 1
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "amc8-2007-10",
+      "name": "Problem 10 (2007 AMC 8)",
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2007_AMC_8_Problems/Problem_10",
+      "source": "AMC 8",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": [
+        "Sum of Divisors",
+        "Custom Operations"
+      ],
+      "statement": "For any positive integer $n$, define $\\boxed{n}$ to be the sum of the positive factors of $n$. For example, $\\boxed{6}=1+2+3+6=12$. Find $\\boxed{\\boxed{11}}$.",
+      "interaction": {
+        "type": "mcq",
+        "choices": [
+          "$13$",
+          "$20$",
+          "$24$",
+          "$28$",
+          "$30$"
+        ],
+        "correctIndex": 3
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
     }
   ]
 }

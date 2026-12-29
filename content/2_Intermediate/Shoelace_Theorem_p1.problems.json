@@ -1,4 +1,310 @@
 {
   "MODULE_ID": "shoelace-theorem-p1",
-  "practice": []
+  "practice": [
+    {
+      "uniqueId": "harvard-mit-mathematics-tournament-0ier",
+      "name": "Harvard-MIT Mathematics Tournament #0ier",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Mathematics Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Analytic / Coordinate Methods",
+        "Cartesian coordinates",
+        "Combinatorial Geometry",
+        "Convex hulls"
+      ],
+      "statement": "Problem:\nLet $S$ be the set of lattice points inside the circle $x^{2}+y^{2}=11$. Let $M$ be the greatest area of any triangle with vertices in $S$. How many triangles with vertices in $S$ have area $M$?",
+      "interaction": {
+        "type": "integer",
+        "correct": "16"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nThe boundary of the convex hull of $S$ consists of points with $(x, y)$ or $(y, x) = (0, \\pm 3)$, $(\\pm 1, \\pm 3)$, and $(\\pm 2, \\pm 2)$. For any triangle $T$ with vertices in $S$, we can increase its area by moving a vertex not on the boundary to some point on the boundary. Thus, if $T$ has area $M$, its vertices are all on the boundary of $S$.\n\nThe next step is to see (either by inspection or by noting that $T$ has area no larger than that of an equilateral triangle inscribed in a circle of radius $\\sqrt{10}$, which has area less than $13$) that $M = 12$. There are $16$ triangles with area $12$, all congruent to one of the following three: vertices $(2,2), (1,-3)$, and $(-3,1)$; vertices $(3,-1), (-3,-1)$, and $(1,3)$; or vertices $(3,-1), (-3,-1)$, and $(0,3)$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-february-0kts",
+      "name": "HMMT February #0kts",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT February",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Analytic / Coordinate Methods",
+        "Distance chasing",
+        "Plane Geometry",
+        "Trigonometry"
+      ],
+      "statement": "Problem:\n\nLet $ABCDEF$ be a regular hexagon, and let $P$ be a point inside quadrilateral $ABCD$. If the area of triangle $PBC$ is $20$, and the area of triangle $PAD$ is $23$, compute the area of hexagon $ABCDEF$.",
+      "interaction": {
+        "type": "integer",
+        "correct": "189"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nIf $s$ is the side length of the hexagon, $h_1$ is the length of the height from $P$ to $BC$, and $h_2$ is the length of the height from $P$ to $AD$, we have $[PBC] = \\frac{1}{2} s \\cdot h_1$ and $[PAD] = \\frac{1}{2}(2s) \\cdot h_2$. We also have $h_1 + h_2 = \\frac{\\sqrt{3}}{2} s$. Therefore,\n$$\n2[PBC] + [PAD] = s(h_1 + h_2) = \\frac{\\sqrt{3}}{2} s^2\n$$\nThe area of a hexagon with side length $s$ is $\\frac{3\\sqrt{3}}{2} s^2$, giving a final answer of\n$$\n6[PBC] + 3[PAD] = 6 \\cdot 20 + 3 \\cdot 23 = 189\n$$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-november-2024-0l2z",
+      "name": "HMMT November 2024 #0l2z",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT November 2024",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Analytic / Coordinate Methods",
+        "Cartesian coordinates",
+        "Distance chasing",
+        "Plane Geometry"
+      ],
+      "statement": "Problem:\n\nLet $ABCD$ be a trapezoid with $AB \\parallel CD$, $AB = 20$, $CD = 24$, and area $880$. Compute the area of the triangle formed by the midpoints of $AB$, $AC$, and $BD$.",
+      "interaction": {
+        "type": "integer",
+        "correct": "20"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\n![](images/hmmt-november-2024-0l2z_1.png)\n\nWe first compute the height of the trapezoid. If $h$ is the height, then the area is\n$$\n880 = \\frac{1}{2} h (20 + 24)\n$$\nso $h = 40$. Now, let $M$, $N$, $P$ be the midpoints of $AB$, $AC$, and $BD$. Notice that $PN$ is parallel to $AB$. Thus, the altitude from $M$ to $NP$ has length $\\frac{h}{2} = 20$.\n\nTo compute $NP$, let $X$ be the midpoint of $BC$. Since $XN$ is a midsegment of $\\triangle CAB$, we have $XN = \\frac{AB}{2} = 10$. Since $XP$ is a midsegment of $\\triangle BCD$, we have $XP = \\frac{CD}{2} = 12$. Hence, $NP = XP - XN = 2$.\n\nThus, the area of triangle $MNP$ is $\\frac{1}{2} \\cdot 2 \\cdot 20 = 20$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "i-obm-02d7",
+      "name": "I OBM #02d7",
+      "url": "https://usamoguide.com/",
+      "source": "I OBM",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Analytic / Coordinate Methods",
+        "Angle chasing",
+        "Cartesian coordinates",
+        "Plane Geometry"
+      ],
+      "statement": "(i) $ABCD$ is a square with side $1$. $M$ is the midpoint of $AB$, and $N$ is the midpoint of $BC$. The lines $CM$ and $DN$ meet at $I$. Find the area of the triangle $CIN$.\n\n(ii) The midpoints of the sides $AB$, $BC$, $CD$, $DA$ of the parallelogram $ABCD$ are $M$, $N$, $P$, $Q$ respectively. Each midpoint is joined to the two vertices not on its side. Show that the area outside the resulting 8-pointed star is $2/5$ the area of the parallelogram.\n\n(iii) $ABC$ is a triangle with $CA = CB$ and centroid $G$. Show that the area of $AGB$ is $1/3$ of the area of $ABC$.\n\n(iv) Is (ii) true for all convex quadrilaterals $ABCD$?",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\n(i) $CIN$ is similar to $DCN$, so area $CIN = \\left(\\frac{CN}{DN}\\right)^2$ area $DCN = \\left(\\frac{\\frac{1}{2}}{\\sqrt{5/2}}\\right)^2 \\cdot \\frac{1}{4} =$\n\n$\\frac{1}{20}$\n\n![](images/i-obm-02d7_1.png)\n\n(ii) If we stretch the plane parallel to one of sides of the square then all areas are increased by the same factor and hence the ratio $\\frac{\\text{area CIN}}{\\text{area ABCD}}$ is unchanged. If we now shear parallel to one of the sides, areas are unchanged, so the ratio $\\frac{\\text{area CIN}}{\\text{area ABCD}}$ remains $\\frac{1}{20}$. Thus the result holds for parallelograms. The area outside the star is made up of 8 small triangles, each area $\\frac{1}{20}$, so it is $\\frac{2}{5}$.\n\n![](images/i-obm-02d7_2.png)\n\n(iii) Let the median be $AM$. Then $AGB$ and $ABC$ have the same base $AB$, so $\\frac{\\text{area } AGB}{\\text{area } ABC} = \\frac{GM}{AM} = \\frac{1}{3}$. This is trivial, but this is a hint for part (iv).\n\n(iv) If we take $A$ and $B$ close together, then we get the same figure as in (iii) and so the ratio tends to $\\frac{1}{3}$. Hence the $\\frac{2}{5}$ result is not true for all convex quadrilaterals."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-november-2013-0jet",
+      "name": "HMMT November 2013 #0jet",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT November 2013",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Analytic / Coordinate Methods",
+        "Cartesian coordinates",
+        "Combinatorics",
+        "Inclusion-exclusion"
+      ],
+      "statement": "Problem:\n\nSuppose $A$, $B$, $C$, and $D$ are four circles of radius $r>0$ centered about the points $(0, r)$, $(r, 0)$, $(0,-r)$, and $(-r, 0)$ in the plane. Let $O$ be a circle centered at $(0,0)$ with radius $2 r$. In terms of $r$, what is the area of the union of circles $A$, $B$, $C$, and $D$ subtracted by the area of circle $O$ that is not contained in the union of $A$, $B$, $C$, and $D$?\n\n(The union of two or more regions in the plane is the set of points lying in at least one of the regions.)",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nAnswer: $8 r^{2}$\n\nLet $U$ denote the union of the four circles, so we seek\n$$\nU-([O]-U)=2U-[O]=2\\left[(2r)^{2}+4 \\cdot \\frac{1}{2} \\pi r^{2}\\right]-\\pi(2r)^{2}=8 r^{2}\n$$\n(Here we decompose $U$ into the square $S$ with vertices at $(\\pm r, \\pm r)$ and the four semicircular regions of radius $r$ bordering the four sides of $U$.)\n\n## Solution 2\n\nSolution:\n\nThere are three different kinds of regions: let $x$ be an area of a small circle that does not contain the two intersections with the other two small circles, $y$ be an area of intersection of two small circles, and $z$ be one of those four areas that is inside the big circle but outside all of the small circles.\n\nThen the key observation is $y = z$. Indeed, adopting the union $U$ notation from the previous solution, we have $4z = [O] - U = \\pi(2r)^{2} - U$, and by the inclusion-exclusion principle, $4y = [A] + [B] + [C] + [D] - U = 4\\pi r^{2} - U$, so $y = z$. Now $U = (4x + 4y) - (4z) = 4x$. But the area of each $x$ is simply $2r^{2}$ by moving the curved outward parts to fit into the curved inward parts to get a $r \\times 2r$ rectangle. So the answer is $8 r^{2}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "5th-bay-area-mathematical-olympiad-0i8o",
+      "name": "5th Bay Area Mathematical Olympiad #0i8o",
+      "url": "https://usamoguide.com/",
+      "source": "5th Bay Area Mathematical Olympiad",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Analytic / Coordinate Methods",
+        "Cartesian coordinates",
+        "Combinatorics",
+        "Pigeonhole principle"
+      ],
+      "statement": "Problem:\nA lattice point is a point $(x, y)$ with both $x$ and $y$ integers. Find, with proof, the smallest $n$ such that every set of $n$ lattice points contains three points that are the vertices of a triangle with integer area. (The triangle may be degenerate, in other words, the three points may lie on a straight line and hence form a triangle with area zero.)",
+      "interaction": {
+        "type": "integer",
+        "correct": "5"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nClearly, $n=4$ is too small, for the 4 points could be vertices of a unit square, and all the possible triangles will have areas of $1/2$. We will show that $n=5$ works. Every lattice point falls into one of four parity classes: (even, even), (even, odd), (odd, even), and (odd, odd). For example the point $(9,8)$ is in the (odd, even) class. By the pigeonhole principle, among the 5 lattice points there will be at least two points, $A$ and $B$, in the same parity class. We claim that if $C$ is any other lattice point, the triangle $A B C$ will have integral area.\n\nWe will use the following simple lemma:\nIf the vertices of a triangle are all lattice points, and one side is horizontal or vertical with even length, then the triangle must have integer area.\nTo see why the lemma is true, let $P Q R$ be the triangle with $P Q$ even, and, say, horizontal. Let $h$ be the length of the altitude from $R$ to $P Q$. Clearly, $h$ is an integer, since it is equal to the absolute value of the difference in $y$-coordinates of $R$ and $P$. Then $[P Q R] = P Q \\cdot h / 2$, and the lemma follows. (We are using the notation $[P Q R]$ to denote the area of triangle $P Q R$.)\n\nNow we will show that $[A B C]$ must be an integer. If $A B$ is horizontal or vertical, then the length of $A B$ is even (since the endpoints are in the same parity class), so the lemma immediately implies that $[A B C]$ is an integer.\nIf $A B$ is neither horizontal nor vertical, choose the lattice point $D$ such that $A D B$ is a right triangle with right angle at $D$ (there may be more than one choice).\n\n![](images/5th-bay-area-mathematical-olympiad-0i8o_1.png)\n\nThen\n$$\n[A B C] = [A C B D] - [A D B].\n$$\n\nSince $A D$ and $D B$ both have even length, $[A B C]$ is an integer. Furthermore,\n$$\n[A C B D] = [C A D] + [C D B],\n$$\nand by the same reasoning $[C A D]$ and $[C D B]$ are both integers."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "harvard-mit-mathematics-tournament-0j2l",
+      "name": "Harvard-MIT Mathematics Tournament #0j2l",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Mathematics Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Analytic / Coordinate Methods",
+        "Cartesian coordinates",
+        "Plane Geometry",
+        "Rotation"
+      ],
+      "statement": "Problem:\n\nLet $f(x) = x^{3} - x^{2}$. For a given value of $c$, the graph of $f(x)$, together with the graph of the line $c + x$, split the plane up into regions. Suppose that $c$ is such that exactly two of these regions have finite area. Find the value of $c$ that minimizes the sum of the areas of these two regions.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nAnswer: $-\\frac{11}{27}$\n\nObserve that $f(x)$ can be written as $\\left(x-\\frac{1}{3}\\right)^{3} - \\frac{1}{3}\\left(x-\\frac{1}{3}\\right) - \\frac{2}{27}$, which has $180^{\\circ}$ symmetry around the point $\\left(\\frac{1}{3}, -\\frac{2}{27}\\right)$. Suppose the graph of $f$ cuts the line $y = c + x$ into two segments of lengths $a$ and $b$. When we move the line toward point $P$ with a small distance $\\Delta x$ (measured along the line perpendicular to $y = x + c$), the sum of the enclosed areas will increase by $|a - b| (\\Delta x)$. As long as the line $x + c$ does not pass through $P$, we can find a new line $x + c^{*}$ that increases the sum of the enclosed areas. Therefore, the sum of the areas reaches its maximum when the line passes through $P$. For that line, we can find that $c = y - x = -\\frac{2}{27} - \\frac{1}{3} = -\\frac{11}{27}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "harvard-mit-math-tournament-0i6n",
+      "name": "Harvard-MIT Math Tournament #0i6n",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Math Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Analytic / Coordinate Methods",
+        "Cartesian coordinates",
+        "Plane Geometry"
+      ],
+      "statement": "Problem:\n\nIf we pick (uniformly) a random square of area $1$ with sides parallel to the $x$- and $y$-axes that lies entirely within the $5$-by-$5$ square bounded by the lines $x=0$, $x=5$, $y=0$, $y=5$ (the corners of the square need not have integer coordinates), what is the probability that the point $(x, y) = (4.5, 0.5)$ lies within the square of area $1$?",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nThe upper-left corner of the unit square is picked uniformly from the square $0 \\leq x \\leq 4$; $1 \\leq y \\leq 5$, and for it to contain the desired point it must lie in the square $3.5 \\leq x \\leq 4$; $1 \\leq y \\leq 1.5$. The answer is the ratio of the squares' areas, $\\frac{1}{4} / 16 = \\frac{1}{64}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "harvard-mit-mathematics-tournament-0igt",
+      "name": "Harvard-MIT Mathematics Tournament #0igt",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Mathematics Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "3D Shapes",
+        "Analytic / Coordinate Methods",
+        "Cartesian coordinates",
+        "Linear Algebra"
+      ],
+      "statement": "Problem:\n\nLet $ABCD$ be a tetrahedron such that edges $AB$, $AC$, and $AD$ are mutually perpendicular. Let the areas of triangles $ABC$, $ACD$, and $ADB$ be denoted by $x$, $y$, and $z$, respectively. In terms of $x$, $y$, and $z$, find the area of triangle $BCD$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\n$\\sqrt{x^{2}+y^{2}+z^{2}}$\n\nPlace $A$, $B$, $C$, and $D$ at $(0,0,0)$, $(b, 0,0)$, $(0, c, 0)$, and $(0,0, d)$ in Cartesian coordinate space, with $b$, $c$, and $d$ positive. Then the plane through $B$, $C$, and $D$ is given by the equation $\\frac{x}{b}+\\frac{y}{c}+\\frac{z}{d}=1$. The distance from the origin to this plane is then\n\n$$\n\\frac{1}{\\sqrt{\\frac{1}{b^{2}}+\\frac{1}{c^{2}}+\\frac{1}{d^{2}}}}=\\frac{b c d}{\\sqrt{b^{2} c^{2}+c^{2} d^{2}+d^{2} b^{2}}}=\\frac{b c d}{2 \\sqrt{x^{2}+y^{2}+z^{2}}}\n$$\n\nThen if the area of $BCD$ is $K$, the volume of the tetrahedron is\n$$\n\\frac{b c d}{6}=\\frac{b c d K}{6 \\sqrt{x^{2}+y^{2}+z^{2}}}\n$$\nimplying $K=\\sqrt{x^{2}+y^{2}+z^{2}}$.\n\n\nAlternative Solution: The area of $BCD$ is also half the length of the cross product of the vectors $\\overrightarrow{BC}=(0,-c, d)$ and $\\overrightarrow{BD}=(-b, 0, d)$. This cross product is $(-c d,-d b,-b c)=-2(y, z, x)$, which has length $2 \\sqrt{x^{2}+y^{2}+z^{2}}$. Thus the area of $BCD$ is $\\sqrt{x^{2}+y^{2}+z^{2}}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-november-0l1z",
+      "name": "HMMT November #0l1z",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT November",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Analytic / Coordinate Methods",
+        "Geometric Inequalities",
+        "Optimization in geometry",
+        "Plane Geometry"
+      ],
+      "statement": "Problem:\n\nRectangle $R$ with area $20$ and diagonal of length $7$ is translated $2$ units in some direction to form a new rectangle $R'$. The vertices of $R$ and $R'$ that are not contained in the other rectangle form a convex hexagon. Compute the maximum possible area of this hexagon.",
+      "interaction": {
+        "type": "integer",
+        "correct": "34"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\n![](images/hmmt-november-0l1z_1.png)\n\nDissect the hexagon as shown above, so that it consists of a parallelogram and two triangles which are each half the original rectangle. The parallelogram has side lengths $7$ and $2$, so its maximum possible area is $14$. As the two triangles combined always have the same area as the original rectangle, $20$, the answer is $14+20=34$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-november-2017-0jz7",
+      "name": "HMMT November 2017 #0jz7",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT November 2017",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Analytic / Coordinate Methods",
+        "Cartesian coordinates",
+        "Divisibility / Factorization"
+      ],
+      "statement": "Problem:\n\nAshwin the frog is traveling on the $xy$-plane in a series of $2^{2017}-1$ steps, starting at the origin. At the $n^{\\text{th}}$ step, if $n$ is odd, then Ashwin jumps one unit to the right. If $n$ is even, then Ashwin jumps $m$ units up, where $m$ is the greatest integer such that $2^{m}$ divides $n$. If Ashwin begins at the origin, what is the area of the polygon bounded by Ashwin's path, the line $x=2^{2016}$, and the $x$-axis?",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nNotice that since $v_{2}(x)=v_{2}\\left(2^{2017}-x\\right)$, the path divides the rectangle bonded by the coordinate axes and the two lines passing through Ashwin's final location parallel to the axes. The answer is therefore half of the product of the coordinates of Ashwin's final coordinates. The $x$-coordinate is the number of odd number steps (which is $2^{2016}$ ). The $y$-coordinate is the number of total powers of 2 in $\\left(2^{2017}-1\\right)!$. The final answer is therefore $2^{2015} \\cdot\\left(2^{2017}-2018\\right)$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-spring-2021-guts-round-0kk3",
+      "name": "HMMT Spring 2021 Guts Round #0kk3",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT Spring 2021 Guts Round",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Analytic / Coordinate Methods",
+        "Cartesian coordinates",
+        "Combinatorics",
+        "Counting two ways"
+      ],
+      "statement": "Problem:\nLet $P$ be the set of points\n$$\n\\{(x, y) \\mid 0 \\leq x, y \\leq 25, x, y \\in \\mathbb{Z}\\}\n$$\nand let $T$ be the set of triangles formed by picking three distinct points in $P$ (rotations, reflections, and translations count as distinct triangles). Compute the number of triangles in $T$ that have area larger than 300.",
+      "interaction": {
+        "type": "integer",
+        "correct": "436"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nLemma: The area of any triangle inscribed in an $a$ by $b$ rectangle is at most $\\frac{a b}{2}$. (Any triangle's area can be increased by moving one of its sides to a side of the rectangle). Given this, because any triangle in $T$ is inscribed in a $25 \\times 25$ square, we know that the largest possible area of a triangle is $\\frac{25^{2}}{2}$, and any triangle which does not use the full range of $x$ or $y$-values will have area no more than $\\frac{25 \\cdot 24}{2}=300$.\n\nThere are $4 \\cdot 25=100$ triangles of maximal area: pick a side of the square and pick one of the 26 vertices on the other side of our region; each triangle with three vertices at the corners of the square is double-counted once. To get areas between $\\frac{25 \\cdot 24}{2}$ and $\\frac{25 \\cdot 25}{2}$, we need to pick a vertex of the square $((0,0)$ without loss of generality), as well as $(25, y)$ and $(x, 25)$. By Shoelace, this has area $\\frac{25^{2}-x y}{2}$, and since $x$ and $y$ must both be integers, there are $d(n)$ ways to get an area of $\\frac{25^{2}-n}{2}$ in this configuration, where $d(n)$ denotes the number of divisors of $n$.\n\nSince we can pick any of the four vertices to be our corner, there are then $4 d(n)$ triangles of area $\\frac{25^{2}-n}{2}$ for $1 \\leq n \\leq 24$. So, we compute the answer to be\n$$\n\\begin{aligned}\n|P| & =100+4(d(1)+\\ldots+d(24)) \\\\\n& =4 \\sum_{k \\leq 24}\\left\\lfloor\\frac{24}{k}\\right\\rfloor \\\\\n& =100+4(24+12+8+6+4+4+3+3+2 \\cdot 4+1 \\cdot 12) \\\\\n& =436\n\\end{aligned}\n$$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    }
+  ]
 }

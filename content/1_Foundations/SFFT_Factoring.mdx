@@ -1,6 +1,7 @@
 ---
 id: sfft-factoring
 title: Simon's Favorite Factoring Trick
+frequency: 1
 author: Siddhant Arora
 description: Adding constants to factors multi-variable equations
 prerequisites: []
@@ -54,8 +55,6 @@ prerequisites: []
   </Resource>
 </Resources>
 
-## Overview
-
 As you may have experienced, factoring is key to simplifying an equation and making key conclusions about a problem. This is particularly true when the equation involves solely integers (also called *diophantine equations*).
 
 However, we run into a caveat as some equations are difficult to factor into *nice* numbers in just their given state. For instance, it is not immediately obvious how to factor:
@@ -85,8 +84,6 @@ $=(m + 1)(n + 1) + 5$
 By splitting the $6$ into $1$ and $5$ we are able to factor the equation! Generally, **SFFT** can be formalized as follows:
 
 > The equation: $xy+jx+ky=a$, can be factored as $(x+k)(y+j)=a+jk$
-
-
 
 We will now consider more examples into how even adding a constant can help factor such equations:
 
@@ -119,7 +116,6 @@ Perhaps one of the most prominent use-cases of **SFFT** is in dealing with integ
 > $mn + m + n = 17$
 
 Factor by adding $1$ to both sides:
-
 
 $(m + 1)(n + 1) = 18$
 

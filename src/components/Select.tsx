@@ -3,8 +3,7 @@ import Select from 'react-select';
 import { useDarkMode } from '../context/DarkModeContext';
 export default function StyledSelect(props) {
   const darkMode = useDarkMode();
-  const portalTarget =
-    typeof document !== 'undefined' ? document.body : null;
+  const portalTarget = typeof document !== 'undefined' ? document.body : null;
   return (
     <Select
       menuPortalTarget={portalTarget}

@@ -200,6 +200,79 @@
       "solutionMetadata": {
         "kind": "none"
       }
+    },
+    {
+      "uniqueId": "harvard-mit-mathematics-tournament-0il6",
+      "name": "Harvard-MIT Mathematics Tournament #0il6",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Mathematics Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "3D Shapes",
+        "Other 3D problems",
+        "Solid Geometry"
+      ],
+      "statement": "Problem:\n\nFour spheres, each of radius $r$, lie inside a regular tetrahedron with side length $1$ such that each sphere is tangent to three faces of the tetrahedron and to the other three spheres. Find $r$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nLet $O$ be the center of the sphere that is tangent to the faces $ABC$, $ABD$, and $BCD$. Let $P, Q$ be the feet of the perpendiculars from $O$ to $ABC$ and $ABD$ respectively. Let $R$ be the foot of the perpendicular from $P$ to $AB$. Then, $OPRQ$ is a quadrilateral such that $\\angle P$, $\\angle Q$ are right angles and $OP = OQ = r$. Also, $\\angle R$ is the dihedral angle between faces $ABC$ and $ABD$, so $\\cos \\angle R = 1/3$. We can then compute $QR = \\sqrt{2} r$, so $BR = \\sqrt{6} r$. Hence, $1 = AB = 2(\\sqrt{6} r) + 2r = 2r(\\sqrt{6} + 1)$, so $r = (\\sqrt{6} - 1)/10$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "harvard-mit-mathematics-tournament-0ia4",
+      "name": "Harvard-MIT Mathematics Tournament #0ia4",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Mathematics Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Solid Geometry",
+        "Volume"
+      ],
+      "statement": "Problem:\nTake a clay sphere of radius $13$, and drill a circular hole of radius $5$ through its center. Take the remaining \"bead\" and mold it into a new sphere. What is this sphere's radius?",
+      "interaction": {
+        "type": "integer",
+        "correct": "12"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nLet $r$ be the radius of the sphere. We take cross sections of the bead perpendicular to the line of the drill and compare them to cross sections of the sphere at the same distance from its center. At a height $h$, the cross section of the sphere is a circle with radius $\\sqrt{r^{2}-h^{2}}$ and thus area $\\pi\\left(r^{2}-h^{2}\\right)$. At the same height, the cross section of the bead is an annulus with outer radius $\\sqrt{13^{2}-h^{2}}$ and inner radius $5$, for an area of $\\pi\\left(13^{2}-h^{2}\\right)-\\pi\\left(5^{2}\\right)=\\pi\\left(12^{2}-h^{2}\\right)$ (since $13^{2}-5^{2}=12^{2}$). Thus, if $r=12$, the sphere and the bead will have the same cross-sectional area $\\pi\\left(12^{2}-h^{2}\\right)$ for $|h| \\leq 12$ and $0$ for $|h|>12$. Since all the cross sections have the same area, the two clay figures then have the same volume. And certainly there is only one value of $r$ for which the two volumes are equal, so $r=12$ is the answer."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "harvard-mit-mathematics-tournament-0ipl",
+      "name": "Harvard-MIT Mathematics Tournament #0ipl",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Mathematics Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Circles",
+        "Other 3D problems",
+        "Plane Geometry",
+        "Solid Geometry"
+      ],
+      "statement": "Problem:\nSuppose we have an (infinite) cone $\\mathcal{C}$ with apex $A$ and a plane $\\pi$. The intersection of $\\pi$ and $\\mathcal{C}$ is an ellipse $\\mathcal{E}$ with major axis $BC$, such that $B$ is closer to $A$ than $C$, and $BC = 4$, $AC = 5$, $AB = 3$. Suppose we inscribe a sphere in each part of $\\mathcal{C}$ cut up by $\\mathcal{E}$ with both spheres tangent to $\\mathcal{E}$. What is the ratio of the radii of the spheres (smaller to larger)?",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nAnswer: $\\sqrt{\\frac{1}{3}}$\n\nIt can be seen that the points of tangency of the spheres with $\\mathcal{E}$ must lie on its major axis due to symmetry. Hence, we consider the two-dimensional cross-section with plane $ABC$. Then the two spheres become the incentre and the excentre of the triangle $ABC$, and we are looking for the ratio of the inradius to the exradius. Let $s$, $r$, $r_{a}$ denote the semiperimeter, inradius, and exradius (opposite to $A$) of the triangle $ABC$. We know that the area of $ABC$ can be expressed as both $rs$ and $r_{a}(s - |BC|)$, and so $\\frac{r}{r_{a}} = \\frac{s - |BC|}{s}$. For the given triangle, $s = 6$ and $a = 4$, so the required ratio is $\\frac{1}{3}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
     }
   ]
 }

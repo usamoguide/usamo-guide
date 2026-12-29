@@ -1,0 +1,306 @@
+{
+  "MODULE_ID": "binomial-theorem-p2",
+  "practice": [
+    {
+      "uniqueId": "harvard-mit-mathematics-tournament-0it0",
+      "name": "Harvard-MIT Mathematics Tournament #0it0",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Mathematics Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Algebraic properties of binomial coefficients",
+        "Combinatorics",
+        "Sequences and Series"
+      ],
+      "statement": "Problem:\nDetermine the value of $\\lim_{n \\rightarrow \\infty} \\sum_{k=0}^{n} \\binom{n}{k}^{-1}$.",
+      "interaction": {
+        "type": "integer",
+        "correct": "2"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nLet $S_{n}$ denote the sum in the limit. For $n \\geq 1$, we have $S_{n} \\geq \\binom{n}{0}^{-1} + \\binom{n}{n}^{-1} = 2$.\n\nOn the other hand, for $n \\geq 3$, we have\n$$\nS_{n} = \\binom{n}{0}^{-1} + \\binom{n}{1}^{-1} + \\binom{n}{n-1}^{-1} + \\binom{n}{n}^{-1} + \\sum_{k=2}^{n-2} \\binom{n}{k}^{-1} \\leq 2 + \\frac{2}{n} + (n-3) \\binom{n}{2}^{-1}\n$$\nwhich goes to $2$ as $n \\rightarrow \\infty$. Therefore, $S_{n} \\rightarrow 2$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-2014-0jkc",
+      "name": "HMMT 2014 #0jkc",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT 2014",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Algebraic properties of binomial coefficients",
+        "Combinatorics",
+        "Polynomial interpolation: Newton, Lagrange"
+      ],
+      "statement": "Problem:\nLet $f(n)$ and $g(n)$ be polynomials of degree $2014$ such that $f(n)+(-1)^{n} g(n)=2^{n}$ for $n=1,2, \\ldots, 4030$. Find the coefficient of $x^{2014}$ in $g(x)$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nAnswer: $\\frac{3^{2014}}{2^{2014} \\cdot 2014!}$\n\nDefine the polynomial functions $h_{1}$ and $h_{2}$ by $h_{1}(x)=f(2 x)+g(2 x)$ and $h_{2}(x)=f(2 x-1)-g(2 x-1)$. Then, the problem conditions tell us that $h_{1}(x)=2^{2 x}$ and $h_{2}(x)=2^{2 x-1}$ for $x=1,2, \\ldots, 2015$.\n\nBy the Lagrange interpolation formula, the polynomial $h_{1}$ is given by\n$$\nh_{1}(x)=\\sum_{i=1}^{2015} 2^{2 i} \\prod_{\\substack{j=1 \\\\ i \\neq j}}^{2015} \\frac{x-j}{i-j}\n$$\n\nSo the coefficient of $x^{2014}$ in $h_{1}(x)$ is\n$$\n\\sum_{i=1}^{2015} 2^{2 i} \\prod_{\\substack{j=1 \\\\ i \\neq j}}^{2015} \\frac{1}{i-j}=\\frac{1}{2014!} \\sum_{i=1}^{2015} 2^{2 i}(-1)^{2015-i}\\binom{2014}{i-1}=\\frac{4 \\cdot 3^{2014}}{2014!}\n$$\n\nwhere the last equality follows from the binomial theorem. By a similar argument, the coefficient of $x^{2014}$ in $h_{2}(x)$ is $\\frac{2 \\cdot 3^{2014}}{2014!}$.\n\nWe can write $g(x)=\\frac{1}{2}\\left(h_{1}(x / 2)-h_{2}((x+1) / 2)\\right)$. So, the coefficient of $x^{2014}$ in $g(x)$ is\n\n$$\n\\frac{1}{2}\\left(\\frac{4 \\cdot 3^{2014}}{2^{2014} \\cdot 2014!}-\\frac{2 \\cdot 3^{2014}}{2^{2014} \\cdot 2014!}\\right)=\\frac{3^{2014}}{2^{2014} \\cdot 2014!}\n$$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "irl-abooklet-2025-07xn",
+      "name": "IRL_ABooklet_2025 #07xn",
+      "url": "https://usamoguide.com/",
+      "source": "IRL_ABooklet_2025",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Algebraic properties of binomial coefficients",
+        "Combinatorics",
+        "Sequences and Series"
+      ],
+      "statement": "$$\n2 \\sum_{k=0}^{n} \\binom{2n}{k} (n-k) = \\binom{2n}{n+1} (n+1), \\ n = 1, 2, \\dots\n$$\nand find the value of\n$$\n\\sum_{k=0}^{n} k \\binom{2n}{k}.\n$$",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nRecall the identity\n$$\n(b+1) \\binom{a}{b+1} = \\binom{a}{b} (a-b)\n$$\nwhich follows directly from the definition of the binomial coefficients. Using this with $a = 2n$ and $b = k$, we obtain\n$$\n2 \\binom{2n}{k} (n-k) = \\binom{2n}{k} (2n-k) - k \\binom{2n}{k} = (k+1) \\binom{2n}{k+1} - k \\binom{2n}{k}.\n$$\n\nDefining $a_k = k \\binom{2n}{k}$, we obtain\n$$\n\\begin{align*} \n2 \\sum_{k=0}^{n} \\binom{2n}{k} (n-k) &= \\sum_{k=0}^{n} (a_{k+1} - a_k) \\\\\n&= (a_1 - a_0) + (a_2 - a_1) + \\dots + (a_n - a_{n-1}) + (a_{n+1} - a_n) \\\\\n&= a_{n+1} - a_0 = (n+1) \\binom{2n}{n+1}.\n\\end{align*}\n$$\n\nTo prove the second identity, recall that\n$$\nb \\binom{a}{b} = a \\binom{a-1}{b-1}\n$$\nwhich again follows easily from the definition. Using this identity with $a = 2n$ and $b = k$, we obtain\n$$\n\\sum_{k=1}^{n} k \\binom{2n}{k} = 2n \\sum_{k=1}^{n} \\binom{2n-1}{k-1} = 2n \\sum_{k=0}^{n-1} \\binom{2n-1}{k} = 2n \\sum_{j=1}^{n} \\binom{2n-1}{n-j}\n$$\nSince $\\binom{2n-1}{n-j} = \\binom{2n-1}{n-1+j}$ for $j = 1, 2, \\dots, n$, we have\n$$\n2 \\sum_{j=1}^{n} \\binom{2n-1}{n-j} = \\sum_{j=1}^{n} \\binom{2n-1}{n-j} + \\sum_{j=1}^{n} \\binom{2n-1}{n-1+j} = \\sum_{k=0}^{2n-1} \\binom{2n-1}{k} = 2^{2n-1}.\n$$\nIt follows that\n$$\n\\sum_{k=1}^{n} k \\binom{2n}{k} = n \\cdot 2^{2n-1}.\n$$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "49th-international-mathematical-olympiad-spain-06qb",
+      "name": "49th International Mathematical Olympiad Spain #06qb",
+      "url": "https://usamoguide.com/",
+      "source": "49th International Mathematical Olympiad Spain",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic properties of binomial coefficients",
+        "Combinatorics",
+        "Induction / smoothing",
+        "Inverses mod n"
+      ],
+      "statement": "Let $n$ be a positive integer. Show that the numbers\n$$\n\\binom{2^{n}-1}{0}, \\quad\\binom{2^{n}-1}{1}, \\quad\\binom{2^{n}-1}{2}, \\quad \\ldots, \\quad\\binom{2^{n}-1}{2^{n-1}-1}\n$$\nare congruent modulo $2^{n}$ to $1,3,5, \\ldots, 2^{n}-1$ in some order.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nIt is well-known that all these numbers are odd. So the assertion that their remainders $(\\bmod\\ 2^{n})$ make up a permutation of $\\{1,3, \\ldots, 2^{n}-1\\}$ is equivalent just to saying that these remainders are all distinct. We begin by showing that\n$$\n\\begin{equation*}\n\\binom{2^{n}-1}{2 k}+\\binom{2^{n}-1}{2 k+1} \\equiv 0\\left(\\bmod 2^{n}\\right) \\quad \\text{ and } \\quad\\binom{2^{n}-1}{2 k} \\equiv(-1)^{k}\\binom{2^{n-1}-1}{k}\\left(\\bmod 2^{n}\\right) . \\tag{1}\n\\end{equation*}\n$$\nThe first relation is immediate, as the sum on the left is equal to $\\binom{2^{n}}{2 k+1}=\\frac{2^{n}}{2 k+1}\\binom{2^{n}-1}{2 k}$, hence is divisible by $2^{n}$. The second relation:\n$$\n\\binom{2^{n}-1}{2 k}=\\prod_{j=1}^{2 k} \\frac{2^{n}-j}{j}=\\prod_{i=1}^{k} \\frac{2^{n}-(2 i-1)}{2 i-1} \\cdot \\prod_{i=1}^{k} \\frac{2^{n-1}-i}{i} \\equiv(-1)^{k}\\binom{2^{n-1}-1}{k} \\quad\\left(\\bmod 2^{n}\\right) .\n$$\nThis prepares ground for a proof of the required result by induction on $n$. The base case $n=1$ is obvious. Assume the assertion is true for $n-1$ and pass to $n$, denoting $a_{k}=\\binom{2^{n-1}-1}{k}$, $b_{m}=\\binom{2^{n}-1}{m}$. The induction hypothesis is that all the numbers $a_{k}\\left(0 \\leq k<2^{n-2}\\right)$ are distinct $\\left(\\bmod 2^{n-1}\\right)$; the claim is that all the numbers $b_{m}\\left(0 \\leq m<2^{n-1}\\right)$ are distinct $\\left(\\bmod 2^{n}\\right)$.\nThe congruence relations (1) are restated as\n$$\n\\begin{equation*}\nb_{2 k} \\equiv(-1)^{k} a_{k} \\equiv-b_{2 k+1} \\quad\\left(\\bmod 2^{n}\\right) \\tag{2}\n\\end{equation*}\n$$\nShifting the exponent in the first relation of (1) from $n$ to $n-1$ we also have the congruence $a_{2 i+1} \\equiv-a_{2 i}\\left(\\bmod 2^{n-1}\\right)$. We hence conclude:\nIf, for some $j, k<2^{n-2}, a_{k} \\equiv-a_{j}\\left(\\bmod 2^{n-1}\\right)$, then $\\{j, k\\}=\\{2 i, 2 i+1\\}$ for some $i$.\nThis is so because in the sequence $\\left(a_{k}: k<2^{n-2}\\right)$ each term $a_{j}$ is complemented to $0\\left(\\bmod 2^{n-1}\\right)$ by only one other term $a_{k}$, according to the induction hypothesis.\nFrom (2) we see that $b_{4 i} \\equiv a_{2 i}$ and $b_{4 i+3} \\equiv a_{2 i+1}\\left(\\bmod 2^{n}\\right)$. Let\n$$\nM=\\{m: 0 \\leq m<2^{n-1}, m \\equiv 0 \\text{ or } 3(\\bmod 4)\\}, \\quad L=\\{l: 0 \\leq l<2^{n-1}, l \\equiv 1 \\text{ or } 2(\\bmod 4)\\} .\n$$\nThe last two congruences take on the unified form\n$$\n\\begin{equation*}\nb_{m} \\equiv a_{\\lfloor m / 2\\rfloor} \\quad\\left(\\bmod 2^{n}\\right) \\quad \\text{ for all } \\quad m \\in M \\tag{4}\n\\end{equation*}\n$$\nThus all the numbers $b_{m}$ for $m \\in M$ are distinct $\\left(\\bmod 2^{n}\\right)$ because so are the numbers $a_{k}$ (they are distinct $\\left(\\bmod 2^{n-1}\\right)$, hence also $\\left.\\left(\\bmod 2^{n}\\right)\\right)$.\nEvery $l \\in L$ is paired with a unique $m \\in M$ into a pair of the form $\\{2 k, 2 k+1\\}$. So (2) implies that also all the $b_{l}$ for $l \\in L$ are distinct $\\left(\\bmod 2^{n}\\right)$. It remains to eliminate the possibility that $b_{m} \\equiv b_{l}\\left(\\bmod 2^{n}\\right)$ for some $m \\in M, l \\in L$.\nSuppose that such a situation occurs. Let $m^{\\prime} \\in M$ be such that $\\{m^{\\prime}, l\\}$ is a pair of the form $\\{2 k, 2 k+1\\}$, so that (see (2)) $b_{m^{\\prime}} \\equiv-b_{l}\\left(\\bmod 2^{n}\\right)$. Hence $b_{m^{\\prime}} \\equiv-b_{m}\\left(\\bmod 2^{n}\\right)$. Since both $m^{\\prime}$ and $m$ are in $M$, we have by (4) $b_{m^{\\prime}} \\equiv a_{j}, b_{m} \\equiv a_{k}\\left(\\bmod 2^{n}\\right)$ for $j=\\left\\lfloor m^{\\prime} / 2\\right\\rfloor, k=\\lfloor m / 2\\rfloor$.\nThen $a_{j} \\equiv-a_{k}\\left(\\bmod 2^{n}\\right)$. Thus, according to $(3), j=2 i, k=2 i+1$ for some $i$ (or vice versa). The equality $a_{2 i+1} \\equiv-a_{2 i}\\left(\\bmod 2^{n}\\right)$ now means that $\\binom{2^{n-1}-1}{2 i}+\\binom{2^{n-1}-1}{2 i+1} \\equiv 0\\left(\\bmod 2^{n}\\right)$. However, the sum on the left is equal to $\\binom{2^{n-1}}{2 i+1}$. A number of this form cannot be divisible by $2^{n}$. This is a contradiction which concludes the induction step and proves the result.\n\n## Solution 2\n\nWe again proceed by induction, writing for brevity $N=2^{n-1}$ and keeping notation $a_{k}=\\binom{N-1}{k}, b_{m}=\\binom{2 N-1}{m}$. Assume that the result holds for the sequence $\\left(a_{0}, a_{1}, a_{2}, \\ldots, a_{N / 2-1}\\right)$. In view of the symmetry $a_{N-1-k}=a_{k}$ this sequence is a permutation of $\\left(a_{0}, a_{2}, a_{4}, \\ldots, a_{N-2}\\right)$. So the induction hypothesis says that this latter sequence, taken $(\\bmod N)$, is a permutation of $(1,3,5, \\ldots, N-1)$. Similarly, the induction claim is that $\\left(b_{0}, b_{2}, b_{4}, \\ldots, b_{2 N-2}\\right)$, taken $(\\bmod 2 N)$, is a permutation of $(1,3,5, \\ldots, 2 N-1)$.\nIn place of the congruence relations (2) we now use the following ones,\n$$\n\\begin{equation*}\nb_{4 i} \\equiv a_{2 i}(\\bmod N) \\quad \\text{ and } \\quad b_{4 i+2} \\equiv b_{4 i}+N(\\bmod 2 N) \\tag{5}\n\\end{equation*}\n$$\nGiven this, the conclusion is immediate: the first formula of (5) together with the induction hypothesis tells us that $\\left(b_{0}, b_{4}, b_{8}, \\ldots, b_{2 N-4}\\right)(\\bmod N)$ is a permutation of $(1,3,5, \\ldots, N-1)$. Then the second formula of (5) shows that $\\left(b_{2}, b_{6}, b_{10}, \\ldots, b_{2 N-2}\\right)(\\bmod N)$ is exactly the same permutation; moreover, this formula distinguishes $(\\bmod 2 N)$ each $b_{4 i}$ from $b_{4 i+2}$.\nConsequently, these two sequences combined represent $(\\bmod 2 N)$ a permutation of the sequence $(1,3,5, \\ldots, N-1, N+1, N+3, N+5, \\ldots, N+N-1)$, and this is precisely the induction claim.\nNow we prove formulas (5); we begin with the second one. Since $b_{m+1}=b_{m} \\cdot \\frac{2 N-m-1}{m+1}$,\n$$\nb_{4 i+2}=b_{4 i} \\cdot \\frac{2 N-4 i-1}{4 i+1} \\cdot \\frac{2 N-4 i-2}{4 i+2}=b_{4 i} \\cdot \\frac{2 N-4 i-1}{4 i+1} \\cdot \\frac{N-2 i-1}{2 i+1} .\n$$\nThe desired congruence $b_{4 i+2} \\equiv b_{4 i}+N$ may be multiplied by the odd number ( $4 i+1$ ) ( $2 i+1$ ), giving rise to a chain of successively equivalent congruences:\n$$\n\\begin{aligned}\nb_{4 i}(2 N-4 i-1)(N-2 i-1) & \\equiv\\left(b_{4 i}+N\\right)(4 i+1)(2 i+1) & & (\\bmod 2 N), \\\\\nb_{4 i}(2 i+1-N) & \\equiv\\left(b_{4 i}+N\\right)(2 i+1) & & (\\bmod 2 N), \\\\\n\\left(b_{4 i}+2 i+1\\right) N & \\equiv 0 & & (\\bmod 2 N) ;\n\\end{aligned}\n$$\nand the last one is satisfied, as $b_{4 i}$ is odd. This settles the second relation in (5).\nThe first one is proved by induction on $i$. It holds for $i=0$. Assume $b_{4 i} \\equiv a_{2 i}(\\bmod 2 N)$ and consider $i+1$ :\n$$\nb_{4 i+4}=b_{4 i+2} \\cdot \\frac{2 N-4 i-3}{4 i+3} \\cdot \\frac{2 N-4 i-4}{4 i+4} ; \\quad a_{2 i+2}=a_{2 i} \\cdot \\frac{N-2 i-1}{2 i+1} \\cdot \\frac{N-2 i-2}{2 i+2} .\n$$\nBoth expressions have the fraction $\\frac{N-2 i-2}{2 i+2}$ as the last factor. Since $2 i+2<N=2^{n-1}$, this fraction reduces to $\\ell / m$ with $\\ell$ and $m$ odd. In showing that $b_{4 i+4} \\equiv a_{2 i+2}(\\bmod 2 N)$, we may ignore this common factor $\\ell / m$. Clearing other odd denominators reduces the claim to\n$$\nb_{4 i+2}(2 N-4 i-3)(2 i+1) \\equiv a_{2 i}(N-2 i-1)(4 i+3) \\quad(\\bmod 2 N)\n$$\nBy the inductive assumption (saying that $b_{4 i} \\equiv a_{2 i}(\\bmod 2 N)$ ) and by the second relation of (5), this is equivalent to\n$$\n\\left(b_{4 i}+N\\right)(2 i+1) \\equiv b_{4 i}(2 i+1-N) \\quad(\\bmod 2 N)\n$$\na congruence which we have already met in the preceding proof a few lines above. This completes induction (on $i$ ) and the proof of (5), hence also the whole solution."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "irl-abooklet-2025-07xz",
+      "name": "IRL_ABooklet_2025 #07xz",
+      "url": "https://usamoguide.com/",
+      "source": "IRL_ABooklet_2025",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Algebraic properties of binomial coefficients",
+        "Combinatorics",
+        "Polynomial operations"
+      ],
+      "statement": "Prove that\n$$\n2 \\sum_{k=0}^{n} \\binom{2n}{k} = \\binom{2n}{n} + 2^{2n}, \\ n = 1, 2, \\dots\n$$\nProve also that\n$$\n2 \\sum_{k=0}^{n} \\binom{2n}{k} (-1)^k = \\binom{2n}{n} (-1)^n, \\ n = 1, 2, \\dots\n$$",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nBy the binomial expansion\n$$\n(1 + t)^m = \\sum_{k=0}^{m} \\binom{m}{k} t^k,\n$$\nfor any positive integer $m$ and any $t$. In particular, taking $t = 1$ and $m = 2n$, and using $\\binom{2n}{k} = \\binom{2n}{2n-k}$ we have\n$$\n\\begin{aligned}\n2^{2n} &= \\sum_{k=0}^{2n} \\binom{2n}{k} = \\sum_{k=0}^{n} \\binom{2n}{k} + \\sum_{k=n+1}^{2n} \\binom{2n}{2n-k} \\\\\n&= \\sum_{k=0}^{n} \\binom{2n}{k} + \\sum_{j=0}^{n-1} \\binom{2n}{j} = 2 \\sum_{k=0}^{n} \\binom{2n}{k} - \\binom{2n}{n},\n\\end{aligned}\n$$\nwhence the first identity.\n\nSimilarly, working with $t = -1$ we get\n$$\n\\begin{aligned}\n0 &= (1-1)^{2n} = \\sum_{k=0}^{2n} (-1)^k \\binom{2n}{k} \\\\\n&= \\sum_{k=0}^{n} (-1)^k \\binom{2n}{k} + \\sum_{k=n+1}^{2n} (-1)^{2n-k} \\binom{2n}{k} \\\\\n&= \\sum_{k=0}^{n} (-1)^k \\binom{2n}{k} + \\sum_{j=0}^{n-1} (-1)^j \\binom{2n}{j} \\\\\n&= 2 \\sum_{k=0}^{n} (-1)^k \\binom{2n}{k} - (-1)^n \\binom{2n}{n},\n\\end{aligned}\n$$\ngiving that second sum."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "croatiancompetitions2011-04al",
+      "name": "CroatianCompetitions2011 #04al",
+      "url": "https://usamoguide.com/",
+      "source": "CroatianCompetitions2011",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic properties of binomial coefficients",
+        "Combinatorics",
+        "Enumeration with symmetry",
+        "Modular Arithmetic"
+      ],
+      "statement": "Let $n$ be a positive integer. Prove that there is an odd number of odd numbers among the numbers\n$$\n\\binom{2n+1}{1}, \\binom{2n+1}{2}, \\dots, \\binom{2n+1}{k}, \\dots, \\binom{2n+1}{n}.\n$$",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nLet us consider the binomial coefficients $\\binom{2n+1}{k}$ for $1 \\leq k \\leq n$.\n\nRecall that $\\binom{2n+1}{k}$ is odd if and only if, in the binary representation, every bit of $k$ is less than or equal to the corresponding bit of $2n+1$ (Lucas' theorem).\n\nBut we can use a parity argument:\n\nThe sum of all binomial coefficients for a given $m$ is $2^m$:\n$$\n\\sum_{k=0}^{2n+1} \\binom{2n+1}{k} = 2^{2n+1}.\n$$\n\nBut we are interested in the parity of $\\binom{2n+1}{k}$ for $1 \\leq k \\leq n$.\n\nNote that $\\binom{2n+1}{k} = \\binom{2n+1}{2n+1-k}$, so the sequence is symmetric about $k = n+\\frac{1}{2}$.\n\nFor $k = 0$ and $k = 2n+1$, $\\binom{2n+1}{0} = \\binom{2n+1}{2n+1} = 1$ (odd).\n\nLet $S$ be the set $\\{\\binom{2n+1}{1}, \\binom{2n+1}{2}, \\dots, \\binom{2n+1}{n}\\}$.\n\nLet $T$ be the set $\\{\\binom{2n+1}{n+1}, \\dots, \\binom{2n+1}{2n}\\}$.\n\nSince $\\binom{2n+1}{k} = \\binom{2n+1}{2n+1-k}$, the set $S$ and $T$ have the same number of odd elements.\n\nNow, the total number of odd binomial coefficients in the row $2n+1$ is a power of $2$ (Lucas' theorem):\n\nLet $2n+1$ in binary have $d$ ones, then the number of odd binomial coefficients is $2^d$.\n\nBut $\\binom{2n+1}{0}$ and $\\binom{2n+1}{2n+1}$ are both $1$ (odd), so the number of odd binomial coefficients among $k=1$ to $2n$ is $2^d - 2$.\n\nSince $S$ and $T$ are symmetric, the number of odd binomial coefficients in $S$ is $\\frac{2^d - 2}{2} = 2^{d-1} - 1$.\n\nBut $2^{d-1} - 1$ is odd for $d \\geq 1$.\n\nTherefore, there is an odd number of odd numbers among $\\binom{2n+1}{1}, \\dots, \\binom{2n+1}{n}$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "czech-slovak-polish-match-04x3",
+      "name": "Czech-Slovak-Polish Match #04x3",
+      "url": "https://usamoguide.com/",
+      "source": "Czech-Slovak-Polish Match",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic properties of binomial coefficients",
+        "Combinatorics",
+        "Inverses mod n",
+        "Modular Arithmetic"
+      ],
+      "statement": "Determine all prime numbers $p$, such that the number\n$$\n\\binom{p}{1}^2 + \\binom{p}{2}^2 + \\dots + \\binom{p}{p-1}^2\n$$\nis divisible by $p^3$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nWe start from the observation that for $k = 1, 2, \\dots, p$ we have\n$$\n\\binom{p-1}{k-1} \\equiv \\pm 1 \\pmod{p}. \\qquad (1)\n$$\nTo see this, note that\n$$\np-1 \\equiv -1 \\pmod{p},\n$$\n$$\np-2 \\equiv -2 \\pmod{p},\n$$\n$$ \\vdots \\qquad \\vdots $$\n$$\nk \\equiv -(p-k) \\pmod{p},\n$$\nhence, multiplying,\n$$\n\\frac{(p-1)!}{(k-1)!} \\equiv \\pm(p-k)! \\pmod{p}\n$$\nand (1) follows. This can be written in an equivalent form\n$$\n\\frac{k}{p} \\binom{p}{k} \\equiv \\pm 1 \\pmod{p},\n$$\nwhich implies that\n$$\n\\binom{p}{k} = p \\cdot \\frac{a_k p \\pm 1}{k},\n$$\nfor some integer $a_k$. Therefore, if $p$ satisfies the given conditions, we have\n$$\np \\mid \\sum_{k=1}^{p-1} \\frac{(a_k p \\pm 1)^2}{k^2},\n$$\nor $p \\mid \\sum_{k=1}^{p-1} 1/k^2$, where by $1/m$ we understand the unique integer $1 \\le l \\le p-1$ satisfying $ml \\equiv 1 \\pmod{p}$. Now observe that $1/k^2 \\equiv (1/k)^2 \\pmod{p}$ and\n$$\n\\sum_{k=1}^{p-1} \\frac{1}{k^2} \\equiv \\sum_{k=1}^{p-1} k^2 = \\frac{p(p-1)(2p-1)}{6} \\pmod{p},\n$$\nwhich is divisible by $p$ if and only if $p \\ge 5$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "chkmo-06kn",
+      "name": "CHKMO #06kn",
+      "url": "https://usamoguide.com/",
+      "source": "CHKMO",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic properties of binomial coefficients",
+        "Combinatorics",
+        "Divisibility / Factorization",
+        "Modular Arithmetic"
+      ],
+      "statement": "Find the number of nonnegative integers $k$, $0 \\le k \\le 2188$, such that $\\binom{2188}{k}$ is divisible by $2188$.\n(Note that the binomial coefficient is defined by $\\binom{n}{r} = \\frac{n!}{r!(n-r)!}$.)",
+      "interaction": {
+        "type": "integer",
+        "correct": "2146"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nThe answer is $2146$.\n\nNote that $2188 = 4 \\times 547$, where $547$ is a prime. So $2188 = 40_{(547)}$ (base $547$ representation). Let $k = \\overline{ab}_{(547)}$. If $k$ is not divisible by $547$, then $b > 0$. By Lucas' theorem,\n$$\n\\binom{2188}{k} = \\binom{40_{(547)}}{\\overline{ab}_{(547)}} \\equiv \\binom{4}{a}\\binom{0}{b} = 0 \\pmod{547}.\n$$\nThis shows $\\binom{2188}{k}$ is divisible by $547$. If $547 \\mid k$, then $b=0$ and $a \\le 4$. By Lucas' theorem,\n$$\n\\binom{2188}{k} = \\binom{40_{(547)}}{\\overline{a0}_{(547)}} \\equiv \\binom{4}{a}\\binom{0}{0} = \\binom{4}{a} \\not\\equiv 0 \\pmod{547}.\n$$\nThis shows $\\binom{2188}{k}$ is not divisible by $547$.\n\nNext, let $N$ be the highest power of $2$ dividing $\\binom{2188}{k}$. Using binary representation, we have $2188 = 100010001100_{(2)}$. By Kummer's theorem, $N$ is the number of carries when $k$ is added to $2188-k$ in base $2$.\n\nFirstly, $\\binom{2188}{k}$ is odd if and only if $N = 0$. This holds if and only if $a_j$ is $0$ whenever the corresponding digits of $2188$ in binary representation are $0$. In other words, $k = \\overline{a000b000cd00}_{(2)}$. There are $2^4 = 16$ such numbers.\n\nSecondly, $\\binom{2188}{k}$ is even and is not divisible by $4$ if and only if $N = 1$. This holds if and only if $k$ has the form $\\overline{0100a000bc00}_{(2)}$, $\\overline{a0000100bc00}_{(2)}$, $\\overline{a000b000c010}_{(2)}$. There are $2^3 \\times 3 = 24$ such numbers.\n\nFinally, $\\binom{2188}{0} = \\binom{2188}{2188} = 1$ are odd, while $4 \\mid \\binom{2188}{547}, \\binom{2188}{1094}, \\binom{2188}{1641}$ since $547 = \\overline{001000100011}_{(2)}$, $1094 = \\overline{010001000110}_{(2)}$, $1641 = \\overline{011001101001}_{(2)}$. Therefore, the final answer is\n$$\n2189 - 5 - 16 - 24 + 2 = 2146.\n$$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "imo-2019-shortlisted-problems-06v9",
+      "name": "IMO 2019 Shortlisted Problems #06v9",
+      "url": "https://usamoguide.com/",
+      "source": "IMO 2019 Shortlisted Problems",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic properties of binomial coefficients",
+        "Combinatorics",
+        "Induction / smoothing"
+      ],
+      "statement": "The infinite sequence $a_{0}, a_{1}, a_{2}, \\ldots$ of (not necessarily different) integers has the following properties: $0 \\leqslant a_{i} \\leqslant i$ for all integers $i \\geqslant 0$, and\n$$\n\\binom{k}{a_{0}}+\\binom{k}{a_{1}}+\\cdots+\\binom{k}{a_{k}}=2^{k}\n$$\nfor all integers $k \\geqslant 0$.\nProve that all integers $N \\geqslant 0$ occur in the sequence (that is, for all $N \\geqslant 0$, there exists $i \\geqslant 0$ with $a_{i}=N$ ).",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nWe prove by induction on $k$ that every initial segment of the sequence, $a_{0}, a_{1}, \\ldots, a_{k}$, consists of the following elements (counted with multiplicity, and not necessarily in order), for some $\\ell \\geqslant 0$ with $2 \\ell \\leqslant k+1$ :\n$$\n0,1, \\ldots, \\ell-1, \\quad 0,1, \\ldots, k-\\ell .\n$$\nFor $k=0$ we have $a_{0}=0$, which is of this form. Now suppose that for $k=m$ the elements $a_{0}, a_{1}, \\ldots, a_{m}$ are $0,0,1,1,2,2, \\ldots, \\ell-1, \\ell-1, \\ell, \\ell+1, \\ldots, m-\\ell-1, m-\\ell$ for some $\\ell$ with $0 \\leqslant 2 \\ell \\leqslant m+1$. It is given that\n$$\n\\binom{m+1}{a_{0}}+\\binom{m+1}{a_{1}}+\\cdots+\\binom{m+1}{a_{m}}+\\binom{m+1}{a_{m+1}}=2^{m+1},\n$$\nwhich becomes\n$$\n\\begin{aligned}\n\\left(\\binom{m+1}{0}+\\binom{m+1}{1}\\right. & \\left.+\\cdots+\\binom{m+1}{\\ell-1}\\right) \\\\\n& +\\left(\\binom{m+1}{0}+\\binom{m+1}{1}+\\cdots+\\binom{m+1}{m-\\ell}\\right)+\\binom{m+1}{a_{m+1}}=2^{m+1}\n\\end{aligned}\n$$\nor, using $\\binom{m+1}{i}=\\binom{m+1}{m+1-i}$, that\n$$\n\\begin{aligned}\n\\left(\\binom{m+1}{0}+\\binom{m+1}{1}\\right. & \\left.+\\cdots+\\binom{m+1}{\\ell-1}\\right) \\\\\n& +\\left(\\binom{m+1}{m+1}+\\binom{m+1}{m}+\\cdots+\\binom{m+1}{\\ell+1}\\right)+\\binom{m+1}{a_{m+1}}=2^{m+1}\n\\end{aligned}\n$$\nOn the other hand, it is well known that\n$$\n\\binom{m+1}{0}+\\binom{m+1}{1}+\\cdots+\\binom{m+1}{m+1}=2^{m+1},\n$$\nand so, by subtracting, we get\n$$\n\\binom{m+1}{a_{m+1}}=\\binom{m+1}{\\ell} .\n$$\nFrom this, using the fact that the binomial coefficients $\\binom{m+1}{i}$ are increasing for $i \\leqslant \\frac{m+1}{2}$ and decreasing for $i \\geqslant \\frac{m+1}{2}$, we conclude that either $a_{m+1}=\\ell$ or $a_{m+1}=m+1-\\ell$. In either case, $a_{0}, a_{1}, \\ldots, a_{m+1}$ is again of the claimed form, which concludes the induction.\nAs a result of this description, any integer $N \\geqslant 0$ appears as a term of the sequence $a_{i}$ for some $0 \\leqslant i \\leqslant 2 N$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "nineteenth-imar-mathematical-competition-0cf0",
+      "name": "Nineteenth IMAR Mathematical Competition #0cf0",
+      "url": "https://usamoguide.com/",
+      "source": "Nineteenth IMAR Mathematical Competition",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Algebraic properties of binomial coefficients",
+        "Combinatorics",
+        "Complex numbers"
+      ],
+      "statement": "Given a non-negative integer $n$, let $\\sum_{k=0}^{2n} a_k X^k$ be the standard power expansion of the polynomial $\\sum_{k=0}^{n} \\binom{n}{k}^2 (X+1)^{2k} (X-1)^{2(n-k)}$. The coefficients $a_{2k+1}$ all vanish since the polynomial is invariant under the change $X \\mapsto -X$. Show that the $a_{2k}$ are all positive.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nLeaving aside the trivial cases $n=0$ and $n=1$, assume $n \\ge 2$. The conclusion follows from the fact that the polynomial under consideration,\n\n$$\nf = \\sum_{k=0}^{n} \\binom{n}{k}^2 (X+1)^{2k} (X-1)^{2(n-k)},\n$$\nis expressible as a sum of $n+1$ polynomials of the form $(b_k X^2 + c_k)^n$, where the $b_k$ and the $c_k$ are all non-negative real numbers and at least $n-1$ products $b_k c_k$ are positive; this latter then implies that the even powers of $X$ all occur in the expansion with a positive coefficient. In particular, the fact that the odd rank coefficients in the standard expansion all vanish comes for free.\n\nLet $S$ be the set of $(n+1)$-st roots of unity and recall that, if $k$ and $\\ell$ are integers in the range $0$ through $n$, then the sum $\\sum_{\\omega \\in S} \\omega^k \\bar{\\omega}^\\ell$ vanishes, unless $k=\\ell$ in which case it is equal to $n+1$.\n\n$$\n\\begin{align*}\nf &= \\frac{1}{n+1} \\sum_{k=0}^{n} \\sum_{\\ell=0}^{n} \\binom{n}{k} \\binom{n}{\\ell} (X+1)^{k+\\ell} (X-1)^{2n-k-\\ell} \\sum_{\\omega \\in S} \\omega^k \\bar{\\omega}^{\\ell} \\\\\n&= \\frac{1}{n+1} \\sum_{\\omega \\in S} \\left( \\sum_{k=0}^{n} \\binom{n}{k} \\omega^k (X+1)^k (X-1)^{n-k} \\right) \\\\\n&\\qquad \\cdot \\left( \\sum_{\\ell=0}^{n} \\binom{n}{\\ell} \\bar{\\omega}^{\\ell} (X+1)^{\\ell} (X-1)^{n-\\ell} \\right) \\\\\n&= \\frac{1}{n+1} \\sum_{\\omega \\in S} (\\omega(X+1) + X-1)^n (\\bar{\\omega}(X+1) + X-1)^n \\\\\n&= \\frac{1}{n+1} \\sum_{\\omega \\in S} \\left( (2+\\omega+\\bar{\\omega})X^2 + 2 - \\omega - \\bar{\\omega} \\right)^n.\n\\end{align*}\n$$\n\nFinally, since each $\\omega + \\bar{\\omega}$ is a real number whose absolute value does not exceed $2$ and $\\omega + \\bar{\\omega} < 2$ for at least $n-1$ roots $\\omega \\neq \\pm 1$, each summand above is a polynomial of the desired form. This completes the proof."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "2010-eighth-imar-mathematical-competition-0b6p",
+      "name": "2010 Eighth IMAR MATHEMATICAL COMPETITION #0b6p",
+      "url": "https://usamoguide.com/",
+      "source": "2010 Eighth IMAR MATHEMATICAL COMPETITION",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic properties of binomial coefficients",
+        "Combinatorics",
+        "Divisibility / Factorization",
+        "Induction / smoothing"
+      ],
+      "statement": "Let $r$ be a positive integer and let $N_r$ be the smallest positive integer such that the numbers\n$$\n\\frac{N_r}{n+r} \\binom{2n}{n}, \\quad n = 0, 1, 2, \\dots,\n$$\nare all integers. Show that\n$$\nN_r = \\frac{r}{2} \\binom{2r}{r}.\n$$",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nWe first show that\n$$\nN_r \\le \\frac{r}{2} \\binom{2r}{r}\n$$\nby proving that\n$$\nK(n,r) = \\frac{r}{2(n+r)} \\binom{2n}{n} \\binom{2r}{r}\n$$\nis an integer for all $n \\ge 0$ and $r \\ge 1$. Notice that\n$$\nK(0, r) = \\binom{2r-1}{r} \\quad \\text{and} \\quad K(n, 1) = \\frac{1}{n+1} \\binom{2n}{n},\n$$\nthe latter being a Catalan number, so $K(0, r)$ and $K(n, 1)$ are integers for all $n$ and $r$.\nNext, the recurrence relation (which will be proved at the end of the solution)\n$$\nK(n, r + 1) - K(n + 1, r) = 2K(n, 1)K(0, r)\n$$\nshows by induction on $r$ that $K(n, r)$ is indeed an integer for all $n$ and $r$.\nSuppose now that, for some $r$, $N_r < M_r = \\frac{r}{2} \\binom{2r}{r}$. The integer $N_r$ is the least common multiple, over all $n \\ge 0$, of the denominators of the numbers $\\frac{1}{n+r} \\binom{2n}{n}$ when written in lowest terms. By the argument above, $M_r$ is a multiple of all these denominators. Hence $N_r$ divides $M_r$. By the definition of $N_r$, any prime $p$ that divides $M_r/N_r$ also divides $K(n, r)$ for each $n \\ge 0$. Since $K(n, s+1) = K(n+1, s) + 2K(n, 1)K(0, s)$, induction on $m$ shows that $p$ divides $K(n, m)$ for all $n \\ge 0$ and $m \\ge r$.\nNow choose $k$ such that $p^k \\ge r$. Since $p$ divides $\\binom{p^k}{j}$, $j = 1, 2, \\dots, p^k - 1$, the identity $\\binom{2n}{n} = \\sum_{j=1}^n \\binom{n}{j}^2$ yields $\\binom{2p^k}{p^k} \\equiv 2 \\pmod{p}$. Therefore $p$ does not divide $\\frac{1}{2}\\binom{2p^k}{p^k} = K(0, p^k)$. This contradicts the preceding paragraph, so $N_r = \\frac{r}{2}\\binom{2r}{r}$ for all $r$.\n\nTo prove the recurrence relation, notice that\n$$\n\\binom{2m+2}{m+1} = 2\\binom{2m+1}{m} = 2\\frac{2m+1}{m+1}\\binom{2m}{m},\n$$\nto get\n$$\n\\begin{align*}\nK(n, r + 1) - K(n + 1, r) &= \\\\\n&\\frac{r+1}{2(n+r+1)} \\binom{2n}{n} \\binom{2r+2}{r+1} - \\frac{r}{2(n+r+1)} \\binom{2n+2}{n+1} \\binom{2r}{r} = \\\\\n&\\frac{1}{n+r+1} \\binom{2n}{n} \\binom{2r}{r} \\left(2r+1 - r\\frac{2n+1}{n+1}\\right) = \\\\\n&\\frac{1}{n+1} \\binom{2n}{n} \\binom{2r}{r} = 2K(n, 1)K(0, r).\n\\end{align*}"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "46th-mongolian-mathematical-olympiad-09b6",
+      "name": "46th Mongolian Mathematical Olympiad #09b6",
+      "url": "https://usamoguide.com/",
+      "source": "46th Mongolian Mathematical Olympiad",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic properties of binomial coefficients",
+        "Combinatorics",
+        "Equations and Inequalities",
+        "Linear and quadratic inequalities"
+      ],
+      "statement": "Let $t$, $k$, $m$ be positive integers and $t > \\sqrt{km}$. Prove that\n$$\n\\binom{2m}{0} + \\binom{2m}{1} + \\dots + \\binom{2m}{m-t-1} < \\frac{2^{2m}}{2k}\n$$",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\n**Lemma.** For all integers $0 \\le t, s \\le m$ such that $t + s \\le m$, $\\frac{\\binom{2m}{m-s}}{\\binom{2m}{m-t-s}} > \\frac{t^2}{m}$.\n\n**Proof of lemma.**\n$$\n\\begin{aligned}\nA &= \\frac{\\binom{2m}{m-s}}{\\binom{2m}{m-t-s}} = \\frac{(m-t-s)!(m+t+s)!}{(m-s)!(m+s)!} = \\\\\n&= \\left( \\frac{(m+t+1)(m+t+2)\\dots(m+t+s)}{(m-t-s+1)(m-t-s+2)\\dots(m-s)} \\right) = \\\\\n&= \\left(1 + \\frac{t+2s}{m-t-s+1}\\right) \\left(1 - \\frac{t+2s}{m-t-s+2}\\right) \\dots \\left(1 + \\frac{t+2s}{m-s}\\right).\n\\end{aligned}\n$$\nUsing the $(m - t - s + 1) < (m - t - s + 2) < \\dots < (m - s)$ and Bernoulli's inequality:\n$$\nA \\ge \\left(1 + \\frac{t+2s}{m-s}\\right)^t > 1 + \\left(\\frac{t+2s}{m-s}\\right)t > \\frac{t^2}{m}.\n$$\n\nThis completes the proof of lemma.\n\nLet us compare the sum\n$$\n\\binom{2m}{0} + \\binom{2m}{1} + \\dots + \\binom{2m}{m-t-1}\n$$\nwith the sum\n$$\n\\binom{2m}{t} + \\binom{2m}{t+1} + \\dots + \\binom{2m}{m-1} \\quad (1).\n$$\nSum in (1) is clearly less than $\\frac{2^{2m}}{2}$. $t \\le [\\sqrt{km}]$ implies $\\frac{t^2}{m} \\le k$ and we have $\\binom{2m}{m-t-1} \\le \\frac{1}{2}\\binom{2m}{m-1}$. Similarly, $\\binom{2m}{m-t-2} \\le \\frac{1}{k}\\binom{2m}{m-2}$, $\\dots$, $\\binom{2m}{0}\\frac{1}{k}\\binom{2m}{t}$.\n\nHence we get that,\n$$\n\\binom{2m}{0} + \\binom{2m}{1} + \\dots + \\binom{2m}{m-t-1} < \\frac{1}{k} \\left( \\binom{2m}{t} + \\binom{2m}{t+1} + \\dots + \\binom{2m}{m-1} \\right) < \\frac{2^{2m}}{2k}.\n$$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    }
+  ]
+}

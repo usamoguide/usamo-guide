@@ -1,4 +1,301 @@
 {
   "MODULE_ID": "function-basics-p2",
-  "practice": []
+  "practice": [
+    {
+      "uniqueId": "hmmt-november-2024-0l19",
+      "name": "HMMT November 2024 #0l19",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT November 2024",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Intermediate Algebra",
+        "Polynomial operations",
+        "Polynomials"
+      ],
+      "statement": "Problem:\nLet $f(x) = x^{2} + 6x + 6$. Compute the greatest real number $x$ such that $f(f(f(f(f(x))))) = 0$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nObserve that $f(x) = (x+3)^2 - 3$. Now, we claim that\n\nClaim 1. $f^{k}(x) = (x+3)^{2^{k}} - 3$ for all positive integers $k$.\n\nProof. We use induction. The base case $k=1$ is clear. To show the inductive step, note that $f^{k}(x) = (x+3)^{2^{k}} - 3$ implies\n\n$$\nf^{k+1}(x) = f(f^{k}(x)) = f((x+3)^{2^{k}} - 3) = (((x+3)^{2^{k}} - 3) + 3)^2 - 3 = (x+3)^{2^{k+1}} - 3\n$$\n\nThus, if $r$ is a real root of $f^{6}$, then $(r+3)^{64} = 3$, so $r+3 = \\pm \\sqrt[64]{3}$, and hence $r = \\pm \\sqrt[64]{3} - 3$. The largest value of $r$ is thus $\\sqrt[64]{3} - 3$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "harvard-mit-mathematics-tournament-0ib6",
+      "name": "Harvard-MIT Mathematics Tournament #0ib6",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT Mathematics Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Intermediate Algebra",
+        "Quadratic functions",
+        "Sequences and Series"
+      ],
+      "statement": "Problem:\nLet $f(x) = x^{2} + x^{4} + x^{6} + x^{8} + \\cdots$, for all real $x$ such that the sum converges. For how many real numbers $x$ does $f(x) = x$?",
+      "interaction": {
+        "type": "integer",
+        "correct": "2"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nClearly $x = 0$ works. Otherwise, we want $x = \\dfrac{x^{2}}{1 - x^{2}}$, or $x^{2} + x - 1 = 0$. Discard the negative root (since the sum doesn't converge there), but $\\dfrac{-1 + \\sqrt{5}}{2}$ works, for a total of 2 values."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "china-mathematical-competition-03ok",
+      "name": "China Mathematical Competition #03ok",
+      "url": "https://usamoguide.com/",
+      "source": "China Mathematical Competition",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Equations and Inequalities",
+        "Intermediate Algebra",
+        "Linear and quadratic inequalities",
+        "Quadratic functions"
+      ],
+      "statement": "Suppose a quadratic function $f(x) = a x^2 + b x + c$ ($a, b, c \\in \\mathbb{R}$, and $a \\neq 0$) satisfies the following conditions:\n(1) When $x \\in \\mathbb{R}$, $f(x-4) = f(2-x)$ and $f(x) \\ge x$.\n(2) When $x \\in (0, 2)$, $f(x) \\le \\left(\\frac{x+1}{2}\\right)^2$.\n(3) The minimum value of $f(x)$ on $\\mathbb{R}$ is $0$.\nFind the maximal $m$ ($m > 1$) such that there exists $t \\in \\mathbb{R}$, $f(x+t) \\le x$ holds so long as $x \\in [1, m]$.",
+      "interaction": {
+        "type": "integer",
+        "correct": "9"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSince $f(x-4) = f(2-x)$ for $x \\in \\mathbb{R}$, it is known that the quadratic function $f(x)$ has $x = -1$ as its axis of symmetry. By condition (3), we know that $f(x)$ opens upward, that is, $a > 0$. Hence\n$$\nf(x) = a(x+1)^2 \\quad (a > 0).\n$$\nBy condition (1), we get $f(1) \\ge 1$ and by (2), $f(1) \\le \\left(\\frac{1+1}{2}\\right)^2 = 1$. It follows that $f(1) = 1$, i.e. $a(1+1)^2 = 1$. So $a = \\frac{1}{4}$.\nThereby, $f(x) = \\frac{1}{4}(x+1)^2$.\n\n---\n\nSince the graph of the parabola $f(x) = \\frac{1}{4}(x+1)^2$ opens upward, and a graph of $y = f(x+t)$ can be obtained by translating that of $f(x)$ by $t$ units. If we want the graph of $y = f(x+t)$ to lie under the graph of $y = x$ when $x \\in [1, m]$, and $m$ to be maximal, then $1$ and $m$ should be two roots of an equation with respect to $x$.\n$$\n\\frac{1}{4}(x+t+1)^2 = x. \\qquad \\textcircled{1}\n$$\nSubstituting $x = 1$ into (1), we get $t = 0$ or $t = -4$.\nWhen $t = 0$, substituting it into (1), we get $x_1 = x_2 = 1$ (in contradiction with $m > 1$).\nWhen $t = -4$, substituting it into (1), we get $x_1 = 1$, and $x_2 = 9$; and so $m = 9$.\nMoreover, when $t = -4$, for any $x \\in [1, 9]$, we have always\n$$\n(x-1)(x-9) \\le 0 \\\\\n\\Leftrightarrow \\frac{1}{4}(x-4+1)^2 \\le x,\n$$\nthat is\n$$\nf(x-4) \\le x.\n$$\nTherefore, the maximum value of $m$ is $9$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-february-2024-0l2n",
+      "name": "HMMT February 2024 #0l2n",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT February 2024",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Intermediate Algebra",
+        "Polynomial interpolation: Newton, Lagrange",
+        "Polynomials"
+      ],
+      "statement": "Problem:\nLet $f(x)$ be a quotient of two quadratic polynomials. Given that $f(n) = n^{3}$ for all $n \\in \\{1,2,3,4,5\\}$, compute $f(0)$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nLet $f(x) = \\frac{p(x)}{q(x)}$. Then, $x^{3} q(x) - p(x)$ has $1,2,3,4,5$ as roots. Therefore, WLOG, let\n\n$$\nx^{3} q(x) - p(x) = (x-1)(x-2)(x-3)(x-4)(x-5) = x^{5} - 15 x^{4} + 85 x^{3} - \\ldots\n$$\n\nThus, $q(x) = x^{2} - 15 x + 85$, so $q(0) = 85$. Plugging $x = 0$ in the above equation also gives $-p(0) = -120$. Hence, the answer is $\\frac{120}{85} = \\frac{24}{17}$.\n\nRemark. From the solution above, it is not hard to see that the unique $f$ that satisfies the problem is\n$$\nf(x) = \\frac{225 x^{2} - 274 x + 120}{x^{2} - 15 x + 85}\n$$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "harvard-mit-november-tournament-0j0t",
+      "name": "Harvard-MIT November Tournament #0j0t",
+      "url": "https://usamoguide.com/",
+      "source": "Harvard-MIT November Tournament",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Intermediate Algebra",
+        "Quadratic functions"
+      ],
+      "statement": "Problem:\nLet $f(x) = -x^{2} + 10x - 20$. Find the sum of all $2^{2010}$ solutions to\n$$\n\\underbrace{f(f(\\ldots(x) \\ldots))}_{2010\\ f\\text{~s}} = 2.\n$$",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nAnswer: $5 \\cdot 2^{2010}$\n\nDefine $g(x) = f(f(\\ldots(x) \\ldots))$.\n\nWe calculate:\n$$\nf(10-x) = -(10-x)^{2} + 10(10-x) - 20 = -100 + 20x - x^{2} + 100 - 10x - 20 = -x^{2} + 10x - 20 = f(x).\n$$\nThis implies that $g(10-x) = g(x)$. So if $g(x) = 2$, then $g(10-x) = 2$.\n\nMoreover, we can calculate $f(5) = -25 + 50 - 20 = 5$, so $g(5) = 5 \\neq 2$.\n\nThus the possible solutions to $g(x) = 2$ can be grouped into pairs, $\\left(x_{1}, 10-x_{1}\\right), \\left(x_{2}, 10-x_{2}\\right), \\ldots$\n\nThe sum of the members of each pair is $10$, and there are $2^{2009}$ pairs, so the sum is\n$$\n10 \\cdot 2^{2009} = 5 \\cdot 2^{2010}\n$$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "canadian-mathematical-olympiad-03hp",
+      "name": "Canadian Mathematical Olympiad #03hp",
+      "url": "https://usamoguide.com/",
+      "source": "Canadian Mathematical Olympiad",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Functions",
+        "Precalculus",
+        "Trigonometric functions"
+      ],
+      "statement": "Problem:\nA function $f(x)$ is periodic if there is a positive number $p$ such that $f(x+p)=f(x)$ for all $x$. For example, $\\sin x$ is periodic with period $2 \\pi$. Is the function $\\sin \\left(x^{2}\\right)$ periodic? Prove your assertion.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\nSuppose $\\sin(x^2)$ is periodic with period $p > 0$. Then for all $x$, we have\n$$\n\\sin((x+p)^2) = \\sin(x^2).\n$$\nThis means\n$$\n(x+p)^2 = x^2 + 2xp + p^2,\n$$\nso\n$$\n\\sin(x^2 + 2xp + p^2) = \\sin(x^2).\n$$\nTherefore, for all $x$,\n$$\n\\sin(x^2 + 2xp + p^2) - \\sin(x^2) = 0.\n$$\nBut $\\sin(a) = \\sin(b)$ if and only if $a - b = 2\\pi k$ or $a + b = 2\\pi k$ for some integer $k$.\n\nConsider the first possibility:\n$$\nx^2 + 2xp + p^2 - x^2 = 2xp + p^2 = 2\\pi k\n$$\nfor some integer $k$ depending on $x$. But for $x$ real, $2xp + p^2$ can take all real values as $x$ varies, so this is only possible if $p = 0$, which is not allowed (since $p > 0$).\n\nAlternatively, consider the second possibility:\n$$\nx^2 + 2xp + p^2 + x^2 = 2x^2 + 2xp + p^2 = 2\\pi k\n$$\nAgain, as $x$ varies, $2x^2 + 2xp + p^2$ takes all real values, so this is not possible for all $x$.\n\nTherefore, $\\sin(x^2)$ is not periodic."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "hmmt-february-0jps",
+      "name": "HMMT February #0jps",
+      "url": "https://usamoguide.com/",
+      "source": "HMMT February",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Combinatorics",
+        "Games / greedy algorithms",
+        "Intermediate Algebra"
+      ],
+      "statement": "Problem:\n\nConsider the function $z(x, y)$ describing the paraboloid\n$$\nz = (2x - y)^2 - 2y^2 - 3y.\n$$\nArchimedes and Brahmagupta are playing a game. Archimedes first chooses $x$. Afterwards, Brahmagupta chooses $y$. Archimedes wishes to minimize $z$ while Brahmagupta wishes to maximize $z$. Assuming that Brahmagupta will play optimally, what value of $x$ should Archimedes choose?",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nAnswer: $-\\frac{3}{8}$\n\nViewing $x$ as a constant and completing the square, we find that\n$$\n\\begin{aligned}\nz & = 4x^2 - 4x y + y^2 - 2y^2 - 3y \\\\\n  & = -y^2 - (4x + 3) y + 4x^2 \\\\\n  & = -\\left(y + \\frac{4x + 3}{2}\\right)^2 + \\left(\\frac{4x + 3}{2}\\right)^2 + 4x^2\n\\end{aligned}\n$$\nBrahmagupta wishes to maximize $z$, so regardless of the value of $x$, he will pick $y = -\\frac{4x + 3}{2}$. The expression for $z$ then simplifies to\n$$\nz = 8x^2 + 6x + \\frac{9}{4}\n$$\nArchimedes knows this and will therefore pick $x$ to minimize the above expression. By completing the square, we find that $x = -\\frac{3}{8}$ minimizes $z$.\n\nAlternatively, note that $z$ is convex in $x$ and concave in $y$, so we can use the minimax theorem to switch the order of moves. If Archimedes goes second, he will set $x = \\frac{y}{2}$ to minimize $z$, so Brahmagupta will maximize $-2y^2 - 3y$ by setting $y = -\\frac{3}{4}$. Thus Archimedes should pick $x = -\\frac{3}{8}$, as above."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "22nd-philippine-mathematical-olympiad-0b20",
+      "name": "22nd Philippine Mathematical Olympiad #0b20",
+      "url": "https://usamoguide.com/",
+      "source": "22nd Philippine Mathematical Olympiad",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Algebraic Expressions",
+        "Equations and Inequalities",
+        "Intermediate Algebra",
+        "Linear and quadratic inequalities"
+      ],
+      "statement": "Problem:\n\nA fixed point of a function $f$ is a value of $x$ for which $f(x)=x$. Let $f$ be the quadratic function defined by $f(x)=x^{2}-c x+c$ where $c \\in \\mathbb{R}$. Find, in interval notation, the set consisting of all values of $c$ for which $f \\circ f$ has four distinct fixed points.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nSolution:\n\nFirst, observe that both $x=c$ and $x=1$ are fixed points of $f$, and thus fixed points of $f \\circ f$. Indeed, a fixed point of $f$ is a value of $x$ such that $f(x)-x=0$, and we have $f(x)-x = x^{2}-(c+1)x+c = (x-1)(x-c)$. Moreover, $(f \\circ f)(x)-x$ is a quartic polynomial in $x$, and its roots are the fixed points of $f \\circ f$. Thus, it follows that $(f \\circ f)(x)-x = (x-1)(x-c)g(x)$ for some quadratic polynomial $g$. Explicitly solving gives us $(f \\circ f)(x)-x = (x-c)(x-1)\\left(x^{2}-(c-1)x+1\\right)$.\n\nThus, we need only $x^{2}-(c-1)x+1$ to have two distinct roots, neither of which is equal to $c$ or $1$. This means that $(c-1)^{2}-4>0$, i.e. $(c+1)(c-3)>0$. Thus, we want $c<-1$ or $c>3$. We check now that $1$ and $c$ are not roots: we get if $x=1$, $x^{2}-(c-1)x+1=3-c \\neq 0$ (since $c \\neq 3$) and if $x=c$, $x^{2}-(c-1)x+1=c+1 \\neq 0$ since $c \\neq -1$.\n\nThus, all $c \\in (-\\infty,-1) \\cup (3,+\\infty)$ work."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "winter-mathematical-competition-038m",
+      "name": "Winter Mathematical Competition #038m",
+      "url": "https://usamoguide.com/",
+      "source": "Winter Mathematical Competition",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Equations and Inequalities",
+        "Intermediate Algebra",
+        "Linear and quadratic inequalities",
+        "Quadratic functions"
+      ],
+      "statement": "The functions $f(x) = 2x^2 + 2x - 4$ and $g(x) = x^2 - x + 2$ are given. Find all real values of $x$ such that:\n\na) $\\frac{f(x)}{g(x)}$ is a positive integer;\n\nb) the inequality $\\sqrt{f(x)} + \\sqrt{g(x)} \\ge \\sqrt{2}$ holds.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\na) *Hint.* Set $\\frac{f(x)}{g(x)} = k$, where $k$ is a positive integer. Then $(2-k)x^2 + (2+k)x - 2(2+k) = 0$ and use the fact that the discriminant of this quadratic equation is nonnegative.\n\n*Answer.* $x = \\frac{-3+\\sqrt{33}}{2}, \\frac{-3-\\sqrt{33}}{2}, 2$.\n\nb) *Answer.* $x \\in (-\\infty, -2] \\cup [1, +\\infty)$."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "74th-romanian-mathematical-olympiad-0cgt",
+      "name": "74th Romanian Mathematical Olympiad #0cgt",
+      "url": "https://usamoguide.com/",
+      "source": "74th Romanian Mathematical Olympiad",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Calculus",
+        "Derivatives",
+        "Differential Calculus",
+        "Functions"
+      ],
+      "statement": "Let $f : [0, 1] \\to (0, \\infty)$ be a continuous function on $[0, 1]$, and\n$$A = \\int_{0}^{1} f(t) \\, dt.$$\na) Show that the function $F : [0, 1] \\to [0, A]$, defined for any $x \\in [0, 1]$ by\n$$\nF(x) = \\int_{0}^{x} f(t) \\, dt,\n$$\n\nis invertible, with a differentiable inverse.\n\nb) Show that the equation\n$$\n\\int_{0}^{x} f(t) \\, dt = \\int_{g(x)}^{1} f(t) \\, dt\n$$\nwhere $g$ is a function $[0, 1] \\to [0, 1]$, has a unique solution $g(x)$ for each $x \\in [0, 1]$, and express $g(x)$ in terms of $F$ and $F^{-1}$.\n\nc) Show that $g$ is differentiable, strictly decreasing, and has a unique fixed point $c \\in [0, 1]$. Compute $g'(c)$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\na) Because $f$ is continuous, $F$ is continuous and differentiable, with $F'(x) = f(x) > 0$, for any $x \\in [0, 1]$. Hence, $F$ is strictly increasing, and thus injective. Being continuous, $F$ has the intermediate value property, and since $F(0) = 0$ and $F(1) = A$, $F$ is surjective. Thus, $F$ is bijective, hence invertible. Also, because $F'(x) = f(x) > 0$ for any $x \\in [0, 1]$, $F^{-1}$ is differentiable, with\n$$\n(F^{-1})'(x) = \\frac{1}{f(F^{-1}(x))}, \\quad \\text{for any } x \\in [0, A].\n$$\n\nb) The equality in the statement $\\int_{0}^{x} f(t) \\, dt = \\int_{g(x)}^{1} f(t) \\, dt$ becomes $F(x) = F(1) - F(g(x)) = A - F(g(x))$, or, equivalently, $F(g(x)) = A - F(x)$, for any $x \\in [0, 1]$.\nThe function $F$ being increasing, it follows that $A - F(x) \\in [0, A]$, for any $x \\in [0, 1]$, so that the function $g : [0, 1] \\to [0, 1]$, defined by $g(x) = F^{-1}(A - F(x))$ for any $x \\in [0, 1]$, is well defined and unique satisfying (1).\n\nc) Since the functions $F$ and $F^{-1}$ are differentiable, the function $g$ defined above is also differentiable, and\n$$\ng'(x) = \\frac{(A - F(x))'}{f(F^{-1}(A - F(x)))} = \\frac{-f(x)}{f(F^{-1}(A - F(x)))}, \\quad \\text{for any } x \\in [0, 1]. \\quad (2)\n$$\nThe function $g$ is strictly decreasing, and so has a unique fixed point $c \\in [0, 1]$.\nFor this we have: $2F(c) = F(c) + F(g(c)) = A$, so that $F(c) = \\frac{1}{2} \\cdot A$ and $c = F^{-1}(\\frac{1}{2} \\cdot A)$.\n\nBecause $g$ is differentiable, the limit\n$$\n\\lim_{x \\to c} \\frac{g(x) - c}{x - c} = \\lim_{x \\to c} \\frac{g(x) - g(c)}{x - c} = g'(c),\n$$\nexists and is equal to\n$$\ng'(c) = \\frac{-f(c)}{f(F^{-1}(A - F(c)))} = \\frac{-f(c)}{f(c)} = -1.\n$$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "algebra-algebraic-expressions-functional-equations-auto-0244",
+      "name": "Berkeley Math Circle #0hpg",
+      "url": "https://usamoguide.com/",
+      "source": "Berkeley Math Circle",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Functional Equations",
+        "Quadratic functions"
+      ],
+      "statement": "Problem:\nFind all functions $f: \\mathbb{R} \\rightarrow \\mathbb{R}$ which satisfy\n$$\nf(x+y)=f(x-y)+4 x y\n$$\nfor all real numbers $x$ and $y$.",
+      "interaction": {
+        "type": "none"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "Solution:\nThe answer is the functions $f(x)=x^{2}+c$, where $c$ is a constant. It is easy to check that all such functions work, since\n$$\n(x+y)^{2}+c=(x-y)^{2}+c+4 x y\n$$\nis trivially true.\n\nNow, we prove these are the only functions. Put $x=y=\\frac{1}{2} a$ to obtain\n$$\nf(a)=f(0)+a^{2}\n$$\nfor all real numbers $a$, which implies the conclusion."
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    },
+    {
+      "uniqueId": "china-mathematical-competition-0444",
+      "name": "China Mathematical Competition #0444",
+      "url": "https://usamoguide.com/",
+      "source": "China Mathematical Competition",
+      "difficulty": "Hard",
+      "isStarred": false,
+      "tags": [
+        "Intermediate Algebra",
+        "Quadratic functions"
+      ],
+      "statement": "Suppose the domain of function $f(x)$ is $D = (-\\infty, 0) \\cup (0, +\\infty)$ and there is $f(x) = \\frac{f(1) \\cdot x^2 + f(2) \\cdot x - 1}{x}$ for any $x \\in D$. Then the sum of all the zeros of $f(x)$ is ______.",
+      "interaction": {
+        "type": "integer",
+        "correct": "-4"
+      },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "## Solution 1\n\nLet $x_1, x_2$ and we get\n$$\n\\begin{align*}\nf(1) &= f(1) + f(2) - 1, \\\\\nf(2) &= 2f(1) + f(2) - \\frac{1}{2},\n\\end{align*}\n$$\nand the solutions are $f(2) = 1$, $f(1) = \\frac{1}{4}$. Therefore,\n$$\nf(x) = \\frac{1}{x} \\cdot \\left( \\frac{1}{4}x^2 + x - 1 \\right) \\quad (x \\neq 0).\n$$\nLet $f(x) = 0$ and we get $x = -2 \\pm 2\\sqrt{2}$, so the sum of all the zeros of $f(x) = 0$ is $-4$. $\\square$"
+      },
+      "solutionMetadata": {
+        "kind": "none"
+      }
+    }
+  ]
 }
