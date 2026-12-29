@@ -1,0 +1,101 @@
+{
+  "MODULE_ID": "bounding-techniques",
+  "practice": [
+    {
+      "uniqueId": "bounding-techniques-custom-01",
+      "name": "The Least Weighted Sum",
+      "url": "https://usamoguide.com/",
+      "source": "Custom",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": ["AM-GM", "Integers"],
+      "statement": "Positive integers $a$ and $b$ satisfy $ab=840$. What is the least possible value of $2a+3b$?",
+      "interaction": { "type": "integer", "correct": "142" },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "By AM-GM, $(2a+3b)^2\\ge 4(2a)(3b)=20160$. Since $141^2=19881<20160$, the integer $2a+3b$ is at least 142.\n\nTo reach 142, look for values of $2a$ and $3b$ close to 71. The pair 70 and 72 gives $a=35$ and $b=24$. Their product is 840, so the minimum is $\\boxed{142}$."
+      },
+      "solutionMetadata": { "kind": "none" }
+    },
+    {
+      "uniqueId": "aime-2025ii-2",
+      "name": "Problem 2 (2025 AIME II)",
+      "url": "https://artofproblemsolving.com/wiki/index.php/2025_AIME_II_Problems/Problem_2",
+      "source": "AIME",
+      "difficulty": "Easy",
+      "isStarred": false,
+      "tags": ["Modular Arithmetic", "Divisibility / Factorization"],
+      "statement": "Which positive integers $n$ make $3(n+3)(n^2+9)$ divisible by $n+2$? Give their sum.",
+      "interaction": { "type": "integer", "correct": "49" },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "Modulo $n+2$ we have $n\\equiv -2$, so $3(n+3)(n^2+9)\\equiv 3\\cdot 1\\cdot 13=39$. The condition is equivalent to $n+2\\mid 39$. Since $n+2\\ge 3$, its only possible values are 3, 13, and 39. Subtracting 2 gives $n=1,11,37$, with sum $\\boxed{49}$."
+      },
+      "solutionMetadata": { "kind": "none" }
+    },
+    {
+      "uniqueId": "aime-2025i-4",
+      "name": "Problem 4 (2025 AIME I)",
+      "url": "https://artofproblemsolving.com/wiki/index.php/2025_AIME_I_Problems/Problem_4",
+      "source": "AIME",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": ["Factorization techniques", "Diophantine Equations"],
+      "statement": "How many ordered pairs of integers $(x,y)$ satisfy $12x^2-xy-6y^2=0$ with both $|x|\\le 100$ and $|y|\\le 100$?",
+      "interaction": { "type": "integer", "correct": "117" },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "Factor the left side as $(3x+2y)(4x-3y)$. The first factor vanishes at the integer pairs $(2t,-3t)$, where the coordinate bounds give $|t|\\le 33$. This yields 67 pairs. The second factor vanishes at $(3s,4s)$ with $|s|\\le 25$, giving 51 pairs.\n\nThe two lines meet only at $(0,0)$. Counting that pair once gives $67+51-1=\\boxed{117}$."
+      },
+      "solutionMetadata": { "kind": "none" }
+    },
+    {
+      "uniqueId": "bounding-techniques-custom-02",
+      "name": "When a Quadratic Is a Square",
+      "url": "https://usamoguide.com/",
+      "source": "Custom",
+      "difficulty": "Normal",
+      "isStarred": true,
+      "tags": ["Perfect Squares", "Inequalities"],
+      "statement": "Find the sum of all positive integers $n$ for which $n^2+11n+79$ is a perfect square.",
+      "interaction": { "type": "integer", "correct": "56" },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "For $n\\ge 1$, the expression exceeds $(n+5)^2$ by $n+54$ and falls short of $(n+9)^2$ by $7n+2$. Its positive square root, if integral, must be $n+k$ for $k=6,7,8$.\n\nExpanding $(n+k)^2=n^2+11n+79$ gives $(2k-11)n=79-k^2$. The three values of $k$ give $n=43,10,3$, respectively. All three are positive and satisfy the equation, so their sum is $\\boxed{56}$."
+      },
+      "solutionMetadata": { "kind": "none" }
+    },
+    {
+      "uniqueId": "aime-2026i-4",
+      "name": "Problem 4 (2026 AIME I)",
+      "url": "https://artofproblemsolving.com/wiki/index.php/2026_AIME_I_Problems/Problem_4",
+      "source": "AIME",
+      "difficulty": "Normal",
+      "isStarred": false,
+      "tags": ["Prime Factorization", "Integers"],
+      "statement": "How many different integers at most 100 can be written as $a+b+ab$, where $a$ and $b$ are distinct positive integers?",
+      "interaction": { "type": "integer", "correct": "70" },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "Adding 1 gives $m=(a+1)(b+1)\\le 101$. We need two distinct factors greater than 1. Write $m=pq$ with $p$ its smallest prime factor. Then $q\\ge p$, and equality occurs only for the prime square $p^2$, which has no eligible pair. Counting $q>p$ for each $p$ counts each eligible $m$ once.\n\nSince $p^2\\le 101$, the possibilities for $p$ are 2, 3, 5, and 7.\n\n- For $p=2$, every $q$ from 3 through 50 works (48 choices).\n- For $p=3$, the odd $q$ from 5 through 33 work (15 choices).\n- For $p=5$, the integers $5<q\\le 20$ with no prime factor below 5 are 7, 11, 13, 17, and 19 (5 choices).\n- For $p=7$, only 11 and 13 qualify in $7<q\\le 14$ (2 choices).\n\nThe count is $48+15+5+2=\\boxed{70}$."
+      },
+      "solutionMetadata": { "kind": "none" }
+    },
+    {
+      "uniqueId": "bounding-techniques-custom-03",
+      "name": "Three Distinct Denominators",
+      "url": "https://usamoguide.com/",
+      "source": "Custom",
+      "difficulty": "Hard",
+      "isStarred": true,
+      "tags": ["Diophantine Equations", "Inequalities"],
+      "statement": "How many triples of positive integers $x<y<z$ satisfy $\\frac{1}{x}+\\frac{1}{y}+\\frac{1}{z}=\\frac{1}{2}$?",
+      "interaction": { "type": "integer", "correct": "6" },
+      "solutionReveal": {
+        "mode": "inline",
+        "markdown": "The largest reciprocal is $1/x$, so $1/x<1/2<3/x$. Hence $x$ is 3, 4, or 5.\n\n- If $x=3$, then $1/y+1/z=1/6$, or $(y-6)(z-6)=36$. Both factors are positive, and $y<z$ makes $y-6$ strictly less than 6. The divisors 1, 2, 3, and 4 give $(y,z)=(7,42),(8,24),(9,18),(10,15)$.\n- If $x=4$, then $(y-4)(z-4)=16$. The smaller factor is a positive divisor below 4, so it is 1 or 2. The pairs are $(5,20)$ and $(6,12)$.\n- If $x=5$, then $1/y+1/z=3/10<2/y$. Thus $5<y<20/3$, forcing $y=6$. This gives $1/z=2/15$, so there is no integer $z$.\n\nThe three cases give $4+2+0=\\boxed{6}$ triples."
+      },
+      "solutionMetadata": { "kind": "none" }
+    }
+  ]
+}
