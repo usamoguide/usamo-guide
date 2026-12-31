@@ -1,20 +1,21 @@
 ---
-id: Catalan Numbers
+id: catalan-numbers
 title: Catalan Numbers
 author: Andrew Zhou
 description: All about Catalan Numbers
-prerequisites: ["optional-prereq-id"]
+prerequisites: ["advanced-counting"]
 ---
 
- ## The Intuition Behind Catalan Numbers
 
-What do binary trees, balanced brackets, and lattice paths about the line y=x have in common?
+## The Intuition Behind Catalan Numbers
+
+What do binary trees, balanced brackets, and lattice paths below the line y=x have in common?
 
 At first glance, they seem completely unrelated. But hidden beneath them is the same surprising pattern: the Catalan numbers.
 
 Catalan numbers count structured arrangements where every choice must respect a constraint—whether you're building a tree, matching brackets, or drawing a path.
 
-Follow along to learn what this constraint this and be prepared to develop a powerful tool that unlocks difficult problems by exploiting their underlying structure.
+Follow along to learn what this constraint is and be prepared to develop a powerful tool that unlocks difficult problems by exploiting their underlying structure.
 
 ## Formal Definitions and Notation
 
@@ -24,7 +25,7 @@ $$
 C_n = \frac{1}{n+1}\binom{2n}{n} = \frac{(2n)!}{(n+1)!n!}
 $$
 
-so the first few **Catalan numbers** are ($$C_0, C_1, C_2, C_3, C_4, C_5, ...$$) = ($$1,1,2,5,11,42$$)
+so the first few **Catalan numbers** are ($$C_0, C_1, C_2, C_3, C_4, C_5, ...$$) = ($$1,1,2,5,14,42$$)
 
 
 An alternative formula to compute **Catalan numbers** recursively is given by
@@ -36,13 +37,13 @@ $$
 
 Can you see why this is useful for many counting problems?
 
-But before we dive into the details, its important to first understand the concept of a **bijection**. Put simply, a **bijection** is a pairing between two sets where every element in one set matches exactly one element in the other, and nothing is left out.
+But before we dive into the details, it's important to first understand the concept of a **bijection**. Put simply, a **bijection** is a pairing between two sets where every element in one set matches exactly one element in the other, and nothing is left out.
 
 ### Classic Example 1
 
 >For any nonnegative integer n, find the number of lattice paths from (0,0) to (n,n) using only up moves and right moves, and never stepping above the x = y line.
 
-Try some small cases! When n = 0, clearly there are 0 such paths. When n = 1 there is 1, when n = 2, there are 2, when n = 3, there are 5, ...
+Try some small cases! When n = 0, there is 1 such path (the empty path). When n = 1 there is 1, when n = 2, there are 2, when n = 3, there are 5, ...
 
 Do you see a pattern? It seems as if the number is $$C_n$$.
 
@@ -67,9 +68,9 @@ Hence the number of good paths is $$\binom{2n}{n}$$ - $$\binom{2n}{n-1}$$. Simpl
 
 This problem is another example of the **Catalan numbers** coming up and signifying the same underlying structures. Can you see how we can relate this to the previous example?
 
-In fact, the answer is also $$C_n$$, because there is a **bijection** between the number of lattice paths from (0,0) to (n,n), not stepping above the **x=y** line and the number of expression containing n pairs of correctly matched parenthesis.
+In fact, the answer is also $$C_n$$, because there is a **bijection** between the number of lattice paths from (0,0) to (n,n), not stepping above the **x=y** line and the number of expressions containing n pairs of correctly matched parentheses.
 
-To see this, let us map each **(** to a step **R** and each **)** to a step **U**. So now each sequence of parenthesis corresponds to a string of letters. Now because the parethesis are correctly matched, the number of **R**s is always greater than or equal to the number of **U**s at any given point in this string. This guarentees that the lattice path corresponding to this string never cross the line **x=y**. Moreover, there are 0 **R**s and **U**s at the very start and n **R**s and **U**s at the very end, corresponding to starting at (0,0) and finishing at (n,n).
+To see this, let us map each **(** to a step **R** and each **)** to a step **U**. So now each sequence of parentheses corresponds to a string of letters. Now because the parentheses are correctly matched, the number of **R**s is always greater than or equal to the number of **U**s at any given point in this string. This guarantees that the lattice path corresponding to this string never crosses the line **x=y**. Moreover, there are 0 **R**s and **U**s at the very start and n **R**s and **U**s at the very end, corresponding to starting at (0,0) and finishing at (n,n).
 
 ### A Direct Application
 
@@ -77,10 +78,10 @@ To see this, let us map each **(** to a step **R** and each **)** to a step **U*
 >
 > Buzz Bunny is hopping up and down a set of stairs, one step at a time. In how many ways can Buzz Bunny start on the ground, make a sequence of $6$ hops, and end up back on the ground? (For example, one sequence of hops is up-up-down-down-up-down.)
 >
-> $\textbf{(A) }4\qquad\textbf{(B) }5\qquad\textbf{(C) }6\text\qquad\textbf{(D) }8\qquad\textbf{(E) }12$
+> $\textbf{(A) }4\qquad\textbf{(B) }5\qquad\textbf{(C) }6\qquad\textbf{(D) }8\qquad\textbf{(E) }12$
 
 **Solution:**
-The key bijection: let **U** represent hopping up and **D** represent hopping down. The number of **U**s is always greater than or equal than the number of **D**s at any point in a sequence of length 6 so that the bunny is never below ground. 
+The key bijection: let **U** represent hopping up and **D** represent hopping down. The number of **U**s is always greater than or equal to the number of **D**s at any point in a sequence of length 6 so that the bunny is never below ground. 
 
 There are 3 of each letter in the sequence since the bunny ends up back on the ground.
 
@@ -91,13 +92,13 @@ $\boxed{\textbf{(B) } 5}$
 ### Slightly Harder Problem
 
 
- > **British Mathematical Olympiad Round 1 2001-2002 Question 4**
- >
- >Twelve people are seated around a circular table. In how many ways can six pairs of people engage in handshakes so that no arms cross?
+> **British Mathematical Olympiad Round 1 2001-2002 Question 4**
+>
+> Twelve people are seated around a circular table. In how many ways can six pairs of people engage in handshakes so that no arms cross?
 
 We can solve this using Catalan numbers.
 
-Choose one person, **A**. There must be an even number of people between **A** and the person that he shakes hands with, because if there is an odd number of people then they wouldn't be able to pair togather to shake hands. 
+Choose one person, **A**. There must be an even number of people between **A** and the person that he shakes hands with, because if there is an odd number of people then they wouldn't be able to pair together to shake hands. 
 
 Suppose **A** shakes hands with someone who has **2k** people between them on one side. The handshake divides the remaining people into two groups:
 
@@ -137,5 +138,4 @@ Very often, **Catalan numbers** are disguised in olympiad problems and rarely is
 
 By trying small cases, one should become sensitive to the first few **Catalan numbers** appearing and then conjecture that the solution obeys the sequence satisfied by them.
 
-To prove this is in fact the case, the most common techniques are to show that the answers satisfies the recurrence relationship that define the **Catalan numbers**, or to find a bijection between the given problem and another problem, like the lattice path problem examined above, which has a well known solution using the **Catalan numbers**.
-
+To prove this is in fact the case, the most common techniques are to show that the answers satisfy the recurrence relationship that defines the **Catalan numbers**, or to find a bijection between the given problem and another problem, like the lattice path problem examined above, which has a well known solution using the **Catalan numbers**.
