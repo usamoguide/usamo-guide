@@ -172,8 +172,9 @@ const MODULE_ORDERING: { [key in SectionID]: Chapter[] } = {
       name: 'Counting & Casework',
       description: 'Multi-step counting with careful case analysis.',
       items: [
-        'advanced-counting',
-        'block-walk'
+          'advanced-counting',
+          'catalan-numbers',
+          'block-walk'
       ],
     },
     {
