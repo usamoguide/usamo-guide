@@ -339,7 +339,7 @@ const MODULE_ORDERING: { [key in SectionID]: Chapter[] } = {
     {
       name: 'Generating Functions',
       description: 'Using formal power series to solve counting problems.',
-      items: ['generating-functions'],
+      items: ['generating-functions', 'generating-functions-recurrences'],
     },
     {
       name: 'Functional Equations (AIME)',
