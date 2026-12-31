@@ -73,6 +73,7 @@ const builderProfiles = [
   { name: 'Siddhant Arora', role: 'CCO', imageSrc: 'images/COO.png' },
   { name: 'Abhyuday Santhosh', role: 'CFO & Vice-CCO', imageSrc: 'images/CFO.jpeg' },
   { name: 'Aarav Ramesh', role: 'COO', imageSrc: 'images/Aarav.jpg' },
+  { name: 'Emily Qian', role: 'Secretary', imageSrc: 'images/Emily!.png' },
 ];
 
 function RevealSection({
@@ -545,7 +546,7 @@ export default function IndexPage({ path }): JSX.Element {
                 </div>
 
                 <div className="w-full max-w-5xl">
-                  <div className="grid grid-cols-2 justify-items-center gap-x-6 gap-y-8 sm:grid-cols-2 md:grid-cols-5 md:gap-x-8 md:gap-y-10">
+                  <div className="grid grid-cols-2 justify-items-center gap-x-6 gap-y-8 md:grid-cols-3 md:gap-x-8 md:gap-y-10 lg:grid-cols-6">
                     {builderProfiles.map(builder => (
                       <div
                         key={builder.name}
